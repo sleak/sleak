@@ -1,0 +1,29 @@
+import { ThemeManager } from './core/themeManager.js'
+import { themeSwitcher } from './components/themeSwitcher.js'
+import { header } from './layouts/header.js'
+import { offcanvas, openOffcanvas } from './components/offcanvas.js'
+import { modal, openModal } from './components/modal.js'
+import Alpine from 'alpinejs';
+
+import.meta.glob([
+    '../images/**',
+    '../fonts/**',
+]);
+
+// Initialize theme manager
+window.themeManager = new ThemeManager();
+
+// Register layouts
+Alpine.data('header', header);
+
+// Register components
+Alpine.data('themeSwitcher', themeSwitcher);
+Alpine.data('offcanvas', offcanvas);
+Alpine.data('modal', modal);
+
+// Make helper functions available globally for Alpine templates
+window.openOffcanvas = openOffcanvas;
+window.openModal = openModal;
+
+window.Alpine = Alpine;
+Alpine.start();

@@ -1,0 +1,1 @@
+<h1 class="text-3xl font-semibold tracking-tight text-balance text-gray-900 sm:text-4xl">{!! $title !!}</h1>
