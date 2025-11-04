@@ -2,7 +2,7 @@
 
 @section('content')
     <x-section>
-        <x-container>
+        <x-container size="6xl">
             @include('partials.page-header')
 
             @noposts

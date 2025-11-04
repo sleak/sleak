@@ -2,8 +2,9 @@ import { ThemeManager } from './core/themeManager.js'
 import { themeSwitcher } from './components/themeSwitcher.js'
 import { header } from './layouts/header.js'
 import { offcanvas, openOffcanvas } from './components/offcanvas.js'
-import { modal, openModal } from './components/modal.js'
+import { modal, openModal, confirmModal } from './components/modal.js'
 import Alpine from 'alpinejs';
+import focus from '@alpinejs/focus';
 
 import.meta.glob([
     '../images/**',
@@ -21,9 +22,13 @@ Alpine.data('themeSwitcher', themeSwitcher);
 Alpine.data('offcanvas', offcanvas);
 Alpine.data('modal', modal);
 
+// Register Alpine plugins
+Alpine.plugin(focus);
+
 // Make helper functions available globally for Alpine templates
 window.openOffcanvas = openOffcanvas;
 window.openModal = openModal;
+window.confirmModal = confirmModal;
 
 window.Alpine = Alpine;
 Alpine.start();

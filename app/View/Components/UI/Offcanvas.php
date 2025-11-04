@@ -57,6 +57,20 @@ class Offcanvas extends Component
         public $mobileFullWidth = false,
 
         /**
+         * Disable page scrolling when offcanvas is open
+         *
+         * @var bool
+         */
+        public $noscroll = true,
+
+        /**
+         * Automatically focus first element when offcanvas opens
+         *
+         * @var bool
+         */
+        public $autofocus = true,
+
+        /**
          * The offcanvas custom attributes.
          *
          * @var array

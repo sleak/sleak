@@ -431,6 +431,57 @@
                     </x-slot>
                 </x-ui.modal>
             </div>
+
+            <!-- Confirmation Modal -->
+            <div>
+                <h3 class="text-xl font-medium text-gray-900 mb-6">Confirmation Modal</h3>
+                
+                <div class="space-y-6">
+                    <!-- Basic Confirmation -->
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-4">Basic Confirmation</h4>
+                        <p class="text-sm text-gray-600 mb-4">A confirmation modal with default Accept/Cancel buttons centered at the bottom.</p>
+                        
+                        <x-ui.modal 
+                            confirmation 
+                            size="md" 
+                            title="Confirm Action" 
+                            data-ref="modal-confirm-basic"
+                        >
+                            <p class="text-gray-700">Are you sure you want to proceed with this action?</p>
+                        </x-ui.modal>
+
+                        <x-ui.button 
+                            onclick="confirmModal('modal-confirm-basic').then(accepted => { if(accepted) { console.log('Action confirmed!'); } else { console.log('Action cancelled.'); } })"
+                        >
+                            Open Confirmation Modal
+                        </x-ui.button>
+                    </div>
+
+                    <!-- Custom Labels -->
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-4">Custom Button Labels</h4>
+                        <p class="text-sm text-gray-600 mb-4">Confirmation modal with custom accept and reject button labels.</p>
+                        
+                        <x-ui.modal 
+                            confirmation 
+                            size="md" 
+                            title="Delete Item" 
+                            accept-label="Yes, delete it"
+                            reject-label="Keep it"
+                            data-ref="modal-confirm-custom"
+                        >
+                            <p class="text-gray-700">Are you sure you want to delete this item? This action cannot be undone.</p>
+                        </x-ui.modal>
+
+                        <x-ui.button 
+                            onclick="confirmModal('modal-confirm-custom').then(accepted => { if(accepted) { console.log('Item deleted!'); } else { console.log('Item kept.'); } })"
+                        >
+                            Delete Item
+                        </x-ui.button>
+                    </div>
+                </div>
+            </div>
         </x-container>
     </x-section>
 @endsection

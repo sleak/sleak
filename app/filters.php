@@ -47,10 +47,6 @@ add_filter('body_class', function ($classes) {
             return $class;
         }
 
-        if (isTailwindClass($class)) {
-            return $class;
-        }
-
         return false;
     }, $classes));
 
@@ -70,15 +66,6 @@ add_filter('excerpt_more', function () {
 add_filter('get_the_archive_title', function ($title) {
     return preg_replace('/^\w+: /', '', $title);
 });
-
-/**
- * Use the generated theme.json file.
- */
-add_filter('theme_file_path', function ($path, $file) {
-    return $file === 'theme.json'
-        ? public_path('build/assets/theme.json')
-        : $path;
-}, 10, 2);
 
 /**
  * Add type="module" attribute to app and admin scripts.

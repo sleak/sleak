@@ -93,7 +93,7 @@ class Alert extends Component
         $classes = new ClassFactory();
 
         // Base alert classes
-        $classes->add('rounded-lg border p-4');
+        $classes->add('rounded-lg border p-4 contrast-more:ring-1 contrast-more:ring-black');
 
         // Type-based styling
         switch ($this->type) {

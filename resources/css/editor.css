@@ -1,1 +1,10 @@
-@import "tailwindcss";
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "./theme/_colors.css";
+@import "./theme/_rounded.css";
+@import "./theme/_shadows.css";
+@import "./theme/_base.css";

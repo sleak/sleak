@@ -1,5 +1,5 @@
-<footer class="bg-gray-50 border-t border-gray-200">
-    <x-container class="py-12 lg:py-16">
+<footer class="bg-gray-50 border-t border-gray-200 contrast-more:border-black">
+    <x-container size="6xl" class="py-12 lg:py-16">
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-5">
             <!-- Logo and Description Column -->
             <div class="lg:col-span-1">
@@ -62,7 +62,7 @@
             </div>
         </div>
 
-        <div class="mt-12 border-t border-gray-200 pt-8">
+        <div class="mt-12 border-t border-gray-200 contrast-more:border-black pt-8">
             <p class="text-xs leading-5 text-gray-500">
                 &copy; {{ date('Y') }} {!! $siteName !!}. {!! __('All rights reserved.', 'sleak') !!}
             </p>

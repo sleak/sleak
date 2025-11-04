@@ -42,6 +42,41 @@ class Modal extends Component
         public $title = '',
 
         /**
+         * Disable page scrolling when modal is open
+         *
+         * @var bool
+         */
+        public $noscroll = true,
+
+        /**
+         * Automatically focus first element when modal opens
+         *
+         * @var bool
+         */
+        public $autofocus = true,
+
+        /**
+         * Enable confirmation mode with accept/reject buttons
+         *
+         * @var bool
+         */
+        public $confirmation = false,
+
+        /**
+         * Accept button label
+         *
+         * @var string
+         */
+        public $acceptLabel = null,
+
+        /**
+         * Reject button label
+         *
+         * @var string
+         */
+        public $rejectLabel = null,
+
+        /**
          * The modal custom attributes.
          *
          * @var array
@@ -49,6 +84,8 @@ class Modal extends Component
         public $atts = false,
     ) {
         $this->attr = $this->buildAttributes();
+        $this->acceptLabel = $this->acceptLabel ?? __('Accept', 'sleak');
+        $this->rejectLabel = $this->rejectLabel ?? __('Cancel', 'sleak');
     }
 
     public function buildAttributes()

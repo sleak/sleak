@@ -25,13 +25,8 @@ export default defineConfig({
         // based on the Tailwind config and the theme.json file from base theme folder
         wordpressThemeJson({
             disableTailwindColors: false,
-            disableTailwindFonts: false,
-            disableTailwindFontSizes: false,
-            fontSizeLabels: {
-                sm: 'Small',
-                base: 'Default',
-                lg: 'Large',
-            },
+            disableTailwindFonts: true,
+            disableTailwindFontSizes: true,
         }),
     ],
     resolve: {

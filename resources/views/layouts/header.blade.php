@@ -1,12 +1,12 @@
 <div x-data="header" x-cloak class="relative">
-    <div x-show="scrolled" class="h-18 transition-all duration-300" style="display: none;"></div>
+    <div x-show="scrolled" class="h-18 transition-all motion-reduce:transition-none duration-300" style="display: none;"></div>
 
-    <header class="relative transition-all duration-300" :class="{'fixed top-0 left-0 right-0 z-50 pt-2': scrolled, 'relative': !scrolled}" aria-label="Global">
+    <header class="relative transition-all motion-reduce:transition-none duration-300" :class="{'fixed top-0 left-0 right-0 z-50 pt-2': scrolled, 'relative': !scrolled}" aria-label="Global">
         <x-container>
             <div 
-                class="bg-transparent transition-all duration-300 py-3"
+                class="bg-transparent transition-all motion-reduce:transition-none duration-300 py-3"
                 :class="{
-                    'px-6 bg-white/80 dark:bg-gray-100/80 backdrop-blur-xl backdrop-saturate-200 rounded-xl shadow-xl shadow-gray-200/20 border border-gray-300/30': scrolled,
+                    'px-6 bg-white/80 contrast-more:bg-white dark:bg-gray-100/80 backdrop-blur-xl backdrop-saturate-200 contrast-more:backdrop-transparent rounded-xl shadow-xl shadow-gray-200/20 border border-gray-300/30 contrast-more:ring-1 contrast-more:ring-black': scrolled,
                     'bg-transparent rounded-xl border-gray-300/30': !scrolled
                 }"
             >

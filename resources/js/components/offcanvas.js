@@ -36,17 +36,7 @@ export function offcanvas() {
                 });
             }
 
-            // Handle escape key to close offcanvas
-            this.$watch('open', (value) => {
-                if (value) {
-                    // Focus the backdrop when opened for keyboard accessibility
-                    const backdrop = this.$el.querySelector('[role="dialog"]');
-                    
-                    if (backdrop) {
-                        backdrop.focus();
-                    }
-                }
-            });
+            // Handle escape key to close offcanvas (focus management handled by x-trap)
         },
 
         // Set transition classes based on position
