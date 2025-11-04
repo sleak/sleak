@@ -5,11 +5,17 @@
 @extends('templates.app')
 
 @section('content')
-    <x-section>
-        <x-container size="6xl">
-            @include('partials.page-header')
-        </x-container>
-    </x-section>
+    <x-container size="8xl">
+        <x-section size="2xl" theme-color="primary" class="rounded-xl">
+            <x-container size="2xl" text-align="center">
+                @include('partials.page-header')
+
+                <p class="text-center text-gray-700">
+                    Sleak is a modern, clean, and responsive theme for WordPress. It is built with Tailwind CSS and Alpine.js, and is designed to be easy to use and customize.
+                </p>
+            </x-container>
+        </x-section>
+    </x-container>
 
     <x-section>
         <x-container size="6xl">
@@ -480,6 +486,445 @@
                             Delete Item
                         </x-ui.button>
                     </div>
+                </div>
+            </div>
+        </x-container>
+    </x-section>
+
+    <x-section>
+        <x-container size="6xl">
+            <h2 class="text-3xl font-semibold text-gray-900 mb-8">Section</h2>
+
+            <!-- Theme Colors -->
+            <div>
+                <h3 class="text-xl font-medium text-gray-900 mb-6">Theme Colors</h3>
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Primary</h4>
+                        <x-section theme-color="primary" size="md">
+                            <x-container size="6xl">
+                                <div class="border-2 border-dashed border-blue-400 rounded-xl p-8 text-center">
+                                    <p class="text-gray-700">Section with primary theme color</p>
+                                </div>
+                            </x-container>
+                        </x-section>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Secondary</h4>
+                        <x-section theme-color="secondary" size="md">
+                            <x-container size="6xl">
+                                <div class="border-2 border-dashed border-blue-400 rounded-xl p-8 text-center">
+                                    <p class="text-gray-700">Section with secondary theme color</p>
+                                </div>
+                            </x-container>
+                        </x-section>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Dark</h4>
+                        <x-section theme-color="dark" class="dark" size="md">
+                            <x-container size="6xl">
+                                <div class="border-2 border-dashed border-blue-400 rounded-xl p-8 text-center">
+                                    <p class="text-gray-700">Section with dark theme color</p>
+                                </div>
+                            </x-container>
+                        </x-section>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Light</h4>
+                        <x-section theme-color="light" size="md">
+                            <x-container size="6xl">
+                                <div class="border-2 border-dashed border-blue-400 rounded-xl p-8 text-center">
+                                    <p class="text-gray-700">Section with light theme color</p>
+                                </div>
+                            </x-container>
+                        </x-section>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sizes -->
+            <div>
+                <h3 class="text-xl font-medium text-gray-900 mb-6 mt-12">Sizes (Padding)</h3>
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">XS (Extra Small)</h4>
+                        <x-section size="xs" theme-color="light">
+                            <x-container size="6xl">
+                                <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
+                                    <p class="text-sm text-gray-700">Extra small padding (py-4)</p>
+                                </div>
+                            </x-container>
+                        </x-section>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">SM (Small)</h4>
+                        <x-section size="sm" theme-color="light">
+                            <x-container size="6xl">
+                                <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
+                                    <p class="text-sm text-gray-700">Small padding (py-6)</p>
+                                </div>
+                            </x-container>
+                        </x-section>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">MD (Medium) - Default</h4>
+                        <x-section size="md" theme-color="light">
+                            <x-container size="6xl">
+                                <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
+                                    <p class="text-sm text-gray-700">Medium padding (py-8)</p>
+                                </div>
+                            </x-container>
+                        </x-section>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">LG (Large)</h4>
+                        <x-section size="lg" theme-color="light">
+                            <x-container size="6xl">
+                                <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
+                                    <p class="text-sm text-gray-700">Large padding (py-12)</p>
+                                </div>
+                            </x-container>
+                        </x-section>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">XL (Extra Large)</h4>
+                        <x-section size="xl" theme-color="light">
+                            <x-container size="6xl">
+                                <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
+                                    <p class="text-sm text-gray-700">Extra large padding (py-16)</p>
+                                </div>
+                            </x-container>
+                        </x-section>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">2XL</h4>
+                        <x-section size="2xl" theme-color="light">
+                            <x-container size="6xl">
+                                <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
+                                    <p class="text-sm text-gray-700">2XL padding (py-20)</p>
+                                </div>
+                            </x-container>
+                        </x-section>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Background Images -->
+            <div>
+                <h3 class="text-xl font-medium text-gray-900 mb-6 mt-12">Background Images</h3>
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">With Background Image (Cover)</h4>
+                        <x-section background-image="https://picsum.photos/1920/800" size="2xl" class="dark" overlay>
+                            <x-container size="6xl">
+                                <div class="border-2 border-dashed border-gray-900 p-8 text-center relative z-20">
+                                    <p class="text-gray-900 font-semibold">Section with background image and overlay</p>
+                                </div>
+                            </x-container>
+                        </x-section>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">With Background Image (No Overlay)</h4>
+                        <x-section background-image="https://picsum.photos/1920/600?random=2" size="2xl" class="dark">
+                            <x-container size="6xl">
+                                <div class="border-2 border-dashed border-gray-900 p-8 text-center">
+                                    <p class="text-gray-900 font-semibold">Section with background image (no overlay)</p>
+                                </div>
+                            </x-container>
+                        </x-section>
+                    </div>
+                </div>
+            </div>
+        </x-container>
+    </x-section>
+
+    <x-section>
+        <x-container size="6xl">
+            <h2 class="text-3xl font-semibold text-gray-900">Container</h2>
+            <h3 class="text-xl font-medium text-gray-900">Sizes (Max Width)</h3>
+        </x-container>
+
+        <!-- Sizes -->
+        <div>
+            <div class="space-y-8">
+                <div>
+                    <x-container size="xs">
+                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                            <p class="text-sm text-gray-700">Extra small container</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <x-container size="sm">
+                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                            <p class="text-sm text-gray-700">Small container</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <x-container size="md">
+                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                            <p class="text-sm text-gray-700">Medium container</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <x-container size="lg">
+                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                            <p class="text-sm text-gray-700">Large container</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <x-container size="xl">
+                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                            <p class="text-sm text-gray-700">Extra large container</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <x-container size="2xl">
+                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                            <p class="text-sm text-gray-700">2XL container</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <x-container size="3xl">
+                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                            <p class="text-sm text-gray-700">3XL container</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <x-container size="4xl">
+                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                            <p class="text-sm text-gray-700">4XL container</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <x-container size="5xl">
+                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                            <p class="text-sm text-gray-700">5XL container</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <x-container size="6xl">
+                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                            <p class="text-sm text-gray-700">6XL container</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <x-container size="7xl">
+                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                            <p class="text-sm text-gray-700">7XL container (default)</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <x-container size="8xl">
+                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                            <p class="text-sm text-gray-700">8XL container</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <x-container fluid>
+                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                            <p class="text-sm text-gray-700">Fluid container (full width with padding)</p>
+                        </div>
+                    </x-container>
+                </div>
+            </div>
+        </div>
+
+        <!-- Text Alignment -->
+        <x-container size="6xl">
+            <h3 class="text-xl font-medium text-gray-900 mb-6 mt-12">Text Alignment</h3>
+            <div class="space-y-6">
+                <div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">Left</h4>
+                    
+                    <x-container size="6xl" text-align="left" class="border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="py-6">
+                            <p class="text-sm text-gray-700">Container with left-aligned text</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">Center</h4>
+                    
+                    <x-container size="6xl" text-align="center" class="border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="py-6">
+                            <p class="text-sm text-gray-700">Container with center-aligned text</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">Right</h4>
+                    
+                    <x-container size="6xl" text-align="right" class="border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="py-6">
+                            <p class="text-sm text-gray-700">Container with right-aligned text</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">Justify</h4>
+                    
+                    <x-container size="6xl" text-align="justify" class="border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="py-6">
+                            <p class="text-sm text-gray-700">Container with justified text. This is a longer paragraph to demonstrate how justified text alignment works within the container component. The text will be spread evenly across the width of the container.</p>
+                        </div>
+                    </x-container>
+                </div>
+            </div>
+        </x-container>
+
+        <!-- Vertical Spacing -->
+        <x-container size="6xl">
+            <h3 class="text-xl font-medium text-gray-900 mb-6 mt-12">Vertical Spacing</h3>
+            <div class="space-y-6">
+                <div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">No Vertical Spacing</h4>
+                    <x-container size="6xl" no-vertical-spacing class="border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">First item</p>
+                        </div>
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">Second item (no spacing)</p>
+                        </div>
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">Third item</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">Vertical Spacing 2</h4>
+                    <x-container size="6xl" :vertical-spacing="2" class="border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">First item</p>
+                        </div>
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">Second item (space-y-2)</p>
+                        </div>
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">Third item</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">Vertical Spacing 4</h4>
+                    <x-container size="6xl" :vertical-spacing="4" class="border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">First item</p>
+                        </div>
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">Second item (space-y-4)</p>
+                        </div>
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">Third item</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">Vertical Spacing 6 (Default)</h4>
+                    <x-container size="6xl" :vertical-spacing="6" class="border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">First item</p>
+                        </div>
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">Second item (space-y-6, default)</p>
+                        </div>
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">Third item</p>
+                        </div>
+                    </x-container>
+                </div>
+            </div>
+        </x-container>
+
+        <!-- Flexbox Alignment -->
+        <x-container size="6xl">
+            <h3 class="text-xl font-medium text-gray-900 mb-6 mt-12">Flexbox Alignment</h3>
+            <p class="text-sm text-gray-600 mb-4">Note: Container justify/align props require adding <code class="bg-gray-100 px-1 py-0.5 rounded">flex</code> class manually.</p>
+            <div class="space-y-6">
+                <div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">Justify: Start</h4>
+                    <x-container size="6xl" justify="start" :vertical-spacing="0" class="border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">Item 1</p>
+                        </div>
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">Item 2</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">Justify: Center</h4>
+                    <x-container size="6xl" justify="center" :vertical-spacing="0" class="border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">Item 1</p>
+                        </div>
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">Item 2</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">Justify: End</h4>
+                    <x-container size="6xl" justify="end" :vertical-spacing="0" class="border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">Item 1</p>
+                        </div>
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">Item 2</p>
+                        </div>
+                    </x-container>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">Justify: Between</h4>
+                    <x-container size="6xl" justify="between" :vertical-spacing="0" class="border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">Item 1</p>
+                        </div>
+                        <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
+                            <p class="text-sm text-gray-700">Item 2</p>
+                        </div>
+                    </x-container>
                 </div>
             </div>
         </x-container>

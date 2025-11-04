@@ -31,9 +31,9 @@
     --primary-chroma: 0.2391;
     --primary-lightness: 0.6004;
 
-    --secondary-hue: 24.61;
-    --secondary-chroma: 0.1821;
-    --secondary-lightness: 0.5256;
+    --secondary-hue: 246;
+    --secondary-chroma: 0.1332;
+    --secondary-lightness: 0.6103;
     
     --color-primary-50: oklch(calc(var(--primary-lightness) + (1 - var(--primary-lightness)) * 0.95) calc(var(--primary-chroma) * 0.15) var(--primary-hue));
     --color-primary-100: oklch(calc(var(--primary-lightness) + (1 - var(--primary-lightness)) * 0.85) calc(var(--primary-chroma) * 0.3) var(--primary-hue));

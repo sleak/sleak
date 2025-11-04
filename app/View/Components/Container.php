@@ -74,6 +74,13 @@ class Container extends Component
          * @var string
          */
         public $align = false,
+
+        /**
+         * The container class
+         *
+         * @var string
+         */
+        public $class = false,
     ) {
         $this->attr = $this->buildAttributes();
     }
@@ -120,6 +127,9 @@ class Container extends Component
                     break;
                 case '7xl':
                     $classes->add('max-w-7xl');
+                    break;
+                case '8xl':
+                    $classes->add('max-w-8xl');
                     break;
             }
         }
@@ -214,6 +224,16 @@ class Container extends Component
                     $classes->add('items-baseline');
                     break;
             }
+        }
+
+        if ($this->justify || $this->align) {
+            $classes->add('flex');
+            $classes->add('gap-4');
+        }
+        
+        // Class
+        if ($this->class) {
+            $classes->add($this->class);
         }
 
         $attr = new AttributeFactory();

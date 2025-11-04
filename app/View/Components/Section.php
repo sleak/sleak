@@ -124,6 +124,13 @@ class Section extends Component
          * @var bool
          */
         public $noVerticalSpacing = false,
+
+        /**
+         * The segment class
+         *
+         * @var string
+         */
+        public $class = null,
     ) {
         $this->attr = $this->buildAttributes();
     }
@@ -149,7 +156,7 @@ class Section extends Component
                     $classes->add('bg-gray-100 text-white dark');
                     break;
                 case 'light':
-                    $classes->add('bg-gray-50 text-gray-900');
+                    $classes->add('bg-gray-100 text-gray-900');
                     break;
             }
         }
@@ -271,7 +278,7 @@ class Section extends Component
 
         // Overlay
         if ($this->overlay) {
-            $classes->add('before:absolute before:inset-0 before:bg-black/50 before:z-10');
+            $classes->add('before:absolute before:inset-0 before:bg-black/50 dark:before:bg-white/50 before:z-10');
         }
 
         // Background image and related styles
@@ -281,7 +288,7 @@ class Section extends Component
             } else {
                 $url = htmlspecialchars($this->backgroundImage, ENT_QUOTES, 'UTF-8');
             }
-            $styles->add('background-image', 'url(' . $url . ')');
+            $styles->add('background-image', $url);
             $styles->add('background-size', $this->backgroundSize ?? 'cover');
             $styles->add('background-repeat', $this->backgroundRepeat ?? 'no-repeat');
             
@@ -292,6 +299,15 @@ class Section extends Component
             }
             
             $classes->add('bg-cover bg-center bg-no-repeat');
+        }
+
+        if ($this->backgroundImage && $this->themeColor) {
+            $classes->add('contrast-more:border contrast-more:border-black');
+        }
+
+        // Class
+        if ($this->class) {
+            $classes->add($this->class);
         }
 
         $attr = new AttributeFactory();

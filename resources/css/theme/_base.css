@@ -7,3 +7,6 @@ body {
   @apply h-full bg-white dark:bg-gray-50 text-gray-900;
 }
 
+@theme {
+  --container-8xl: 85rem;
+}
