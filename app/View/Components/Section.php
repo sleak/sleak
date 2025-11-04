@@ -7,6 +7,8 @@ use Consid\Helpers\ClassFactory;
 use Consid\Helpers\AttributeFactory;
 use Consid\Helpers\InlineStyleFactory;
 
+use function App\getImageSrcFromId;
+
 class Section extends Component
 {
     /**
@@ -22,6 +24,13 @@ class Section extends Component
      * @var array
      */
     public $attr = [];
+
+    /**
+     * The section unique identifier
+     *
+     * @var string
+     */
+    public $sectionId;
 
     /**
      * Create the component instance.
@@ -131,7 +140,22 @@ class Section extends Component
          * @var string
          */
         public $class = null,
+
+        /**
+         * The segment content width
+         *
+         * @var string
+         */
+        public $contentWidth = 'full',
+
+        /**
+         * The segment style
+         *
+         * @var string
+         */
+        public $style = null,
     ) {
+        $this->sectionId = 'section-' . uniqid();
         $this->attr = $this->buildAttributes();
     }
 
@@ -283,19 +307,27 @@ class Section extends Component
 
         // Background image and related styles
         if ($this->backgroundImage) {
-            if (function_exists('esc_url')) {
-                $url = call_user_func('esc_url', $this->backgroundImage);
+            if (is_numeric($this->backgroundImage)) {
+                $url = getImageSrcFromId($this->backgroundImage, 'full');
+                $styles->add('background-image', $url);
             } else {
-                $url = htmlspecialchars($this->backgroundImage, ENT_QUOTES, 'UTF-8');
+                $url = \esc_url($this->backgroundImage);
+                
+                $styles->add('background-image', $url);
             }
-            $styles->add('background-image', $url);
-            $styles->add('background-size', $this->backgroundSize ?? 'cover');
-            $styles->add('background-repeat', $this->backgroundRepeat ?? 'no-repeat');
-            
+
             if ($this->backgroundPosition) {
                 $styles->add('background-position', $this->backgroundPosition);
             } else {
                 $styles->add('background-position', 'center');
+            }
+
+            if ($this->backgroundSize) {
+                $styles->add('background-size', $this->backgroundSize);
+            }
+
+            if ($this->backgroundRepeat) {
+                $styles->add('background-repeat', $this->backgroundRepeat);
             }
             
             $classes->add('bg-cover bg-center bg-no-repeat');
@@ -305,6 +337,15 @@ class Section extends Component
             $classes->add('contrast-more:border contrast-more:border-black');
         }
 
+        // Content width
+        if ($this->contentWidth) {
+            switch ($this->contentWidth) {
+                case 'wide':
+                    $classes->add('max-w-7xl mx-auto');
+                    break;
+            }
+        }
+
         // Class
         if ($this->class) {
             $classes->add($this->class);
@@ -312,9 +353,23 @@ class Section extends Component
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
+        $attr->add('data-section-id', $this->sectionId);
 
+        $styleString = '';
         if ($styles->get()) {
-            $attr->add('style', $styles->get());
+            $styleString = $styles->get();
+        }
+
+        if ($this->style) {
+            if ($styleString) {
+                $styleString .= ' ' . $this->style;
+            } else {
+                $styleString = $this->style;
+            }
+        }
+
+        if ($styleString) {
+            $attr->add('style', $styleString);
         }
 
         if ($this->name) {

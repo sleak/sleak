@@ -10,6 +10,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @import "./theme/_colors.css";
+@import "./theme/_container.css";
 @import "./theme/_rounded.css";
 @import "./theme/_shadows.css";
 @import "./theme/_base.css";
