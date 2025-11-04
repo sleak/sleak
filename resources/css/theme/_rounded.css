@@ -9,3 +9,22 @@
     --radius-3xl: calc(var(--enable-rounded) * 1.5rem);
     --radius-full: calc(var(--enable-rounded) * 50rem);
 }
+
+/* Increase border radius when corner-shape is supported */
+@supports (corner-shape: squircle) {
+    :root {
+        --radius-sm: calc(var(--enable-rounded) * 0.25rem);
+        --radius-md: calc(var(--enable-rounded) * 0.625rem);
+        --radius-lg: calc(var(--enable-rounded) * 0.875rem);
+        --radius-xl: calc(var(--enable-rounded) * 1.25rem);
+        --radius-2xl: calc(var(--enable-rounded) * 1.75rem);
+        --radius-3xl: calc(var(--enable-rounded) * 2.5rem);
+    }
+}
+
+/* Add squircle corner shape to all rounded classes when supported */
+@supports (corner-shape: squircle) {
+    [class*="rounded-"]:not([class*="-full"]) {
+        corner-shape: squircle;
+    }
+}
