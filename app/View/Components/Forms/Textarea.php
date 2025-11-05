@@ -97,7 +97,7 @@ class Textarea extends Component
         $classes = new ClassFactory();
 
         // Base textarea classes
-        $classes->add('block w-full border rounded-md transition-colors duration-200 focus:outline-none focus:ring-1');
+        $classes->add('block w-full border rounded-md transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 ring-offset-white');
 
         // Size variants matching Button sizes
         switch ($this->size) {
@@ -121,16 +121,16 @@ class Textarea extends Component
         // State variants
         switch ($this->state) {
             case 'error':
-                $classes->add('border-red-500 text-red-600 focus:ring-red-500 focus:border-red-500');
+                $classes->add('border-red-500 text-red-600 contrast-more:placeholder-red-400 focus:ring-red-500');
                 break;
             case 'success':
-                $classes->add('border-green-500 text-green-600 focus:ring-green-500 focus:border-green-500');
+                $classes->add('border-green-500 text-green-600 contrast-more:placeholder-green-400 focus:ring-green-500');
                 break;
             case 'disabled':
                 $classes->add('opacity-50 cursor-not-allowed bg-gray-100');
                 break;
             default:
-                $classes->add('border-gray-300 text-gray-900 focus:ring-primary-500 focus:border-primary-500');
+                $classes->add('border-gray-300 text-gray-900 contrast-more:placeholder-gray-700 focus:ring-primary-500 contrast-more:border-black');
                 break;
         }
 

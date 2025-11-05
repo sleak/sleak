@@ -5,6 +5,7 @@ import { offcanvas, openOffcanvas } from './components/offcanvas.js'
 import { modal, openModal, confirmModal } from './components/modal.js'
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
+import mask from '@alpinejs/mask';
 
 import.meta.glob([
     '../images/**',
@@ -24,6 +25,7 @@ Alpine.data('modal', modal);
 
 // Register Alpine plugins
 Alpine.plugin(focus);
+Alpine.plugin(mask);
 
 // Make helper functions available globally for Alpine templates
 window.openOffcanvas = openOffcanvas;

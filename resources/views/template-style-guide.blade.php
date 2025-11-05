@@ -337,7 +337,7 @@
             <div class="space-y-4">
                 <x-ui.heading :level="3" size="xl">Label</x-ui.heading>
                 <div class="space-y-4">
-                    <div>
+            <div>
                         <x-forms.label for="input-basic">Basic Label</x-forms.label>
                     </div>
                     <div>
@@ -412,6 +412,142 @@
                         <div class="space-y-2">
                             <x-forms.label for="input-disabled">Disabled State</x-forms.label>
                             <x-forms.input id="input-disabled" input-name="input-disabled" state="disabled" placeholder="Disabled input" value="Disabled value" />
+                        </div>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+
+            <!-- Input with Icons -->
+            <div class="space-y-4 mt-12">
+                <x-ui.heading :level="3" size="xl">Input with Icons</x-ui.heading>
+                <p class="text-sm text-gray-600">Inputs can have leading and trailing icons using heroicons.</p>
+                <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="4">
+                    <x-organizers.grid-column>
+                        <div class="space-y-2">
+                            <x-forms.label for="input-search">Search Input</x-forms.label>
+                            <x-forms.input 
+                                id="input-search" 
+                                input-name="search" 
+                                type="search" 
+                                placeholder="Search" 
+                                leading-icon="magnifying-glass"
+                            />
+                        </div>
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column>
+                        <div class="space-y-2">
+                            <x-forms.label for="input-email-icon">Email Input</x-forms.label>
+                            <x-forms.input 
+                                id="input-email-icon" 
+                                input-name="email-icon" 
+                                type="email" 
+                                placeholder="Enter your email" 
+                                leading-icon="envelope"
+                            />
+                        </div>
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column>
+                        <div class="space-y-2">
+                            <x-forms.label for="input-calendar">Date Input</x-forms.label>
+                            <x-forms.input 
+                                id="input-calendar" 
+                                input-name="date" 
+                                type="date" 
+                                leading-icon="calendar"
+                            />
+                        </div>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+
+            <!-- Password Fields -->
+            <div class="space-y-4 mt-12">
+                <x-ui.heading :level="3" size="xl">Password Fields</x-ui.heading>
+                <p class="text-sm text-gray-600">Password inputs automatically include a visibility toggle button. Click the eye icon to show/hide the password.</p>
+                <div class="space-y-4 max-w-md">
+                    <div class="space-y-2">
+                        <x-forms.label for="input-password">Password</x-forms.label>
+                        <x-forms.input 
+                            id="input-password" 
+                            input-name="password"
+                            type="password" 
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            leading-icon="key"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Masks -->
+            <div class="space-y-4 mt-12">
+                <x-ui.heading :level="3" size="xl">Input Masks</x-ui.heading>
+                <p class="text-sm text-gray-600">Input masks use Alpine.js mask plugin to format input values as the user types. Works with any input type.</p>
+                <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="4">
+                    <x-organizers.grid-column>
+                        <div class="space-y-2">
+                            <x-forms.label for="input-phone-mask">Phone Number</x-forms.label>
+                            <x-forms.input 
+                                id="input-phone-mask" 
+                                input-name="phone-mask" 
+                                type="tel" 
+                                placeholder="(999) 999-9999"
+                                mask="(999) 999-9999"
+                                autocomplete="tel-national"
+                            />
+                            <p class="text-xs text-gray-500">Mask: (999) 999-9999</p>
+                        </div>
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column>
+                        <div class="space-y-2">
+                            <x-forms.label for="input-date-mask">Date</x-forms.label>
+                            <x-forms.input 
+                                id="input-date-mask" 
+                                input-name="date-mask" 
+                                type="text" 
+                                placeholder="MM/DD/YYYY"
+                                mask="99/99/9999"
+                            />
+                            <p class="text-xs text-gray-500">Mask: 99/99/9999</p>
+                        </div>
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column>
+                        <div class="space-y-2">
+                            <x-forms.label for="input-credit-card">Credit Card</x-forms.label>
+                            <x-forms.input 
+                                id="input-credit-card" 
+                                input-name="credit-card" 
+                                type="text" 
+                                placeholder="9999 9999 9999 9999"
+                                mask="9999 9999 9999 9999"
+                            />
+                            <p class="text-xs text-gray-500">Mask: 9999 9999 9999 9999</p>
+                        </div>
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column>
+                        <div class="space-y-2">
+                            <x-forms.label for="input-zip-code">ZIP Code</x-forms.label>
+                            <x-forms.input 
+                                id="input-zip-code" 
+                                input-name="zip-code" 
+                                type="text" 
+                                placeholder="999 99"
+                                mask="999 99"
+                            />
+                            <p class="text-xs text-gray-500">Mask: 999 99</p>
+                        </div>
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column>
+                        <div class="space-y-2">
+                            <x-forms.label for="input-time">Time</x-forms.label>
+                            <x-forms.input 
+                                id="input-time" 
+                                input-name="time" 
+                                type="text" 
+                                placeholder="99:99"
+                                mask="99:99"
+                            />
+                            <p class="text-xs text-gray-500">Mask: 99:99</p>
                         </div>
                     </x-organizers.grid-column>
                 </x-organizers.grid>
@@ -1783,13 +1919,13 @@
                         <x-ui.heading :level="4" size="sm">Align: Stretch</x-ui.heading>
                         <x-organizers.grid gap="4" align="stretch">
                             <x-organizers.grid-column size="4">
-                                <div class="p-8 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Tall Item</div>
+                                <div class="p-8 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700 h-full">Tall Item</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-4 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Short Item</div>
+                                <div class="p-4 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700 h-full">Short Item</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-6 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Medium Item</div>
+                                <div class="p-6 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700 h-full">Medium Item</div>
                             </x-organizers.grid-column>
                         </x-organizers.grid>
                     </div>

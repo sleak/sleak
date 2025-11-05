@@ -324,7 +324,7 @@ class Section extends Component
             $classes->add('bg-cover bg-center bg-no-repeat');
         }
 
-        if ($this->backgroundImage || $this->themeColor) {
+        if (($this->backgroundImage || $this->themeColor) && $this->contentWidth !== 'full') {
             $classes->add('contrast-more:border contrast-more:border-black');
         }
 
