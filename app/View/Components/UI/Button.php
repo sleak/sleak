@@ -159,7 +159,7 @@ class Button extends Component
                 break;
             default:
                 if ($this->themeType == 'outline') {
-                    $classes->add('border border-gray-700 text-gray-800 hover:bg-gray-100/50 dark:hover:bg-gray-900/20 focus-visible:outline-gray-600');
+                    $classes->add('border border-gray-800 text-gray-800 hover:bg-gray-100/50 dark:hover:bg-gray-900/20 focus-visible:outline-gray-600');
                 } else {
                     $classes->add('bg-gray-900 text-white shadow-sm hover:bg-gray-700 focus-visible:outline-gray-600');
                 }

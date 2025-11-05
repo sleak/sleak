@@ -77,7 +77,7 @@ export function getButtonAttributes(attributes) {
       break;
     default:
       if (themeType === 'outline') {
-        classes.apply('border border-gray-300 text-gray-800 hover:bg-gray-50 focus-visible:outline-gray-600');
+        classes.apply('border border-gray-800 text-gray-800 hover:bg-gray-100/50 dark:hover:bg-gray-900/20 focus-visible:outline-gray-600');
       } else {
         classes.apply('bg-gray-900 text-white shadow-sm hover:bg-gray-700 focus-visible:outline-gray-600');
       }

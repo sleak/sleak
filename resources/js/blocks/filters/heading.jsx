@@ -3,35 +3,67 @@
  */
 import { addFilter } from '@wordpress/hooks';
 import { createHigherOrderComponent } from '@wordpress/compose';
+import ClassFactory from '@utilities/classFactory';
 
-// Function to filter out conflicting size and font weight classes
-const filterConflictingClasses = (className) => {
-    if (!className) return '';
+/**
+ * Get heading classes based on attributes and config
+ * @param {Object} attributes - Block attributes
+ * @param {string} existingClassName - Existing className string
+ * @returns {string} Combined className string
+ */
+const getHeadingClasses = (attributes, existingClassName = '') => {
+    const { fontSize, level } = attributes;
     
-    const classes = className.split(' ');
-    const filteredClasses = classes.filter(cls => {
-        // Remove WordPress default font size classes
+    // Get config from window.sleakConfig
+    const config = window.sleakConfig?.heading || {};
+    const { levels = {}, sizes = {} } = config;
+    
+    // Initialize ClassFactory with existing classes
+    const classes = new ClassFactory();
+    
+    // Add existing classes first
+    if (existingClassName) {
+        classes.apply(existingClassName);
+    }
+    
+    // Remove conflicting WordPress and Tailwind classes
+    // Collect classes to remove first (to avoid modifying array during iteration)
+    const classesToRemove = classes.classes.filter(cls => {
+        // WordPress default font size classes
         if (cls.startsWith('has-') && cls.includes('-font-size')) {
-            return false;
+            return true;
         }
-        
-        // Remove Tailwind text size classes
-        if (cls.startsWith('text-') && /^text-(xs|sm|base|lg|xl|2xl|3xl|4xl|5xl|6xl)$/.test(cls)) {
-            return false;
+        // Tailwind text size classes
+        if (/^text-(xs|sm|base|lg|xl|2xl|3xl|4xl|5xl|6xl)$/.test(cls)) {
+            return true;
         }
-
-        // Remove font weight classes that might conflict
+        // Font weight classes that might conflict
         if (cls === 'font-bold' || cls === 'font-semibold') {
-            return false;
+            return true;
         }
-
-        return true;
+        return false;
     });
     
-    return filteredClasses.join(' ');
+    // Remove conflicting classes
+    classesToRemove.forEach(cls => classes.remove(cls));
+    
+    // Determine size class from config
+    // Priority: fontSize > level-based default
+    if (fontSize && sizes[fontSize]) {
+        classes.apply(sizes[fontSize]);
+    } else if (!fontSize && level && levels[level]) {
+        classes.apply(levels[level]);
+    }
+    
+    // Always add base heading utilities
+    classes.apply('tracking-tight text-balance');
+    
+    return classes.get();
 };
 
-// Add custom classes to heading block in editor
+/**
+ * Higher-order component to add heading classes in editor
+ */
 const withHeadingClasses = createHigherOrderComponent((BlockListBlock) => {
     return (props) => {
         // Only modify heading blocks
@@ -39,30 +71,28 @@ const withHeadingClasses = createHigherOrderComponent((BlockListBlock) => {
             return <BlockListBlock {...props} />;
         }
 
-        // Get config from window.sleakConfig
-        const config = window.sleakConfig?.heading || {};
-        const { levels = {}, sizes = {} } = config;
+        const className = getHeadingClasses(props.attributes, props.className);
 
-        const { attributes } = props;
-        const { fontSize, level } = attributes;
-        
-        // Apply size class from config if fontSize is set, otherwise use level-based classes
-        let sizeClass = '';
-        if (fontSize && sizes[fontSize]) {
-            // Use our config size classes
-            sizeClass = sizes[fontSize];
-        } else if (!fontSize && level && levels[level]) {
-            // Use level-based classes when no font size is selected
-            sizeClass = levels[level];
-        }
-
-        // Filter out conflicting classes and add our classes
-        const existingClasses = filterConflictingClasses(props.className);
-        const newClassName = sizeClass ? `${sizeClass} ${existingClasses}`.trim() : existingClasses;
-
-        return <BlockListBlock {...props} className={newClassName} />;
+        return <BlockListBlock {...props} className={className} />;
     };
 }, 'withHeadingClasses');
+
+/**
+ * Filter to modify saved content
+ */
+const withHeadingClassesSave = (props, blockType, attributes) => {
+    // Only modify heading blocks
+    if (blockType.name !== 'core/heading') {
+        return props;
+    }
+
+    const className = getHeadingClasses(attributes, props.className);
+
+    return {
+        ...props,
+        className
+    };
+};
 
 // Apply editor modifications
 addFilter(
@@ -75,35 +105,5 @@ addFilter(
 addFilter(
     'blocks.getSaveContent.extraProps',
     'sleak/with-heading-classes-save',
-    (props, blockType, attributes) => {
-        // Only modify heading blocks
-        if (blockType.name !== 'core/heading') {
-            return props;
-        }
-
-        // Get config from window.sleakConfig
-        const config = window.sleakConfig?.heading || {};
-        const { levels = {}, sizes = {} } = config;
-
-        const { fontSize, level } = attributes;
-        
-        // Apply size class from config if fontSize is set, otherwise use level-based classes
-        let sizeClass = '';
-        if (fontSize && sizes[fontSize]) {
-            // Use our config size classes
-            sizeClass = sizes[fontSize];
-        } else if (!fontSize && level && levels[level]) {
-            // Use level-based classes when no font size is selected
-            sizeClass = levels[level];
-        }
-
-        // Filter out conflicting classes and add our classes
-        const existingClasses = filterConflictingClasses(props.className);
-        const newClassName = sizeClass ? `${sizeClass} ${existingClasses}`.trim() : existingClasses;
-
-        return {
-            ...props,
-            className: newClassName
-        };
-    }
+    withHeadingClassesSave
 ); 

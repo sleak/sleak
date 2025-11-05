@@ -65,6 +65,8 @@ class Heading extends Component
     {
         $classes = new ClassFactory();
 
+        $classes->add('tracking-tight text-balance');
+
         // Get size class - use size prop if provided, otherwise use level-based default
         if ($this->size !== false && isset($this->config['sizes'][$this->size])) {
             $classes->add($this->config['sizes'][$this->size]);

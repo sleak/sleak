@@ -6,6 +6,7 @@
 
 /* Theme */
 @import "./theme/_colors.css";
+@import "./theme/_typography.css";
 @import "./theme/_container.css";
 @import "./theme/_rounded.css";
 @import "./theme/_shadows.css";

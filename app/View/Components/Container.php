@@ -38,7 +38,7 @@ class Container extends Component
          *
          * @var int
          */
-        public $verticalSpacing = 6,
+        public $verticalSpacing = 4,
 
         /**
          * The container noVerticalSpacing

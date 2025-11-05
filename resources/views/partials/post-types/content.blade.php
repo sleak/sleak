@@ -1,10 +1,10 @@
 <article @php(post_class())>
     <header>
-        <h2 class="entry-title">
+        <x-ui.heading :level="2" class="entry-title">
             <a href="{{ get_permalink() }}">
                 {!! $title !!}
             </a>
-        </h2>
+        </x-ui.heading>
 
         @include('partials.entry-meta')
     </header>
