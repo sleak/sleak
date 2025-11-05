@@ -65,7 +65,6 @@ export default function Edit({ attributes, setAttributes }) {
     verticalAlign,
     justify,
     backgroundImage,
-    darkModeBackgroundImage,
     backgroundPosition,
     backgroundSize,
     backgroundRepeat,
@@ -81,11 +80,6 @@ export default function Edit({ attributes, setAttributes }) {
     if (!backgroundImage) return null;
     return select(coreStore).getMedia(parseInt(backgroundImage));
   }, [backgroundImage]);
-
-  const darkModeImageObject = useSelect((select) => {
-    if (!darkModeBackgroundImage) return null;
-    return select(coreStore).getMedia(parseInt(darkModeBackgroundImage));
-  }, [darkModeBackgroundImage]);
 
   const classes = new ClassFactory();
 
@@ -238,20 +232,6 @@ export default function Edit({ attributes, setAttributes }) {
     }
   }
 
-  // Add dark mode styles if dark mode image is set
-  if (darkModeImageObject && darkModeBackgroundImage) {
-    styles.add('--background-image-dark', `url(${darkModeImageObject.source_url})`);
-  }
-
-  // Add a style tag to handle the media query
-  const darkModeStyles = darkModeImageObject && darkModeBackgroundImage ? `
-    @media (prefers-color-scheme: dark) {
-      [data-block-id="${blockId}"] {
-        background-image: var(--background-image-dark) !important;
-      }
-    }
-  ` : '';
-
   const containerClasses = new ClassFactory();
 
   // Base container classes
@@ -380,9 +360,6 @@ export default function Edit({ attributes, setAttributes }) {
 
   return (
     <>
-      {darkModeStyles && (
-        <style>{darkModeStyles}</style>
-      )}
       <BlockControls>
         <BlockVerticalAlignmentToolbar
           value={verticalAlign}
@@ -551,71 +528,6 @@ export default function Edit({ attributes, setAttributes }) {
                           style={{ flex: 1 }}
                         >
                           {__('Remove image', 'sleak')}
-                        </Button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-            />
-          </MediaUploadCheck>
-
-          <MediaUploadCheck>
-            <MediaUpload
-              onSelect={(media) => setAttributes({ darkModeBackgroundImage: media.id })}
-              allowedTypes={['image']}
-              value={darkModeBackgroundImage}
-              render={({ open }) => (
-                <div className="editor-post-featured-image" style={{ marginBottom: '1rem' }}>
-                  {!darkModeImageObject && (
-                    <Button
-                      onClick={open}
-                      className="editor-post-featured-image__toggle"
-                      variant="secondary"
-                    >
-                      {__('Set dark mode background image', 'sleak')}
-                    </Button>
-                  )}
-                  {darkModeImageObject && (
-                    <div className="editor-post-featured-image__preview" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', padding: '1rem' }}>
-                      <div style={{ 
-                        border: '1px solid #ddd', 
-                        borderRadius: '2px', 
-                        overflow: 'hidden',
-                        marginBottom: '0.5rem'
-                      }}>
-                        <ResponsiveWrapper
-                          naturalWidth={darkModeImageObject.media_details.width}
-                          naturalHeight={darkModeImageObject.media_details.height}
-                        >
-                          <img 
-                            src={darkModeImageObject.source_url} 
-                            alt="" 
-                            style={{ 
-                              display: 'block',
-                              maxWidth: '100%',
-                              height: 'auto'
-                            }} 
-                          />
-                        </ResponsiveWrapper>
-                      </div>
-                      <div style={{ display: 'flex', gap: '0.5rem', flexDirection: 'column' }}>
-                        <Button
-                          onClick={open}
-                          className="editor-post-featured-image__toggle"
-                          variant="secondary"
-                          style={{ flex: 1 }}
-                        >
-                          {__('Replace dark mode image', 'sleak')}
-                        </Button>
-                        <Button
-                          onClick={() => setAttributes({ darkModeBackgroundImage: null })}
-                          className="editor-post-featured-image__toggle"
-                          variant="link"
-                          isDestructive
-                          style={{ flex: 1 }}
-                        >
-                          {__('Remove dark mode image', 'sleak')}
                         </Button>
                       </div>
                     </div>
