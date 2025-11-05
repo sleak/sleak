@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\Components;
+namespace App\View\Components\Organizers;
 
 use Roots\Acorn\View\Component;
 use Consid\Helpers\ClassFactory;
@@ -292,7 +292,7 @@ class GridColumn extends Component
      */
     public function render()
     {
-        return $this->view('components.grid-column');
+        return $this->view('components.organizers.grid-column');
     }
 }
 

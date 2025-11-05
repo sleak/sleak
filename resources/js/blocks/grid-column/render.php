@@ -12,7 +12,7 @@ $orderLg = !empty($attributes['orderLg']) ? $attributes['orderLg'] : null;
 $orderXl = !empty($attributes['orderXl']) ? $attributes['orderXl'] : null;
 
 echo Blade::render('
-    <x-grid-column
+    <x-organizers.grid-column
         :size="$attributes->size ?? null"
         :size-sm="$attributes->sizeSm ?? null"
         :size-md="$attributes->sizeMd ?? null"
@@ -36,7 +36,7 @@ echo Blade::render('
         :class="$attributes->className ?? false"
     >
         {!! $content !!}
-    </x-grid-column>
+    </x-organizers.grid-column>
     ', 
     [
         'attributes' => (object) $attributes, 

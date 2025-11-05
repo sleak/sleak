@@ -5,12 +5,12 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 /* Theme */
-@import "./theme/_colors.css";
-@import "./theme/_typography.css";
-@import "./theme/_container.css";
-@import "./theme/_rounded.css";
-@import "./theme/_shadows.css";
-@import "./theme/_base.css";
+@import "./_theme/_colors.css";
+@import "./_theme/_typography.css";
+@import "./_theme/_container.css";
+@import "./_theme/_rounded.css";
+@import "./_theme/_shadows.css";
+@import "./_theme/_base.css";
 
 /* Editor overrides */
 @import "./_editor/_overrides.css";

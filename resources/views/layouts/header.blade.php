@@ -2,7 +2,7 @@
     <div x-show="scrolled" class="h-18 transition-all motion-reduce:transition-none duration-300" style="display: none;"></div>
 
     <header class="relative transition-all motion-reduce:transition-none duration-300" :class="{'fixed top-0 left-0 right-0 z-50 pt-2': scrolled, 'relative': !scrolled}" aria-label="Global">
-        <x-container>
+        <x-organizers.container>
             <div 
                 class="bg-transparent transition-all motion-reduce:transition-none duration-300 py-3"
                 :class="{
@@ -24,10 +24,10 @@
 
                     <div class="flex items-center gap-4">
                         <div class="hidden lg:block">
-                            <x-menu name="primary_navigation" />
+                            <x-navigation.menu name="primary_navigation" />
                         </div>
 
-                        <x-theme-switcher />
+                        <x-ui.theme-switcher />
 
                         <div class="flex lg:hidden">
                             <button 
@@ -43,10 +43,10 @@
                     </div>
                 </div>
             </div>
-        </x-container>
+        </x-organizers.container>
     </header>
 
     <x-ui.offcanvas position="end" size="sm" :title="__('Menu', 'sleak')" class="lg:hidden" data-ref="mobile-menu">
-        <x-menu name="primary_navigation" class="flex! flex-col gap-y-2" />
+        <x-navigation.menu name="primary_navigation" class="flex! flex-col gap-y-2" />
     </x-ui.offcanvas>
 </div>

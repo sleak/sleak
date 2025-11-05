@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Blade;
 $align = $attributes['verticalAlign'] ?? null;
 
 echo Blade::render('
-    <x-grid
+    <x-organizers.grid
         :gap="$attributes->gap ?? 6"
         :gap-sm="$attributes->gapSm ?? false"
         :gap-md="$attributes->gapMd ?? false"
@@ -16,7 +16,7 @@ echo Blade::render('
         :class="$attributes->className ?? false"
     >
         {!! $content !!}
-    </x-grid>
+    </x-organizers.grid>
     ', 
     [
         'attributes' => (object) $attributes, 

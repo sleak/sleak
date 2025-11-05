@@ -47,7 +47,7 @@ class Post extends Composer
         }
 
         if (is_404()) {
-            return __('Not Found', 'sleak');
+            return __('Page not found', 'sleak');
         }
 
         return get_the_title();

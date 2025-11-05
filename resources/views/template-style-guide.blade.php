@@ -5,20 +5,20 @@
 @extends('templates.app')
 
 @section('content')
-    <x-container size="8xl">
-        <x-section size="2xl" theme-color="primary" class="rounded-xl">
-            <x-container size="2xl" text-align="center">
+    <x-organizers.container size="8xl">
+        <x-organizers.section size="2xl" theme-color="primary" class="rounded-xl">
+            <x-organizers.container size="2xl" text-align="center">
                 @include('partials.page-header')
 
                 <p class="text-center text-gray-700">
                     Sleak is a modern, clean, and responsive theme for WordPress. It is built with Tailwind CSS and Alpine.js, and is designed to be easy to use and customize.
                 </p>
-            </x-container>
-        </x-section>
-    </x-container>
+            </x-organizers.container>
+        </x-organizers.section>
+    </x-organizers.container>
 
-    <x-section>
-        <x-container size="6xl">
+    <x-organizers.section>
+        <x-organizers.container size="6xl">
             <x-ui.heading :level="2" size="3xl" class="text-gray-900 mb-8">Alert</x-ui.heading>
 
             <div class="space-y-4">
@@ -38,11 +38,11 @@
                     <p>This is an info alert</p>
                 </x-ui.alert>
             </div>
-        </x-container>
-    </x-section>
+        </x-organizers.container>
+    </x-organizers.section>
 
-    <x-section>
-        <x-container size="6xl">
+    <x-organizers.section>
+        <x-organizers.container size="6xl">
             <x-ui.heading :level="2" size="3xl" class="text-gray-900 mb-8">Typography</x-ui.heading>
 
             <!-- Heading Levels -->
@@ -196,60 +196,60 @@
                     </div>
                 </div>
             </div>
-        </x-container>
-    </x-section>
+        </x-organizers.container>
+    </x-organizers.section>
 
-    <x-section>
-        <x-container size="6xl">
+    <x-organizers.section>
+        <x-organizers.container size="6xl">
             <x-ui.heading :level="2" size="3xl" class="text-gray-900 mb-8">{!! __('Buttons', 'sleak') !!}</x-ui.heading>
             
             <!-- Theme Colors -->
             <div>
                 <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900 mb-6">Theme Colors</x-ui.heading>
-                <x-grid cols="1" colsMd="2" colsLg="3" gap="8">
-                    <x-grid-column size="4">
+                <x-organizers.grid cols="1" colsMd="2" colsLg="3" gap="8">
+                    <x-organizers.grid-column size="4">
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-4">Primary</x-ui.heading>
                         <div class="flex gap-3">
                             <x-ui.button theme-color="primary" :link="['href' => 'https://www.google.com', 'target' => '_blank']">Primary Button</x-ui.button>
                             <x-ui.button theme-color="primary" theme-type="outline">Primary Outline</x-ui.button>
                         </div>
-                    </x-grid-column>
-                    <x-grid-column size="4">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="4">
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-4">Secondary</x-ui.heading>
                         <div class="flex gap-3">
                             <x-ui.button theme-color="secondary">Secondary Button</x-ui.button>
                             <x-ui.button theme-color="secondary" theme-type="outline">Secondary Outline</x-ui.button>
                         </div>
-                    </x-grid-column>
-                    <x-grid-column size="4">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="4">
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-4">Success</x-ui.heading>
                         <div class="flex gap-3">
                             <x-ui.button theme-color="success">Success Button</x-ui.button>
                             <x-ui.button theme-color="success" theme-type="outline">Success Outline</x-ui.button>
                         </div>
-                    </x-grid-column>
-                    <x-grid-column size="4">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="4">
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-4">Danger</x-ui.heading>
                         <div class="flex gap-3">
                             <x-ui.button theme-color="danger">Danger Button</x-ui.button>
                             <x-ui.button theme-color="danger" theme-type="outline">Danger Outline</x-ui.button>
                         </div>
-                    </x-grid-column>
-                    <x-grid-column size="4">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="4">
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-4">Warning</x-ui.heading>
                         <div class="flex gap-3">
                             <x-ui.button theme-color="warning">Warning Button</x-ui.button>
                             <x-ui.button theme-color="warning" theme-type="outline">Warning Outline</x-ui.button>
                         </div>
-                    </x-grid-column>
-                    <x-grid-column size="4">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="4">
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-4">Default</x-ui.heading>
                         <div class="flex gap-3">
                             <x-ui.button>Default Button</x-ui.button>
                             <x-ui.button theme-type="outline">Default Outline</x-ui.button>
                         </div>
-                    </x-grid-column>
-                </x-grid>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
             </div>
 
             <!-- Sizes -->
@@ -326,11 +326,11 @@
                     <x-ui.button type="reset" theme-color="secondary">Reset Type</x-ui.button>
                 </div>
             </div>
-        </x-container>
-    </x-section>
+        </x-organizers.container>
+    </x-organizers.section>
 
-    <x-section>
-        <x-container size="6xl">
+    <x-organizers.section>
+        <x-organizers.container size="6xl">
             <x-ui.heading :level="2" size="3xl" class="text-gray-900 mb-8">Offcanvas</x-ui.heading>
 
             <!-- Positions -->
@@ -496,11 +496,11 @@
                     </x-slot>
                 </x-ui.offcanvas>
             </div>
-        </x-container>
-    </x-section>
+        </x-organizers.container>
+    </x-organizers.section>
 
-    <x-section>
-        <x-container size="6xl">
+    <x-organizers.section>
+        <x-organizers.container size="6xl">
             <x-ui.heading :level="2" size="3xl" class="text-gray-900 mb-8">Modal</x-ui.heading>
 
             <!-- Basic Modal -->
@@ -663,11 +663,11 @@
                     </div>
                 </div>
             </div>
-        </x-container>
-    </x-section>
+        </x-organizers.container>
+    </x-organizers.section>
 
-    <x-section>
-        <x-container size="6xl">
+    <x-organizers.section>
+        <x-organizers.container size="6xl">
             <x-ui.heading :level="2" size="3xl" class="text-gray-900 mb-8">Section</x-ui.heading>
 
             <!-- Theme Colors -->
@@ -676,46 +676,46 @@
                 <div class="space-y-6">
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Primary</x-ui.heading>
-                        <x-section theme-color="primary" size="md">
-                            <x-container size="6xl">
+                        <x-organizers.section theme-color="primary" size="md">
+                            <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-8 text-center">
                                     <p class="text-gray-700">Section with primary theme color</p>
                                 </div>
-                            </x-container>
-                        </x-section>
+                            </x-organizers.container>
+                        </x-organizers.section>
                     </div>
 
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Secondary</x-ui.heading>
-                        <x-section theme-color="secondary" size="md">
-                            <x-container size="6xl">
+                        <x-organizers.section theme-color="secondary" size="md">
+                            <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-8 text-center">
                                     <p class="text-gray-700">Section with secondary theme color</p>
                                 </div>
-                            </x-container>
-                        </x-section>
+                            </x-organizers.container>
+                        </x-organizers.section>
                     </div>
 
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Dark</x-ui.heading>
-                        <x-section theme-color="dark" class="dark" size="md">
-                            <x-container size="6xl">
+                        <x-organizers.section theme-color="dark" class="dark" size="md">
+                            <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-8 text-center">
                                     <p class="text-gray-700">Section with dark theme color</p>
                                 </div>
-                            </x-container>
-                        </x-section>
+                            </x-organizers.container>
+                        </x-organizers.section>
                     </div>
 
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Light</x-ui.heading>
-                        <x-section theme-color="light" size="md">
-                            <x-container size="6xl">
+                        <x-organizers.section theme-color="light" size="md">
+                            <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-8 text-center">
                                     <p class="text-gray-700">Section with light theme color</p>
                                 </div>
-                            </x-container>
-                        </x-section>
+                            </x-organizers.container>
+                        </x-organizers.section>
                     </div>
                 </div>
             </div>
@@ -726,68 +726,68 @@
                 <div class="space-y-6">
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">XS (Extra Small)</x-ui.heading>
-                        <x-section size="xs" theme-color="light">
-                            <x-container size="6xl">
+                        <x-organizers.section size="xs" theme-color="light">
+                            <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
                                     <p class="text-sm text-gray-700">Extra small padding (py-4)</p>
                                 </div>
-                            </x-container>
-                        </x-section>
+                            </x-organizers.container>
+                        </x-organizers.section>
                     </div>
 
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">SM (Small)</x-ui.heading>
-                        <x-section size="sm" theme-color="light">
-                            <x-container size="6xl">
+                        <x-organizers.section size="sm" theme-color="light">
+                            <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
                                     <p class="text-sm text-gray-700">Small padding (py-6)</p>
                                 </div>
-                            </x-container>
-                        </x-section>
+                            </x-organizers.container>
+                        </x-organizers.section>
                     </div>
 
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">MD (Medium) - Default</x-ui.heading>
-                        <x-section size="md" theme-color="light">
-                            <x-container size="6xl">
+                        <x-organizers.section size="md" theme-color="light">
+                            <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
                                     <p class="text-sm text-gray-700">Medium padding (py-8)</p>
                                 </div>
-                            </x-container>
-                        </x-section>
+                            </x-organizers.container>
+                        </x-organizers.section>
                     </div>
 
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">LG (Large)</x-ui.heading>
-                        <x-section size="lg" theme-color="light">
-                            <x-container size="6xl">
+                        <x-organizers.section size="lg" theme-color="light">
+                            <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
                                     <p class="text-sm text-gray-700">Large padding (py-12)</p>
                                 </div>
-                            </x-container>
-                        </x-section>
+                            </x-organizers.container>
+                        </x-organizers.section>
                     </div>
 
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">XL (Extra Large)</x-ui.heading>
-                        <x-section size="xl" theme-color="light">
-                            <x-container size="6xl">
+                        <x-organizers.section size="xl" theme-color="light">
+                            <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
                                     <p class="text-sm text-gray-700">Extra large padding (py-16)</p>
                                 </div>
-                            </x-container>
-                        </x-section>
+                            </x-organizers.container>
+                        </x-organizers.section>
                     </div>
 
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">2XL</x-ui.heading>
-                        <x-section size="2xl" theme-color="light">
-                            <x-container size="6xl">
+                        <x-organizers.section size="2xl" theme-color="light">
+                            <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
                                     <p class="text-sm text-gray-700">2XL padding (py-20)</p>
                                 </div>
-                            </x-container>
-                        </x-section>
+                            </x-organizers.container>
+                        </x-organizers.section>
                     </div>
                 </div>
             </div>
@@ -798,198 +798,198 @@
                 <div class="space-y-6">
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">With Background Image (Cover)</x-ui.heading>
-                        <x-section background-image="https://picsum.photos/1920/800" size="2xl" class="dark" overlay>
-                            <x-container size="6xl">
+                        <x-organizers.section background-image="https://picsum.photos/1920/800" size="2xl" class="dark" overlay>
+                            <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-gray-900 rounded-xl p-8 text-center relative z-20">
                                     <p class="text-gray-900 font-semibold">Section with background image and overlay</p>
                                 </div>
-                            </x-container>
-                        </x-section>
+                            </x-organizers.container>
+                        </x-organizers.section>
                     </div>
 
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">With Background Image (No Overlay)</x-ui.heading>
-                        <x-section background-image="https://picsum.photos/1920/600?random=2" size="2xl" class="dark">
-                            <x-container size="6xl">
+                        <x-organizers.section background-image="https://picsum.photos/1920/600?random=2" size="2xl" class="dark">
+                            <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-gray-900 rounded-xl p-8 text-center">
                                     <p class="text-gray-900 font-semibold">Section with background image (no overlay)</p>
                                 </div>
-                            </x-container>
-                        </x-section>
+                            </x-organizers.container>
+                        </x-organizers.section>
                     </div>
                 </div>
             </div>
-        </x-container>
-    </x-section>
+        </x-organizers.container>
+    </x-organizers.section>
 
-    <x-section>
-        <x-container size="6xl">
+    <x-organizers.section>
+        <x-organizers.container size="6xl">
             <x-ui.heading :level="2" size="3xl" class="text-gray-900">Container</x-ui.heading>
             <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">Sizes (Max Width)</x-ui.heading>
-        </x-container>
+        </x-organizers.container>
 
         <!-- Sizes -->
         <div>
             <div class="space-y-8">
                 <div>
-                    <x-container size="xs">
+                    <x-organizers.container size="xs">
                         <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">Extra small container</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
-                    <x-container size="sm">
+                    <x-organizers.container size="sm">
                         <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">Small container</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
-                    <x-container size="md">
+                    <x-organizers.container size="md">
                         <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">Medium container</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
-                    <x-container size="lg">
+                    <x-organizers.container size="lg">
                         <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">Large container</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
-                    <x-container size="xl">
+                    <x-organizers.container size="xl">
                         <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">Extra large container</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
-                    <x-container size="2xl">
+                    <x-organizers.container size="2xl">
                         <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">2XL container</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
-                    <x-container size="3xl">
+                    <x-organizers.container size="3xl">
                         <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">3XL container</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
-                    <x-container size="4xl">
+                    <x-organizers.container size="4xl">
                         <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">4XL container</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
-                    <x-container size="5xl">
+                    <x-organizers.container size="5xl">
                         <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">5XL container</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
-                    <x-container size="6xl">
+                    <x-organizers.container size="6xl">
                         <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">6XL container</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
-                    <x-container size="7xl">
+                    <x-organizers.container size="7xl">
                         <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">7XL container (default)</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
-                    <x-container size="8xl">
+                    <x-organizers.container size="8xl">
                         <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">8XL container</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
-                    <x-container fluid>
+                    <x-organizers.container fluid>
                         <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">Fluid container (full width with padding)</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
             </div>
         </div>
 
         <!-- Text Alignment -->
-        <x-container size="6xl">
+        <x-organizers.container size="6xl">
             <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900 mb-6 mt-12">Text Alignment</x-ui.heading>
             <div class="space-y-6">
                 <div>
                     <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Left</x-ui.heading>
                     
-                    <x-container size="6xl" text-align="left" class="border-2 border-dashed border-gray-500 rounded-xl">
+                    <x-organizers.container size="6xl" text-align="left" class="border-2 border-dashed border-gray-500 rounded-xl">
                         <div class="py-6">
                             <p class="text-sm text-gray-700">Container with left-aligned text</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
                     <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Center</x-ui.heading>
                     
-                    <x-container size="6xl" text-align="center" class="border-2 border-dashed border-gray-500 rounded-xl">
+                    <x-organizers.container size="6xl" text-align="center" class="border-2 border-dashed border-gray-500 rounded-xl">
                         <div class="py-6">
                             <p class="text-sm text-gray-700">Container with center-aligned text</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
                     <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Right</x-ui.heading>
                     
-                    <x-container size="6xl" text-align="right" class="border-2 border-dashed border-gray-500 rounded-xl">
+                    <x-organizers.container size="6xl" text-align="right" class="border-2 border-dashed border-gray-500 rounded-xl">
                         <div class="py-6">
                             <p class="text-sm text-gray-700">Container with right-aligned text</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
                     <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Justify</x-ui.heading>
                     
-                    <x-container size="6xl" text-align="justify" class="border-2 border-dashed border-gray-500 rounded-xl">
+                    <x-organizers.container size="6xl" text-align="justify" class="border-2 border-dashed border-gray-500 rounded-xl">
                         <div class="py-6">
                             <p class="text-sm text-gray-700">Container with justified text. This is a longer paragraph to demonstrate how justified text alignment works within the container component. The text will be spread evenly across the width of the container.</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
             </div>
-        </x-container>
+        </x-organizers.container>
 
         <!-- Vertical Spacing -->
-        <x-container size="6xl">
+        <x-organizers.container size="6xl">
             <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900 mb-6 mt-12">Vertical Spacing</x-ui.heading>
             <div class="space-y-6">
                 <div>
                     <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">No Vertical Spacing</x-ui.heading>
-                    <x-container size="6xl" no-vertical-spacing class="border-2 border-dashed border-gray-500 rounded-xl">
+                    <x-organizers.container size="6xl" no-vertical-spacing class="border-2 border-dashed border-gray-500 rounded-xl">
                         <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
                             <p class="text-sm text-gray-700">First item</p>
                         </div>
@@ -999,12 +999,12 @@
                         <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
                             <p class="text-sm text-gray-700">Third item</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
                     <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Vertical Spacing 2</x-ui.heading>
-                    <x-container size="6xl" :vertical-spacing="2" class="border-2 border-dashed border-gray-500 rounded-xl">
+                    <x-organizers.container size="6xl" :vertical-spacing="2" class="border-2 border-dashed border-gray-500 rounded-xl">
                         <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
                             <p class="text-sm text-gray-700">First item</p>
                         </div>
@@ -1014,12 +1014,12 @@
                         <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
                             <p class="text-sm text-gray-700">Third item</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
                     <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Vertical Spacing 4</x-ui.heading>
-                    <x-container size="6xl" :vertical-spacing="4" class="border-2 border-dashed border-gray-500 rounded-xl">
+                    <x-organizers.container size="6xl" :vertical-spacing="4" class="border-2 border-dashed border-gray-500 rounded-xl">
                         <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
                             <p class="text-sm text-gray-700">First item</p>
                         </div>
@@ -1029,12 +1029,12 @@
                         <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
                             <p class="text-sm text-gray-700">Third item</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
                     <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Vertical Spacing 6 (Default)</x-ui.heading>
-                    <x-container size="6xl" :vertical-spacing="6" class="border-2 border-dashed border-gray-500 rounded-xl">
+                    <x-organizers.container size="6xl" :vertical-spacing="6" class="border-2 border-dashed border-gray-500 rounded-xl">
                         <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
                             <p class="text-sm text-gray-700">First item</p>
                         </div>
@@ -1044,69 +1044,69 @@
                         <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
                             <p class="text-sm text-gray-700">Third item</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
             </div>
-        </x-container>
+        </x-organizers.container>
 
         <!-- Flexbox Alignment -->
-        <x-container size="6xl">
+        <x-organizers.container size="6xl">
             <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900 mb-6 mt-12">Flexbox Alignment</x-ui.heading>
             <p class="text-sm text-gray-600 mb-4">Note: Container justify/align props require adding <code class="bg-gray-100 px-1 py-0.5 rounded">flex</code> class manually.</p>
             <div class="space-y-6">
                 <div>
                     <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Justify: Start</x-ui.heading>
-                    <x-container size="6xl" justify="start" :vertical-spacing="0" class="border-2 border-dashed border-gray-500 rounded-xl">
+                    <x-organizers.container size="6xl" justify="start" :vertical-spacing="0" class="border-2 border-dashed border-gray-500 rounded-xl">
                         <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
                             <p class="text-sm text-gray-700">Item 1</p>
                         </div>
                         <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
                             <p class="text-sm text-gray-700">Item 2</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
                     <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Justify: Center</x-ui.heading>
-                    <x-container size="6xl" justify="center" :vertical-spacing="0" class="border-2 border-dashed border-gray-500 rounded-xl">
+                    <x-organizers.container size="6xl" justify="center" :vertical-spacing="0" class="border-2 border-dashed border-gray-500 rounded-xl">
                         <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
                             <p class="text-sm text-gray-700">Item 1</p>
                         </div>
                         <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
                             <p class="text-sm text-gray-700">Item 2</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
                     <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Justify: End</x-ui.heading>
-                    <x-container size="6xl" justify="end" :vertical-spacing="0" class="border-2 border-dashed border-gray-500 rounded-xl">
+                    <x-organizers.container size="6xl" justify="end" :vertical-spacing="0" class="border-2 border-dashed border-gray-500 rounded-xl">
                         <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
                             <p class="text-sm text-gray-700">Item 1</p>
                         </div>
                         <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
                             <p class="text-sm text-gray-700">Item 2</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
 
                 <div>
                     <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Justify: Between</x-ui.heading>
-                    <x-container size="6xl" justify="between" :vertical-spacing="0" class="border-2 border-dashed border-gray-500 rounded-xl">
+                    <x-organizers.container size="6xl" justify="between" :vertical-spacing="0" class="border-2 border-dashed border-gray-500 rounded-xl">
                         <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
                             <p class="text-sm text-gray-700">Item 1</p>
                         </div>
                         <div class="border-2 border-dashed border-blue-400 rounded-xl p-4">
                             <p class="text-sm text-gray-700">Item 2</p>
                         </div>
-                    </x-container>
+                    </x-organizers.container>
                 </div>
             </div>
-        </x-container>
-    </x-section>
+        </x-organizers.container>
+    </x-organizers.section>
 
-    <x-section>
-        <x-container size="6xl" vertical-spacing="8">
+    <x-organizers.section>
+        <x-organizers.container size="6xl" vertical-spacing="8">
             <x-ui.heading :level="2" size="3xl" class="text-gray-900 mb-8">Grid</x-ui.heading>
 
             <!-- Default 12-Column Grid -->
@@ -1116,38 +1116,38 @@
                     <p class="text-sm text-gray-600">By default, the grid uses 12 columns. Each column can span 1-12 columns.</p>
                 </div>
                 
-                <x-grid gap="4">
-                    <x-grid-column size="12">
+                <x-organizers.grid gap="4">
+                    <x-organizers.grid-column size="12">
                         <div class="p-4 border-2 border-dashed border-blue-400 rounded-xl text-center text-sm text-gray-700">Full width (12 columns)</div>
-                    </x-grid-column>
-                    <x-grid-column size="6">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="6">
                         <div class="p-4 border-2 border-dashed border-blue-400 rounded-xl text-center text-sm text-gray-700">Half width (6 columns)</div>
-                    </x-grid-column>
-                    <x-grid-column size="6">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="6">
                         <div class="p-4 border-2 border-dashed border-blue-400 rounded-xl text-center text-sm text-gray-700">Half width (6 columns)</div>
-                    </x-grid-column>
-                    <x-grid-column size="4">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="4">
                         <div class="p-4 border-2 border-dashed border-blue-400 rounded-xl text-center text-sm text-gray-700">4 columns</div>
-                    </x-grid-column>
-                    <x-grid-column size="4">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="4">
                         <div class="p-4 border-2 border-dashed border-blue-400 rounded-xl text-center text-sm text-gray-700">4 columns</div>
-                    </x-grid-column>
-                    <x-grid-column size="4">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="4">
                         <div class="p-4 border-2 border-dashed border-blue-400 rounded-xl text-center text-sm text-gray-700">4 columns</div>
-                    </x-grid-column>
-                    <x-grid-column size="3">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="3">
                         <div class="p-4 border-2 border-dashed border-blue-400 rounded-xl text-center text-sm text-gray-700">3 columns</div>
-                    </x-grid-column>
-                    <x-grid-column size="3">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="3">
                         <div class="p-4 border-2 border-dashed border-blue-400 rounded-xl text-center text-sm text-gray-700">3 columns</div>
-                    </x-grid-column>
-                    <x-grid-column size="3">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="3">
                         <div class="p-4 border-2 border-dashed border-blue-400 rounded-xl text-center text-sm text-gray-700">3 columns</div>
-                    </x-grid-column>
-                    <x-grid-column size="3">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="3">
                         <div class="p-4 border-2 border-dashed border-blue-400 rounded-xl text-center text-sm text-gray-700">3 columns</div>
-                    </x-grid-column>
-                </x-grid>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
             </div>
 
             <!-- Custom Column Counts -->
@@ -1159,50 +1159,50 @@
                 <div class="space-y-8">
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">6-Column Grid</x-ui.heading>
-                        <x-grid cols="6" gap="4">
-                            <x-grid-column size="2">
+                        <x-organizers.grid cols="6" gap="4">
+                            <x-organizers.grid-column size="2">
                                 <div class="p-4 border-2 border-dashed border-green-400 rounded-xl text-center text-sm text-gray-700">2/6 columns</div>
-                            </x-grid-column>
-                            <x-grid-column size="2">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="2">
                                 <div class="p-4 border-2 border-dashed border-green-400 rounded-xl text-center text-sm text-gray-700">2/6 columns</div>
-                            </x-grid-column>
-                            <x-grid-column size="2">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="2">
                                 <div class="p-4 border-2 border-dashed border-green-400 rounded-xl text-center text-sm text-gray-700">2/6 columns</div>
-                            </x-grid-column>
-                        </x-grid>
+                            </x-organizers.grid-column>
+                        </x-organizers.grid>
                     </div>
 
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">4-Column Grid</x-ui.heading>
-                        <x-grid cols="4" gap="4">
-                            <x-grid-column size="1">
+                        <x-organizers.grid cols="4" gap="4">
+                            <x-organizers.grid-column size="1">
                                 <div class="p-4 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">1/4 columns</div>
-                            </x-grid-column>
-                            <x-grid-column size="1">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="1">
                                 <div class="p-4 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">1/4 columns</div>
-                            </x-grid-column>
-                            <x-grid-column size="1">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="1">
                                 <div class="p-4 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">1/4 columns</div>
-                            </x-grid-column>
-                            <x-grid-column size="1">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="1">
                                 <div class="p-4 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">1/4 columns</div>
-                            </x-grid-column>
-                        </x-grid>
+                            </x-organizers.grid-column>
+                        </x-organizers.grid>
                     </div>
 
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">3-Column Grid</x-ui.heading>
-                        <x-grid cols="3" colsMd="" gap="4">
-                            <x-grid-column size="1">
+                        <x-organizers.grid cols="3" colsMd="" gap="4">
+                            <x-organizers.grid-column size="1">
                                 <div class="p-4 border-2 border-dashed border-yellow-400 rounded-xl text-center text-sm text-gray-700">1/3 columns</div>
-                            </x-grid-column>
-                            <x-grid-column size="1">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="1">
                                 <div class="p-4 border-2 border-dashed border-yellow-400 rounded-xl text-center text-sm text-gray-700">1/3 columns</div>
-                            </x-grid-column>
-                            <x-grid-column size="1">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="1">
                                 <div class="p-4 border-2 border-dashed border-yellow-400 rounded-xl text-center text-sm text-gray-700">1/3 columns</div>
-                            </x-grid-column>
-                        </x-grid>
+                            </x-organizers.grid-column>
+                        </x-organizers.grid>
                     </div>
                 </div>
             </div>
@@ -1213,26 +1213,26 @@
                     <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">Responsive Column Counts</x-ui.heading>
                     <p class="text-sm text-gray-600">Change the number of columns at different breakpoints.</p>
                 </div>
-                <x-grid cols="1" colsMd="3" colsLg="6" gap="4">
-                    <x-grid-column size="1">
+                <x-organizers.grid cols="1" colsMd="3" colsLg="6" gap="4">
+                    <x-organizers.grid-column size="1">
                         <div class="p-4 border-2 border-dashed border-indigo-400 rounded-xl text-center text-sm text-gray-700">1 column on mobile, 1/3 on md, 1/6 on lg</div>
-                    </x-grid-column>
-                    <x-grid-column size="1">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="1">
                         <div class="p-4 border-2 border-dashed border-indigo-400 rounded-xl text-center text-sm text-gray-700">1 column on mobile, 1/3 on md, 1/6 on lg</div>
-                    </x-grid-column>
-                    <x-grid-column size="1">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="1">
                         <div class="p-4 border-2 border-dashed border-indigo-400 rounded-xl text-center text-sm text-gray-700">1 column on mobile, 1/3 on md, 1/6 on lg</div>
-                    </x-grid-column>
-                    <x-grid-column size="1">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="1">
                         <div class="p-4 border-2 border-dashed border-indigo-400 rounded-xl text-center text-sm text-gray-700">1 column on mobile, 1/3 on md, 1/6 on lg</div>
-                    </x-grid-column>
-                    <x-grid-column size="1">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="1">
                         <div class="p-4 border-2 border-dashed border-indigo-400 rounded-xl text-center text-sm text-gray-700">1 column on mobile, 1/3 on md, 1/6 on lg</div>
-                    </x-grid-column>
-                    <x-grid-column size="1">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="1">
                         <div class="p-4 border-2 border-dashed border-indigo-400 rounded-xl text-center text-sm text-gray-700">1 column on mobile, 1/3 on md, 1/6 on lg</div>
-                    </x-grid-column>
-                </x-grid>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
             </div>
 
             <!-- Gap Variations -->
@@ -1245,47 +1245,47 @@
                 <div class="space-y-8">
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Gap 2 (Small)</x-ui.heading>
-                        <x-grid gap="2">
-                            <x-grid-column size="4">
+                        <x-organizers.grid gap="2">
+                            <x-organizers.grid-column size="4">
                                 <div class="p-4 border-2 border-dashed border-pink-400 rounded-xl text-center text-sm text-gray-700">Column 1</div>
-                            </x-grid-column>
-                            <x-grid-column size="4">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="4">
                                 <div class="p-4 border-2 border-dashed border-pink-400 rounded-xl text-center text-sm text-gray-700">Column 2</div>
-                            </x-grid-column>
-                            <x-grid-column size="4">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="4">
                                 <div class="p-4 border-2 border-dashed border-pink-400 rounded-xl text-center text-sm text-gray-700">Column 3</div>
-                            </x-grid-column>
-                        </x-grid>
+                            </x-organizers.grid-column>
+                        </x-organizers.grid>
                     </div>
 
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Gap 4 (Default)</x-ui.heading>
-                        <x-grid gap="4">
-                            <x-grid-column size="4">
+                        <x-organizers.grid gap="4">
+                            <x-organizers.grid-column size="4">
                                 <div class="p-4 border-2 border-dashed border-pink-400 rounded-xl text-center text-sm text-gray-700">Column 1</div>
-                            </x-grid-column>
-                            <x-grid-column size="4">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="4">
                                 <div class="p-4 border-2 border-dashed border-pink-400 rounded-xl text-center text-sm text-gray-700">Column 2</div>
-                            </x-grid-column>
-                            <x-grid-column size="4">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="4">
                                 <div class="p-4 border-2 border-dashed border-pink-400 rounded-xl text-center text-sm text-gray-700">Column 3</div>
-                            </x-grid-column>
-                        </x-grid>
+                            </x-organizers.grid-column>
+                        </x-organizers.grid>
                     </div>
 
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Gap 8 (Large)</x-ui.heading>
-                        <x-grid gap="8">
-                            <x-grid-column size="4">
+                        <x-organizers.grid gap="8">
+                            <x-organizers.grid-column size="4">
                                 <div class="p-4 border-2 border-dashed border-pink-400 rounded-xl text-center text-sm text-gray-700">Column 1</div>
-                            </x-grid-column>
-                            <x-grid-column size="4">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="4">
                                 <div class="p-4 border-2 border-dashed border-pink-400 rounded-xl text-center text-sm text-gray-700">Column 2</div>
-                            </x-grid-column>
-                            <x-grid-column size="4">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="4">
                                 <div class="p-4 border-2 border-dashed border-pink-400 rounded-xl text-center text-sm text-gray-700">Column 3</div>
-                            </x-grid-column>
-                        </x-grid>
+                            </x-organizers.grid-column>
+                        </x-organizers.grid>
                     </div>
                 </div>
             </div>
@@ -1296,26 +1296,26 @@
                     <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">GridColumn Size Examples</x-ui.heading>
                     <p class="text-sm text-gray-600">Control how many columns each grid item spans.</p>
                 </div>
-                <x-grid gap="4">
-                    <x-grid-column size="12">
+                <x-organizers.grid gap="4">
+                    <x-organizers.grid-column size="12">
                         <div class="p-4 border-2 border-dashed border-teal-400 rounded-xl text-center text-sm text-gray-700">Full width (size="12")</div>
-                    </x-grid-column>
-                    <x-grid-column size="8">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="8">
                         <div class="p-4 border-2 border-dashed border-teal-400 rounded-xl text-center text-sm text-gray-700">8 columns (size="8")</div>
-                    </x-grid-column>
-                    <x-grid-column size="4">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="4">
                         <div class="p-4 border-2 border-dashed border-teal-400 rounded-xl text-center text-sm text-gray-700">4 columns (size="4")</div>
-                    </x-grid-column>
-                    <x-grid-column size="6">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="6">
                         <div class="p-4 border-2 border-dashed border-teal-400 rounded-xl text-center text-sm text-gray-700">6 columns (size="6")</div>
-                    </x-grid-column>
-                    <x-grid-column size="3">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="3">
                         <div class="p-4 border-2 border-dashed border-teal-400 rounded-xl text-center text-sm text-gray-700">3 columns (size="3")</div>
-                    </x-grid-column>
-                    <x-grid-column size="3">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="3">
                         <div class="p-4 border-2 border-dashed border-teal-400 rounded-xl text-center text-sm text-gray-700">3 columns (size="3")</div>
-                    </x-grid-column>
-                </x-grid>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
             </div>
 
             <!-- GridColumn Start Examples (Offset) -->
@@ -1324,23 +1324,23 @@
                     <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">GridColumn Start Examples (Offset)</x-ui.heading>
                     <p class="text-sm text-gray-600">Use the start prop to offset columns or position them at specific grid lines.</p>
                 </div>
-                <x-grid gap="4">
-                    <x-grid-column size="4" start="1">
+                <x-organizers.grid gap="4">
+                    <x-organizers.grid-column size="4" start="1">
                         <div class="p-4 border-2 border-dashed border-orange-400 rounded-xl text-center text-sm text-gray-700">Starts at column 1</div>
-                    </x-grid-column>
-                    <x-grid-column size="4" start="5">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="4" start="5">
                         <div class="p-4 border-2 border-dashed border-orange-400 rounded-xl text-center text-sm text-gray-700">Starts at column 5</div>
-                    </x-grid-column>
-                    <x-grid-column size="4" start="9">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="4" start="9">
                         <div class="p-4 border-2 border-dashed border-orange-400 rounded-xl text-center text-sm text-gray-700">Starts at column 9</div>
-                    </x-grid-column>
-                    <x-grid-column size="6" start="2">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="6" start="2">
                         <div class="p-4 border-2 border-dashed border-orange-400 rounded-xl text-center text-sm text-gray-700">6 columns starting at column 2</div>
-                    </x-grid-column>
-                    <x-grid-column size="3" start="9">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="3" start="9">
                         <div class="p-4 border-2 border-dashed border-orange-400 rounded-xl text-center text-sm text-gray-700">3 columns starting at column 9</div>
-                    </x-grid-column>
-                </x-grid>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
             </div>
 
             <!-- Responsive GridColumn Sizes -->
@@ -1349,17 +1349,17 @@
                     <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">Responsive GridColumn Sizes</x-ui.heading>
                     <p class="text-sm text-gray-600">Change column spans at different breakpoints.</p>
                 </div>
-                <x-grid gap="4">
-                    <x-grid-column size="12" sizeMd="6" sizeLg="4">
+                <x-organizers.grid gap="4">
+                    <x-organizers.grid-column size="12" sizeMd="6" sizeLg="4">
                         <div class="p-4 border-2 border-dashed border-cyan-400 rounded-xl text-center text-sm text-gray-700">Full on mobile, half on md, 1/3 on lg</div>
-                    </x-grid-column>
-                    <x-grid-column size="12" sizeMd="6" sizeLg="4">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="12" sizeMd="6" sizeLg="4">
                         <div class="p-4 border-2 border-dashed border-cyan-400 rounded-xl text-center text-sm text-gray-700">Full on mobile, half on md, 1/3 on lg</div>
-                    </x-grid-column>
-                    <x-grid-column size="12" sizeMd="12" sizeLg="4">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="12" sizeMd="12" sizeLg="4">
                         <div class="p-4 border-2 border-dashed border-cyan-400 rounded-xl text-center text-sm text-gray-700">Full on mobile and md, 1/3 on lg</div>
-                    </x-grid-column>
-                </x-grid>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
             </div>
 
             <!-- Align Examples -->
@@ -1371,77 +1371,77 @@
                 <div class="space-y-8">
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Align: Start (Default)</x-ui.heading>
-                        <x-grid gap="4" align="start">
-                            <x-grid-column size="4">
+                        <x-organizers.grid gap="4" align="start">
+                            <x-organizers.grid-column size="4">
                                 <div class="p-8 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Tall Item</div>
-                            </x-grid-column>
-                            <x-grid-column size="4">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="4">
                                 <div class="p-4 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Short Item</div>
-                            </x-grid-column>
-                            <x-grid-column size="4">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="4">
                                 <div class="p-6 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Medium Item</div>
-                            </x-grid-column>
-                        </x-grid>
+                            </x-organizers.grid-column>
+                        </x-organizers.grid>
                     </div>
 
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Align: Center</x-ui.heading>
-                        <x-grid gap="4" align="center">
-                            <x-grid-column size="4">
+                        <x-organizers.grid gap="4" align="center">
+                            <x-organizers.grid-column size="4">
                                 <div class="p-8 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Tall Item</div>
-                            </x-grid-column>
-                            <x-grid-column size="4">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="4">
                                 <div class="p-4 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Short Item</div>
-                            </x-grid-column>
-                            <x-grid-column size="4">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="4">
                                 <div class="p-6 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Medium Item</div>
-                            </x-grid-column>
-                        </x-grid>
+                            </x-organizers.grid-column>
+                        </x-organizers.grid>
                     </div>
 
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Align: End</x-ui.heading>
-                        <x-grid gap="4" align="end">
-                            <x-grid-column size="4">
+                        <x-organizers.grid gap="4" align="end">
+                            <x-organizers.grid-column size="4">
                                 <div class="p-8 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Tall Item</div>
-                            </x-grid-column>
-                            <x-grid-column size="4">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="4">
                                 <div class="p-4 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Short Item</div>
-                            </x-grid-column>
-                            <x-grid-column size="4">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="4">
                                 <div class="p-6 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Medium Item</div>
-                            </x-grid-column>
-                        </x-grid>
+                            </x-organizers.grid-column>
+                        </x-organizers.grid>
                     </div>
 
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Align: Stretch</x-ui.heading>
-                        <x-grid gap="4" align="stretch">
-                            <x-grid-column size="4">
+                        <x-organizers.grid gap="4" align="stretch">
+                            <x-organizers.grid-column size="4">
                                 <div class="p-8 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Tall Item</div>
-                            </x-grid-column>
-                            <x-grid-column size="4">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="4">
                                 <div class="p-4 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Short Item</div>
-                            </x-grid-column>
-                            <x-grid-column size="4">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="4">
                                 <div class="p-6 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Medium Item</div>
-                            </x-grid-column>
-                        </x-grid>
+                            </x-organizers.grid-column>
+                        </x-organizers.grid>
                     </div>
 
                     <div>
                         <x-ui.heading :level="4" size="sm" class="font-medium text-gray-700 mb-2">Align: Baseline</x-ui.heading>
-                        <x-grid gap="4" align="baseline">
-                            <x-grid-column size="4">
+                        <x-organizers.grid gap="4" align="baseline">
+                            <x-organizers.grid-column size="4">
                                 <div class="p-8 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Tall Item</div>
-                            </x-grid-column>
-                            <x-grid-column size="4">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="4">
                                 <div class="p-4 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Short Item</div>
-                            </x-grid-column>
-                            <x-grid-column size="4">
+                            </x-organizers.grid-column>
+                            <x-organizers.grid-column size="4">
                                 <div class="p-6 border-2 border-dashed border-purple-400 rounded-xl text-center text-sm text-gray-700">Medium Item</div>
-                            </x-grid-column>
-                        </x-grid>
+                            </x-organizers.grid-column>
+                        </x-organizers.grid>
                     </div>
                 </div>
             </div>
@@ -1453,18 +1453,18 @@
                     <p class="text-sm text-gray-600">Change the visual order of grid items without changing the HTML structure.</p>
                 </div>
 
-                <x-grid gap="4">
-                    <x-grid-column size="4" order="3">
+                <x-organizers.grid gap="4">
+                    <x-organizers.grid-column size="4" order="3">
                         <div class="p-4 border-2 border-dashed border-violet-400 rounded-xl text-center text-sm text-gray-700">Item 1 (order="3")</div>
-                    </x-grid-column>
-                    <x-grid-column size="4" order="1">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="4" order="1">
                         <div class="p-4 border-2 border-dashed border-violet-400 rounded-xl text-center text-sm text-gray-700">Item 2 (order="1")</div>
-                    </x-grid-column>
-                    <x-grid-column size="4" order="2">
+                    </x-organizers.grid-column>
+                    <x-organizers.grid-column size="4" order="2">
                         <div class="p-4 border-2 border-dashed border-violet-400 rounded-xl text-center text-sm text-gray-700">Item 3 (order="2")</div>
-                    </x-grid-column>
-                </x-grid>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
             </div>
-        </x-container>
-    </x-section>
+        </x-organizers.container>
+    </x-organizers.section>
 @endsection

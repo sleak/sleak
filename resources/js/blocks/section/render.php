@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Blade;
 $darkClass = !empty($attributes['dark']) ? 'dark' : '';
 
 echo Blade::render('
-    <x-section
+    <x-organizers.section
         :theme-color="$attributes->themeColor ?? null"
         :size="$attributes->size ?? null"
         :full-height="$attributes->fullHeight ?? false"
@@ -20,7 +20,7 @@ echo Blade::render('
         :content-width="$attributes->align ?? null"
         class="' . $darkClass . '"
     >
-        <x-container
+        <x-organizers.container
             :vertical-spacing="$attributes->verticalSpacing ?? 4"
             :no-vertical-spacing="$attributes->noVerticalSpacing ?? false"
             :size="$attributes->containerSize ?? null"
@@ -28,8 +28,8 @@ echo Blade::render('
             class="relative z-10"
         >
             {!! $content !!}
-        </x-container>
-    </x-section>
+        </x-organizers.container>
+    </x-organizers.section>
     ', 
     ['attributes' => (object) $attributes, 'content' => $content]
 );

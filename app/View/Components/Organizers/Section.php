@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\Components;
+namespace App\View\Components\Organizers;
 
 use Roots\Acorn\View\Component;
 use Consid\Helpers\ClassFactory;
@@ -389,6 +389,7 @@ class Section extends Component
      */
     public function render()
     {
-        return $this->view('components.section');
+        return $this->view('components.organizers.section');
     }
 }
+

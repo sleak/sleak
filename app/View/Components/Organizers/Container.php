@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\Components;
+namespace App\View\Components\Organizers;
 
 use Roots\Acorn\View\Component;
 use Consid\Helpers\ClassFactory;
@@ -31,7 +31,7 @@ class Container extends Component
          *
          * @var string
          */
-        public $size = '7xl',
+        public $size = '6xl',
 
         /**
          * The container verticalSpacing
@@ -259,6 +259,7 @@ class Container extends Component
      */
     public function render()
     {
-        return $this->view('components.container');
+        return $this->view('components.organizers.container');
     }
 }
+

@@ -25,14 +25,13 @@ Make sure all dependencies have been installed before moving on:
 ## Theme structure
 
 ```sh
-themes/sane/   # → Root of your Sane based theme
+themes/sleak/   # → Root of your Sleak based theme
 ├── app/                            # → Theme PHP
 │   ├── Providers/                  # → Service providers
 │   ├── View/                       # → View models
 │   └── app.php                     # → Theme setup class
 ├── config/                         # → Config files
 │   ├── acf.php                     # → ACF fields configuration
-│   ├── logging.php                 # → Logging configuration
 ├── composer.json                   # → Autoloading for `app/` files
 ├── composer.lock                   # → Composer lock file (never edit)
 ├── public/                         # → Built theme assets (never edit)

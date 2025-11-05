@@ -1,5 +1,5 @@
-<x-section>
-    <x-container size="6xl">
+<x-organizers.section>
+    <x-organizers.container size="6xl">
         <article @php(post_class('h-entry'))>
             <header>
                 <x-ui.heading :level="1">{!! $title !!}</x-ui.heading>
@@ -11,5 +11,5 @@
                 @php(the_content())
             </div>
         </article>
-    </x-container>
-</x-section>
+    </x-organizers.container>
+</x-organizers.section>
