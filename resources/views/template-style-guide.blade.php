@@ -138,16 +138,14 @@
                 <div class="flex gap-3">
                     <x-ui.button theme-color="primary" chevron>
                         Get Started
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
                     </x-ui.button>
 
                     <x-ui.button theme-color="primary" theme-type="outline" chevron>
                         Learn More
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
+                    </x-ui.button>
+
+                    <x-ui.button theme-color="primary" chevron chevron-dir="left">
+                        Back
                     </x-ui.button>
                 </div>
             </div>
@@ -625,7 +623,7 @@
                         <h4 class="text-sm font-medium text-gray-700 mb-2">With Background Image (Cover)</h4>
                         <x-section background-image="https://picsum.photos/1920/800" size="2xl" class="dark" overlay>
                             <x-container size="6xl">
-                                <div class="border-2 border-dashed border-gray-900 p-8 text-center relative z-20">
+                                <div class="border-2 border-dashed border-gray-900 rounded-xl p-8 text-center relative z-20">
                                     <p class="text-gray-900 font-semibold">Section with background image and overlay</p>
                                 </div>
                             </x-container>
@@ -636,7 +634,7 @@
                         <h4 class="text-sm font-medium text-gray-700 mb-2">With Background Image (No Overlay)</h4>
                         <x-section background-image="https://picsum.photos/1920/600?random=2" size="2xl" class="dark">
                             <x-container size="6xl">
-                                <div class="border-2 border-dashed border-gray-900 p-8 text-center">
+                                <div class="border-2 border-dashed border-gray-900 rounded-xl p-8 text-center">
                                     <p class="text-gray-900 font-semibold">Section with background image (no overlay)</p>
                                 </div>
                             </x-container>

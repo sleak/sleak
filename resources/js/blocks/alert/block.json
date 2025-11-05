@@ -1,0 +1,32 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "sleak/alert",
+    "version": "0.1.0",
+    "title": "Notification",
+    "category": "sleak",
+    "icon": "megaphone",
+    "description": "Notification block",
+    "example": [],
+    "supports": {
+        "html": false
+    },
+    "textdomain": "sleak",
+    "editorStyle": "file:./editor.css",
+    "attributes": {
+        "className": {
+            "type": "string",
+            "default": "wp-block-sleak-alert"
+        },
+        "themeColor": {
+            "type": "string",
+            "default": "info"
+        },
+        "type": {
+            "type": "string",
+            "default": ""
+        }
+    },
+    "usesContext": ["postId", "postType"],
+    "render": "file:./render.php"
+}

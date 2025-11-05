@@ -1,0 +1,38 @@
+<?php
+
+use Illuminate\Support\Facades\Blade;
+
+$darkClass = !empty($attributes['dark']) ? 'dark' : '';
+
+echo Blade::render('
+    <x-section
+        :theme-color="$attributes->themeColor ?? null"
+        :size="$attributes->size ?? null"
+        :full-height="$attributes->fullHeight ?? false"
+        :full-height-respect-header="$attributes->fullHeightRespectHeader ?? false"
+        :justify="$attributes->justify ?? null"
+        :align="$attributes->verticalAlign ?? null"
+        :background-image="$attributes->backgroundImage ?? null"
+        :background-position="$attributes->backgroundPosition ?? null"
+        :background-size="$attributes->backgroundSize ?? \'cover\'"
+        :background-repeat="$attributes->backgroundRepeat ?? \'no-repeat\'"
+        :overlay="$attributes->overlay ?? false"
+        :content-width="$attributes->align ?? null"
+        class="' . $darkClass . '"
+    >
+        <x-container
+            :vertical-spacing="$attributes->verticalSpacing ?? 4"
+            :no-vertical-spacing="$attributes->noVerticalSpacing ?? false"
+            :size="$attributes->containerSize ?? null"
+            :text-align="$attributes->textAlign ?? null"
+            class="relative z-10"
+        >
+            {!! $content !!}
+        </x-container>
+    </x-section>
+    ', 
+    ['attributes' => (object) $attributes, 'content' => $content]
+);
+
+
+

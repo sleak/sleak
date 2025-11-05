@@ -25,8 +25,8 @@ export default defineConfig({
         // based on the Tailwind config and the theme.json file from base theme folder
         wordpressThemeJson({
             disableTailwindColors: false,
-            disableTailwindFonts: true,
-            disableTailwindFontSizes: true,
+            disableTailwindFonts: false,
+            disableTailwindFontSizes: false,
         }),
     ],
     resolve: {
@@ -36,6 +36,7 @@ export default defineConfig({
             '@fonts': '/resources/fonts',
             '@images': '/resources/images',
             '@svg': '/resources/images/svg',
+            '@utilities': '/resources/js/utilities',
         },
     },
 })

@@ -1,0 +1,5 @@
+@extends('templates.app')
+
+@section('content')
+    @include('partials.post-types.content-page')
+@endsection

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c31523194a647392be9a3d09a7ab0557",
+    "content-hash": "6553ff1e3af599f0746af96afb10a38e",
     "packages": [
         {
             "name": "blade-ui-kit/blade-heroicons",
@@ -7002,6 +7002,59 @@
         }
     ],
     "packages-dev": [
+        {
+            "name": "imagewize/sage-native-block",
+            "version": "v2.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/imagewize/sage-native-block.git",
+                "reference": "4bf1adf785d8f128fccca7669da3e538810f7063"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/imagewize/sage-native-block/zipball/4bf1adf785d8f128fccca7669da3e538810f7063",
+                "reference": "4bf1adf785d8f128fccca7669da3e538810f7063",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.1"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.20"
+            },
+            "type": "package",
+            "extra": {
+                "acorn": {
+                    "aliases": {
+                        "SageNativeBlock": "Imagewize\\SageNativeBlockPackage\\Facades\\SageNativeBlock"
+                    },
+                    "providers": [
+                        "Imagewize\\SageNativeBlockPackage\\Providers\\SageNativeBlockServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Imagewize\\SageNativeBlockPackage\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Jasper Frumau",
+                    "email": "jasper@imagewize.com"
+                }
+            ],
+            "description": "Interactive native block scaffolding for Sage themes with multiple templates",
+            "support": {
+                "issues": "https://github.com/imagewize/sage-native-block/issues",
+                "source": "https://github.com/imagewize/sage-native-block/tree/v2.0.1"
+            },
+            "time": "2025-10-16T06:11:53+00:00"
+        },
         {
             "name": "laravel/pint",
             "version": "v1.25.1",

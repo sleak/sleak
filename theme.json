@@ -4,7 +4,8 @@
     "version": 3,
     "settings": {
         "layout": {
-            "contentSize": "48rem"
+            "contentSize": "72rem",
+            "wideSize": "85rem"
         },
         "background": {
             "backgroundImage": true

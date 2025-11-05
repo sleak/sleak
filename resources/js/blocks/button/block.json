@@ -1,0 +1,72 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "sleak/button",
+    "version": "0.1.0",
+    "title": "Knapp",
+    "category": "sleak",
+    "icon": "button",
+    "description": "A button component.",
+    "example": [],
+    "supports": {
+        "html": false
+    },
+    "textdomain": "sleak",
+    "editorStyle": "file:./editor.css",
+    "render": "file:./render.php",
+    "attributes": {
+        "className": {
+            "type": "string",
+            "default": "wp-block-sleak-button"
+        },
+        "label": {
+            "type": "string",
+            "default": ""
+        },
+        "element": {
+            "type": "string",
+            "default": "button"
+        },
+        "themeType": {
+            "type": "string",
+            "default": "solid"
+        },
+        "themeColor": {
+            "type": "string"
+        },
+        "size": {
+            "type": "string",
+            "default": "md"
+        },
+        "chevron": {
+            "type": "boolean",
+            "default": false
+        },
+        "chevronDir": {
+            "type": "string",
+            "default": "right"
+        },
+        "pill": {
+            "type": "boolean",
+            "default": false
+        },
+        "buttonType": {
+            "type": "string",
+            "default": ""
+        },
+        "type": {
+            "type": "string",
+            "default": ""
+        },
+        "link": {
+            "type": "object",
+            "default": {
+                "href": "",
+                "title": "",
+                "target": "",
+                "rel": "",
+                "download": ""
+            }
+        }
+    }
+}

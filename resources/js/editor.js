@@ -1,3 +1,8 @@
+
+/**
+ * Import editor blocks
+ */
+import.meta.glob('./blocks/**/index.js', { eager: true });
 import domReady from '@wordpress/dom-ready';
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';

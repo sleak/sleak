@@ -1,5 +1,5 @@
 <x-container size="7xl">
-    <x-section element="footer" size="lg" theme-color="light" class="rounded-xl mb-6">
+    <x-section element="footer" size="lg" theme-color="light" class="rounded-xl my-6">
         <x-container size="6xl">
             <div class="grid grid-cols-1 gap-8 lg:grid-cols-5">
                 <!-- Logo and Description Column -->

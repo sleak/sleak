@@ -1,0 +1,7 @@
+/**
+ * Editor-specific styles.
+ */
+
+.wp-block-sleak-alert p:last-child {
+    margin-bottom: 0;
+}

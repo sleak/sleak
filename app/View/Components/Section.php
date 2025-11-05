@@ -216,7 +216,6 @@ class Section extends Component
             } else {
                 $classes->add('min-h-screen');
             }
-            $classes->add('flex flex-col');
         }
 
         // Justify content (for flexbox)

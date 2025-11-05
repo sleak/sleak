@@ -36,6 +36,7 @@
     "blade-ui-kit/blade-heroicons": "^2.6"
   },
   "require-dev": {
+    "imagewize/sage-native-block": "^2.0",
     "laravel/pint": "^1.20"
   },
   "suggest": {

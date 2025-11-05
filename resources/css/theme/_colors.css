@@ -149,4 +149,7 @@
   /* Black and white swap */
   --color-black: #fff;
   --color-white: #000;
+
+  color-scheme: dark;
+  color: var(--color-gray-900);
 }
