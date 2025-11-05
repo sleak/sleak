@@ -22,3 +22,139 @@ html .post-type-page .wp-block-post-title {
 .editor-sidebar .acf-block-panel {
     display: none;
 }
+
+/* Space nested-y utilities for Gutenberg editor using Tailwind spacing scale */
+/* These utilities handle nested spacing through Gutenberg wrapper divs */
+/* TODO: This is a temporary solution to handle nested spacing through Gutenberg wrapper divs */
+@layer utilities {
+  /* Helper: Reset margins on all nested children (3 levels deep) */
+  .space-nested-y-0 > *:not(style),
+  .space-nested-y-0 > *:not(style) > *:not(style),
+  .space-nested-y-0 > *:not(style) > *:not(style) > *:not(style),
+  .space-nested-y-1 > *:not(style),
+  .space-nested-y-1 > *:not(style) > *:not(style),
+  .space-nested-y-1 > *:not(style) > *:not(style) > *:not(style),
+  .space-nested-y-2 > *:not(style),
+  .space-nested-y-2 > *:not(style) > *:not(style),
+  .space-nested-y-2 > *:not(style) > *:not(style) > *:not(style),
+  .space-nested-y-3 > *:not(style),
+  .space-nested-y-3 > *:not(style) > *:not(style),
+  .space-nested-y-3 > *:not(style) > *:not(style) > *:not(style),
+  .space-nested-y-4 > *:not(style),
+  .space-nested-y-4 > *:not(style) > *:not(style),
+  .space-nested-y-4 > *:not(style) > *:not(style) > *:not(style),
+  .space-nested-y-5 > *:not(style),
+  .space-nested-y-5 > *:not(style) > *:not(style),
+  .space-nested-y-5 > *:not(style) > *:not(style) > *:not(style),
+  .space-nested-y-6 > *:not(style),
+  .space-nested-y-6 > *:not(style) > *:not(style),
+  .space-nested-y-6 > *:not(style) > *:not(style) > *:not(style),
+  .space-nested-y-8 > *:not(style),
+  .space-nested-y-8 > *:not(style) > *:not(style),
+  .space-nested-y-8 > *:not(style) > *:not(style) > *:not(style),
+  .space-nested-y-10 > *:not(style),
+  .space-nested-y-10 > *:not(style) > *:not(style),
+  .space-nested-y-10 > *:not(style) > *:not(style) > *:not(style),
+  .space-nested-y-12 > *:not(style),
+  .space-nested-y-12 > *:not(style) > *:not(style),
+  .space-nested-y-12 > *:not(style) > *:not(style) > *:not(style) {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  /* Apply spacing to adjacent siblings using Tailwind spacing scale */
+  .space-nested-y-0 > * + *:not(style),
+  .space-nested-y-0 > *:not(style) > * + *:not(style),
+  .space-nested-y-0 > *:not(style) > *:not(style) > * + *:not(style) {
+    margin-top: 0;
+  }
+
+  .space-nested-y-1 > * + *:not(style),
+  .space-nested-y-1 > *:not(style) > * + *:not(style),
+  .space-nested-y-1 > *:not(style) > *:not(style) > * + *:not(style) {
+    margin-top: calc(var(--spacing) * 1);
+  }
+
+  .space-nested-y-2 > * + *:not(style),
+  .space-nested-y-2 > *:not(style) > * + *:not(style),
+  .space-nested-y-2 > *:not(style) > *:not(style) > * + *:not(style) {
+    margin-top: calc(var(--spacing) * 2);
+  }
+
+  .space-nested-y-3 > * + *:not(style),
+  .space-nested-y-3 > *:not(style) > * + *:not(style),
+  .space-nested-y-3 > *:not(style) > *:not(style) > * + *:not(style) {
+    margin-top: calc(var(--spacing) * 3);
+  }
+
+  .space-nested-y-4 > * + *:not(style),
+  .space-nested-y-4 > *:not(style) > * + *:not(style),
+  .space-nested-y-4 > *:not(style) > *:not(style) > * + *:not(style) {
+    margin-top: calc(var(--spacing) * 4);
+  }
+
+  .space-nested-y-5 > * + *:not(style),
+  .space-nested-y-5 > *:not(style) > * + *:not(style),
+  .space-nested-y-5 > *:not(style) > *:not(style) > * + *:not(style) {
+    margin-top: calc(var(--spacing) * 5);
+  }
+
+  .space-nested-y-6 > * + *:not(style),
+  .space-nested-y-6 > *:not(style) > * + *:not(style),
+  .space-nested-y-6 > *:not(style) > *:not(style) > * + *:not(style) {
+    margin-top: calc(var(--spacing) * 6);
+  }
+
+  .space-nested-y-8 > * + *:not(style),
+  .space-nested-y-8 > *:not(style) > * + *:not(style),
+  .space-nested-y-8 > *:not(style) > *:not(style) > * + *:not(style) {
+    margin-top: calc(var(--spacing) * 8);
+  }
+
+  .space-nested-y-10 > * + *:not(style),
+  .space-nested-y-10 > *:not(style) > * + *:not(style),
+  .space-nested-y-10 > *:not(style) > *:not(style) > * + *:not(style) {
+    margin-top: calc(var(--spacing) * 10);
+  }
+
+  .space-nested-y-12 > * + *:not(style),
+  .space-nested-y-12 > *:not(style) > * + *:not(style),
+  .space-nested-y-12 > *:not(style) > *:not(style) > * + *:not(style) {
+    margin-top: calc(var(--spacing) * 12);
+  }
+
+  /* Reset margin-bottom for all */
+  .space-nested-y-0 > * + *:not(style),
+  .space-nested-y-0 > *:not(style) > * + *:not(style),
+  .space-nested-y-0 > *:not(style) > *:not(style) > * + *:not(style),
+  .space-nested-y-1 > * + *:not(style),
+  .space-nested-y-1 > *:not(style) > * + *:not(style),
+  .space-nested-y-1 > *:not(style) > *:not(style) > * + *:not(style),
+  .space-nested-y-2 > * + *:not(style),
+  .space-nested-y-2 > *:not(style) > * + *:not(style),
+  .space-nested-y-2 > *:not(style) > *:not(style) > * + *:not(style),
+  .space-nested-y-3 > * + *:not(style),
+  .space-nested-y-3 > *:not(style) > * + *:not(style),
+  .space-nested-y-3 > *:not(style) > *:not(style) > * + *:not(style),
+  .space-nested-y-4 > * + *:not(style),
+  .space-nested-y-4 > *:not(style) > * + *:not(style),
+  .space-nested-y-4 > *:not(style) > *:not(style) > * + *:not(style),
+  .space-nested-y-5 > * + *:not(style),
+  .space-nested-y-5 > *:not(style) > * + *:not(style),
+  .space-nested-y-5 > *:not(style) > *:not(style) > * + *:not(style),
+  .space-nested-y-6 > * + *:not(style),
+  .space-nested-y-6 > *:not(style) > * + *:not(style),
+  .space-nested-y-6 > *:not(style) > *:not(style) > * + *:not(style),
+  .space-nested-y-8 > * + *:not(style),
+  .space-nested-y-8 > *:not(style) > * + *:not(style),
+  .space-nested-y-8 > *:not(style) > *:not(style) > * + *:not(style),
+  .space-nested-y-10 > * + *:not(style),
+  .space-nested-y-10 > *:not(style) > * + *:not(style),
+  .space-nested-y-10 > *:not(style) > *:not(style) > * + *:not(style),
+  .space-nested-y-12 > * + *:not(style),
+  .space-nested-y-12 > *:not(style) > * + *:not(style),
+  .space-nested-y-12 > *:not(style) > *:not(style) > * + *:not(style) {
+    margin-bottom: 0;
+  }
+}
+

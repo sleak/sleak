@@ -188,42 +188,6 @@ export default function Edit({ attributes, setAttributes }) {
     }
   }
 
-  // Vertical spacing
-  if (!noVerticalSpacing && verticalSpacing !== null) {
-    switch (verticalSpacing) {
-      case 0:
-        classes.apply('space-y-0');
-        break;
-      case 1:
-        classes.apply('space-y-1');
-        break;
-      case 2:
-        classes.apply('space-y-2');
-        break;
-      case 3:
-        classes.apply('space-y-3');
-        break;
-      case 4:
-        classes.apply('space-y-4');
-        break;
-      case 5:
-        classes.apply('space-y-5');
-        break;
-      case 6:
-        classes.apply('space-y-6');
-        break;
-      case 8:
-        classes.apply('space-y-8');
-        break;
-      case 10:
-        classes.apply('space-y-10');
-        break;
-      case 12:
-        classes.apply('space-y-12');
-        break;
-    }
-  }
-
   // Overlay
   if (overlay) {
     classes.apply('before:absolute before:inset-0 before:bg-black/50 dark:before:bg-white/50 before:z-10');
@@ -335,29 +299,29 @@ export default function Edit({ attributes, setAttributes }) {
     }
   }
 
-  // Vertical spacing with space-y- classes
+  // Vertical spacing with space-nested-y- classes (for Gutenberg editor wrapper divs)
   if (!noVerticalSpacing && verticalSpacing !== null) {
     switch (verticalSpacing) {
       case 0:
-        containerClasses.apply('space-y-0');
+        containerClasses.apply('space-nested-y-0');
         break;
       case 1:
-        containerClasses.apply('space-y-1');
+        containerClasses.apply('space-nested-y-1');
         break;
       case 2:
-        containerClasses.apply('space-y-2');
+        containerClasses.apply('space-nested-y-2');
         break;
       case 3:
-        containerClasses.apply('space-y-3');
+        containerClasses.apply('space-nested-y-3');
         break;
       case 4:
-        containerClasses.apply('space-y-4');
+        containerClasses.apply('space-nested-y-4');
         break;
       case 5:
-        containerClasses.apply('space-y-5');
+        containerClasses.apply('space-nested-y-5');
         break;
       case 6:
-        containerClasses.apply('space-y-6');
+        containerClasses.apply('space-nested-y-6');
         break;
     }
   }
