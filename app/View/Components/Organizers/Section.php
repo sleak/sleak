@@ -26,13 +26,6 @@ class Section extends Component
     public $attr = [];
 
     /**
-     * The section unique identifier
-     *
-     * @var string
-     */
-    public $sectionId;
-
-    /**
      * Create the component instance.
      */
     public function __construct(
@@ -155,7 +148,6 @@ class Section extends Component
          */
         public $style = null,
     ) {
-        $this->sectionId = 'section-' . uniqid();
         $this->attr = $this->buildAttributes();
     }
 
@@ -356,7 +348,6 @@ class Section extends Component
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
-        $attr->add('data-section-id', $this->sectionId);
 
         $styleString = '';
         if ($styles->get()) {

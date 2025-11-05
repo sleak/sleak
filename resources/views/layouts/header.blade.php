@@ -2,7 +2,7 @@
     <div x-show="scrolled" class="h-18 transition-all motion-reduce:transition-none duration-300" style="display: none;"></div>
 
     <header class="relative transition-all motion-reduce:transition-none duration-300" :class="{'fixed top-0 left-0 right-0 z-50 pt-2': scrolled, 'relative': !scrolled}" aria-label="Global">
-        <x-organizers.container>
+        <x-organizers.container size="7xl">
             <div 
                 class="bg-transparent transition-all motion-reduce:transition-none duration-300 py-3"
                 :class="{
