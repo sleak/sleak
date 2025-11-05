@@ -10,7 +10,8 @@ import {
   BlockVerticalAlignmentToolbar,
   AlignmentToolbar,
   MediaUpload,
-  MediaUploadCheck
+  MediaUploadCheck,
+  useSetting
 } from '@wordpress/block-editor';
 
 import { __ } from '@wordpress/i18n';
@@ -31,9 +32,9 @@ import ClassFactory from '@utilities/classFactory';
 import InlineStyleFactory from '@utilities/inlineStyleFactory';
 
 // Define the template for the section block
-// const TEMPLATE = [
-//   ['sleak/grid']
-// ];
+const TEMPLATE = [
+  ['sleak/grid']
+];
 
 /**
  * Map text align values for compatibility
@@ -90,16 +91,16 @@ export default function Edit({ attributes, setAttributes }) {
   if (themeColor) {
     switch (themeColor) {
       case 'primary':
-        classes.apply('bg-primary-50 text-primary-900');
+        classes.apply('bg-primary-50');
         break;
       case 'secondary':
-        classes.apply('bg-secondary-50 text-secondary-900');
+        classes.apply('bg-secondary-50');
         break;
       case 'dark':
-        classes.apply('bg-gray-100 text-white dark');
+        classes.apply('bg-gray-100 dark');
         break;
       case 'light':
-        classes.apply('bg-gray-100 text-gray-900');
+        classes.apply('bg-gray-100');
         break;
     }
   }
@@ -199,6 +200,11 @@ export default function Edit({ attributes, setAttributes }) {
   // Content width
   if (align === 'wide') {
     classes.apply('max-w-7xl mx-auto');
+  }
+
+  // No max-width class
+  if (align === '') {
+    classes.apply('max-w-6xl mx-auto');
   }
 
   // Dark mode class
@@ -334,27 +340,51 @@ export default function Edit({ attributes, setAttributes }) {
     'data-block-id': blockId
   };
 
-  const colorPalette = [
-    { name: 'Grayscale 0', color: 'hsl(0, 0%, 100%)', value: 'grayscale-0' },
-    { name: 'Grayscale 1', color: 'hsl(0, 0%, 98%)', value: 'grayscale-1' },
-    { name: 'Grayscale 2', color: 'hsl(0, 0%, 93%)', value: 'grayscale-2' },
-    { name: 'Grayscale 3', color: 'hsl(0, 0%, 89%)', value: 'grayscale-3' },
-    { name: 'Grayscale 4', color: 'hsl(0, 0%, 83%)', value: 'grayscale-4' },
-    { name: 'Grayscale 5', color: 'hsl(0, 0%, 60%)', value: 'grayscale-5' },
-    { name: 'Grayscale 6', color: 'hsl(0, 0%, 45%)', value: 'grayscale-6' },
-    { name: 'Grayscale 7', color: 'hsl(0, 0%, 30%)', value: 'grayscale-7' },
-    { name: 'Grayscale 8', color: 'hsl(0, 0%, 18%)', value: 'grayscale-8' },
-    { name: 'Grayscale 9', color: 'hsl(0, 0%, 10%)', value: 'grayscale-9' },
-    { name: 'Grayscale 10', color: 'hsl(0, 0%, 0%)', value: 'grayscale-10' },
-  ];
+  // Get Gutenberg's theme color palette
+  const wpColorPalette = useSetting('color.palette') || [];
+  
+  // Map WordPress color slugs to section theme color values
+  // Sections support: primary, secondary, dark, light
+  const colorSlugMapping = {
+    'primary-500': 'primary',
+    'secondary-500': 'secondary',
+    'gray-900': 'dark', // Use gray-900 for dark theme
+    'gray-100': 'light', // Use gray-100 for light theme
+  };
+  
+  // Filter and map WordPress palette to section colors
+  const sectionColorPalette = Object.keys(colorSlugMapping)
+    .map((wpSlug) => {
+      const wpColor = wpColorPalette.find(c => c.slug === wpSlug);
+      if (!wpColor) return null;
+      
+      return {
+        name: wpColor.name,
+        slug: colorSlugMapping[wpSlug], // Map to section color value
+        color: wpColor.color,
+        wpSlug: wpSlug // Keep original for reference
+      };
+    })
+    .filter(Boolean); // Remove null entries
 
-  const getColorValue = (color) => {
-    const colorObj = colorPalette.find(c => c.color === color);
-    return colorObj ? colorObj.value : null;
+  // Helper function to get section color value from selected color hex
+  const getColorValue = (selectedColor) => {
+    if (!selectedColor) return null;
+    
+    // Find color match in our mapped palette
+    const colorObj = sectionColorPalette.find(c => c.color === selectedColor);
+
+    return colorObj ? colorObj.slug : null; // Returns section color value or null
   };
 
+  // Helper function to get color hex from section theme color value
   const getColorFromValue = (value) => {
-    const colorObj = colorPalette.find(c => c.value === value);
+    if (!value) {
+      return null;
+    }
+    
+    // Find by mapped slug (section color value)
+    const colorObj = sectionColorPalette.find(c => c.slug === value);
     return colorObj ? colorObj.color : null;
   };
 
@@ -465,9 +495,17 @@ export default function Edit({ attributes, setAttributes }) {
               {__('Theme Color', 'sleak')}
             </label>
             <ColorPalette
-              colors={colorPalette.map(({ color }) => ({ color }))}
+              colors={sectionColorPalette.map(({ name, color }) => ({ name, color }))}
               value={getColorFromValue(themeColor)}
-              onChange={(color) => setAttributes({ themeColor: getColorValue(color) })}
+              onChange={(color) => {
+                if (!color) {
+                  // Explicitly set to null when cleared
+                  setAttributes({ themeColor: null });
+                } else {
+                  const value = getColorValue(color);
+                  setAttributes({ themeColor: value || null });
+                }
+              }}
               clearable={true}
             />
           </div>
@@ -598,6 +636,7 @@ export default function Edit({ attributes, setAttributes }) {
       <div {...updatedBlockProps}>
         <div className={containerClasses.get()}>
           <InnerBlocks
+            template={TEMPLATE}
             templateLock={false}
           />
         </div>

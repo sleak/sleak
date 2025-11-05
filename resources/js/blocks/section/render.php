@@ -33,6 +33,3 @@ echo Blade::render('
     ', 
     ['attributes' => (object) $attributes, 'content' => $content]
 );
-
-
-

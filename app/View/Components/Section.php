@@ -171,16 +171,16 @@ class Section extends Component
         if ($this->themeColor) {
             switch ($this->themeColor) {
                 case 'primary':
-                    $classes->add('bg-primary-50 text-primary-900');
+                    $classes->add('bg-primary-50');
                     break;
                 case 'secondary':
-                    $classes->add('bg-secondary-50 text-secondary-900');
+                    $classes->add('bg-secondary-50');
                     break;
                 case 'dark':
-                    $classes->add('bg-gray-100 text-white dark');
+                    $classes->add('bg-gray-100 dark');
                     break;
                 case 'light':
-                    $classes->add('bg-gray-100 text-gray-900');
+                    $classes->add('bg-gray-100');
                     break;
             }
         }
@@ -337,10 +337,14 @@ class Section extends Component
         }
 
         // Content width
-        if ($this->contentWidth) {
+        if ($this->contentWidth !== null) {
             switch ($this->contentWidth) {
                 case 'wide':
                     $classes->add('max-w-7xl mx-auto');
+                    break;
+
+                case '':
+                    $classes->add('max-w-6xl mx-auto');
                     break;
             }
         }

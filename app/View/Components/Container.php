@@ -158,6 +158,12 @@ class Container extends Component
                 case 6:
                     $classes->add('space-y-6');
                     break;
+                case 7:
+                    $classes->add('space-y-7');
+                    break;
+                case 8:
+                    $classes->add('space-y-8');
+                    break;
                 default:
                     $classes->add('space-y-4');
             }

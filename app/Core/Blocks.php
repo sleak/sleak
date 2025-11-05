@@ -2,6 +2,8 @@
 
 namespace App\Core;
 
+use Illuminate\Support\Facades\Vite;
+
 class Blocks
 {
     public function __construct()
@@ -119,7 +121,7 @@ class Blocks
         $icon_path = 'resources/images/svg/icons/' . $icon_name . '.svg';
         
         try {
-            $svg_content = \Illuminate\Support\Facades\Vite::content($icon_path);
+            $svg_content = Vite::content($icon_path);
             
             return rest_ensure_response(array(
                 'name' => $icon_name,
@@ -153,6 +155,8 @@ class Blocks
             'sleak/button',
             'sleak/buttons',
             'sleak/section',
+            'sleak/grid',
+            'sleak/grid-column',
             'contact-form-7/contact-form-selector',
         );
     }

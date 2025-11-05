@@ -43,6 +43,164 @@
 
     <x-section>
         <x-container size="6xl">
+            <h2 class="text-3xl font-semibold text-gray-900 mb-8">Typography</h2>
+
+            <!-- Heading Levels -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <h3 class="text-xl font-medium text-gray-900">Heading Levels</h3>
+                    <p class="text-sm text-gray-600">Default heading styles for each level (h1-h6).</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">h1</span>
+                        <x-ui.heading :level="1">Heading Level 1</x-ui.heading>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">h2</span>
+                        <x-ui.heading :level="2">Heading Level 2</x-ui.heading>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">h3</span>
+                        <x-ui.heading :level="3">Heading Level 3</x-ui.heading>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">h4</span>
+                        <x-ui.heading :level="4">Heading Level 4</x-ui.heading>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">h5</span>
+                        <x-ui.heading :level="5">Heading Level 5</x-ui.heading>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">h6</span>
+                        <x-ui.heading :level="6">Heading Level 6</x-ui.heading>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Heading Sizes -->
+            <div class="space-y-6 mt-12">
+                <div class="space-y-3">
+                    <h3 class="text-xl font-medium text-gray-900">Heading Sizes</h3>
+                    <p class="text-sm text-gray-600">All available sizes applied to h2 level. You can combine any level with any size.</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">size="xs"</span>
+                        <x-ui.heading :level="2" size="xs">Extra Small Heading</x-ui.heading>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">size="sm"</span>
+                        <x-ui.heading :level="2" size="sm">Small Heading</x-ui.heading>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">size="md"</span>
+                        <x-ui.heading :level="2" size="md">Medium Heading</x-ui.heading>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">size="lg"</span>
+                        <x-ui.heading :level="2" size="lg">Large Heading</x-ui.heading>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">size="xl"</span>
+                        <x-ui.heading :level="2" size="xl">Extra Large Heading</x-ui.heading>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">size="2xl"</span>
+                        <x-ui.heading :level="2" size="2xl">2XL Heading</x-ui.heading>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">size="3xl"</span>
+                        <x-ui.heading :level="2" size="3xl">3XL Heading</x-ui.heading>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">size="4xl"</span>
+                        <x-ui.heading :level="2" size="4xl">4XL Heading</x-ui.heading>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">size="5xl"</span>
+                        <x-ui.heading :level="2" size="5xl">5XL Heading</x-ui.heading>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">size="6xl"</span>
+                        <x-ui.heading :level="2" size="6xl">6XL Heading</x-ui.heading>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level and Size Combinations -->
+            <div class="space-y-6 mt-12">
+                <div class="space-y-3">
+                    <h3 class="text-xl font-medium text-gray-900">Level and Size Combinations</h3>
+                    <p class="text-sm text-gray-600">Examples of combining different heading levels with custom sizes.</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">h1 with size="2xl"</span>
+                        <x-ui.heading :level="1" size="2xl">H1 with 2XL Size</x-ui.heading>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">h3 with size="xl"</span>
+                        <x-ui.heading :level="3" size="xl">H3 with XL Size</x-ui.heading>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">h4 with size="lg"</span>
+                        <x-ui.heading :level="4" size="lg">H4 with Large Size</x-ui.heading>
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-gray-500">h6 with size="xs"</span>
+                        <x-ui.heading :level="6" size="xs">H6 with Extra Small Size</x-ui.heading>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paragraphs -->
+            <div class="space-y-6 mt-12">
+                <div class="space-y-3">
+                    <h3 class="text-xl font-medium text-gray-900">Paragraphs</h3>
+                    <p class="text-sm text-gray-600">Standard paragraph styles and text sizes.</p>
+                </div>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Default Paragraph</h4>
+                        <p class="text-gray-700">This is a default paragraph. It demonstrates the standard text styling used throughout the theme. The text is readable and well-spaced, providing a comfortable reading experience for users.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Small Text (text-sm)</h4>
+                        <p class="text-sm text-gray-700">This is a small paragraph using the text-sm class. It's useful for captions, footnotes, or secondary information that doesn't need as much visual weight as the main content.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Large Text (text-lg)</h4>
+                        <p class="text-lg text-gray-700">This is a large paragraph using the text-lg class. It can be used to emphasize important content or create visual hierarchy within a section of text.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Extra Large Text (text-xl)</h4>
+                        <p class="text-xl text-gray-700">This is an extra large paragraph using the text-xl class. It's great for lead paragraphs or introductory text that needs to stand out.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Multiple Paragraphs</h4>
+                        <div class="space-y-4">
+                            <p class="text-gray-700">This is the first paragraph in a series. It demonstrates how multiple paragraphs work together to create readable content blocks.</p>
+                            <p class="text-gray-700">This is the second paragraph. It shows proper spacing between paragraphs, making the content easy to scan and read.</p>
+                            <p class="text-gray-700">This is the third paragraph. Together, these paragraphs form a cohesive text block that's both visually appealing and functional.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </x-container>
+    </x-section>
+
+    <x-section>
+        <x-container size="6xl">
             <h2 class="text-3xl font-semibold text-gray-900 mb-8">{!! __('Buttons', 'sleak') !!}</h2>
             
             <!-- Theme Colors -->
@@ -924,6 +1082,369 @@
                         </div>
                     </x-container>
                 </div>
+            </div>
+        </x-container>
+    </x-section>
+
+    <x-section>
+        <x-container size="6xl" vertical-spacing="8">
+            <h2 class="text-3xl font-semibold text-gray-900 mb-8">Grid</h2>
+
+            <!-- Default 12-Column Grid -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <h3 class="text-xl font-medium text-gray-900">Default 12-Column Grid</h3>
+                    <p class="text-sm text-gray-600">By default, the grid uses 12 columns. Each column can span 1-12 columns.</p>
+                </div>
+                
+                <x-grid gap="4">
+                    <x-grid-column size="12">
+                        <div class="p-4 border-2 border-dashed border-blue-400 rounded text-center text-sm text-gray-700">Full width (12 columns)</div>
+                    </x-grid-column>
+                    <x-grid-column size="6">
+                        <div class="p-4 border-2 border-dashed border-blue-400 rounded text-center text-sm text-gray-700">Half width (6 columns)</div>
+                    </x-grid-column>
+                    <x-grid-column size="6">
+                        <div class="p-4 border-2 border-dashed border-blue-400 rounded text-center text-sm text-gray-700">Half width (6 columns)</div>
+                    </x-grid-column>
+                    <x-grid-column size="4">
+                        <div class="p-4 border-2 border-dashed border-blue-400 rounded text-center text-sm text-gray-700">4 columns</div>
+                    </x-grid-column>
+                    <x-grid-column size="4">
+                        <div class="p-4 border-2 border-dashed border-blue-400 rounded text-center text-sm text-gray-700">4 columns</div>
+                    </x-grid-column>
+                    <x-grid-column size="4">
+                        <div class="p-4 border-2 border-dashed border-blue-400 rounded text-center text-sm text-gray-700">4 columns</div>
+                    </x-grid-column>
+                    <x-grid-column size="3">
+                        <div class="p-4 border-2 border-dashed border-blue-400 rounded text-center text-sm text-gray-700">3 columns</div>
+                    </x-grid-column>
+                    <x-grid-column size="3">
+                        <div class="p-4 border-2 border-dashed border-blue-400 rounded text-center text-sm text-gray-700">3 columns</div>
+                    </x-grid-column>
+                    <x-grid-column size="3">
+                        <div class="p-4 border-2 border-dashed border-blue-400 rounded text-center text-sm text-gray-700">3 columns</div>
+                    </x-grid-column>
+                    <x-grid-column size="3">
+                        <div class="p-4 border-2 border-dashed border-blue-400 rounded text-center text-sm text-gray-700">3 columns</div>
+                    </x-grid-column>
+                </x-grid>
+            </div>
+
+            <!-- Custom Column Counts -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <h3 class="text-xl font-medium text-gray-900">Custom Column Counts</h3>
+                    <p class="text-sm text-gray-600">You can specify a custom number of columns. Child elements will automatically be sized relative to the grid.</p>
+                </div>
+                <div class="space-y-8">
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">6-Column Grid</h4>
+                        <x-grid cols="6" gap="4">
+                            <x-grid-column size="2">
+                                <div class="p-4 border-2 border-dashed border-green-400 rounded text-center text-sm text-gray-700">2/6 columns</div>
+                            </x-grid-column>
+                            <x-grid-column size="2">
+                                <div class="p-4 border-2 border-dashed border-green-400 rounded text-center text-sm text-gray-700">2/6 columns</div>
+                            </x-grid-column>
+                            <x-grid-column size="2">
+                                <div class="p-4 border-2 border-dashed border-green-400 rounded text-center text-sm text-gray-700">2/6 columns</div>
+                            </x-grid-column>
+                        </x-grid>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">4-Column Grid</h4>
+                        <x-grid cols="4" gap="4">
+                            <x-grid-column size="1">
+                                <div class="p-4 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">1/4 columns</div>
+                            </x-grid-column>
+                            <x-grid-column size="1">
+                                <div class="p-4 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">1/4 columns</div>
+                            </x-grid-column>
+                            <x-grid-column size="1">
+                                <div class="p-4 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">1/4 columns</div>
+                            </x-grid-column>
+                            <x-grid-column size="1">
+                                <div class="p-4 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">1/4 columns</div>
+                            </x-grid-column>
+                        </x-grid>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">3-Column Grid</h4>
+                        <x-grid cols="3" colsMd="" gap="4">
+                            <x-grid-column size="1">
+                                <div class="p-4 border-2 border-dashed border-yellow-400 rounded text-center text-sm text-gray-700">1/3 columns</div>
+                            </x-grid-column>
+                            <x-grid-column size="1">
+                                <div class="p-4 border-2 border-dashed border-yellow-400 rounded text-center text-sm text-gray-700">1/3 columns</div>
+                            </x-grid-column>
+                            <x-grid-column size="1">
+                                <div class="p-4 border-2 border-dashed border-yellow-400 rounded text-center text-sm text-gray-700">1/3 columns</div>
+                            </x-grid-column>
+                        </x-grid>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Responsive Column Counts -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <h3 class="text-xl font-medium text-gray-900">Responsive Column Counts</h3>
+                    <p class="text-sm text-gray-600">Change the number of columns at different breakpoints.</p>
+                </div>
+                <x-grid cols="1" colsMd="3" colsLg="6" gap="4">
+                    <x-grid-column size="1">
+                        <div class="p-4 border-2 border-dashed border-indigo-400 rounded text-center text-sm text-gray-700">1 column on mobile, 1/3 on md, 1/6 on lg</div>
+                    </x-grid-column>
+                    <x-grid-column size="1">
+                        <div class="p-4 border-2 border-dashed border-indigo-400 rounded text-center text-sm text-gray-700">1 column on mobile, 1/3 on md, 1/6 on lg</div>
+                    </x-grid-column>
+                    <x-grid-column size="1">
+                        <div class="p-4 border-2 border-dashed border-indigo-400 rounded text-center text-sm text-gray-700">1 column on mobile, 1/3 on md, 1/6 on lg</div>
+                    </x-grid-column>
+                    <x-grid-column size="1">
+                        <div class="p-4 border-2 border-dashed border-indigo-400 rounded text-center text-sm text-gray-700">1 column on mobile, 1/3 on md, 1/6 on lg</div>
+                    </x-grid-column>
+                    <x-grid-column size="1">
+                        <div class="p-4 border-2 border-dashed border-indigo-400 rounded text-center text-sm text-gray-700">1 column on mobile, 1/3 on md, 1/6 on lg</div>
+                    </x-grid-column>
+                    <x-grid-column size="1">
+                        <div class="p-4 border-2 border-dashed border-indigo-400 rounded text-center text-sm text-gray-700">1 column on mobile, 1/3 on md, 1/6 on lg</div>
+                    </x-grid-column>
+                </x-grid>
+            </div>
+
+            <!-- Gap Variations -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <h3 class="text-xl font-medium text-gray-900">Gap Variations</h3>
+                    <p class="text-sm text-gray-600">Control the spacing between grid items.</p>
+                </div>
+                
+                <div class="space-y-8">
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Gap 2 (Small)</h4>
+                        <x-grid gap="2">
+                            <x-grid-column size="4">
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded text-center text-sm text-gray-700">Column 1</div>
+                            </x-grid-column>
+                            <x-grid-column size="4">
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded text-center text-sm text-gray-700">Column 2</div>
+                            </x-grid-column>
+                            <x-grid-column size="4">
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded text-center text-sm text-gray-700">Column 3</div>
+                            </x-grid-column>
+                        </x-grid>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Gap 4 (Default)</h4>
+                        <x-grid gap="4">
+                            <x-grid-column size="4">
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded text-center text-sm text-gray-700">Column 1</div>
+                            </x-grid-column>
+                            <x-grid-column size="4">
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded text-center text-sm text-gray-700">Column 2</div>
+                            </x-grid-column>
+                            <x-grid-column size="4">
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded text-center text-sm text-gray-700">Column 3</div>
+                            </x-grid-column>
+                        </x-grid>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Gap 8 (Large)</h4>
+                        <x-grid gap="8">
+                            <x-grid-column size="4">
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded text-center text-sm text-gray-700">Column 1</div>
+                            </x-grid-column>
+                            <x-grid-column size="4">
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded text-center text-sm text-gray-700">Column 2</div>
+                            </x-grid-column>
+                            <x-grid-column size="4">
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded text-center text-sm text-gray-700">Column 3</div>
+                            </x-grid-column>
+                        </x-grid>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GridColumn Size Examples -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <h3 class="text-xl font-medium text-gray-900">GridColumn Size Examples</h3>
+                    <p class="text-sm text-gray-600">Control how many columns each grid item spans.</p>
+                </div>
+                <x-grid gap="4">
+                    <x-grid-column size="12">
+                        <div class="p-4 border-2 border-dashed border-teal-400 rounded text-center text-sm text-gray-700">Full width (size="12")</div>
+                    </x-grid-column>
+                    <x-grid-column size="8">
+                        <div class="p-4 border-2 border-dashed border-teal-400 rounded text-center text-sm text-gray-700">8 columns (size="8")</div>
+                    </x-grid-column>
+                    <x-grid-column size="4">
+                        <div class="p-4 border-2 border-dashed border-teal-400 rounded text-center text-sm text-gray-700">4 columns (size="4")</div>
+                    </x-grid-column>
+                    <x-grid-column size="6">
+                        <div class="p-4 border-2 border-dashed border-teal-400 rounded text-center text-sm text-gray-700">6 columns (size="6")</div>
+                    </x-grid-column>
+                    <x-grid-column size="3">
+                        <div class="p-4 border-2 border-dashed border-teal-400 rounded text-center text-sm text-gray-700">3 columns (size="3")</div>
+                    </x-grid-column>
+                    <x-grid-column size="3">
+                        <div class="p-4 border-2 border-dashed border-teal-400 rounded text-center text-sm text-gray-700">3 columns (size="3")</div>
+                    </x-grid-column>
+                </x-grid>
+            </div>
+
+            <!-- GridColumn Start Examples (Offset) -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <h3 class="text-xl font-medium text-gray-900">GridColumn Start Examples (Offset)</h3>
+                    <p class="text-sm text-gray-600">Use the start prop to offset columns or position them at specific grid lines.</p>
+                </div>
+                <x-grid gap="4">
+                    <x-grid-column size="4" start="1">
+                        <div class="p-4 border-2 border-dashed border-orange-400 rounded text-center text-sm text-gray-700">Starts at column 1</div>
+                    </x-grid-column>
+                    <x-grid-column size="4" start="5">
+                        <div class="p-4 border-2 border-dashed border-orange-400 rounded text-center text-sm text-gray-700">Starts at column 5</div>
+                    </x-grid-column>
+                    <x-grid-column size="4" start="9">
+                        <div class="p-4 border-2 border-dashed border-orange-400 rounded text-center text-sm text-gray-700">Starts at column 9</div>
+                    </x-grid-column>
+                    <x-grid-column size="6" start="2">
+                        <div class="p-4 border-2 border-dashed border-orange-400 rounded text-center text-sm text-gray-700">6 columns starting at column 2</div>
+                    </x-grid-column>
+                    <x-grid-column size="3" start="9">
+                        <div class="p-4 border-2 border-dashed border-orange-400 rounded text-center text-sm text-gray-700">3 columns starting at column 9</div>
+                    </x-grid-column>
+                </x-grid>
+            </div>
+
+            <!-- Responsive GridColumn Sizes -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <h3 class="text-xl font-medium text-gray-900">Responsive GridColumn Sizes</h3>
+                    <p class="text-sm text-gray-600">Change column spans at different breakpoints.</p>
+                </div>
+                <x-grid gap="4">
+                    <x-grid-column size="12" sizeMd="6" sizeLg="4">
+                        <div class="p-4 border-2 border-dashed border-cyan-400 rounded text-center text-sm text-gray-700">Full on mobile, half on md, 1/3 on lg</div>
+                    </x-grid-column>
+                    <x-grid-column size="12" sizeMd="6" sizeLg="4">
+                        <div class="p-4 border-2 border-dashed border-cyan-400 rounded text-center text-sm text-gray-700">Full on mobile, half on md, 1/3 on lg</div>
+                    </x-grid-column>
+                    <x-grid-column size="12" sizeMd="12" sizeLg="4">
+                        <div class="p-4 border-2 border-dashed border-cyan-400 rounded text-center text-sm text-gray-700">Full on mobile and md, 1/3 on lg</div>
+                    </x-grid-column>
+                </x-grid>
+            </div>
+
+            <!-- Align Examples -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <h3 class="text-xl font-medium text-gray-900">Align Examples</h3>
+                    <p class="text-sm text-gray-600">Control vertical alignment of grid items within their grid cells.</p>
+                </div>
+                <div class="space-y-8">
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Align: Start (Default)</h4>
+                        <x-grid gap="4" align="start">
+                            <x-grid-column size="4">
+                                <div class="p-8 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">Tall Item</div>
+                            </x-grid-column>
+                            <x-grid-column size="4">
+                                <div class="p-4 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">Short Item</div>
+                            </x-grid-column>
+                            <x-grid-column size="4">
+                                <div class="p-6 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">Medium Item</div>
+                            </x-grid-column>
+                        </x-grid>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Align: Center</h4>
+                        <x-grid gap="4" align="center">
+                            <x-grid-column size="4">
+                                <div class="p-8 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">Tall Item</div>
+                            </x-grid-column>
+                            <x-grid-column size="4">
+                                <div class="p-4 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">Short Item</div>
+                            </x-grid-column>
+                            <x-grid-column size="4">
+                                <div class="p-6 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">Medium Item</div>
+                            </x-grid-column>
+                        </x-grid>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Align: End</h4>
+                        <x-grid gap="4" align="end">
+                            <x-grid-column size="4">
+                                <div class="p-8 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">Tall Item</div>
+                            </x-grid-column>
+                            <x-grid-column size="4">
+                                <div class="p-4 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">Short Item</div>
+                            </x-grid-column>
+                            <x-grid-column size="4">
+                                <div class="p-6 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">Medium Item</div>
+                            </x-grid-column>
+                        </x-grid>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Align: Stretch</h4>
+                        <x-grid gap="4" align="stretch">
+                            <x-grid-column size="4">
+                                <div class="p-8 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">Tall Item</div>
+                            </x-grid-column>
+                            <x-grid-column size="4">
+                                <div class="p-4 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">Short Item</div>
+                            </x-grid-column>
+                            <x-grid-column size="4">
+                                <div class="p-6 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">Medium Item</div>
+                            </x-grid-column>
+                        </x-grid>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Align: Baseline</h4>
+                        <x-grid gap="4" align="baseline">
+                            <x-grid-column size="4">
+                                <div class="p-8 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">Tall Item</div>
+                            </x-grid-column>
+                            <x-grid-column size="4">
+                                <div class="p-4 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">Short Item</div>
+                            </x-grid-column>
+                            <x-grid-column size="4">
+                                <div class="p-6 border-2 border-dashed border-purple-400 rounded text-center text-sm text-gray-700">Medium Item</div>
+                            </x-grid-column>
+                        </x-grid>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Examples -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <h3 class="text-xl font-medium text-gray-900">Order Examples</h3>
+                    <p class="text-sm text-gray-600">Change the visual order of grid items without changing the HTML structure.</p>
+                </div>
+
+                <x-grid gap="4">
+                    <x-grid-column size="4" order="3">
+                        <div class="p-4 border-2 border-dashed border-violet-400 rounded text-center text-sm text-gray-700">Item 1 (order="3")</div>
+                    </x-grid-column>
+                    <x-grid-column size="4" order="1">
+                        <div class="p-4 border-2 border-dashed border-violet-400 rounded text-center text-sm text-gray-700">Item 2 (order="1")</div>
+                    </x-grid-column>
+                    <x-grid-column size="4" order="2">
+                        <div class="p-4 border-2 border-dashed border-violet-400 rounded text-center text-sm text-gray-700">Item 3 (order="2")</div>
+                    </x-grid-column>
+                </x-grid>
             </div>
         </x-container>
     </x-section>

@@ -1,0 +1,52 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "sleak/grid",
+    "version": "0.1.0",
+    "title": "Grid",
+    "category": "sleak",
+    "icon": "layout",
+    "description": "A grid block",
+    "example": [],
+    "supports": {
+        "html": false
+    },
+    "textdomain": "sleak",
+    "editorStyle": "file:./editor.css",
+    "attributes": {
+        "className": {
+            "type": "string",
+            "default": "wp-block-sleak-grid"
+        },
+        "gap": {
+            "type": "number",
+            "default": 6
+        },
+        "gapSm": {
+            "type": "number",
+            "default": false
+        },
+        "gapMd": {
+            "type": "number",
+            "default": false
+        },
+        "gapLg": {
+            "type": "number",
+            "default": false
+        },
+        "gapXl": {
+            "type": "number",
+            "default": false
+        },
+        "verticalAlign": {
+            "type": "string",
+            "default": false
+        },
+        "template": {
+            "type": "string",
+            "default": false
+        }
+    },
+    "usesContext": ["postId", "postType"],
+    "render": "file:./render.php"
+}

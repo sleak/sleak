@@ -39,57 +39,48 @@ export function getButtonAttributes(attributes) {
   const mappedColor = themeColor ? (colorMapping[themeColor] || themeColor) : null;
 
   // Theme type and color combinations
-  if (mappedColor) {
-    switch (mappedColor) {
-      case 'primary':
-        if (themeType === 'outline') {
-          classes.apply('border border-primary-500 text-primary-600 hover:bg-primary-50 focus-visible:outline-primary-600');
-        } else {
-          classes.apply('bg-primary-500 text-white shadow-sm hover:bg-primary-600 focus-visible:outline-primary-600');
-        }
-        break;
-      case 'secondary':
-        if (themeType === 'outline') {
-          classes.apply('border border-secondary-300 text-secondary-700 hover:bg-secondary-50 focus-visible:outline-secondary-600');
-        } else {
-          classes.apply('bg-secondary-500 text-white shadow-sm hover:bg-secondary-600 focus-visible:outline-secondary-600');
-        }
-        break;
-      case 'success':
-        if (themeType === 'outline') {
-          classes.apply('border border-green-500 text-green-600 hover:bg-green-50 focus-visible:outline-green-600');
-        } else {
-          classes.apply('bg-green-500 text-white shadow-sm hover:bg-green-600 focus-visible:outline-green-600');
-        }
-        break;
-      case 'danger':
-        if (themeType === 'outline') {
-          classes.apply('border border-red-500 text-red-600 hover:bg-red-50 focus-visible:outline-red-600');
-        } else {
-          classes.apply('bg-red-500 text-white shadow-sm hover:bg-red-500 focus-visible:outline-red-600');
-        }
-        break;
-      case 'warning':
-        if (themeType === 'outline') {
-          classes.apply('border border-yellow-500 text-yellow-600 hover:bg-yellow-50 focus-visible:outline-yellow-600');
-        } else {
-          classes.apply('bg-yellow-500 text-white shadow-sm hover:bg-yellow-600 focus-visible:outline-yellow-600');
-        }
-        break;
-      default:
-        if (themeType === 'outline') {
-          classes.apply('border border-gray-300 text-gray-700 hover:bg-gray-50 focus-visible:outline-gray-600');
-        } else {
-          classes.apply('bg-gray-900 text-white shadow-sm hover:bg-gray-700 focus-visible:outline-gray-600');
-        }
-    }
-  } else {
-    // Default styling if no theme color specified
-    if (themeType === 'outline') {
-      classes.apply('border border-gray-700 text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-900 focus-visible:outline-gray-600 dark:hover:text-gray-300');
-    } else {
-      classes.apply('bg-gray-900 text-white shadow-sm hover:bg-gray-700 focus-visible:outline-gray-600');
-    }
+  switch (mappedColor) {
+    case 'primary':
+      if (themeType === 'outline') {
+        classes.apply('border border-primary-500 text-primary-600 hover:bg-primary-50 focus-visible:outline-primary-600');
+      } else {
+        classes.apply('bg-primary-500 text-white shadow-sm hover:bg-primary-600 focus-visible:outline-primary-600');
+      }
+      break;
+    case 'secondary':
+      if (themeType === 'outline') {
+        classes.apply('border border-secondary-300 text-secondary-700 hover:bg-secondary-50 focus-visible:outline-secondary-600');
+      } else {
+        classes.apply('bg-secondary-500 text-white shadow-sm hover:bg-secondary-600 focus-visible:outline-secondary-600');
+      }
+      break;
+    case 'success':
+      if (themeType === 'outline') {
+        classes.apply('border border-green-500 text-green-600 hover:bg-green-50 focus-visible:outline-green-600');
+      } else {
+        classes.apply('bg-green-500 text-white shadow-sm hover:bg-green-600 focus-visible:outline-green-600');
+      }
+      break;
+    case 'danger':
+      if (themeType === 'outline') {
+        classes.apply('border border-red-500 text-red-600 hover:bg-red-50 focus-visible:outline-red-600');
+      } else {
+        classes.apply('bg-red-500 text-white shadow-sm hover:bg-red-500 focus-visible:outline-red-600');
+      }
+      break;
+    case 'warning':
+      if (themeType === 'outline') {
+        classes.apply('border border-yellow-500 text-yellow-600 hover:bg-yellow-50 focus-visible:outline-yellow-600');
+      } else {
+        classes.apply('bg-yellow-500 text-white shadow-sm hover:bg-yellow-600 focus-visible:outline-yellow-600');
+      }
+      break;
+    default:
+      if (themeType === 'outline') {
+        classes.apply('border border-gray-300 text-gray-800 hover:bg-gray-50 focus-visible:outline-gray-600');
+      } else {
+        classes.apply('bg-gray-900 text-white shadow-sm hover:bg-gray-700 focus-visible:outline-gray-600');
+      }
   }
 
   // Pill styling

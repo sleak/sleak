@@ -74,6 +74,20 @@ class Theme
             }
         }
 
+        // Localize component configs for blocks
+        $gridConfig = config('components.grid', []);
+        $gridColumnConfig = config('components.grid-column', []);
+        $headingConfig = config('components.heading', []);
+        
+        // Output inline script with config data before Vite scripts
+        echo '<script>';
+        echo 'window.sleakConfig = ' . wp_json_encode([
+            'grid' => $gridConfig,
+            'gridColumn' => $gridColumnConfig,
+            'heading' => $headingConfig,
+        ]) . ';';
+        echo '</script>';
+
         echo Vite::withEntryPoints([
             'resources/js/editor.js',
         ])->toHtml();

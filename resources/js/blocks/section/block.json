@@ -32,7 +32,7 @@
         },
         "containerSize": {
             "type": "string",
-            "default": "7xl"
+            "default": "6xl"
         },
         "fullHeight": {
             "type": "boolean",
