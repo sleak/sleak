@@ -219,7 +219,7 @@ class Input extends Component
                 $classes->add('border border-green-500 focus-within:ring-black');
                 break;
             case 'disabled':
-                $classes->add('opacity-50 cursor-not-allowed');
+                $classes->add('border bg-gray-100 opacity-50 cursor-not-allowed');
                 break;
             default:
                 $classes->add('border border-gray-300 contrast-more:border-black focus-within:ring-primary-500');

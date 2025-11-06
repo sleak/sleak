@@ -255,6 +255,7 @@ class Combobox extends Component
             'xl' => 'text-lg',
             default => 'text-sm',
         };
+        
         $classes->add($sizeClasses);
 
         // State variants - border and background on wrapper (matching Input)
@@ -266,7 +267,7 @@ class Combobox extends Component
                 $classes->add('border border-green-500 focus-within:ring-black');
                 break;
             case 'disabled':
-                $classes->add('border opacity-50 border-gray-300/50 cursor-not-allowed');
+                $classes->add('border opacity-50 bg-gray-100 cursor-not-allowed');
                 break;
             default:
                 $classes->add('border border-gray-300 contrast-more:border-black focus-within:ring-primary-500');
@@ -352,7 +353,7 @@ class Combobox extends Component
         $classes = new ClassFactory();
 
         // Base list classes
-        $classes->add('absolute z-10 left-0 top-full mt-1 w-full flex flex-col border bg-white rounded-lg shadow-lg p-2');
+        $classes->add('absolute z-10 left-0 top-full mt-1 w-full flex max-h-44 flex-col overflow-hidden overflow-y-auto border bg-white rounded-lg shadow-lg p-2');
 
         // State variants
         switch ($this->state) {
