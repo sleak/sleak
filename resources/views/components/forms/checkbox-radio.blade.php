@@ -1,15 +1,11 @@
-<div class="{{ $wrapperClasses }}">
+<div {!! $wrapperAttr !!}>
     <div class="relative">
         <input {!! $attributes->merge($attr) !!}>
         <div class="{{ $customClasses }}"></div>
         
         @if($type === 'checkbox')
-            {{-- Checkmark for checkbox when checked - positioned as sibling for peer-checked to work --}}
-            <svg class="absolute inset-0 w-full h-full text-white pointer-events-none opacity-0 transition-opacity duration-200 peer-checked:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
-            </svg>
+            <x-heroicon-o-check class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] text-white pointer-events-none opacity-0 transition-opacity duration-200 peer-checked:opacity-100" stroke-width="3" aria-hidden="true" />
         @elseif($type === 'radio')
-            {{-- Filled circle for radio when checked - positioned as sibling for peer-checked to work --}}
             <div class="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-200 peer-checked:opacity-100 pointer-events-none">
                 <div class="w-1/2 h-1/2 rounded-full bg-white"></div>
             </div>

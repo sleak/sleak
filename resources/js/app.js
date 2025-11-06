@@ -3,6 +3,7 @@ import { themeSwitcher } from './components/themeSwitcher.js'
 import { header } from './layouts/header.js'
 import { offcanvas, openOffcanvas } from './components/offcanvas.js'
 import { modal, openModal, confirmModal } from './components/modal.js'
+import { combobox } from './components/combobox.js'
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
 import mask from '@alpinejs/mask';
@@ -22,6 +23,7 @@ Alpine.data('header', header);
 Alpine.data('themeSwitcher', themeSwitcher);
 Alpine.data('offcanvas', offcanvas);
 Alpine.data('modal', modal);
+Alpine.data('combobox', combobox);
 
 // Register Alpine plugins
 Alpine.plugin(focus);

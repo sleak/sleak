@@ -1,0 +1,430 @@
+<?php
+
+namespace App\View\Components\Forms;
+
+use Roots\Acorn\View\Component;
+use Consid\Helpers\ClassFactory;
+use Consid\Helpers\AttributeFactory;
+
+class Combobox extends Component
+{
+    /**
+     * Name.
+     *
+     * @var string
+     */
+    public $name = 'combobox';
+
+    /**
+     * The wrapper computed html attributes as string.
+     *
+     * @var array
+     */
+    public $wrapperAttr = [];
+
+    /**
+     * The button wrapper computed html attributes as string.
+     *
+     * @var string
+     */
+    public $buttonWrapperAttrHtml = '';
+
+    /**
+     * The button computed html attributes as string.
+     *
+     * @var string
+     */
+    public $buttonAttrHtml = '';
+
+    /**
+     * The list computed html attributes as string.
+     *
+     * @var string
+     */
+    public $listAttrHtml = '';
+
+    /**
+     * Unique ID for this combobox instance.
+     *
+     * @var string
+     */
+    public $uniqueId = '';
+
+    /**
+     * List ID for aria-controls.
+     *
+     * @var string
+     */
+    public $listId = '';
+
+    /**
+     * Input ID for the hidden input field.
+     *
+     * @var string
+     */
+    public $inputId = '';
+
+    /**
+     * Initial selected option(s) for Alpine.js.
+     *
+     * @var array|object|null
+     */
+    public $initialSelected = null;
+
+    /**
+     * Options JSON for Alpine.js.
+     *
+     * @var string
+     */
+    public $optionsJson = '';
+
+    /**
+     * Alpine.js data attributes JSON.
+     *
+     * @var string
+     */
+    public $alpineDataJson = '';
+
+    /**
+     * Create the component instance.
+     */
+    public function __construct(
+        /**
+         * Whether multiple selection is enabled.
+         *
+         * @var bool
+         */
+        public $multiple = false,
+
+        /**
+         * Whether search functionality is enabled.
+         *
+         * @var bool
+         */
+        public $searchable = false,
+
+        /**
+         * Array of options. Each option should have 'value' and 'label' keys.
+         *
+         * @var array
+         */
+        public $options = [],
+
+        /**
+         * The combobox size.
+         *
+         * @var string
+         */
+        public $size = 'md',
+
+        /**
+         * The combobox state.
+         *
+         * @var string
+         */
+        public $state = 'default',
+
+        /**
+         * The input name attribute.
+         *
+         * @var string
+         */
+        public $inputName = '',
+
+        /**
+         * The input id.
+         *
+         * @var string
+         */
+        public $id = '',
+
+        /**
+         * The label text.
+         *
+         * @var string
+         */
+        public $label = '',
+
+        /**
+         * The placeholder text when no option is selected.
+         *
+         * @var string
+         */
+        public $placeholder = 'Please Select',
+
+        /**
+         * The selected value(s). String for single select, array for multiple.
+         *
+         * @var string|array
+         */
+        public $value = null,
+
+        /**
+         * The validation message.
+         *
+         * @var string
+         */
+        public $message = '',
+
+        /**
+         * Additional wrapper classes.
+         *
+         * @var string|false
+         */
+        public $class = false,
+    ) {
+        // Ensure options is an array
+        if (!is_array($this->options)) {
+            $this->options = [];
+        }
+
+        // Ensure value is properly formatted
+        if ($this->multiple && !is_array($this->value)) {
+            $this->value = $this->value ? [$this->value] : [];
+        } elseif (!$this->multiple && is_array($this->value)) {
+            $this->value = !empty($this->value) ? $this->value[0] : null;
+        }
+
+        // Generate unique IDs
+        $this->uniqueId = !empty($this->id) ? $this->id : 'combobox-' . uniqid();
+        $this->listId = $this->uniqueId . '-list';
+        $this->inputId = $this->uniqueId . '-input';
+
+        // Get initial selected option(s)
+        $this->initialSelected = $this->getInitialSelected();
+
+        // Prepare options JSON
+        $this->optionsJson = json_encode($this->options);
+
+        // Prepare Alpine.js data as JSON
+        $this->alpineDataJson = json_encode([
+            'multiple' => $this->multiple,
+            'searchable' => $this->searchable,
+            'options' => $this->options,
+            'initialSelected' => $this->initialSelected,
+            'placeholder' => $this->placeholder,
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+        $this->wrapperAttr = $this->buildWrapperAttributes();
+        $this->buttonWrapperAttrHtml = $this->buildButtonWrapperAttributes();
+        $this->buttonAttrHtml = $this->buildButtonAttributes();
+        $this->listAttrHtml = $this->buildListAttributes();
+    }
+
+    public function buildWrapperAttributes()
+    {
+        $classes = new ClassFactory();
+
+        // Base wrapper classes
+        $classes->add('w-full flex flex-col gap-1');
+
+        // Size variants
+        $sizeClasses = match ($this->size) {
+            'xs' => 'text-xs',
+            'sm' => 'text-sm',
+            'md' => 'text-sm',
+            'lg' => 'text-base',
+            'xl' => 'text-lg',
+            default => 'text-sm',
+        };
+        $classes->add($sizeClasses);
+
+        if ($this->class) {
+            $classes->add($this->class);
+        }
+
+        $attr = new AttributeFactory();
+        $attr->add('class', $classes->get());
+
+        return $attr->toArray();
+    }
+
+    public function buildButtonWrapperAttributes()
+    {
+        $classes = new ClassFactory();
+
+        // Base wrapper classes - matching Input component wrapper
+        $classes->add('relative w-full');
+
+        // Size variants for wrapper
+        $sizeClasses = match ($this->size) {
+            'xs' => 'text-xs',
+            'sm' => 'text-sm',
+            'md' => 'text-sm',
+            'lg' => 'text-base',
+            'xl' => 'text-lg',
+            default => 'text-sm',
+        };
+        $classes->add($sizeClasses);
+
+        // State variants - border and background on wrapper (matching Input)
+        switch ($this->state) {
+            case 'error':
+                $classes->add('border border-red-500 focus-within:ring-black');
+                break;
+            case 'success':
+                $classes->add('border border-green-500 focus-within:ring-black');
+                break;
+            case 'disabled':
+                $classes->add('border opacity-50 border-gray-300/50 cursor-not-allowed');
+                break;
+            default:
+                $classes->add('border border-gray-300 contrast-more:border-black focus-within:ring-primary-500');
+                break;
+        }
+
+        // Background and rounded corners on wrapper (matching Input)
+        $classes->add('rounded-lg bg-white');
+
+        // Focus ring on wrapper when button is focused
+        $classes->add('focus-within:ring-2 focus-within:ring-offset-1 ring-offset-white');
+
+        $attr = new AttributeFactory();
+        $attr->add('class', $classes->get());
+
+        return $attr->get();
+    }
+
+    public function buildButtonAttributes()
+    {
+        $classes = new ClassFactory();
+
+        // Base button classes - minimal styling, matching Input component input styling
+        $classes->add('w-full bg-transparent border-0 focus:outline-none transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-75 inline-flex items-center justify-between gap-2 whitespace-nowrap');
+
+        // Size variants - padding based on size (matching Input)
+        switch ($this->size) {
+            case 'xs':
+                $classes->add('py-1.5 text-xs');
+                $classes->add('pl-2 pr-2');
+                break;
+            case 'sm':
+                $classes->add('py-2 text-sm');
+                $classes->add('pl-3 pr-3');
+                break;
+            case 'md':
+                $classes->add('py-2.5 text-sm');
+                $classes->add('pl-4 pr-4');
+                break;
+            case 'lg':
+                $classes->add('py-3 text-base');
+                $classes->add('pl-5 pr-5');
+                break;
+            case 'xl':
+                $classes->add('py-3.5 text-lg');
+                $classes->add('pl-6 pr-6');
+                break;
+        }
+
+        // State variants - text color (matching Input)
+        switch ($this->state) {
+            case 'error':
+                $classes->add('text-red-600 contrast-more:placeholder-red-400');
+                break;
+            case 'success':
+                $classes->add('text-green-600 contrast-more:placeholder-green-400');
+                break;
+            case 'disabled':
+                $classes->add('text-muted-foreground contrast-more:placeholder-gray-500');
+                break;
+            default:
+                $classes->add('text-gray-900 contrast-more:placeholder-gray-700');
+                break;
+        }
+
+        $attr = new AttributeFactory();
+        $attr->add('class', $classes->get());
+        $attr->add('type', 'button');
+        $attr->add('role', 'combobox');
+
+        $attr->add('aria-controls', $this->listId);
+        $attr->add('aria-haspopup', 'listbox');
+
+        if ($this->state === 'disabled') {
+            $attr->add('disabled', 'disabled');
+        }
+
+        return $attr->get();
+    }
+
+    public function buildListAttributes()
+    {
+        $classes = new ClassFactory();
+
+        // Base list classes
+        $classes->add('absolute z-10 left-0 top-full mt-1 w-full flex flex-col border bg-white rounded-lg shadow-lg p-2');
+
+        // State variants
+        switch ($this->state) {
+            case 'error':
+                $classes->add('border-red-500');
+                break;
+            case 'success':
+                $classes->add('border-green-500');
+                break;
+            default:
+                $classes->add('border-gray-300 contrast-more:border-black');
+                break;
+        }
+
+        $attr = new AttributeFactory();
+        $attr->add('class', $classes->get());
+        $attr->add('role', 'listbox');
+
+        $attr->add('id', $this->listId);
+
+        $label = $this->label ?: $this->inputName ?: 'combobox';
+        $attr->add('aria-label', $label . ' list');
+
+        return $attr->get();
+    }
+
+    /**
+     * Get the initial selected option(s) for Alpine.js.
+     *
+     * @return array|object|null
+     */
+    public function getInitialSelected()
+    {
+        if ($this->multiple) {
+            if (empty($this->value)) {
+                return [];
+            }
+
+            // Return array of selected option objects
+            $selectedValues = (array)$this->value;
+
+            return array_values(array_filter($this->options, function ($option) use ($selectedValues) {
+                $optionValue = $option['value'] ?? $option['label'] ?? null;
+
+                return in_array($optionValue, $selectedValues);
+            }));
+        } else {
+            if (empty($this->value)) {
+                return null;
+            }
+
+            // Return single selected option object
+            foreach ($this->options as $option) {
+                $optionValue = $option['value'] ?? $option['label'] ?? null;
+
+                if ($optionValue === $this->value) {
+                    return $option;
+                }
+            }
+
+            return null;
+        }
+    }
+
+    /**
+     * Get the view / contents that represent the component.
+     *
+     * @return \Illuminate\View\View|string
+     */
+    public function render()
+    {
+        return $this->view('components.forms.combobox');
+    }
+}
+

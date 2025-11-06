@@ -23,11 +23,11 @@ class CheckboxRadio extends Component
     public $attr = [];
 
     /**
-     * The wrapper classes.
+     * The wrapper computed html attributes as string.
      *
      * @var string
      */
-    public $wrapperClasses = '';
+    public $wrapperAttr = '';
 
     /**
      * The custom checkbox/radio classes.
@@ -111,34 +111,12 @@ class CheckboxRadio extends Component
         public $message = '',
     ) {
         $this->attr = $this->buildAttributes();
+        $this->wrapperAttr = $this->buildWrapperAttributes();
     }
 
     public function buildAttributes()
     {
         $classes = new ClassFactory();
-
-        // Base wrapper classes - we'll wrap the input in a container
-        $wrapperClasses = new ClassFactory();
-        $wrapperClasses->add('relative inline-flex items-center');
-
-        // Size variants for the wrapper (affects spacing and custom checkbox/radio size)
-        switch ($this->size) {
-            case 'xs':
-                $wrapperClasses->add('gap-1.5');
-                break;
-            case 'sm':
-                $wrapperClasses->add('gap-2');
-                break;
-            case 'md':
-                $wrapperClasses->add('gap-2.5');
-                break;
-            case 'lg':
-                $wrapperClasses->add('gap-3');
-                break;
-            case 'xl':
-                $wrapperClasses->add('gap-3.5');
-                break;
-        }
 
         // Input classes - hide visually but keep clickable, position to overlay custom element
         $classes->add('appearance-none opacity-0 absolute inset-0 peer cursor-pointer z-10');
@@ -222,15 +200,43 @@ class CheckboxRadio extends Component
             $attr->add('disabled', 'disabled');
         }
 
+
+        $this->customClasses = $customClasses->get();
+
+        return $attr->toArray();
+    }
+
+    public function buildWrapperAttributes()
+    {
+        $wrapperClasses = new ClassFactory();
+        $wrapperClasses->add('relative inline-flex items-center');
+
+        switch ($this->size) {
+            case 'xs':
+                $wrapperClasses->add('gap-1.5');
+                break;
+            case 'sm':
+                $wrapperClasses->add('gap-2');
+                break;
+            case 'md':
+                $wrapperClasses->add('gap-2.5');
+                break;
+            case 'lg':
+                $wrapperClasses->add('gap-3');
+                break;
+            case 'xl':
+                $wrapperClasses->add('gap-3.5');
+                break;
+        }
+
+        $attr = new AttributeFactory();
+        $attr->add('class', $wrapperClasses->get());
+
         if ($this->name) {
             $attr->add('data-component', $this->name);
         }
 
-        // Store wrapper and custom classes for the view
-        $this->wrapperClasses = $wrapperClasses->get();
-        $this->customClasses = $customClasses->get();
-
-        return $attr->toArray();
+        return $attr->get();
     }
 
     /**

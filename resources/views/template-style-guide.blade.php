@@ -48,7 +48,7 @@
             <!-- Heading Levels -->
             <div class="space-y-6">
                 <div class="space-y-3">
-                    <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">Heading Levels</x-ui.heading>
+                    <x-ui.heading :level="3" size="xl">Heading Levels</x-ui.heading>
                     <p class="text-sm text-gray-600">Default heading styles for each level (h1-h6).</p>
                 </div>
                 
@@ -83,7 +83,7 @@
             <!-- Heading Sizes -->
             <div class="space-y-6 mt-12">
                 <div class="space-y-3">
-                    <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">Heading Sizes</x-ui.heading>
+                    <x-ui.heading :level="3" size="xl">Heading Sizes</x-ui.heading>
                     <p class="text-sm text-gray-600">All available sizes applied to h2 level. You can combine any level with any size.</p>
                 </div>
                 
@@ -134,7 +134,7 @@
             <!-- Level and Size Combinations -->
             <div class="space-y-6 mt-12">
                 <div class="space-y-3">
-                    <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">Level and Size Combinations</x-ui.heading>
+                    <x-ui.heading :level="3" size="xl">Level and Size Combinations</x-ui.heading>
                     <p class="text-sm text-gray-600">Examples of combining different heading levels with custom sizes.</p>
                 </div>
                 
@@ -161,7 +161,7 @@
             <!-- Paragraphs -->
             <div class="space-y-6 mt-12">
                 <div class="space-y-3">
-                    <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">Paragraphs</x-ui.heading>
+                    <x-ui.heading :level="3" size="xl">Paragraphs</x-ui.heading>
                     <p class="text-sm text-gray-600">Standard paragraph styles and text sizes.</p>
                 </div>
                 
@@ -754,6 +754,257 @@
                 </x-organizers.grid>
             </div>
 
+            <!-- Combobox -->
+            <div class="space-y-4">
+                <x-ui.heading :level="3" size="xl">Combobox</x-ui.heading>
+                <p class="text-sm text-gray-600">A combobox component that supports single and multi-select modes, with optional search functionality.</p>
+                
+                <!-- Basic Examples Grid -->
+                <div class="space-y-4 mt-8">
+                    <x-ui.heading :level="4" size="lg">Basic Examples</x-ui.heading>
+                    <x-organizers.grid cols="1" cols-md="3" gap="4">
+                        <x-organizers.grid-column>
+                            <div class="space-y-2">
+                                <x-ui.heading :level="5" size="sm">Simple Combobox</x-ui.heading>
+                                <x-forms.combobox 
+                                    label="Industry"
+                                    input-name="industry"
+                                    placeholder="Select an industry"
+                                    :options="[
+                                        ['value' => 'agriculture', 'label' => 'Agriculture'],
+                                        ['value' => 'construction', 'label' => 'Construction'],
+                                        ['value' => 'education', 'label' => 'Education'],
+                                        ['value' => 'entertainment', 'label' => 'Entertainment'],
+                                        ['value' => 'finance', 'label' => 'Finance'],
+                                    ]"
+                                />
+                            </div>
+                        </x-organizers.grid-column>
+                        <x-organizers.grid-column>
+                            <div class="space-y-2">
+                                <x-ui.heading :level="5" size="sm">Combobox with Search</x-ui.heading>
+                                <x-forms.combobox 
+                                    label="Car"
+                                    input-name="car"
+                                    placeholder="Search for a card"
+                                    searchable
+                                    :options="[
+                                        ['value' => 'peugeot', 'label' => 'Peugeot'],
+                                        ['value' => 'porsche', 'label' => 'Porsche'],
+                                        ['value' => 'ram', 'label' => 'Ram'],
+                                        ['value' => 'renault', 'label' => 'Renault'],
+                                        ['value' => 'rolls-royce', 'label' => 'Rolls-Royce'],
+                                        ['value' => 'subaru', 'label' => 'Subaru'],
+                                        ['value' => 'suzuki', 'label' => 'Suzuki'],
+                                        ['value' => 'tesla', 'label' => 'Tesla'],
+                                        ['value' => 'toyota', 'label' => 'Toyota'],
+                                        ['value' => 'volkswagen', 'label' => 'Volkswagen'],
+                                        ['value' => 'volvo', 'label' => 'Volvo'],
+                                    ]"
+                                />
+                            </div>
+                        </x-organizers.grid-column>
+                        <x-organizers.grid-column>
+                            <div class="space-y-2">
+                                <x-ui.heading :level="5" size="sm">Multi-Select Combobox</x-ui.heading>
+                                <x-forms.combobox 
+                                    label="Skills"
+                                    input-name="skills"
+                                    placeholder="Select skills"
+                                    multiple
+                                    :options="[
+                                        ['value' => 'html', 'label' => 'HTML'],
+                                        ['value' => 'css', 'label' => 'CSS'],
+                                        ['value' => 'javascript', 'label' => 'JavaScript'],
+                                        ['value' => 'php', 'label' => 'PHP'],
+                                        ['value' => 'python', 'label' => 'Python'],
+                                        ['value' => 'react', 'label' => 'React'],
+                                        ['value' => 'vue', 'label' => 'Vue.js'],
+                                        ['value' => 'laravel', 'label' => 'Laravel'],
+                                        ['value' => 'nodejs', 'label' => 'Node.js'],
+                                        ['value' => 'mysql', 'label' => 'MySQL'],
+                                    ]"
+                                />
+                            </div>
+                        </x-organizers.grid-column>
+                    </x-organizers.grid>
+                </div>
+
+                <!-- Multi-Select Combobox with Search -->
+                <div class="space-y-4 mt-12">
+                    <x-ui.heading :level="4" size="lg">Multi-Select Combobox with Search</x-ui.heading>
+                    <p class="text-sm text-gray-600">Multi-select combobox with search functionality enabled.</p>
+                    <div class="space-y-4 max-w-md">
+                        <x-forms.combobox 
+                            label="Interests"
+                            input-name="interests"
+                            placeholder="Search and select interests"
+                            multiple
+                            searchable
+                            :options="[
+                                ['value' => 'photography', 'label' => 'Photography'],
+                                ['value' => 'travel', 'label' => 'Travel'],
+                                ['value' => 'cooking', 'label' => 'Cooking'],
+                                ['value' => 'reading', 'label' => 'Reading'],
+                                ['value' => 'music', 'label' => 'Music'],
+                                ['value' => 'sports', 'label' => 'Sports'],
+                                ['value' => 'gaming', 'label' => 'Gaming'],
+                                ['value' => 'hiking', 'label' => 'Hiking'],
+                                ['value' => 'art', 'label' => 'Art'],
+                                ['value' => 'dancing', 'label' => 'Dancing'],
+                                ['value' => 'yoga', 'label' => 'Yoga'],
+                                ['value' => 'writing', 'label' => 'Writing'],
+                                ['value' => 'fitness', 'label' => 'Fitness'],
+                                ['value' => 'gardening', 'label' => 'Gardening'],
+                            ]"
+                        />
+                    </div>
+                </div>
+
+                <!-- Combobox Sizes -->
+                <div class="space-y-4 mt-12">
+                    <x-ui.heading :level="4" size="lg">Combobox Sizes</x-ui.heading>
+                    <p class="text-sm text-gray-600">Different size variants of the combobox component.</p>
+                    <div class="space-y-4 max-w-md">
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-medium text-gray-700 w-16">XS:</span>
+                            <div class="flex-1">
+                                <x-forms.combobox 
+                                    size="xs"
+                                    placeholder="Extra small"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-medium text-gray-700 w-16">SM:</span>
+                            <div class="flex-1">
+                                <x-forms.combobox 
+                                    size="sm"
+                                    placeholder="Small"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-medium text-gray-700 w-16">MD:</span>
+                            <div class="flex-1">
+                                <x-forms.combobox 
+                                    size="md"
+                                    placeholder="Medium (default)"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-medium text-gray-700 w-16">LG:</span>
+                            <div class="flex-1">
+                                <x-forms.combobox 
+                                    size="lg"
+                                    placeholder="Large"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-medium text-gray-700 w-16">XL:</span>
+                            <div class="flex-1">
+                                <x-forms.combobox 
+                                    size="xl"
+                                    placeholder="Extra large"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Combobox States -->
+                <div class="space-y-4 mt-12">
+                    <x-ui.heading :level="4" size="lg">Combobox States</x-ui.heading>
+                    <p class="text-sm text-gray-600">Different state variants of the combobox component.</p>
+                    <x-organizers.grid gap="4">
+                        <x-organizers.grid-column size="12" size-md="6">
+                            <div class="space-y-2">
+                                <x-forms.label for="combobox-default">Default</x-forms.label>
+                                <x-forms.combobox 
+                                    id="combobox-default"
+                                    input-name="combobox-default"
+                                    placeholder="Default state"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </x-organizers.grid-column>
+                        <x-organizers.grid-column size="12" size-md="6">
+                            <div class="space-y-2">
+                                <x-forms.label for="combobox-error">Error State</x-forms.label>
+                                <x-forms.combobox 
+                                    id="combobox-error"
+                                    input-name="combobox-error"
+                                    state="error"
+                                    placeholder="Error state"
+                                    message="Please select an option"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </x-organizers.grid-column>
+                        <x-organizers.grid-column size="12" size-md="6">
+                            <div class="space-y-2">
+                                <x-forms.label for="combobox-success">Success State</x-forms.label>
+                                <x-forms.combobox 
+                                    id="combobox-success"
+                                    input-name="combobox-success"
+                                    state="success"
+                                    placeholder="Success state"
+                                    value="option1"
+                                    message="Selection looks good!"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </x-organizers.grid-column>
+                        <x-organizers.grid-column size="12" size-md="6">
+                            <div class="space-y-2">
+                                <x-forms.label for="combobox-disabled">Disabled State</x-forms.label>
+                                <x-forms.combobox 
+                                    id="combobox-disabled"
+                                    input-name="combobox-disabled"
+                                    state="disabled"
+                                    placeholder="Disabled state"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </x-organizers.grid-column>
+                    </x-organizers.grid>
+                </div>
+            </div>
+
             <!-- Complete Form Example -->
             <div class="space-y-4">
                 <x-ui.heading :level="3" size="xl">Complete Form Example</x-ui.heading>
@@ -1326,7 +1577,7 @@
     <x-organizers.section>
         <x-organizers.container size="6xl">
             <x-ui.heading :level="2" size="3xl" class="text-gray-900">Container</x-ui.heading>
-            <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">Sizes (Max Width)</x-ui.heading>
+            <x-ui.heading :level="3" size="xl">Sizes (Max Width)</x-ui.heading>
         </x-organizers.container>
 
         <!-- Sizes -->
@@ -1613,7 +1864,7 @@
             <!-- Default 12-Column Grid -->
             <div class="space-y-6">
                 <div class="space-y-3">
-                    <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">Default 12-Column Grid</x-ui.heading>
+                    <x-ui.heading :level="3" size="xl">Default 12-Column Grid</x-ui.heading>
                     <p class="text-sm text-gray-600">By default, the grid uses 12 columns. Each column can span 1-12 columns.</p>
                 </div>
                 
@@ -1654,7 +1905,7 @@
             <!-- Custom Column Counts -->
             <div class="space-y-6">
                 <div class="space-y-3">
-                    <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">Custom Column Counts</x-ui.heading>
+                    <x-ui.heading :level="3" size="xl">Custom Column Counts</x-ui.heading>
                     <p class="text-sm text-gray-600">You can specify a custom number of columns. Child elements will automatically be sized relative to the grid.</p>
                 </div>
                 <div class="space-y-8">
@@ -1711,7 +1962,7 @@
             <!-- Responsive Column Counts -->
             <div class="space-y-6">
                 <div class="space-y-3">
-                    <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">Responsive Column Counts</x-ui.heading>
+                    <x-ui.heading :level="3" size="xl">Responsive Column Counts</x-ui.heading>
                     <p class="text-sm text-gray-600">Change the number of columns at different breakpoints.</p>
                 </div>
                 <x-organizers.grid cols="1" cols-md="3" cols-lg="6" gap="4">
@@ -1739,7 +1990,7 @@
             <!-- Gap Variations -->
             <div class="space-y-6">
                 <div class="space-y-3">
-                    <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">Gap Variations</x-ui.heading>
+                    <x-ui.heading :level="3" size="xl">Gap Variations</x-ui.heading>
                     <p class="text-sm text-gray-600">Control the spacing between grid items.</p>
                 </div>
                 
@@ -1794,7 +2045,7 @@
             <!-- GridColumn Size Examples -->
             <div class="space-y-6">
                 <div class="space-y-3">
-                    <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">GridColumn Size Examples</x-ui.heading>
+                    <x-ui.heading :level="3" size="xl">GridColumn Size Examples</x-ui.heading>
                     <p class="text-sm text-gray-600">Control how many columns each grid item spans.</p>
                 </div>
                 <x-organizers.grid gap="4">
@@ -1822,7 +2073,7 @@
             <!-- GridColumn Start Examples (Offset) -->
             <div class="space-y-6">
                 <div class="space-y-3">
-                    <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">GridColumn Start Examples (Offset)</x-ui.heading>
+                    <x-ui.heading :level="3" size="xl">GridColumn Start Examples (Offset)</x-ui.heading>
                     <p class="text-sm text-gray-600">Use the start prop to offset columns or position them at specific grid lines.</p>
                 </div>
                 <x-organizers.grid gap="4">
@@ -1847,7 +2098,7 @@
             <!-- Responsive GridColumn Sizes -->
             <div class="space-y-6">
                 <div class="space-y-3">
-                    <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">Responsive GridColumn Sizes</x-ui.heading>
+                    <x-ui.heading :level="3" size="xl">Responsive GridColumn Sizes</x-ui.heading>
                     <p class="text-sm text-gray-600">Change column spans at different breakpoints.</p>
                 </div>
                 <x-organizers.grid gap="4">
@@ -1866,7 +2117,7 @@
             <!-- Align Examples -->
             <div class="space-y-6">
                 <div class="space-y-3">
-                    <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">Align Examples</x-ui.heading>
+                    <x-ui.heading :level="3" size="xl">Align Examples</x-ui.heading>
                     <p class="text-sm text-gray-600">Control vertical alignment of grid items within their grid cells.</p>
                 </div>
                 <div class="space-y-8">
@@ -1950,7 +2201,7 @@
             <!-- Order Examples -->
             <div class="space-y-6">
                 <div class="space-y-3">
-                    <x-ui.heading :level="3" size="xl" class="font-medium text-gray-900">Order Examples</x-ui.heading>
+                    <x-ui.heading :level="3" size="xl">Order Examples</x-ui.heading>
                     <p class="text-sm text-gray-600">Change the visual order of grid items without changing the HTML structure.</p>
                 </div>
 

@@ -55,7 +55,7 @@ class Label extends Component
         $classes = new ClassFactory();
 
         // Base label classes
-        $classes->add('block text-sm font-medium text-gray-700');
+        $classes->add('block text-sm font-medium text-gray-600');
 
         if ($this->class) {
             $classes->add($this->class);
