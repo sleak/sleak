@@ -21,7 +21,7 @@
             
             <span class="text-sm w-full font-normal text-start overflow-hidden text-ellipsis whitespace-nowrap" x-text="getDisplayText()"></span>
             
-            <x-heroicon-o-chevron-down class="size-5 flex-shrink-0" aria-hidden="true" />
+            <x-heroicon-o-chevron-down class="size-5 text-gray-600 flex-shrink-0" aria-hidden="true" />
         </button>
 
         <input 

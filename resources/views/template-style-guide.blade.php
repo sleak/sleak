@@ -81,7 +81,7 @@
             </div>
 
             <!-- Heading Sizes -->
-            <div class="space-y-6 mt-12">
+            <div class="space-y-6">
                 <div class="space-y-3">
                     <x-ui.heading :level="3" size="xl">Heading Sizes</x-ui.heading>
                     <p class="text-sm text-gray-600">All available sizes applied to h2 level. You can combine any level with any size.</p>
@@ -132,7 +132,7 @@
             </div>
 
             <!-- Level and Size Combinations -->
-            <div class="space-y-6 mt-12">
+            <div class="space-y-6">
                 <div class="space-y-3">
                     <x-ui.heading :level="3" size="xl">Level and Size Combinations</x-ui.heading>
                     <p class="text-sm text-gray-600">Examples of combining different heading levels with custom sizes.</p>
@@ -159,7 +159,7 @@
             </div>
 
             <!-- Paragraphs -->
-            <div class="space-y-6 mt-12">
+            <div class="space-y-6">
                 <div class="space-y-3">
                     <x-ui.heading :level="3" size="xl">Paragraphs</x-ui.heading>
                     <p class="text-sm text-gray-600">Standard paragraph styles and text sizes.</p>
@@ -418,7 +418,7 @@
             </div>
 
             <!-- Input with Icons -->
-            <div class="space-y-4 mt-12">
+            <div class="space-y-4">
                 <x-ui.heading :level="3" size="xl">Input with Icons</x-ui.heading>
                 <p class="text-sm text-gray-600">Inputs can have leading and trailing icons using heroicons.</p>
                 <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="4">
@@ -461,7 +461,7 @@
             </div>
 
             <!-- Password Fields -->
-            <div class="space-y-4 mt-12">
+            <div class="space-y-4">
                 <x-ui.heading :level="3" size="xl">Password Fields</x-ui.heading>
                 <p class="text-sm text-gray-600">Password inputs automatically include a visibility toggle button. Click the eye icon to show/hide the password.</p>
                 <div class="space-y-4 max-w-md">
@@ -480,7 +480,7 @@
             </div>
 
             <!-- Input Masks -->
-            <div class="space-y-4 mt-12">
+            <div class="space-y-4">
                 <x-ui.heading :level="3" size="xl">Input Masks</x-ui.heading>
                 <p class="text-sm text-gray-600">Input masks use Alpine.js mask plugin to format input values as the user types. Works with any input type.</p>
                 <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="4">
@@ -831,7 +831,7 @@
                 </div>
 
                 <!-- Multi-Select Combobox with Search -->
-                <div class="space-y-4 mt-12">
+                <div class="space-y-4">
                     <x-ui.heading :level="4" size="lg">Multi-Select Combobox with Search</x-ui.heading>
                     <p class="text-sm text-gray-600">Multi-select combobox with search functionality enabled.</p>
                     <div class="space-y-4 max-w-md">
@@ -862,7 +862,7 @@
                 </div>
 
                 <!-- Combobox Sizes -->
-                <div class="space-y-4 mt-12">
+                <div class="space-y-4">
                     <x-ui.heading :level="4" size="lg">Combobox Sizes</x-ui.heading>
                     <p class="text-sm text-gray-600">Different size variants of the combobox component.</p>
                     <div class="space-y-4 max-w-md">
@@ -935,7 +935,7 @@
                 </div>
 
                 <!-- Combobox States -->
-                <div class="space-y-4 mt-12">
+                <div class="space-y-4">
                     <x-ui.heading :level="4" size="lg">Combobox States</x-ui.heading>
                     <p class="text-sm text-gray-600">Different state variants of the combobox component.</p>
                     <x-organizers.grid gap="4">
@@ -1002,6 +1002,177 @@
                             </div>
                         </x-organizers.grid-column>
                     </x-organizers.grid>
+                </div>
+            </div>
+
+            <!-- Select -->
+            <div class="space-y-4">
+                <x-ui.heading :level="3" size="xl">Select</x-ui.heading>
+                <p class="text-sm text-gray-600">A regular HTML select component styled like the combobox, with a chevron-down icon on the right.</p>
+
+                <!-- Select Sizes -->
+                <div class="space-y-4">
+                    <x-ui.heading :level="4" size="lg">Select Sizes</x-ui.heading>
+                    <p class="text-sm text-gray-600">Different size variants of the select component.</p>
+                    <div class="space-y-4 max-w-md">
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-medium text-gray-700 w-16">XS:</span>
+                            <div class="flex-1">
+                                <x-forms.select
+                                    size="xs"
+                                    placeholder="Extra small"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-medium text-gray-700 w-16">SM:</span>
+                            <div class="flex-1">
+                                <x-forms.select
+                                    size="sm"
+                                    placeholder="Small"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-medium text-gray-700 w-16">MD:</span>
+                            <div class="flex-1">
+                                <x-forms.select
+                                    size="md"
+                                    placeholder="Medium (default)"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-medium text-gray-700 w-16">LG:</span>
+                            <div class="flex-1">
+                                <x-forms.select
+                                    size="lg"
+                                    placeholder="Large"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-medium text-gray-700 w-16">XL:</span>
+                            <div class="flex-1">
+                                <x-forms.select
+                                    size="xl"
+                                    placeholder="Extra large"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Select States -->
+                <div class="space-y-4">
+                    <x-ui.heading :level="4" size="lg">Select States</x-ui.heading>
+                    <p class="text-sm text-gray-600">Different state variants of the select component.</p>
+                    <x-organizers.grid gap="4">
+                        <x-organizers.grid-column size="12" size-md="6">
+                            <div class="space-y-2">
+                                <x-forms.label for="select-default">Default</x-forms.label>
+                                <x-forms.select
+                                    id="select-default"
+                                    input-name="select-default"
+                                    placeholder="Default state"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </x-organizers.grid-column>
+                        <x-organizers.grid-column size="12" size-md="6">
+                            <div class="space-y-2">
+                                <x-forms.label for="select-error">Error State</x-forms.label>
+                                <x-forms.select
+                                    id="select-error"
+                                    input-name="select-error"
+                                    state="error"
+                                    placeholder="Error state"
+                                    message="Please select an option"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </x-organizers.grid-column>
+                        <x-organizers.grid-column size="12" size-md="6">
+                            <div class="space-y-2">
+                                <x-forms.label for="select-success">Success State</x-forms.label>
+                                <x-forms.select
+                                    id="select-success"
+                                    input-name="select-success"
+                                    state="success"
+                                    placeholder="Success state"
+                                    value="option1"
+                                    message="Selection looks good!"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </x-organizers.grid-column>
+                        <x-organizers.grid-column size="12" size-md="6">
+                            <div class="space-y-2">
+                                <x-forms.label for="select-disabled">Disabled State</x-forms.label>
+                                <x-forms.select
+                                    id="select-disabled"
+                                    input-name="select-disabled"
+                                    state="disabled"
+                                    placeholder="Disabled state"
+                                    :options="[
+                                        ['value' => 'option1', 'label' => 'Option 1'],
+                                        ['value' => 'option2', 'label' => 'Option 2'],
+                                    ]"
+                                />
+                            </div>
+                        </x-organizers.grid-column>
+                    </x-organizers.grid>
+                </div>
+
+                <!-- Multiple Selection -->
+                <div class="space-y-4">
+                    <x-ui.heading :level="4" size="lg">Multiple Selection</x-ui.heading>
+                    <p class="text-sm text-gray-600">Select component with multiple selection enabled.</p>
+                    <div class="space-y-4 max-w-md">
+                        <x-forms.select
+                            label="Languages"
+                            input-name="languages"
+                            placeholder="Select languages"
+                            multiple
+                            :options="[
+                                ['value' => 'en', 'label' => 'English'],
+                                ['value' => 'es', 'label' => 'Spanish'],
+                                ['value' => 'fr', 'label' => 'French'],
+                                ['value' => 'de', 'label' => 'German'],
+                                ['value' => 'it', 'label' => 'Italian'],
+                                ['value' => 'pt', 'label' => 'Portuguese'],
+                            ]"
+                        />
+                    </div>
                 </div>
             </div>
 
