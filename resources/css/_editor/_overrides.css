@@ -3,6 +3,10 @@ html .post-type-page .is-root-container > .wp-block {
     margin-top: 0 !important;
 }
 
+.wp-block-post-title {
+  @apply text-5xl;
+}
+
 .block-editor-inner-blocks,
 .block-editor-block-list__layout:not(.wp-block-list):not(.wp-block-list-item):not(.wp-block-group) {
     display: contents;
