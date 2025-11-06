@@ -682,7 +682,7 @@
                     <x-organizers.grid-column size="12" size-md="6" size-lg="4">
                         <div class="space-y-2">
                             <x-forms.label>Default Checkbox</x-forms.label>
-                            <div class="mt-2">
+                            <div class="">
                                 <x-forms.checkbox-radio type="checkbox" id="checkbox-default" input-name="checkbox-default" label="Default checkbox" />
                             </div>
                         </div>
@@ -690,7 +690,7 @@
                     <x-organizers.grid-column size="12" size-md="6" size-lg="4">
                         <div class="space-y-2">
                             <x-forms.label>Checked Checkbox</x-forms.label>
-                            <div class="mt-2">
+                            <div class="">
                                 <x-forms.checkbox-radio type="checkbox" id="checkbox-checked" input-name="checkbox-checked" label="Checked checkbox" checked />
                             </div>
                         </div>
@@ -698,7 +698,7 @@
                     <x-organizers.grid-column size="12" size-md="6" size-lg="4">
                         <div class="space-y-2">
                             <x-forms.label>Error Checkbox</x-forms.label>
-                            <div class="mt-2">
+                            <div class="">
                                 <x-forms.checkbox-radio type="checkbox" id="checkbox-error" input-name="checkbox-error" state="error" label="Error checkbox" message="Please accept the terms" />
                             </div>
                         </div>
@@ -706,7 +706,7 @@
                     <x-organizers.grid-column size="12" size-md="6" size-lg="4">
                         <div class="space-y-2">
                             <x-forms.label>Success Checkbox</x-forms.label>
-                            <div class="mt-2">
+                            <div class="">
                                 <x-forms.checkbox-radio type="checkbox" id="checkbox-success" input-name="checkbox-success" state="success" label="Success checkbox" checked message="Accepted!" />
                             </div>
                         </div>
@@ -714,7 +714,7 @@
                     <x-organizers.grid-column size="12" size-md="6" size-lg="4">
                         <div class="space-y-2">
                             <x-forms.label>Disabled Checkbox</x-forms.label>
-                            <div class="mt-2">
+                            <div class="">
                                 <x-forms.checkbox-radio type="checkbox" id="checkbox-disabled" input-name="checkbox-disabled" state="disabled" label="Disabled checkbox" />
                             </div>
                         </div>
@@ -722,7 +722,7 @@
                     <x-organizers.grid-column size="12" size-md="6" size-lg="4">
                         <div class="space-y-2">
                             <x-forms.label>Default Radio</x-forms.label>
-                            <div class="mt-2">
+                            <div class="">
                                 <x-forms.checkbox-radio type="radio" id="radio-default" input-name="radio-default" label="Default radio" />
                             </div>
                         </div>
@@ -730,7 +730,7 @@
                     <x-organizers.grid-column size="12" size-md="6" size-lg="4">
                         <div class="space-y-2">
                             <x-forms.label>Checked Radio</x-forms.label>
-                            <div class="mt-2">
+                            <div class="">
                                 <x-forms.checkbox-radio type="radio" id="radio-checked" input-name="radio-checked" label="Checked radio" checked />
                             </div>
                         </div>
@@ -738,7 +738,7 @@
                     <x-organizers.grid-column size="12" size-md="6" size-lg="4">
                         <div class="space-y-2">
                             <x-forms.label>Error Radio</x-forms.label>
-                            <div class="mt-2">
+                            <div class="">
                                 <x-forms.checkbox-radio type="radio" id="radio-error" input-name="radio-error" state="error" label="Error radio" message="Please select an option" />
                             </div>
                         </div>
@@ -746,7 +746,7 @@
                     <x-organizers.grid-column size="12" size-md="6" size-lg="4">
                         <div class="space-y-2">
                             <x-forms.label>Disabled Radio</x-forms.label>
-                            <div class="mt-2">
+                            <div class="">
                                 <x-forms.checkbox-radio type="radio" id="radio-disabled" input-name="radio-disabled" state="disabled" label="Disabled radio" />
                             </div>
                         </div>
@@ -2387,6 +2387,793 @@
                         <div class="p-4 border-2 border-dashed border-violet-400 rounded-xl text-center text-sm text-gray-700">Item 3 (order="2")</div>
                     </x-organizers.grid-column>
                 </x-organizers.grid>
+            </div>
+        </x-organizers.container>
+    </x-organizers.section>
+
+    <x-organizers.section>
+        <x-organizers.container size="6xl">
+            <x-ui.heading :level="2" size="3xl">Card</x-ui.heading>
+
+            <!-- Basic Card Examples -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Basic Examples</x-ui.heading>
+                    <p class="text-sm text-gray-600">Card component with different slot combinations.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="4">
+                    <x-organizers.grid-column>
+                        <x-content.card>
+                            <p class="text-gray-700">Basic card with body only. This is the default slot content.</p>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+
+
+                </x-organizers.grid>
+            </div>
+
+            <!-- Theme Colors -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Theme Colors</x-ui.heading>
+                    <p class="text-sm text-gray-600">Card component with different theme color variants.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="4">
+                    <x-organizers.grid-column>
+                        <x-content.card theme-color="primary">
+                            <x-slot name="header">
+                                <x-ui.heading :level="4" size="sm">Primary Card</x-ui.heading>
+                            </x-slot>
+                            <p class="text-gray-700">Card with primary theme color background.</p>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.card theme-color="secondary">
+                            <x-slot name="header">
+                                <x-ui.heading :level="4" size="sm">Secondary Card</x-ui.heading>
+                            </x-slot>
+                            <p class="text-gray-700">Card with secondary theme color background.</p>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.card theme-color="green">
+                            <x-slot name="header">
+                                <x-ui.heading :level="4" size="sm">Green Card</x-ui.heading>
+                            </x-slot>
+                            <p class="text-gray-700">Card with green theme color background.</p>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.card theme-color="orange">
+                            <x-slot name="header">
+                                <x-ui.heading :level="4" size="sm">Orange Card</x-ui.heading>
+                            </x-slot>
+                            <p class="text-gray-700">Card with orange theme color background.</p>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.card theme-color="red">
+                            <x-slot name="header">
+                                <x-ui.heading :level="4" size="sm">Red Card</x-ui.heading>
+                            </x-slot>
+                            <p class="text-gray-700">Card with red theme color background.</p>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.card theme-color="blue">
+                            <x-slot name="header">
+                                <x-ui.heading :level="4" size="sm">Blue Card</x-ui.heading>
+                            </x-slot>
+                            <p class="text-gray-700">Card with blue theme color background.</p>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+
+            <!-- Image Aspect Ratios -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Image Aspect Ratios</x-ui.heading>
+                    <p class="text-sm text-gray-600">Card component with different image aspect ratios.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="2" cols-lg="4" gap="4">
+                    <x-organizers.grid-column>
+                        <x-content.card image-aspect-ratio="square">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/600/600?random=3" alt="Square image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <p class="text-gray-700">Square aspect ratio (1:1)</p>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.card image-aspect-ratio="landscape">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/450?random=4" alt="Landscape image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <p class="text-gray-700">Landscape aspect ratio (16:9)</p>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.card image-aspect-ratio="portrait">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/600/800?random=5" alt="Portrait image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <p class="text-gray-700">Portrait aspect ratio (4:3)</p>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.card image-aspect-ratio="wide">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/840/360?random=6" alt="Wide image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <p class="text-gray-700">Wide aspect ratio (21:9)</p>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+
+            <!-- Stretch Example -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Stretch in Columns</x-ui.heading>
+                    <p class="text-sm text-gray-600">Cards with stretch prop set to true will fill the full height in column layouts.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="3" gap="4">
+                    <x-organizers.grid-column>
+                        <x-content.card stretch>
+                            <x-slot name="header">
+                                <x-ui.heading :level="4" size="sm">Stretched Card</x-ui.heading>
+                            </x-slot>
+                            <p class="text-gray-700">This card has the stretch prop enabled, so it will fill the full height of its container.</p>
+                            <x-slot name="footer">
+                                <x-ui.button size="sm" theme-color="primary">Action</x-ui.button>
+                            </x-slot>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.card stretch theme-color="primary">
+                            <x-slot name="header">
+                                <x-ui.heading :level="4" size="sm">Stretched Primary</x-ui.heading>
+                            </x-slot>
+                            <p class="text-gray-700">This card also stretches to match the height of the tallest card in the row.</p>
+                            <x-slot name="footer">
+                                <x-ui.button size="sm" theme-type="outline">Action</x-ui.button>
+                            </x-slot>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.card stretch theme-color="green">
+                            <x-slot name="header">
+                                <x-ui.heading :level="4" size="sm">Stretched Green</x-ui.heading>
+                            </x-slot>
+                            <p class="text-gray-700">All three cards in this row have the same height because they all have stretch enabled.</p>
+                            <x-slot name="footer">
+                                <x-ui.button size="sm" theme-color="success">Action</x-ui.button>
+                            </x-slot>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+
+            <!-- Stretched Link Examples -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Stretched Links</x-ui.heading>
+                    <p class="text-sm text-gray-600">Cards can have stretched links via the after slot, or buttons/links in slots can be stretched.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="4">
+                    <x-organizers.grid-column>
+                        <x-content.card clickable>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=31" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <x-ui.heading :level="4" size="lg">Card with Stretched Link</x-ui.heading>
+                            <p class="text-gray-700 ">This card has a stretched link via the after slot that covers the entire card.</p>
+                            <x-slot name="after">
+                                <a href="https://example.com" class="absolute inset-0" aria-label="View card"></a>
+                            </x-slot>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.card clickable>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=32" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <x-ui.heading :level="4" size="lg">Stretched Link Example</x-ui.heading>
+                            <p class="text-gray-700 ">Another card with stretched link overlay covering the entire card.</p>
+                            <x-slot name="after">
+                                <a href="https://example.com" class="absolute inset-0" aria-label="View card"></a>
+                            </x-slot>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.card clickable>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=33" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <x-ui.heading :level="4" size="lg">Link Overlay Card</x-ui.heading>
+                            <p class="text-gray-700 ">Third example of card with stretched link via after slot.</p>
+                            <x-slot name="after">
+                                <a href="https://example.com" class="absolute inset-0" aria-label="View card"></a>
+                            </x-slot>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+
+                <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="4">
+                    <x-organizers.grid-column>
+                        <x-content.card clickable theme-color="primary">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=34" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <x-ui.heading :level="4" size="lg">Primary with Link</x-ui.heading>
+                            <p class="text-gray-700 ">Card with primary theme color and stretched link overlay.</p>
+                            <x-slot name="after">
+                                <a href="https://example.com" class="absolute inset-0" aria-label="View card"></a>
+                            </x-slot>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.card clickable theme-color="primary">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=35" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <x-ui.heading :level="4" size="lg">Primary Link Card</x-ui.heading>
+                            <p class="text-gray-700 ">Another primary themed card with stretched link.</p>
+                            <x-slot name="after">
+                                <a href="https://example.com" class="absolute inset-0" aria-label="View card"></a>
+                            </x-slot>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.card clickable theme-color="primary">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=36" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <x-ui.heading :level="4" size="lg">Primary Stretched Link</x-ui.heading>
+                            <p class="text-gray-700 ">Third primary themed card with stretched link example.</p>
+                            <x-slot name="after">
+                                <a href="https://example.com" class="absolute inset-0" aria-label="View card"></a>
+                            </x-slot>
+                        </x-content.card>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+        </x-organizers.container>
+    </x-organizers.section>
+
+    <x-organizers.section>
+        <x-organizers.container size="6xl">
+            <x-ui.heading :level="2" size="3xl">Media</x-ui.heading>
+
+            <!-- Basic Media Examples -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Basic Examples</x-ui.heading>
+                    <p class="text-sm text-gray-600">Media component with image and body slots.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="2" gap="4">
+                    <x-organizers.grid-column>
+                        <x-content.media>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/300/300?random=7" alt="Media image" class="w-full h-auto rounded-xl" />
+                            </x-slot>
+                            <div class="space-y-1">
+                                <x-ui.heading :level="4" size="lg">Media Card with Left Image</x-ui.heading>
+                                <p class="text-gray-700 ">Default unboxed card with rounded image. The image adapts to its natural size.</p>
+                            </div>
+                        </x-content.media>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.media image-direction="right">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/300/300?random=8" alt="Media image" class="w-full h-auto rounded-xl" />
+                            </x-slot>
+                            <div class="space-y-1">
+                                <x-ui.heading :level="4" size="lg">Media Card with Right Image</x-ui.heading>
+                                <p class="text-gray-700 ">Unboxed card with image on the right side. The image direction prop controls the layout.</p>
+                            </div>
+                        </x-content.media>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+
+            <!-- Theme Colors -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Theme Colors</x-ui.heading>
+                    <p class="text-sm text-gray-600">Media component with different theme color variants.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="2" gap="4">
+                    <x-organizers.grid-column>
+                        <x-content.media theme-color="primary">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/300/300?random=9" alt="Media image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <div class="space-y-1">
+                                <x-ui.heading :level="4" size="lg">Primary Media Card</x-ui.heading>
+                                <p class="text-gray-700 ">Media card with primary theme color background.</p>
+                            </div>
+                        </x-content.media>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.media theme-color="green" image-direction="right">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/300/300?random=10" alt="Media image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <div class="space-y-1">
+                                <x-ui.heading :level="4" size="lg">Green Media Card</x-ui.heading>
+                                <p class="text-gray-700 ">Media card with green theme color background and right image.</p>
+                            </div>
+                        </x-content.media>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.media theme-color="orange">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/300/300?random=11" alt="Media image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <div class="space-y-1">
+                                <x-ui.heading :level="4" size="lg">Orange Media Card</x-ui.heading>
+                                <p class="text-gray-700 ">Media card with orange theme color background.</p>
+                            </div>
+                        </x-content.media>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.media theme-color="default">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/300/300?random=11" alt="Media image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <div class="space-y-1">
+                                <x-ui.heading :level="4" size="lg">Default Media Card</x-ui.heading>
+                                <p class="text-gray-700 ">Media card with default theme color background.</p>
+                            </div>
+                        </x-content.media>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+
+            <!-- Sizes -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Sizes</x-ui.heading>
+                    <p class="text-sm text-gray-600">Media component with different size variants. Similar sizes are grouped together in a grid.</p>
+                </div>
+
+                <!-- Extra Small Size -->
+                <div class="space-y-4">
+                    <x-ui.heading :level="4" size="lg">Extra Small (XS)</x-ui.heading>
+                    <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="5">
+                        <x-organizers.grid-column>
+                            <x-content.media size="xs">
+                                <x-slot name="image">
+                                    <img src="https://picsum.photos/200/200?random=12" alt="Media image" class="w-full h-auto rounded-xl" />
+                                </x-slot>
+                                <div class="space-y-1">
+                                    <x-ui.heading :level="5" size="sm">Extra Small Media Card</x-ui.heading>
+                                    <p class="text-gray-700 text-xs">Extra small size with minimal padding.</p>
+                                </div>
+                            </x-content.media>
+                        </x-organizers.grid-column>
+                        <x-organizers.grid-column>
+                            <x-content.media size="xs" theme-color="primary">
+                                <x-slot name="image">
+                                    <img src="https://picsum.photos/200/200?random=13" alt="Media image" class="w-full h-full object-cover" />
+                                </x-slot>
+                                <div class="space-y-1">
+                                    <x-ui.heading :level="5" size="sm">Primary XS Card</x-ui.heading>
+                                    <p class="text-gray-700 text-xs">With primary theme color.</p>
+                                </div>
+                            </x-content.media>
+                        </x-organizers.grid-column>
+                        <x-organizers.grid-column>
+                            <x-content.media size="xs" image-direction="right">
+                                <x-slot name="image">
+                                    <img src="https://picsum.photos/200/200?random=14" alt="Media image" class="w-full h-auto rounded-xl" />
+                                </x-slot>
+                                <div class="space-y-1">
+                                    <x-ui.heading :level="5" size="sm">Right Image XS</x-ui.heading>
+                                    <p class="text-gray-700 text-xs">Image on the right side.</p>
+                                </div>
+                            </x-content.media>
+                        </x-organizers.grid-column>
+                    </x-organizers.grid>
+                </div>
+
+                <!-- Small Size -->
+                <div class="space-y-4">
+                    <x-ui.heading :level="4" size="lg">Small (SM)</x-ui.heading>
+                    <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="5">
+                        <x-organizers.grid-column>
+                            <x-content.media size="sm">
+                                <x-slot name="image">
+                                    <img src="https://picsum.photos/250/250?random=15" alt="Media image" class="w-full h-auto rounded-xl" />
+                                </x-slot>
+                                <div class="space-y-1">
+                                    <x-ui.heading :level="5" size="md">Small Media Card</x-ui.heading>
+                                    <p class="text-gray-700 text-sm">Small size with compact padding.</p>
+                                </div>
+                            </x-content.media>
+                        </x-organizers.grid-column>
+                        <x-organizers.grid-column>
+                            <x-content.media size="sm" theme-color="green">
+                                <x-slot name="image">
+                                    <img src="https://picsum.photos/250/250?random=16" alt="Media image" class="w-full h-full object-cover" />
+                                </x-slot>
+                                <div class="space-y-1">
+                                    <x-ui.heading :level="5" size="md">Green SM Card</x-ui.heading>
+                                    <p class="text-gray-700 text-sm">With green theme color.</p>
+                                </div>
+                            </x-content.media>
+                        </x-organizers.grid-column>
+                        <x-organizers.grid-column>
+                            <x-content.media size="sm" image-direction="right">
+                                <x-slot name="image">
+                                    <img src="https://picsum.photos/250/250?random=17" alt="Media image" class="w-full h-auto rounded-xl" />
+                                </x-slot>
+                                <div class="space-y-1">
+                                    <x-ui.heading :level="5" size="md">Right Image SM</x-ui.heading>
+                                    <p class="text-gray-700 text-sm">Image on the right side.</p>
+                                </div>
+                            </x-content.media>
+                        </x-organizers.grid-column>
+                    </x-organizers.grid>
+                </div>
+
+                <!-- Medium Size -->
+                <div class="space-y-4">
+                    <x-ui.heading :level="4" size="lg">Medium (MD) - Default</x-ui.heading>
+                    <x-organizers.grid cols="1" cols-md="2" gap="4">
+                        <x-organizers.grid-column>
+                            <x-content.media size="md">
+                                <x-slot name="image">
+                                    <img src="https://picsum.photos/300/300?random=18" alt="Media image" class="w-full h-auto rounded-xl" />
+                                </x-slot>
+                                <div class="space-y-1">
+                                    <x-ui.heading :level="4" size="lg">Medium Media Card</x-ui.heading>
+                                    <p class="text-gray-700">Medium size with standard padding. This is the default size.</p>
+                                </div>
+                            </x-content.media>
+                        </x-organizers.grid-column>
+                        <x-organizers.grid-column>
+                            <x-content.media size="md" image-direction="right">
+                                <x-slot name="image">
+                                    <img src="https://picsum.photos/300/300?random=20" alt="Media image" class="w-full h-auto rounded-xl" />
+                                </x-slot>
+                                <div class="space-y-1">
+                                    <x-ui.heading :level="4" size="lg">Right Image MD</x-ui.heading>
+                                    <p class="text-gray-700 ">Image on the right side with default size.</p>
+                                </div>
+                            </x-content.media>
+                        </x-organizers.grid-column>
+                    </x-organizers.grid>
+                    <x-organizers.grid cols="1" cols-md="2" gap="4">
+                        <x-organizers.grid-column>
+                            <x-content.media size="md" theme-color="orange">
+                                <x-slot name="image">
+                                    <img src="https://picsum.photos/300/300?random=19" alt="Media image" class="w-full h-full object-cover" />
+                                </x-slot>
+                                <div class="space-y-1">
+                                    <x-ui.heading :level="4" size="lg">Orange MD Card</x-ui.heading>
+                                    <p class="text-gray-700 ">With orange theme color background.</p>
+                                </div>
+                            </x-content.media>
+                        </x-organizers.grid-column>
+                        <x-organizers.grid-column>
+                            <x-content.media size="md" theme-color="orange" image-direction="right">
+                                <x-slot name="image">
+                                    <img src="https://picsum.photos/300/300?random=21" alt="Media image" class="w-full h-full object-cover" />
+                                </x-slot>
+                                <div class="space-y-1">
+                                    <x-ui.heading :level="4" size="lg">Orange MD Right Image</x-ui.heading>
+                                    <p class="text-gray-700 ">Orange themed with right image direction.</p>
+                                </div>
+                            </x-content.media>
+                        </x-organizers.grid-column>
+                    </x-organizers.grid>
+                </div>
+
+                <!-- Large Size -->
+                <div class="space-y-4">
+                    <x-ui.heading :level="4" size="lg">Large (LG)</x-ui.heading>
+                    <x-organizers.grid cols="1" cols-md="2" gap="4">
+                        <x-organizers.grid-column>
+                            <x-content.media size="lg">
+                                <x-slot name="image">
+                                    <img src="https://picsum.photos/350/350?random=21" alt="Media image" class="w-full h-auto rounded-xl" />
+                                </x-slot>
+                                <div class="space-y-1">
+                                    <x-ui.heading :level="4" size="xl">Large Media Card</x-ui.heading>
+                                    <p class="text-gray-700  text-lg">Large size with generous padding and larger text.</p>
+                                </div>
+                            </x-content.media>
+                        </x-organizers.grid-column>
+                        <x-organizers.grid-column>
+                            <x-content.media size="lg" image-direction="right">
+                                <x-slot name="image">
+                                    <img src="https://picsum.photos/350/350?random=22" alt="Media image" class="w-full h-auto rounded-xl" />
+                                </x-slot>
+                                <div class="space-y-1">
+                                    <x-ui.heading :level="4" size="xl">Large Media Right Image</x-ui.heading>
+                                    <p class="text-gray-700  text-lg">Large size with right image direction.</p>
+                                </div>
+                            </x-content.media>
+                        </x-organizers.grid-column>
+                    </x-organizers.grid>
+                    <x-organizers.grid cols="1" cols-md="2" gap="4">
+                        <x-organizers.grid-column>
+                            <x-content.media size="lg" theme-color="blue">
+                                <x-slot name="image">
+                                    <img src="https://picsum.photos/350/350?random=24" alt="Media image" class="w-full h-full object-cover" />
+                                </x-slot>
+                                <div class="space-y-1">
+                                    <x-ui.heading :level="4" size="xl">Blue LG Card</x-ui.heading>
+                                    <p class="text-gray-700  text-lg">With blue theme color and larger text.</p>
+                                </div>
+                            </x-content.media>
+                        </x-organizers.grid-column>
+                        <x-organizers.grid-column>
+                            <x-content.media size="lg" theme-color="blue" image-direction="right">
+                                <x-slot name="image">
+                                    <img src="https://picsum.photos/350/350?random=26" alt="Media image" class="w-full h-full object-cover" />
+                                </x-slot>
+                                <div class="space-y-1">
+                                    <x-ui.heading :level="4" size="xl">Blue LG Right Image</x-ui.heading>
+                                    <p class="text-gray-700  text-lg">Blue themed large size with right image direction.</p>
+                                </div>
+                            </x-content.media>
+                        </x-organizers.grid-column>
+                    </x-organizers.grid>
+                </div>
+
+            </div>
+
+            <!-- Alignment -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Alignment</x-ui.heading>
+                    <p class="text-sm text-gray-600">Media component with different vertical alignment options.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="3" gap="4">
+                    <x-organizers.grid-column>
+                        <x-content.media alignment="start">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/300/300?random=17" alt="Media image" class="w-full h-auto rounded-xl" />
+                            </x-slot>
+                            <div class="space-y-1">
+                                <x-ui.heading :level="4" size="lg">Start Alignment</x-ui.heading>
+                                <p class="text-gray-700 ">Content aligned to the start (top). This is the default alignment.</p>
+                            </div>
+                        </x-content.media>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.media alignment="center">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/300/300?random=18" alt="Media image" class="w-full h-auto rounded-xl" />
+                            </x-slot>
+                            <div class="space-y-1">
+                                <x-ui.heading :level="4" size="lg">Center Alignment</x-ui.heading>
+                                <p class="text-gray-700 ">Content aligned to the center vertically.</p>
+                            </div>
+                        </x-content.media>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.media alignment="end">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/300/300?random=19" alt="Media image" class="w-full h-auto rounded-xl" />
+                            </x-slot>
+                            <div class="space-y-1">
+                                <x-ui.heading :level="4" size="lg">End Alignment</x-ui.heading>
+                                <p class="text-gray-700 ">Content aligned to the end (bottom).</p>
+                            </div>
+                        </x-content.media>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+
+            <!-- Stretch Example -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Stretch in Columns</x-ui.heading>
+                    <p class="text-sm text-gray-600">Media cards with stretch prop set to true will fill the full height in column layouts.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="2" gap="4">
+                    <x-organizers.grid-column>
+                        <x-content.media stretch theme-color="primary">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/300/300?random=20" alt="Media image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <div class="space-y-1">
+                                <x-ui.heading :level="4" size="md">Stretched Media Card</x-ui.heading>
+                                <p class="text-gray-700 ">This media card has the stretch prop enabled, so it will fill the full height of its container.</p>
+                            </div>
+                        </x-content.media>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.media stretch theme-color="green" image-direction="right">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/300/300?random=21" alt="Media image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <div class="space-y-1">
+                                <x-ui.heading :level="4" size="md">Stretched Green Media</x-ui.heading>
+                                <p class="text-gray-700 ">This media card also stretches to match the height of the tallest card in the row. Both cards have the same height.</p>
+                            </div>
+                        </x-content.media>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+
+            <!-- Stretched Link Examples -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Stretched Links</x-ui.heading>
+                    <p class="text-sm text-gray-600">Media components can have stretched links via the after slot, or buttons/links in slots can be stretched.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="4">
+                    <x-organizers.grid-column>
+                        <x-content.media size="sm" clickable>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/300/300?random=46" alt="Media image" class="w-full h-auto rounded-xl" />
+                            </x-slot>
+                            <div class="space-y-1">
+                                <x-ui.heading :level="4" size="md">Media with Stretched Link</x-ui.heading>
+                                <p class="text-gray-700 ">This media component has a stretched link via the after slot that covers the entire component.</p>
+                            </div>
+                            <x-slot name="after">
+                                <a href="https://example.com" class="absolute inset-0" aria-label="View media"></a>
+                            </x-slot>
+                        </x-content.media>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.media size="sm" clickable>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/300/300?random=47" alt="Media image" class="w-full h-auto rounded-xl" />
+                            </x-slot>
+                            <div class="space-y-1">
+                                <x-ui.heading :level="4" size="md">Stretched Link Example</x-ui.heading>
+                                <p class="text-gray-700 ">Another media component with stretched link overlay covering the entire component.</p>
+                            </div>
+                            <x-slot name="after">
+                                <a href="https://example.com" class="absolute inset-0" aria-label="View media"></a>
+                            </x-slot>
+                        </x-content.media>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.media size="sm" clickable>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/300/300?random=48" alt="Media image" class="w-full h-auto rounded-xl" />
+                            </x-slot>
+                            <div class="space-y-1">
+                                <x-ui.heading :level="4" size="md">Link Overlay Media</x-ui.heading>
+                                <p class="text-gray-700 ">Third example of media component with stretched link via after slot.</p>
+                            </div>
+                            <x-slot name="after">
+                                <a href="https://example.com" class="absolute inset-0" aria-label="View media"></a>
+                            </x-slot>
+                        </x-content.media>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+
+                <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="4">
+                    <x-organizers.grid-column>
+                        <x-content.media size="sm" clickable theme-color="primary">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/300/300?random=49" alt="Media image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <div class="space-y-1">
+                                <x-ui.heading :level="4" size="md">Primary with Link</x-ui.heading>
+                                <p class="text-gray-700 ">Media with primary theme color and stretched link overlay.</p>
+                            </div>
+                            <x-slot name="after">
+                                <a href="https://example.com" class="absolute inset-0" aria-label="View media"></a>
+                            </x-slot>
+                        </x-content.media>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.media size="sm" clickable theme-color="primary">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/300/300?random=50" alt="Media image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <div class="space-y-1">
+                                <x-ui.heading :level="4" size="md">Primary Link Media</x-ui.heading>
+                                <p class="text-gray-700 ">Another primary themed media component with stretched link.</p>
+                            </div>
+                            <x-slot name="after">
+                                <a href="https://example.com" class="absolute inset-0" aria-label="View media"></a>
+                            </x-slot>
+                        </x-content.media>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.media size="sm" clickable theme-color="primary">
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/300/300?random=51" alt="Media image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <div class="space-y-1">
+                                <x-ui.heading :level="4" size="md">Primary Stretched Link</x-ui.heading>
+                                <p class="text-gray-700 ">Third primary themed media component with stretched link example.</p>
+                            </div>
+                            <x-slot name="after">
+                                <a href="https://example.com" class="absolute inset-0" aria-label="View media"></a>
+                            </x-slot>
+                        </x-content.media>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+
+                <div class="space-y-4">
+                    <x-ui.heading :level="4" size="lg">Title as Stretched Link</x-ui.heading>
+                    <p class="text-sm text-gray-600">Example where the title itself is the stretched link.</p>
+                    <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="4">
+                        <x-organizers.grid-column>
+                            <x-content.media size="sm" clickable>
+                                <x-slot name="image">
+                                    <img src="https://picsum.photos/300/300?random=52" alt="Media image" class="w-full h-auto rounded-xl" />
+                                </x-slot>
+                                <div class="space-y-1">
+                                    <x-ui.heading :level="4" size="md"><a href="https://example.com" class="after:absolute after:inset-0 after:z-30" aria-label="View media">Media Title as Link</a></x-ui.heading>
+                                    <p class="text-gray-700 ">This media component has a stretched link making the entire component clickable.</p>
+                                </div>
+                            </x-content.media>
+                        </x-organizers.grid-column>
+
+                        <x-organizers.grid-column>
+                            <x-content.media size="sm" clickable theme-color="primary">
+                                <x-slot name="image">
+                                    <img src="https://picsum.photos/300/300?random=53" alt="Media image" class="w-full h-full object-cover" />
+                                </x-slot>
+                                <div class="space-y-1">
+                                    <x-ui.heading :level="4" size="md"><a href="https://example.com" class="after:absolute after:inset-0 after:z-30" aria-label="View media">Primary Title Link</a></x-ui.heading>
+                                    <p class="text-gray-700 ">Primary themed media with title as stretched link.</p>
+                                </div>
+                            </x-content.media>
+                        </x-organizers.grid-column>
+
+                        <x-organizers.grid-column>
+                            <x-content.media size="sm" clickable theme-color="green">
+                                <x-slot name="image">
+                                    <img src="https://picsum.photos/300/300?random=54" alt="Media image" class="w-full h-full object-cover" />
+                                </x-slot>
+                                <div class="space-y-1">
+                                    <x-ui.heading :level="4" size="md"><a href="https://example.com" class="after:absolute after:inset-0 after:z-30" aria-label="View media">Green Title Link</a></x-ui.heading>
+                                    <p class="text-gray-700 ">Green themed media with title as stretched link.</p>
+                                </div>
+                            </x-content.media>
+                        </x-organizers.grid-column>
+                    </x-organizers.grid>
+                </div>
             </div>
         </x-organizers.container>
     </x-organizers.section>
