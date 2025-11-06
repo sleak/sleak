@@ -46,13 +46,7 @@
 
             @if($searchable)
                 <div class="mb-2" x-ref="searchField" x-on:input="const input = $el.querySelector('input'); if (input) getFilteredOptions(input.value)">
-                    <x-forms.input
-                        type="text"
-                        :size="$size"
-                        leading-icon="magnifying-glass"
-                        placeholder="Search"
-                        aria-label="Search"
-                    />
+                    <x-forms.input type="search" name="searchField" aria-label="Search" placeholder="Search" :size="$size" leading-icon="magnifying-glass" />
                 </div>
 
                 <li class="hidden px-4 py-2 text-sm text-gray-500 rounded-md" x-ref="noResultsMessage">
@@ -64,22 +58,13 @@
                 <template x-for="(item, index) in displayOptions" x-bind:key="item.value">
                     @if($multiple)
                         <li 
-                            role="option" 
-                            class="px-4 py-3 hover:bg-gray-50 combobox-option rounded-md"
-                            x-on:keydown.enter.prevent="const checkbox = $el.querySelector('input[type=checkbox]'); if (checkbox) { checkbox.checked = !checkbox.checked; handleOptionToggle(item); }"
-                            tabindex="0"
+                            class="combobox-option"
                         >
                             <label 
-                                class="flex items-center gap-2 cursor-pointer combobox-label-wrapper"
+                                class="combobox-label-wrapper flex items-center gap-2 cursor-pointer px-4 py-3 hover:bg-gray-50 rounded-md"
                                 x-bind:for="'checkboxOption-' + {{ json_encode($uniqueId) }} + '-' + index">
                                 
-                                <div 
-                                    class="leading-none"
-                                    x-init="const checkbox = $el.querySelector('input[type=checkbox]'); if (checkbox) { checkbox.id = 'checkboxOption-' + {{ json_encode($uniqueId) }} + '-' + index; checkbox.value = item.value; checkbox.addEventListener('change', (e) => { handleOptionToggle({value: item.value, checked: e.target.checked}); }); }"
-                                    x-effect="const checkbox = $el.querySelector('input[type=checkbox]'); if (checkbox) { checkbox.checked = isSelected(item); }"
-                                >
-                                    <x-forms.checkbox-radio type="checkbox" :size="$size" :state="$state" id="" />
-                                </div>
+                                <x-forms.checkbox-radio type="checkbox" :size="$size" :state="$state" x-bind:id="'checkboxOption-' + {{ json_encode($uniqueId) }} + '-' + index" />
 
                                 <span class="text-sm font-medium text-gray-900" x-text="item.label"></span>
                             </label>
@@ -87,13 +72,13 @@
                     @else
                         <li 
                             class="combobox-option inline-flex justify-between gap-6 px-4 py-2 text-sm text-gray-900 hover:bg-gray-50 focus-visible:bg-gray-50 focus-visible:outline-none cursor-pointer rounded-md"
-                            :class="selectedOption && selectedOption.value === item.value ? 'bg-gray-50' : ''"
+                            :class="selectedOption && selectedOption.value === item.value ? 'bg-gray-100 hover:bg-gray-100' : ''"
                             role="option" 
                             x-on:click="setSelectedOption(item)" 
                             x-on:keydown.enter="setSelectedOption(item)" 
                             x-bind:id="'option-' + index" 
-                            tabindex="0">
-                            
+                            tabindex="0"
+                        >
                             <span x-bind:class="selectedOption && selectedOption.value === item.value ? 'font-bold' : null" x-text="item.label"></span>
                             
                             <span class="sr-only" x-text="selectedOption && selectedOption.value === item.value ? 'selected' : null"></span>
