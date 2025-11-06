@@ -335,7 +335,7 @@ class Section extends Component
                     $classes->add('max-w-7xl mx-auto');
                     break;
 
-                case '':
+                case 'boxed':
                     $classes->add('max-w-6xl mx-auto');
                     break;
             }

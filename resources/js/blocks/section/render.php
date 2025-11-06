@@ -4,6 +4,10 @@ use Illuminate\Support\Facades\Blade;
 
 $darkClass = !empty($attributes['dark']) ? 'dark' : '';
 
+if (empty($attributes['align'])) {
+    $attributes['align'] = 'boxed';
+}
+
 echo Blade::render('
     <x-organizers.section
         :theme-color="$attributes->themeColor ?? null"
@@ -17,7 +21,7 @@ echo Blade::render('
         :background-size="$attributes->backgroundSize ?? \'cover\'"
         :background-repeat="$attributes->backgroundRepeat ?? \'no-repeat\'"
         :overlay="$attributes->overlay ?? false"
-        :content-width="$attributes->align ?? null"
+        :content-width="$attributes->align ?? \'boxed\'"
         class="' . $darkClass . '"
     >
         <x-organizers.container
