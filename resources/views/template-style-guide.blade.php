@@ -330,6 +330,620 @@
     </x-organizers.section>
 
     <x-organizers.section>
+        <x-organizers.container size="6xl" vertical-spacing="8">
+            <x-ui.heading :level="2" size="3xl">Icons</x-ui.heading>
+
+            <!-- Boxed Icons -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Boxed Icons</x-ui.heading>
+                    <p class="text-sm text-gray-600">Boxed icons with different sizes and theme colors.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">XS:</span>
+                        <div class="flex items-center gap-4">
+                            <x-ui.icon size="xs" type="boxed">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="xs" type="boxed" theme="primary">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="xs" type="boxed" theme="secondary">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="xs" type="boxed" theme="success">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="xs" type="boxed" theme="warning">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="xs" type="boxed" theme="danger">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">SM:</span>
+                        <div class="flex items-center gap-4">
+                            <x-ui.icon size="sm" type="boxed">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="sm" type="boxed" theme="primary">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="sm" type="boxed" theme="secondary">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="sm" type="boxed" theme="success">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="sm" type="boxed" theme="warning">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="sm" type="boxed" theme="danger">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                        </div> 
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">MD:</span>
+                        <div class="flex items-center gap-4">
+                            <x-ui.icon size="md" type="boxed">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="md" type="boxed" theme="primary">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="md" type="boxed" theme="secondary">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="md" type="boxed" theme="success">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="md" type="boxed" theme="warning">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="md" type="boxed" theme="danger">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">LG:</span>
+                        <div class="flex items-center gap-4">
+                            <x-ui.icon size="lg" type="boxed">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" type="boxed" theme="primary">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" type="boxed" theme="secondary">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" type="boxed" theme="success">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" type="boxed" theme="warning">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" type="boxed" theme="danger">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">XL:</span>
+                        <div class="flex items-center gap-4">
+                            <x-ui.icon size="xl" type="boxed">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="xl" type="boxed" theme="primary">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="xl" type="boxed" theme="secondary">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="xl" type="boxed" theme="success">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="xl" type="boxed" theme="warning">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="xl" type="boxed" theme="danger">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boxed Icons - Pill Style -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Boxed Icons - Pill Style</x-ui.heading>
+                    <p class="text-sm text-gray-600">Boxed icons with pill (rounded-full) styling.</p>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <x-ui.icon size="md" type="boxed" pill>
+                        @svg('resources.images.svg.icons.home')
+                    </x-ui.icon>
+                    <x-ui.icon size="md" type="boxed" theme="primary" pill>
+                        @svg('resources.images.svg.icons.home')
+                    </x-ui.icon>
+                    <x-ui.icon size="md" type="boxed" theme="secondary" pill>
+                        @svg('resources.images.svg.icons.layers')
+                    </x-ui.icon>
+                    <x-ui.icon size="md" type="boxed" theme="success" pill>
+                        @svg('resources.images.svg.icons.payment')
+                    </x-ui.icon>
+                    <x-ui.icon size="md" type="boxed" theme="warning" pill>
+                        @svg('resources.images.svg.icons.warning')
+                    </x-ui.icon>
+                    <x-ui.icon size="md" type="boxed" theme="danger" pill>
+                        @svg('resources.images.svg.icons.trash')
+                    </x-ui.icon>
+                </div>
+            </div>
+
+            <!-- Regular Icons - Sizes -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Regular Icons - Sizes</x-ui.heading>
+                    <p class="text-sm text-gray-600">Regular icons without boxed styling in different sizes.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">XS:</span>
+                        <x-ui.icon size="xs">
+                            @svg('resources.images.svg.icons.home')
+                        </x-ui.icon>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">SM:</span>
+                        <x-ui.icon size="sm">
+                            @svg('resources.images.svg.icons.home')
+                        </x-ui.icon>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">MD:</span>
+                        <x-ui.icon size="md">
+                            @svg('resources.images.svg.icons.home')
+                        </x-ui.icon>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">LG:</span>
+                        <x-ui.icon size="lg">
+                            @svg('resources.images.svg.icons.home')
+                        </x-ui.icon>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">XL:</span>
+                        <x-ui.icon size="xl">
+                            @svg('resources.images.svg.icons.home')
+                        </x-ui.icon>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Regular Icons with Badges -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Regular Icons with Badges</x-ui.heading>
+                    <p class="text-sm text-gray-600">Regular icons in large size with badge overlays positioned at the top right.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <x-ui.icon size="lg">
+                        @svg('resources.images.svg.icons.envelope')
+                        <x-slot name="badge">
+                            <x-ui.badge size="sm" theme-color="danger" pill equilateral>3</x-ui.badge>
+                        </x-slot>
+                    </x-ui.icon>
+                    <x-ui.icon size="lg">
+                        @svg('resources.images.svg.icons.heart')
+                        <x-slot name="badge">
+                            <x-ui.badge size="sm" theme-color="primary" pill equilateral>12</x-ui.badge>
+                        </x-slot>
+                    </x-ui.icon>
+                    <x-ui.icon size="lg">
+                        @svg('resources.images.svg.icons.bag')
+                        <x-slot name="badge">
+                            <x-ui.badge size="sm" theme-color="success" pill equilateral>5</x-ui.badge>
+                        </x-slot>
+                    </x-ui.icon>
+                    <x-ui.icon size="lg">
+                        @svg('resources.images.svg.icons.user')
+                        <x-slot name="badge">
+                            <x-ui.badge size="sm" theme-color="success" pill equilateral>10</x-ui.badge>
+                        </x-slot>
+                    </x-ui.icon>
+                    <x-ui.icon size="lg">
+                        @svg('resources.images.svg.icons.warning')
+                        <x-slot name="badge">
+                            <x-ui.badge size="sm" theme-color="warning" pill equilateral>!</x-ui.badge>
+                        </x-slot>
+                    </x-ui.icon>
+                    <x-ui.icon size="lg">
+                        @svg('resources.images.svg.icons.star')
+                        <x-slot name="badge">
+                            <x-ui.badge size="sm" theme-color="secondary" pill equilateral>!</x-ui.badge>
+                        </x-slot>
+                    </x-ui.icon>
+                </div>
+            </div>
+
+            <!-- Icons as Buttons and Links -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Icons as Buttons and Links</x-ui.heading>
+                    <p class="text-sm text-gray-600">Icons with element="button" or link prop automatically get cursor pointer, hover zoom effect, and focus ring for keyboard accessibility.</p>
+                </div>
+
+                <!-- Regular Icons as Buttons -->
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">Regular Icons as Buttons</x-ui.heading>
+                        <div class="flex flex-wrap items-center gap-4">
+                            <x-ui.icon size="lg" element="button">
+                                @svg('resources.images.svg.icons.heart')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" element="button">
+                                @svg('resources.images.svg.icons.like')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" element="button">
+                                @svg('resources.images.svg.icons.star')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" element="button">
+                                @svg('resources.images.svg.icons.trash')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" element="button">
+                                @svg('resources.images.svg.icons.close')
+                            </x-ui.icon>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boxed Icons as Buttons -->
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">Boxed Icons as Buttons</x-ui.heading>
+                        <div class="flex flex-wrap items-center gap-4">
+                            <x-ui.icon size="lg" element="button" type="boxed" theme="primary">
+                                @svg('resources.images.svg.icons.heart')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" element="button" type="boxed" theme="secondary">
+                                @svg('resources.images.svg.icons.like')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" element="button" type="boxed" theme="success">
+                                @svg('resources.images.svg.icons.star')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" element="button" type="boxed" theme="danger">
+                                @svg('resources.images.svg.icons.trash')
+                            </x-ui.icon>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Regular Icons as Links -->
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">Regular Icons as Links</x-ui.heading>
+                        <div class="flex flex-wrap items-center gap-4">
+                            <x-ui.icon size="lg" :link="['href' => 'https://example.com']">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" :link="['href' => 'https://example.com']">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" :link="['href' => 'https://example.com', 'target' => '_blank']">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" :link="['href' => 'https://example.com']">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boxed Icons as Links -->
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">Boxed Icons as Links</x-ui.heading>
+                        <div class="flex flex-wrap items-center gap-4">
+                            <x-ui.icon size="lg" type="boxed" theme="primary" :link="['href' => 'https://example.com']">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" type="boxed" theme="secondary" :link="['href' => 'https://example.com']">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" type="boxed" theme="success" :link="['href' => 'https://example.com', 'target' => '_blank']">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                            <x-ui.icon size="lg" type="boxed" theme="warning" :link="['href' => 'https://example.com']">
+                                @svg('resources.images.svg.icons.home')
+                            </x-ui.icon>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Available Icons -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">All Available Icons</x-ui.heading>
+                    <p class="text-sm text-gray-600">Complete list of all available icons in the icon library.</p>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <x-ui.icon title="bag">
+                        @svg('resources.images.svg.icons.bag')
+                    </x-ui.icon>
+                    <x-ui.icon title="close">
+                        @svg('resources.images.svg.icons.close')
+                    </x-ui.icon>
+                    <x-ui.icon title="cookie">
+                        @svg('resources.images.svg.icons.cookie')
+                    </x-ui.icon>
+                    <x-ui.icon title="copy-link">
+                        @svg('resources.images.svg.icons.copy-link')
+                    </x-ui.icon>
+                    <x-ui.icon title="copyright-symbol">
+                        @svg('resources.images.svg.icons.copyright-symbol')
+                    </x-ui.icon>
+                    <x-ui.icon title="download">
+                        @svg('resources.images.svg.icons.download')
+                    </x-ui.icon>
+                    <x-ui.icon title="envelope">
+                        @svg('resources.images.svg.icons.envelope')
+                    </x-ui.icon>
+                    <x-ui.icon title="external-link">
+                        @svg('resources.images.svg.icons.external-link')
+                    </x-ui.icon>
+                    <x-ui.icon title="external-link-bold">
+                        @svg('resources.images.svg.icons.external-link-bold')
+                    </x-ui.icon>
+                    <x-ui.icon title="file">
+                        @svg('resources.images.svg.icons.file')
+                    </x-ui.icon>
+                    <x-ui.icon title="folder">
+                        @svg('resources.images.svg.icons.folder')
+                    </x-ui.icon>
+                    <x-ui.icon title="hamburger-menu">
+                        @svg('resources.images.svg.icons.hamburger-menu')
+                    </x-ui.icon>
+                    <x-ui.icon title="headphones">
+                        @svg('resources.images.svg.icons.headphones')
+                    </x-ui.icon>
+                    <x-ui.icon title="heart">
+                        @svg('resources.images.svg.icons.heart')
+                    </x-ui.icon>
+                    <x-ui.icon title="home">
+                        @svg('resources.images.svg.icons.home')
+                    </x-ui.icon>
+                    <x-ui.icon title="information">
+                        @svg('resources.images.svg.icons.information')
+                    </x-ui.icon>
+                    <x-ui.icon title="layers">
+                        @svg('resources.images.svg.icons.layers')
+                    </x-ui.icon>
+                    <x-ui.icon title="like">
+                        @svg('resources.images.svg.icons.like')
+                    </x-ui.icon>
+                    <x-ui.icon title="location">
+                        @svg('resources.images.svg.icons.location')
+                    </x-ui.icon>
+                    <x-ui.icon title="minus">
+                        @svg('resources.images.svg.icons.minus')
+                    </x-ui.icon>
+                    <x-ui.icon title="news">
+                        @svg('resources.images.svg.icons.news')
+                    </x-ui.icon>
+                    <x-ui.icon title="option-dots">
+                        @svg('resources.images.svg.icons.option-dots')
+                    </x-ui.icon>
+                    <x-ui.icon title="payment">
+                        @svg('resources.images.svg.icons.payment')
+                    </x-ui.icon>
+                    <x-ui.icon title="phone">
+                        @svg('resources.images.svg.icons.phone')
+                    </x-ui.icon>
+                    <x-ui.icon title="plus">
+                        @svg('resources.images.svg.icons.plus')
+                    </x-ui.icon>
+                    <x-ui.icon title="reload">
+                        @svg('resources.images.svg.icons.reload')
+                    </x-ui.icon>
+                    <x-ui.icon title="return">
+                        @svg('resources.images.svg.icons.return')
+                    </x-ui.icon>
+                    <x-ui.icon title="search">
+                        @svg('resources.images.svg.icons.search')
+                    </x-ui.icon>
+                    <x-ui.icon title="shield">
+                        @svg('resources.images.svg.icons.shield')
+                    </x-ui.icon>
+                    <x-ui.icon title="star">
+                        @svg('resources.images.svg.icons.star')
+                    </x-ui.icon>
+                    <x-ui.icon title="tag">
+                        @svg('resources.images.svg.icons.tag')
+                    </x-ui.icon>
+                    <x-ui.icon title="thumbs-down">
+                        @svg('resources.images.svg.icons.thumbs-down')
+                    </x-ui.icon>
+                    <x-ui.icon title="thumbs-up">
+                        @svg('resources.images.svg.icons.thumbs-up')
+                    </x-ui.icon>
+                    <x-ui.icon title="trash">
+                        @svg('resources.images.svg.icons.trash')
+                    </x-ui.icon>
+                    <x-ui.icon title="truck">
+                        @svg('resources.images.svg.icons.truck')
+                    </x-ui.icon>
+                    <x-ui.icon title="user">
+                        @svg('resources.images.svg.icons.user')
+                    </x-ui.icon>
+                    <x-ui.icon title="warning">
+                        @svg('resources.images.svg.icons.warning')
+                    </x-ui.icon>
+                </div>
+            </div>
+
+            <!-- Heroicons Examples -->
+            <div class="space-y-4">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Heroicons Examples</x-ui.heading>
+                    <p class="text-sm text-gray-600">Examples of using heroicons with the icon component. Heroicons can be used alongside local SVG icons.</p>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <x-ui.icon title="magnifying-glass">
+                        <x-heroicon-o-magnifying-glass class="w-full h-full" />
+                    </x-ui.icon>
+                    <x-ui.icon title="bell">
+                        <x-heroicon-o-bell class="w-full h-full" />
+                    </x-ui.icon>
+                    <x-ui.icon title="user-circle">
+                        <x-heroicon-o-user-circle class="w-full h-full" />
+                    </x-ui.icon>
+                    <x-ui.icon title="heart">
+                        <x-heroicon-o-heart class="w-full h-full" />
+                    </x-ui.icon>
+                    <x-ui.icon title="star">
+                        <x-heroicon-o-star class="w-full h-full" />
+                    </x-ui.icon>
+                    <x-ui.icon title="home">
+                        <x-heroicon-o-home class="w-full h-full" />
+                    </x-ui.icon>
+                    <x-ui.icon title="envelope">
+                        <x-heroicon-o-envelope class="w-full h-full" />
+                    </x-ui.icon>
+                    <x-ui.icon title="shopping-cart">
+                        <x-heroicon-o-shopping-cart class="w-full h-full" />
+                    </x-ui.icon>
+                    <x-ui.icon title="trash">
+                        <x-heroicon-o-trash class="w-full h-full" />
+                    </x-ui.icon>
+                    <x-ui.icon title="cog-6-tooth">
+                        <x-heroicon-o-cog-6-tooth class="w-full h-full" />
+                    </x-ui.icon>
+                </div>
+
+                <div class="space-y-4 mt-8">
+                    <x-ui.heading :level="4" size="lg">Heroicons with Boxed Styling</x-ui.heading>
+                    <div class="flex flex-wrap gap-3">
+                        <x-ui.icon size="md" type="boxed" theme="primary" title="magnifying-glass">
+                            <x-heroicon-o-magnifying-glass class="w-full h-full" />
+                        </x-ui.icon>
+                        <x-ui.icon size="md" type="boxed" theme="secondary" title="bell">
+                            <x-heroicon-o-bell class="w-full h-full" />
+                        </x-ui.icon>
+                        <x-ui.icon size="md" type="boxed" theme="success" title="check-circle">
+                            <x-heroicon-o-check-circle class="w-full h-full" />
+                        </x-ui.icon>
+                        <x-ui.icon size="md" type="boxed" theme="warning" title="exclamation-triangle">
+                            <x-heroicon-o-exclamation-triangle class="w-full h-full" />
+                        </x-ui.icon>
+                        <x-ui.icon size="md" type="boxed" theme="danger" title="x-circle">
+                            <x-heroicon-o-x-circle class="w-full h-full" />
+                        </x-ui.icon>
+                    </div>
+                </div>
+            </div>
+        </x-organizers.container>
+    </x-organizers.section>
+
+    <x-organizers.section>
+        <x-organizers.container size="6xl">
+            <x-ui.heading :level="2" size="3xl">Badge</x-ui.heading>
+
+            <!-- Theme Colors -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Theme Colors</x-ui.heading>
+                    <p class="text-sm text-gray-600">Badges with different theme colors using light backgrounds with black text and darker borders.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <x-ui.badge theme-color="primary">Primary</x-ui.badge>
+                    <x-ui.badge theme-color="secondary">Secondary</x-ui.badge>
+                    <x-ui.badge theme-color="success">Success</x-ui.badge>
+                    <x-ui.badge theme-color="warning">Warning</x-ui.badge>
+                    <x-ui.badge theme-color="danger">Danger</x-ui.badge>
+                    <x-ui.badge>Default</x-ui.badge>
+                </div>
+            </div>
+
+            <!-- Sizes -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Sizes</x-ui.heading>
+                    <p class="text-sm text-gray-600">Badges in different sizes.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">XS:</span>
+                        <x-ui.badge size="xs" theme-color="primary">Extra Small</x-ui.badge>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">SM:</span>
+                        <x-ui.badge size="sm" theme-color="primary">Small</x-ui.badge>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">MD:</span>
+                        <x-ui.badge size="md" theme-color="primary">Medium (Default)</x-ui.badge>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">LG:</span>
+                        <x-ui.badge size="lg" theme-color="primary">Large</x-ui.badge>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">XL:</span>
+                        <x-ui.badge size="xl" theme-color="primary">Extra Large</x-ui.badge>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pill Style -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Pill Style</x-ui.heading>
+                    <p class="text-sm text-gray-600">Badges with pill (rounded-full) styling.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <x-ui.badge theme-color="primary" pill>Pill Badge</x-ui.badge>
+                    <x-ui.badge theme-color="secondary" pill>Secondary Pill</x-ui.badge>
+                    <x-ui.badge theme-color="success" pill>Success Pill</x-ui.badge>
+                    <x-ui.badge theme-color="warning" pill>Warning Pill</x-ui.badge>
+                    <x-ui.badge theme-color="danger" pill>Danger Pill</x-ui.badge>
+                </div>
+            </div>
+
+            <!-- Equilateral -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Equilateral Badges</x-ui.heading>
+                    <p class="text-sm text-gray-600">Badges with equilateral prop set to true have the same width and height, useful for notification counts or status indicators.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <x-ui.badge size="xs" theme-color="primary" pill equilateral>3</x-ui.badge>
+                    <x-ui.badge size="sm" theme-color="danger" pill equilateral>12</x-ui.badge>
+                    <x-ui.badge size="md" theme-color="success" pill equilateral>5</x-ui.badge>
+                    <x-ui.badge size="lg" theme-color="warning" pill equilateral>!</x-ui.badge>
+                    <x-ui.badge size="xl" theme-color="secondary" pill equilateral>99</x-ui.badge>
+                </div>
+            </div>
+        </x-organizers.container>
+    </x-organizers.section>
+
+    <x-organizers.section>
         <x-organizers.container size="6xl">
             <x-ui.heading :level="2" size="3xl">Form</x-ui.heading>
 
@@ -337,7 +951,7 @@
             <div class="space-y-4">
                 <x-ui.heading :level="3" size="xl">Label</x-ui.heading>
                 <div class="space-y-4">
-            <div>
+                    <div>
                         <x-forms.label for="input-basic">Basic Label</x-forms.label>
                     </div>
                     <div>
