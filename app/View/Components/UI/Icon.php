@@ -177,7 +177,7 @@ class Icon extends Component
                     $classes->add('bg-green-50 text-green-500 fill-green-500');
                     break;
                 case 'warning':
-                    $classes->add('bg-yellow-50 text-yellow-500 fill-yellow-500');
+                    $classes->add('bg-orange-50 text-orange-500 fill-orange-500');
                     break;
                 case 'danger':
                     $classes->add('bg-red-50 text-red-500 fill-red-500');
@@ -189,6 +189,9 @@ class Icon extends Component
         } else {
             // Wrapper gets the size classes when not boxed
             $classes->add($sizeClasses);
+            
+            // Default black color for regular icons
+            $classes->add('text-black fill-black');
             
             // Inner div fills the wrapper when not boxed
             $this->innerDivClasses = 'w-full h-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-full';

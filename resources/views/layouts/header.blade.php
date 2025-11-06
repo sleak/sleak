@@ -30,15 +30,9 @@
                         <x-ui.theme-switcher />
 
                         <div class="flex lg:hidden">
-                            <button 
-                                type="button" 
-                                class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700" 
-                                @click="openOffcanvas('mobile-menu')"
-                                aria-label="Open main menu"
-                            >
-                                <span class="sr-only">Open main menu</span>
+                            <x-ui.button theme-type="outline" size="xs" :aria-label="__('Open main menu', 'sleak')" @click="openOffcanvas('mobile-menu')">
                                 <x-heroicon-o-bars-3 class="size-6" />
-                            </button>
+                            </x-ui.button>
                         </div>
                     </div>
                 </div>

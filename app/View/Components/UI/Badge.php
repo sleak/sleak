@@ -130,7 +130,7 @@ class Badge extends Component
                 $classes->add('bg-green-50 border border-green-300');
                 break;
             case 'warning':
-                $classes->add('bg-yellow-50 border border-yellow-300');
+                $classes->add('bg-orange-50 border border-orange-300');
                 break;
             case 'danger':
                 $classes->add('bg-red-50 border border-red-300');
