@@ -3,8 +3,8 @@
 namespace App\View\Components\UI;
 
 use Roots\Acorn\View\Component;
-use Consid\Helpers\ClassFactory;
-use Consid\Helpers\AttributeFactory;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
 
 class Offcanvas extends Component
 {
@@ -85,7 +85,7 @@ class Offcanvas extends Component
         $classes = new ClassFactory();
 
         // Base offcanvas wrapper classes
-        $classes->add('offcanvas-wrapper');
+        $classes->apply('offcanvas-wrapper');
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());

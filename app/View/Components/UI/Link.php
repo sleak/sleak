@@ -3,9 +3,9 @@
 namespace App\View\Components\UI;
 
 use Roots\Acorn\View\Component;
-use Consid\Helpers\ClassFactory;
-use Consid\Helpers\AttributeFactory;
-use Consid\Utilities\General as General;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
+use App\Utilities\General;
 
 class Link extends Component
 {
@@ -102,7 +102,7 @@ class Link extends Component
     {
         $classes = new ClassFactory();
 
-        $classes->add('inline-flex items-center font-medium !underline underline-offset-3 decoration-2 transition-all duration-200 hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2');
+        $classes->apply('inline-flex items-center font-medium !underline underline-offset-3 decoration-2 transition-all duration-200 hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2');
 
         $customClass = is_string($this->class) ? $this->class : ($this->class ? (string) $this->class : '');
         $hasTextClass = $customClass && preg_match('/(^|\s)text-/', $customClass);
@@ -122,33 +122,33 @@ class Link extends Component
 
         switch ($this->size) {
             case 'xs':
-                $classes->add('text-xs leading-5');
+                $classes->apply('text-xs leading-5');
                 if ($hasarrow) {
-                    $classes->add('gap-x-1');
+                    $classes->apply('gap-x-1');
                 }
                 break;
             case 'sm':
-                $classes->add('text-sm leading-5');
+                $classes->apply('text-sm leading-5');
                 if ($hasarrow) {
-                    $classes->add('gap-x-1.5');
+                    $classes->apply('gap-x-1.5');
                 }
                 break;
             case 'lg':
-                $classes->add('text-base leading-7');
+                $classes->apply('text-base leading-7');
                 if ($hasarrow) {
-                    $classes->add('gap-x-2');
+                    $classes->apply('gap-x-2');
                 }
                 break;
             case 'xl':
-                $classes->add('text-lg leading-7');
+                $classes->apply('text-lg leading-7');
                 if ($hasarrow) {
-                    $classes->add('gap-x-2');
+                    $classes->apply('gap-x-2');
                 }
                 break;
             default:
-                $classes->add('text-sm leading-6');
+                $classes->apply('text-sm leading-6');
                 if ($hasarrow) {
-                    $classes->add('gap-x-1.5');
+                    $classes->apply('gap-x-1.5');
                 }
                 break;
         }
@@ -247,19 +247,19 @@ class Link extends Component
         };
 
         if (! $hasTextClass && $palette['text']) {
-            $classes->add($palette['text']);
+            $classes->apply($palette['text']);
         }
 
         if (! $hasHoverTextClass && $palette['hoverText']) {
-            $classes->add($palette['hoverText']);
+            $classes->apply($palette['hoverText']);
         }
 
         if (! $hasDecorationClass && $palette['decoration']) {
-            $classes->add($palette['decoration']);
+            $classes->apply($palette['decoration']);
         }
 
         if (! $hasHoverDecorationClass && $palette['hoverDecoration']) {
-            $classes->add($palette['hoverDecoration']);
+            $classes->apply($palette['hoverDecoration']);
         }
     }
 

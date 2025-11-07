@@ -370,8 +370,8 @@
             <div class="space-y-4">
                 <x-ui.heading :level="3" size="xl">Link Buttons</x-ui.heading>
                 <div class="flex gap-3">
-                    <x-ui.button theme-color="primary" link="https://example.com">Link Button</x-ui.button>
-                    <x-ui.button theme-color="primary" theme-type="outline" link="https://example.com" target="_blank">External Link</x-ui.button>
+                    <x-ui.button theme-color="primary" :link="['href' => 'https://example.com']">Link Button</x-ui.button>
+                    <x-ui.button theme-color="primary" theme-type="outline" :link="['href' => 'https://example.com', 'target' => '_blank']">External Link</x-ui.button>
                 </div>
             </div>
 

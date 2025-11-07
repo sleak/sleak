@@ -3,8 +3,8 @@
 namespace App\View\Components\Forms;
 
 use Roots\Acorn\View\Component;
-use Consid\Helpers\ClassFactory;
-use Consid\Helpers\AttributeFactory;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
 
 class Select extends Component
 {
@@ -149,7 +149,7 @@ class Select extends Component
         $classes = new ClassFactory();
 
         // Base wrapper classes - matching Input component wrapper
-        $classes->add('relative w-full');
+        $classes->apply('relative w-full');
 
         // Size variants for wrapper
         $sizeClasses = match ($this->size) {
@@ -161,29 +161,29 @@ class Select extends Component
             default => 'text-sm',
         };
         
-        $classes->add($sizeClasses);
+        $classes->apply($sizeClasses);
 
         // State variants - border and background on wrapper (matching Input)
         switch ($this->state) {
             case 'error':
-                $classes->add('border border-red-500 focus-within:ring-black');
+                $classes->apply('border border-red-500 focus-within:ring-black');
                 break;
             case 'success':
-                $classes->add('border border-green-500 focus-within:ring-black');
+                $classes->apply('border border-green-500 focus-within:ring-black');
                 break;
             case 'disabled':
-                $classes->add('border opacity-50 bg-gray-100 cursor-not-allowed');
+                $classes->apply('border opacity-50 bg-gray-100 cursor-not-allowed');
                 break;
             default:
-                $classes->add('border border-gray-300 contrast-more:border-black focus-within:ring-primary-500');
+                $classes->apply('border border-gray-300 contrast-more:border-black focus-within:ring-primary-500');
                 break;
         }
 
         // Background and rounded corners on wrapper (matching Input)
-        $classes->add('rounded-lg bg-white');
+        $classes->apply('rounded-lg bg-white');
 
         // Focus ring on wrapper when select is focused
-        $classes->add('focus-within:ring-2 focus-within:ring-offset-1 ring-offset-white');
+        $classes->apply('focus-within:ring-2 focus-within:ring-offset-1 ring-offset-white');
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
@@ -196,51 +196,51 @@ class Select extends Component
         $classes = new ClassFactory();
 
         // Base select classes - minimal styling, matching Input component input styling
-        $classes->add('w-full bg-transparent border-0 focus:outline-none transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-75 appearance-none');
+        $classes->apply('w-full bg-transparent border-0 focus:outline-none transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-75 appearance-none');
 
         // Size variants - padding based on size (matching Input)
         // For multiple selects, use standard padding (no extra right padding for icon)
         switch ($this->size) {
             case 'xs':
-                $classes->add('py-1.5 text-xs');
-                $classes->add('pl-2');
-                $classes->add($this->multiple ? 'pr-2' : 'pr-8');
+                $classes->apply('py-1.5 text-xs');
+                $classes->apply('pl-2');
+                $classes->apply($this->multiple ? 'pr-2' : 'pr-8');
                 break;
             case 'sm':
-                $classes->add('py-2 text-sm');
-                $classes->add('pl-3');
-                $classes->add($this->multiple ? 'pr-3' : 'pr-8');
+                $classes->apply('py-2 text-sm');
+                $classes->apply('pl-3');
+                $classes->apply($this->multiple ? 'pr-3' : 'pr-8');
                 break;
             case 'md':
-                $classes->add('py-2.5 text-sm');
-                $classes->add('pl-4');
-                $classes->add($this->multiple ? 'pr-4' : 'pr-10');
+                $classes->apply('py-2.5 text-sm');
+                $classes->apply('pl-4');
+                $classes->apply($this->multiple ? 'pr-4' : 'pr-10');
                 break;
             case 'lg':
-                $classes->add('py-3 text-base');
-                $classes->add('pl-5');
-                $classes->add($this->multiple ? 'pr-5' : 'pr-10');
+                $classes->apply('py-3 text-base');
+                $classes->apply('pl-5');
+                $classes->apply($this->multiple ? 'pr-5' : 'pr-10');
                 break;
             case 'xl':
-                $classes->add('py-3.5 text-lg');
-                $classes->add('pl-6');
-                $classes->add($this->multiple ? 'pr-6' : 'pr-12');
+                $classes->apply('py-3.5 text-lg');
+                $classes->apply('pl-6');
+                $classes->apply($this->multiple ? 'pr-6' : 'pr-12');
                 break;
         }
 
         // State variants - text color (matching Input)
         switch ($this->state) {
             case 'error':
-                $classes->add('text-red-600 contrast-more:placeholder-red-400');
+                $classes->apply('text-red-600 contrast-more:placeholder-red-400');
                 break;
             case 'success':
-                $classes->add('text-green-600 contrast-more:placeholder-green-400');
+                $classes->apply('text-green-600 contrast-more:placeholder-green-400');
                 break;
             case 'disabled':
-                $classes->add('text-muted-foreground contrast-more:placeholder-gray-500');
+                $classes->apply('text-muted-foreground contrast-more:placeholder-gray-500');
                 break;
             default:
-                $classes->add('text-gray-900 contrast-more:placeholder-gray-700');
+                $classes->apply('text-gray-900 contrast-more:placeholder-gray-700');
                 break;
         }
 

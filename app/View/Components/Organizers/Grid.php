@@ -3,8 +3,8 @@
 namespace App\View\Components\Organizers;
 
 use Roots\Acorn\View\Component;
-use Consid\Helpers\ClassFactory;
-use Consid\Helpers\AttributeFactory;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
 
 class Grid extends Component
 {
@@ -133,14 +133,14 @@ class Grid extends Component
         $classes = new ClassFactory();
 
         // Base grid class
-        $classes->add('grid');
+        $classes->apply('grid');
 
         // Column count (default to 12 if not specified)
         if ($this->cols !== false && isset($this->config['cols'][$this->cols])) {
-            $classes->add($this->config['cols'][$this->cols]);
+            $classes->apply($this->config['cols'][$this->cols]);
         } else {
             // Default to 12 columns
-            $classes->add($this->config['cols'][12]);
+            $classes->apply($this->config['cols'][12]);
         }
 
         // Responsive column counts
@@ -154,14 +154,14 @@ class Grid extends Component
         foreach ($responsiveCols as $prop => $configKey) {
             $value = $this->$prop;
             if ($value !== false && isset($this->config[$configKey][$value])) {
-                $classes->add($this->config[$configKey][$value]);
+                $classes->apply($this->config[$configKey][$value]);
             }
         }
 
         // Gap
         if ($this->gap !== false && ($this->gap === 0 || isset($this->config['gap'][$this->gap]))) {
             $gapClass = $this->gap === 0 ? $this->config['gap'][0] : $this->config['gap'][$this->gap];
-            $classes->add($gapClass);
+            $classes->apply($gapClass);
         }
 
         // Responsive gaps
@@ -176,13 +176,13 @@ class Grid extends Component
             $value = $this->$prop;
             if ($value !== false && ($value === 0 || isset($this->config[$configKey][$value]))) {
                 $gapClass = $value === 0 ? $this->config[$configKey][0] : $this->config[$configKey][$value];
-                $classes->add($gapClass);
+                $classes->apply($gapClass);
             }
         }
 
         // Align
         if ($this->align && isset($this->config['align'][$this->align])) {
-            $classes->add($this->config['align'][$this->align]);
+            $classes->apply($this->config['align'][$this->align]);
         }
 
         // Class

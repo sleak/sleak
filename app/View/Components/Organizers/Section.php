@@ -3,9 +3,9 @@
 namespace App\View\Components\Organizers;
 
 use Roots\Acorn\View\Component;
-use Consid\Helpers\ClassFactory;
-use Consid\Helpers\AttributeFactory;
-use Consid\Helpers\InlineStyleFactory;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
+use App\Utilities\InlineStyleFactory;
 
 use function App\getImageSrcFromId;
 
@@ -157,22 +157,22 @@ class Section extends Component
         $styles = new InlineStyleFactory();
 
         // Base section classes
-        $classes->add('relative');
+        $classes->apply('relative');
 
         // Theme color
         if ($this->themeColor) {
             switch ($this->themeColor) {
                 case 'primary':
-                    $classes->add('bg-primary-50');
+                    $classes->apply('bg-primary-50');
                     break;
                 case 'secondary':
-                    $classes->add('bg-secondary-50');
+                    $classes->apply('bg-secondary-50');
                     break;
                 case 'dark':
-                    $classes->add('bg-gray-100 dark');
+                    $classes->apply('bg-gray-100 dark');
                     break;
                 case 'light':
-                    $classes->add('bg-gray-100');
+                    $classes->apply('bg-gray-100');
                     break;
             }
         }
@@ -181,22 +181,22 @@ class Section extends Component
         if ($this->size) {
             switch ($this->size) {
                 case 'xs':
-                    $classes->add('py-4');
+                    $classes->apply('py-4');
                     break;
                 case 'sm':
-                    $classes->add('py-6');
+                    $classes->apply('py-6');
                     break;
                 case 'md':
-                    $classes->add('py-8');
+                    $classes->apply('py-8');
                     break;
                 case 'lg':
-                    $classes->add('py-12');
+                    $classes->apply('py-12');
                     break;
                 case 'xl':
-                    $classes->add('py-16');
+                    $classes->apply('py-16');
                     break;
                 case '2xl':
-                    $classes->add('py-20');
+                    $classes->apply('py-20');
                     break;
             }
         }
@@ -204,9 +204,9 @@ class Section extends Component
         // Full height
         if ($this->fullHeight) {
             if ($this->fullHeightRespectHeader) {
-                $classes->add('min-h-[calc(100vh-theme(spacing.header))]');
+                $classes->apply('min-h-[calc(100vh-theme(spacing.header))]');
             } else {
-                $classes->add('min-h-screen');
+                $classes->apply('min-h-screen');
             }
         }
 
@@ -214,22 +214,22 @@ class Section extends Component
         if ($this->justify) {
             switch ($this->justify) {
                 case 'start':
-                    $classes->add('justify-start');
+                    $classes->apply('justify-start');
                     break;
                 case 'center':
-                    $classes->add('justify-center');
+                    $classes->apply('justify-center');
                     break;
                 case 'end':
-                    $classes->add('justify-end');
+                    $classes->apply('justify-end');
                     break;
                 case 'between':
-                    $classes->add('justify-between');
+                    $classes->apply('justify-between');
                     break;
                 case 'around':
-                    $classes->add('justify-around');
+                    $classes->apply('justify-around');
                     break;
                 case 'evenly':
-                    $classes->add('justify-evenly');
+                    $classes->apply('justify-evenly');
                     break;
             }
         }
@@ -238,19 +238,19 @@ class Section extends Component
         if ($this->align) {
             switch ($this->align) {
                 case 'start':
-                    $classes->add('items-start');
+                    $classes->apply('items-start');
                     break;
                 case 'center':
-                    $classes->add('items-center');
+                    $classes->apply('items-center');
                     break;
                 case 'end':
-                    $classes->add('items-end');
+                    $classes->apply('items-end');
                     break;
                 case 'stretch':
-                    $classes->add('items-stretch');
+                    $classes->apply('items-stretch');
                     break;
                 case 'baseline':
-                    $classes->add('items-baseline');
+                    $classes->apply('items-baseline');
                     break;
             }
         }
@@ -259,41 +259,41 @@ class Section extends Component
         if (!$this->noVerticalSpacing && $this->verticalSpacing !== null) {
             switch ($this->verticalSpacing) {
                 case 0:
-                    $classes->add('space-y-0');
+                    $classes->apply('space-y-0');
                     break;
                 case 1:
-                    $classes->add('space-y-1');
+                    $classes->apply('space-y-1');
                     break;
                 case 2:
-                    $classes->add('space-y-2');
+                    $classes->apply('space-y-2');
                     break;
                 case 3:
-                    $classes->add('space-y-3');
+                    $classes->apply('space-y-3');
                     break;
                 case 4:
-                    $classes->add('space-y-4');
+                    $classes->apply('space-y-4');
                     break;
                 case 5:
-                    $classes->add('space-y-5');
+                    $classes->apply('space-y-5');
                     break;
                 case 6:
-                    $classes->add('space-y-6');
+                    $classes->apply('space-y-6');
                     break;
                 case 8:
-                    $classes->add('space-y-8');
+                    $classes->apply('space-y-8');
                     break;
                 case 10:
-                    $classes->add('space-y-10');
+                    $classes->apply('space-y-10');
                     break;
                 case 12:
-                    $classes->add('space-y-12');
+                    $classes->apply('space-y-12');
                     break;
             }
         }
 
         // Overlay
         if ($this->overlay) {
-            $classes->add('before:absolute before:inset-0 before:bg-black/50 dark:before:bg-white/50 before:z-10');
+            $classes->apply('before:absolute before:inset-0 before:bg-black/50 dark:before:bg-white/50 before:z-10');
         }
 
         // Background image and related styles
@@ -321,22 +321,22 @@ class Section extends Component
                 $styles->add('background-repeat', $this->backgroundRepeat);
             }
             
-            $classes->add('bg-cover bg-center bg-no-repeat');
+            $classes->apply('bg-cover bg-center bg-no-repeat');
         }
 
         if (($this->backgroundImage || $this->themeColor) && $this->contentWidth !== 'full') {
-            $classes->add('contrast-more:border contrast-more:border-black');
+            $classes->apply('contrast-more:border contrast-more:border-black');
         }
 
         // Content width
         if ($this->contentWidth !== null) {
             switch ($this->contentWidth) {
                 case 'wide':
-                    $classes->add('max-w-7xl mx-auto');
+                    $classes->apply('max-w-7xl mx-auto');
                     break;
 
                 case 'boxed':
-                    $classes->add('max-w-6xl mx-auto');
+                    $classes->apply('max-w-6xl mx-auto');
                     break;
             }
         }

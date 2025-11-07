@@ -3,8 +3,8 @@
 namespace App\View\Components\UI;
 
 use Roots\Acorn\View\Component;
-use Consid\Helpers\ClassFactory;
-use Consid\Helpers\AttributeFactory;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
 
 class Heading extends Component
 {
@@ -65,18 +65,18 @@ class Heading extends Component
     {
         $classes = new ClassFactory();
 
-        $classes->add('tracking-tight text-balance');
+        $classes->apply('tracking-tight text-balance');
 
         // Get size class - use size prop if provided, otherwise use level-based default
         if ($this->size !== false && isset($this->config['sizes'][$this->size])) {
-            $classes->add($this->config['sizes'][$this->size]);
+            $classes->apply($this->config['sizes'][$this->size]);
         } elseif (isset($this->config['levels'][$this->level])) {
-            $classes->add($this->config['levels'][$this->level]);
+            $classes->apply($this->config['levels'][$this->level]);
         }
 
         // Add custom class if provided
         if ($this->class) {
-            $classes->add($this->class);
+            $classes->apply($this->class);
         }
 
         $attr = new AttributeFactory();

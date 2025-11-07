@@ -3,8 +3,8 @@
 namespace App\View\Components\Forms;
 
 use Roots\Acorn\View\Component;
-use Consid\Helpers\ClassFactory;
-use Consid\Helpers\AttributeFactory;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
 
 class Textarea extends Component
 {
@@ -97,40 +97,40 @@ class Textarea extends Component
         $classes = new ClassFactory();
 
         // Base textarea classes
-        $classes->add('block w-full border rounded-md transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 ring-offset-white');
+        $classes->apply('block w-full border rounded-md transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 ring-offset-white');
 
         // Size variants matching Button sizes
         switch ($this->size) {
             case 'xs':
-                $classes->add('px-2 py-1.5 text-xs');
+                $classes->apply('px-2 py-1.5 text-xs');
                 break;
             case 'sm':
-                $classes->add('px-3 py-2.5 text-sm');
+                $classes->apply('px-3 py-2.5 text-sm');
                 break;
             case 'md':
-                $classes->add('px-4 py-3 text-sm');
+                $classes->apply('px-4 py-3 text-sm');
                 break;
             case 'lg':
-                $classes->add('px-5 py-3.5 text-base');
+                $classes->apply('px-5 py-3.5 text-base');
                 break;
             case 'xl':
-                $classes->add('px-7 py-4 text-lg');
+                $classes->apply('px-7 py-4 text-lg');
                 break;
         }
 
         // State variants
         switch ($this->state) {
             case 'error':
-                $classes->add('border-red-500 text-red-600 contrast-more:placeholder-red-400 focus:ring-red-500');
+                $classes->apply('border-red-500 text-red-600 contrast-more:placeholder-red-400 focus:ring-red-500');
                 break;
             case 'success':
-                $classes->add('border-green-500 text-green-600 contrast-more:placeholder-green-400 focus:ring-green-500');
+                $classes->apply('border-green-500 text-green-600 contrast-more:placeholder-green-400 focus:ring-green-500');
                 break;
             case 'disabled':
-                $classes->add('opacity-50 cursor-not-allowed bg-gray-100');
+                $classes->apply('opacity-50 cursor-not-allowed bg-gray-100');
                 break;
             default:
-                $classes->add('border-gray-300 text-gray-900 contrast-more:placeholder-gray-700 focus:ring-primary-500 contrast-more:border-black');
+                $classes->apply('border-gray-300 text-gray-900 contrast-more:placeholder-gray-700 focus:ring-primary-500 contrast-more:border-black');
                 break;
         }
 

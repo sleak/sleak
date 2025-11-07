@@ -3,8 +3,8 @@
 namespace App\View\Components\UI;
 
 use Roots\Acorn\View\Component;
-use Consid\Helpers\ClassFactory;
-use Consid\Helpers\AttributeFactory;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
 
 class Alert extends Component
 {
@@ -93,22 +93,22 @@ class Alert extends Component
         $classes = new ClassFactory();
 
         // Base alert classes
-        $classes->add('rounded-lg border p-4 contrast-more:ring-1 contrast-more:ring-black');
+        $classes->apply('rounded-lg border p-4 contrast-more:ring-1 contrast-more:ring-black');
 
         // Type-based styling
         switch ($this->type) {
             case 'success':
-                $classes->add('bg-green-50 border-green-200');
+                $classes->apply('bg-green-50 border-green-200');
                 break;
             case 'warning':
-                $classes->add('bg-orange-50 border-orange-200');
+                $classes->apply('bg-orange-50 border-orange-200');
                 break;
             case 'error':
-                $classes->add('bg-red-50 border-red-200');
+                $classes->apply('bg-red-50 border-red-200');
                 break;
             case 'info':
             default:
-                $classes->add('bg-blue-50 border-blue-200');
+                $classes->apply('bg-blue-50 border-blue-200');
                 break;
         }
 

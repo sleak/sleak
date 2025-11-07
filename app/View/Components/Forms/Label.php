@@ -3,8 +3,8 @@
 namespace App\View\Components\Forms;
 
 use Roots\Acorn\View\Component;
-use Consid\Helpers\ClassFactory;
-use Consid\Helpers\AttributeFactory;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
 
 class Label extends Component
 {
@@ -55,7 +55,7 @@ class Label extends Component
         $classes = new ClassFactory();
 
         // Base label classes
-        $classes->add('block text-sm font-medium text-gray-600');
+        $classes->apply('block text-sm font-medium text-gray-600');
 
         if ($this->class) {
             $classes->add($this->class);

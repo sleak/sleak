@@ -2,7 +2,7 @@
 
 namespace App;
 
-use Consid\Helpers\AttributeFactory;
+use App\Utilities\AttributeFactory;
 
 if (! function_exists('add_action')) {
     return;

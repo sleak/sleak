@@ -3,8 +3,8 @@
 namespace App\View\Components\Organizers;
 
 use Roots\Acorn\View\Component;
-use Consid\Helpers\ClassFactory;
-use Consid\Helpers\AttributeFactory;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
 
 class Container extends Component
 {
@@ -90,46 +90,46 @@ class Container extends Component
         $classes = new ClassFactory();
 
         // Base container classes
-        $classes->add('px-4 md:px-6 lg:px-8 mx-auto');
+        $classes->apply('px-4 md:px-6 lg:px-8 mx-auto');
 
         // Size variations (max-width)
         if (!$this->fluid) {
             switch ($this->size) {
                 case 'xs':
-                    $classes->add('max-w-xs');
+                    $classes->apply('max-w-xs');
                     break;
                 case 'sm':
-                    $classes->add('max-w-sm');
+                    $classes->apply('max-w-sm');
                     break;
                 case 'md':
-                    $classes->add('max-w-md');
+                    $classes->apply('max-w-md');
                     break;
                 case 'lg':
-                    $classes->add('max-w-lg');
+                    $classes->apply('max-w-lg');
                     break;
                 case 'xl':
-                    $classes->add('max-w-xl');
+                    $classes->apply('max-w-xl');
                     break;
                 case '2xl':
-                    $classes->add('max-w-2xl');
+                    $classes->apply('max-w-2xl');
                     break;
                 case '3xl':
-                    $classes->add('max-w-3xl');
+                    $classes->apply('max-w-3xl');
                     break;
                 case '4xl':
-                    $classes->add('max-w-4xl');
+                    $classes->apply('max-w-4xl');
                     break;
                 case '5xl':
-                    $classes->add('max-w-5xl');
+                    $classes->apply('max-w-5xl');
                     break;
                 case '6xl':
-                    $classes->add('max-w-6xl');
+                    $classes->apply('max-w-6xl');
                     break;
                 case '7xl':
-                    $classes->add('max-w-7xl');
+                    $classes->apply('max-w-7xl');
                     break;
                 case '8xl':
-                    $classes->add('max-w-8xl');
+                    $classes->apply('max-w-8xl');
                     break;
             }
         }
@@ -138,34 +138,34 @@ class Container extends Component
         if (!$this->noVerticalSpacing && $this->verticalSpacing !== false) {
             switch ($this->verticalSpacing) {
                 case 0:
-                    $classes->add('space-y-0');
+                    $classes->apply('space-y-0');
                     break;
                 case 1:
-                    $classes->add('space-y-1');
+                    $classes->apply('space-y-1');
                     break;
                 case 2:
-                    $classes->add('space-y-2');
+                    $classes->apply('space-y-2');
                     break;
                 case 3:
-                    $classes->add('space-y-3');
+                    $classes->apply('space-y-3');
                     break;
                 case 4:
-                    $classes->add('space-y-4');
+                    $classes->apply('space-y-4');
                     break;
                 case 5:
-                    $classes->add('space-y-5');
+                    $classes->apply('space-y-5');
                     break;
                 case 6:
-                    $classes->add('space-y-6');
+                    $classes->apply('space-y-6');
                     break;
                 case 7:
-                    $classes->add('space-y-7');
+                    $classes->apply('space-y-7');
                     break;
                 case 8:
-                    $classes->add('space-y-8');
+                    $classes->apply('space-y-8');
                     break;
                 default:
-                    $classes->add('space-y-4');
+                    $classes->apply('space-y-4');
             }
         }
 
@@ -173,16 +173,16 @@ class Container extends Component
         if ($this->textAlign) {
             switch ($this->textAlign) {
                 case 'left':
-                    $classes->add('text-left');
+                    $classes->apply('text-left');
                     break;
                 case 'center':
-                    $classes->add('text-center');
+                    $classes->apply('text-center');
                     break;
                 case 'right':
-                    $classes->add('text-right');
+                    $classes->apply('text-right');
                     break;
                 case 'justify':
-                    $classes->add('text-justify');
+                    $classes->apply('text-justify');
                     break;
             }
         }
@@ -191,22 +191,22 @@ class Container extends Component
         if ($this->justify) {
             switch ($this->justify) {
                 case 'start':
-                    $classes->add('justify-start');
+                    $classes->apply('justify-start');
                     break;
                 case 'center':
-                    $classes->add('justify-center');
+                    $classes->apply('justify-center');
                     break;
                 case 'end':
-                    $classes->add('justify-end');
+                    $classes->apply('justify-end');
                     break;
                 case 'between':
-                    $classes->add('justify-between');
+                    $classes->apply('justify-between');
                     break;
                 case 'around':
-                    $classes->add('justify-around');
+                    $classes->apply('justify-around');
                     break;
                 case 'evenly':
-                    $classes->add('justify-evenly');
+                    $classes->apply('justify-evenly');
                     break;
             }
         }
@@ -215,26 +215,26 @@ class Container extends Component
         if ($this->align) {
             switch ($this->align) {
                 case 'start':
-                    $classes->add('items-start');
+                    $classes->apply('items-start');
                     break;
                 case 'center':
-                    $classes->add('items-center');
+                    $classes->apply('items-center');
                     break;
                 case 'end':
-                    $classes->add('items-end');
+                    $classes->apply('items-end');
                     break;
                 case 'stretch':
-                    $classes->add('items-stretch');
+                    $classes->apply('items-stretch');
                     break;
                 case 'baseline':
-                    $classes->add('items-baseline');
+                    $classes->apply('items-baseline');
                     break;
             }
         }
 
         if ($this->justify || $this->align) {
-            $classes->add('flex');
-            $classes->add('gap-4');
+            $classes->apply('flex');
+            $classes->apply('gap-4');
         }
         
         // Class

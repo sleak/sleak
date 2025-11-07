@@ -3,9 +3,9 @@
 namespace App\View\Components\UI;
 
 use Roots\Acorn\View\Component;
-use Consid\Helpers\ClassFactory;
-use Consid\Helpers\AttributeFactory;
-use Consid\Utilities\General as General;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
+use App\Utilities\General;
 
 class Icon extends Component
 {
@@ -111,7 +111,7 @@ class Icon extends Component
         $classes = new ClassFactory();
 
         // Base icon classes
-        $classes->add('inline-flex items-center justify-center relative');
+        $classes->apply('inline-flex items-center justify-center relative');
 
         // Size classes
         $sizeClasses = '';
@@ -138,19 +138,19 @@ class Icon extends Component
             // Padding based on size
             switch ($this->size) {
                 case 'xs':
-                    $classes->add('p-1.5');
+                    $classes->apply('p-1.5');
                     break;
                 case 'sm':
-                    $classes->add('p-2');
+                    $classes->apply('p-2');
                     break;
                 case 'md':
-                    $classes->add('p-2.5');
+                    $classes->apply('p-2.5');
                     break;
                 case 'lg':
-                    $classes->add('p-3');
+                    $classes->apply('p-3');
                     break;
                 case 'xl':
-                    $classes->add('p-4');
+                    $classes->apply('p-4');
                     break;
             }
 
@@ -159,39 +159,39 @@ class Icon extends Component
 
             // Pill styling (only applies when boxed)
             if ($this->pill) {
-                $classes->add('rounded-full');
+                $classes->apply('rounded-full');
             } else {
-                $classes->add('rounded-lg');
+                $classes->apply('rounded-lg');
             }
 
             // Theme colors (only applies when boxed)
             // Use light backgrounds with 500 text colors
             switch ($this->theme) {
                 case 'primary':
-                    $classes->add('bg-primary-50 text-primary-500 fill-primary-500 contrast-more:ring-1 contrast-more:ring-black');
+                    $classes->apply('bg-primary-50 text-primary-500 fill-primary-500 contrast-more:ring-1 contrast-more:ring-black');
                     break;
                 case 'secondary':
-                    $classes->add('bg-secondary-50 text-secondary-500 fill-secondary-500 contrast-more:ring-1 contrast-more:ring-black');
+                    $classes->apply('bg-secondary-50 text-secondary-500 fill-secondary-500 contrast-more:ring-1 contrast-more:ring-black');
                     break;
                 case 'success':
-                    $classes->add('bg-green-50 text-green-500 fill-green-500 contrast-more:ring-1 contrast-more:ring-black');
+                    $classes->apply('bg-green-50 text-green-500 fill-green-500 contrast-more:ring-1 contrast-more:ring-black');
                     break;
                 case 'warning':
-                    $classes->add('bg-orange-50 text-orange-500 fill-orange-500 contrast-more:ring-1 contrast-more:ring-black');
+                    $classes->apply('bg-orange-50 text-orange-500 fill-orange-500 contrast-more:ring-1 contrast-more:ring-black');
                     break;
                 case 'danger':
-                    $classes->add('bg-red-50 text-red-500 fill-red-500 contrast-more:ring-1 contrast-more:ring-black');
+                    $classes->apply('bg-red-50 text-red-500 fill-red-500 contrast-more:ring-1 contrast-more:ring-black');
                     break;
                 default:
-                    $classes->add('bg-gray-100 text-gray-700 fill-gray-700 contrast-more:ring-1 contrast-more:ring-black');
+                    $classes->apply('bg-gray-100 text-gray-700 fill-gray-700 contrast-more:ring-1 contrast-more:ring-black');
                     break;
             }
         } else {
             // Wrapper gets the size classes when not boxed
-            $classes->add($sizeClasses);
+            $classes->apply($sizeClasses);
             
             // Default black color for regular icons
-            $classes->add('text-black fill-black');
+            $classes->apply('text-black fill-black');
             
             // Inner div fills the wrapper when not boxed
             $this->innerDivClasses = 'w-full h-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-full';
@@ -199,7 +199,7 @@ class Icon extends Component
 
         // Cursor style
         if ($this->cursor) {
-            $classes->add("cursor-{$this->cursor}");
+            $classes->apply("cursor-{$this->cursor}");
         }
 
         // Handle link conversion (needed to check if element becomes 'a')
@@ -216,39 +216,39 @@ class Icon extends Component
         if ($this->element === 'button' || $isLink) {
             // Add cursor pointer if not already set
             if (!$this->cursor) {
-                $classes->add('cursor-pointer');
+                $classes->apply('cursor-pointer');
             }
 
             // Add hover zoom effect
-            $classes->add('transition-transform duration-200 hover:scale-110');
+            $classes->apply('transition-transform duration-200 hover:scale-110');
             
             // Add focus ring for keyboard accessibility
-            $classes->add('focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2');
+            $classes->apply('focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2');
             
             // Theme-specific focus ring colors
             if ($this->type === 'boxed' && $this->theme) {
                 switch ($this->theme) {
                     case 'primary':
-                        $classes->add('focus-visible:ring-primary-500');
+                        $classes->apply('focus-visible:ring-primary-500');
                         break;
                     case 'secondary':
-                        $classes->add('focus-visible:ring-secondary-500');
+                        $classes->apply('focus-visible:ring-secondary-500');
                         break;
                     case 'success':
-                        $classes->add('focus-visible:ring-green-500');
+                        $classes->apply('focus-visible:ring-green-500');
                         break;
                     case 'warning':
-                        $classes->add('focus-visible:ring-yellow-500');
+                        $classes->apply('focus-visible:ring-yellow-500');
                         break;
                     case 'danger':
-                        $classes->add('focus-visible:ring-red-500');
+                        $classes->apply('focus-visible:ring-red-500');
                         break;
                     default:
-                        $classes->add('focus-visible:ring-gray-500');
+                        $classes->apply('focus-visible:ring-gray-500');
                         break;
                 }
             } else {
-                $classes->add('focus-visible:ring-gray-500');
+                $classes->apply('focus-visible:ring-gray-500');
             }
         }
 
@@ -256,23 +256,23 @@ class Icon extends Component
         if ($this->rotate) {
             switch ($this->rotate) {
                 case '0':
-                    $classes->add('rotate-0');
+                    $classes->apply('rotate-0');
                     break;
                 case '90':
-                    $classes->add('rotate-90');
+                    $classes->apply('rotate-90');
                     break;
                 case '180':
-                    $classes->add('rotate-180');
+                    $classes->apply('rotate-180');
                     break;
                 case '270':
-                    $classes->add('rotate-[270deg]');
+                    $classes->apply('rotate-[270deg]');
                     break;
                 case '360':
-                    $classes->add('rotate-360');
+                    $classes->apply('rotate-360');
                     break;
                 default:
                     // For custom rotation values, use inline style
-                    $classes->add('transform');
+                    $classes->apply('transform');
                     break;
             }
         }

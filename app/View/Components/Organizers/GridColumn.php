@@ -3,8 +3,8 @@
 namespace App\View\Components\Organizers;
 
 use Roots\Acorn\View\Component;
-use Consid\Helpers\ClassFactory;
-use Consid\Helpers\AttributeFactory;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
 
 class GridColumn extends Component
 {
@@ -190,7 +190,7 @@ class GridColumn extends Component
 
         // Size
         if ($this->size !== null && isset($this->config['size'][$this->size])) {
-            $classes->add($this->config['size'][$this->size]);
+            $classes->apply($this->config['size'][$this->size]);
         }
 
         // Responsive sizes
@@ -204,13 +204,13 @@ class GridColumn extends Component
         foreach ($responsiveSizes as $prop => $configKey) {
             $value = $this->$prop;
             if ($value !== null && isset($this->config[$configKey][$value])) {
-                $classes->add($this->config[$configKey][$value]);
+                $classes->apply($this->config[$configKey][$value]);
             }
         }
 
         // Start
         if ($this->start !== null && isset($this->config['start'][$this->start])) {
-            $classes->add($this->config['start'][$this->start]);
+            $classes->apply($this->config['start'][$this->start]);
         }
 
         // Responsive starts
@@ -224,13 +224,13 @@ class GridColumn extends Component
         foreach ($responsiveStarts as $prop => $configKey) {
             $value = $this->$prop;
             if ($value !== null && isset($this->config[$configKey][$value])) {
-                $classes->add($this->config[$configKey][$value]);
+                $classes->apply($this->config[$configKey][$value]);
             }
         }
 
         // Order
         if ($this->order !== null && isset($this->config['order'][$this->order])) {
-            $classes->add($this->config['order'][$this->order]);
+            $classes->apply($this->config['order'][$this->order]);
         }
 
         // Responsive orders
@@ -244,30 +244,30 @@ class GridColumn extends Component
         foreach ($responsiveOrders as $prop => $configKey) {
             $value = $this->$prop;
             if ($value !== null && isset($this->config[$configKey][$value])) {
-                $classes->add($this->config[$configKey][$value]);
+                $classes->apply($this->config[$configKey][$value]);
             }
         }
 
         // Vertical spacing
         if (!$this->noVerticalSpacing && $this->verticalSpacing !== null) {
             if (isset($this->config['verticalSpacing'][$this->verticalSpacing])) {
-                $classes->add($this->config['verticalSpacing'][$this->verticalSpacing]);
+                $classes->apply($this->config['verticalSpacing'][$this->verticalSpacing]);
             }
         }
 
         // Align
         if ($this->align && isset($this->config['align'][$this->align])) {
-            $classes->add($this->config['align'][$this->align]);
+            $classes->apply($this->config['align'][$this->align]);
         }
 
         // Justify
         if ($this->justify && isset($this->config['justify'][$this->justify])) {
-            $classes->add($this->config['justify'][$this->justify]);
+            $classes->apply($this->config['justify'][$this->justify]);
         }
 
         // Text align
         if ($this->textAlign && isset($this->config['textAlign'][$this->textAlign])) {
-            $classes->add($this->config['textAlign'][$this->textAlign]);
+            $classes->apply($this->config['textAlign'][$this->textAlign]);
         }
 
         // Class

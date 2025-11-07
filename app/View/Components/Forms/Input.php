@@ -3,8 +3,8 @@
 namespace App\View\Components\Forms;
 
 use Roots\Acorn\View\Component;
-use Consid\Helpers\ClassFactory;
-use Consid\Helpers\AttributeFactory;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
 
 class Input extends Component
 {
@@ -197,7 +197,7 @@ class Input extends Component
         $classes = new ClassFactory();
 
         // Base wrapper classes - relative positioning for absolute icon placement
-        $classes->add('relative w-full');
+        $classes->apply('relative w-full');
 
         // Size variants for wrapper (affects input padding)
         $sizeClasses = match ($this->size) {
@@ -208,29 +208,29 @@ class Input extends Component
             'xl' => 'text-lg',
             default => 'text-sm',
         };
-        $classes->add($sizeClasses);
+        $classes->apply($sizeClasses);
 
         // State variants - border and background on wrapper
         switch ($this->state) {
             case 'error':
-                $classes->add('border border-red-500 focus-within:ring-black');
+                $classes->apply('border border-red-500 focus-within:ring-black');
                 break;
             case 'success':
-                $classes->add('border border-green-500 focus-within:ring-black');
+                $classes->apply('border border-green-500 focus-within:ring-black');
                 break;
             case 'disabled':
-                $classes->add('border bg-gray-100 opacity-50 cursor-not-allowed');
+                $classes->apply('border bg-gray-100 opacity-50 cursor-not-allowed');
                 break;
             default:
-                $classes->add('border border-gray-300 contrast-more:border-black focus-within:ring-primary-500');
+                $classes->apply('border border-gray-300 contrast-more:border-black focus-within:ring-primary-500');
                 break;
         }
 
         // Background and rounded corners on wrapper (matching penguinui)
-        $classes->add('rounded-lg bg-white');
+        $classes->apply('rounded-lg bg-white');
 
         // Focus ring on wrapper when input is focused
-        $classes->add('focus-within:ring-2 focus-within:ring-offset-1 ring-offset-white');
+        $classes->apply('focus-within:ring-2 focus-within:ring-offset-1 ring-offset-white');
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
@@ -243,7 +243,7 @@ class Input extends Component
         $classes = new ClassFactory();
 
         // Base input classes - minimal styling, padding adjusted for icons
-        $classes->add('w-full bg-transparent border-0 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-75');
+        $classes->apply('w-full bg-transparent border-0 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-75');
 
         // Size variants - padding based on size and icon presence
         $hasLeadingIcon = $this->leadingIcon !== null;
@@ -251,44 +251,44 @@ class Input extends Component
 
         switch ($this->size) {
             case 'xs':
-                $classes->add('py-1.5 text-xs');
-                $classes->add($hasLeadingIcon ? 'pl-10' : 'pl-2');
-                $classes->add($hasTrailing ? 'pr-10' : 'pr-2');
+                $classes->apply('py-1.5 text-xs');
+                $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-2');
+                $classes->apply($hasTrailing ? 'pr-10' : 'pr-2');
                 break;
             case 'sm':
-                $classes->add('py-2 text-sm');
-                $classes->add($hasLeadingIcon ? 'pl-10' : 'pl-3');
-                $classes->add($hasTrailing ? 'pr-10' : 'pr-3');
+                $classes->apply('py-2 text-sm');
+                $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-3');
+                $classes->apply($hasTrailing ? 'pr-10' : 'pr-3');
                 break;
             case 'md':
-                $classes->add('py-2.5 text-sm');
-                $classes->add($hasLeadingIcon ? 'pl-10' : 'pl-4');
-                $classes->add($hasTrailing ? 'pr-10' : 'pr-4');
+                $classes->apply('py-2.5 text-sm');
+                $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-4');
+                $classes->apply($hasTrailing ? 'pr-10' : 'pr-4');
                 break;
             case 'lg':
-                $classes->add('py-3 text-base');
-                $classes->add($hasLeadingIcon ? 'pl-10' : 'pl-5');
-                $classes->add($hasTrailing ? 'pr-10' : 'pr-5');
+                $classes->apply('py-3 text-base');
+                $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-5');
+                $classes->apply($hasTrailing ? 'pr-10' : 'pr-5');
                 break;
             case 'xl':
-                $classes->add('py-3.5 text-lg');
-                $classes->add($hasLeadingIcon ? 'pl-10' : 'pl-7');
-                $classes->add($hasTrailing ? 'pr-10' : 'pr-7');
+                $classes->apply('py-3.5 text-lg');
+                $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-7');
+                $classes->apply($hasTrailing ? 'pr-10' : 'pr-7');
                 break;
         }
 
         // State variants - text color and focus ring
         switch ($this->state) {
             case 'error':
-                $classes->add('text-red-600 contrast-more:placeholder-red-400 focus-visible:outline-red-500');
+                $classes->apply('text-red-600 contrast-more:placeholder-red-400 focus-visible:outline-red-500');
                 break;
             case 'success':
-                $classes->add('text-green-600 contrast-more:placeholder-green-400 focus-visible:outline-green-500');
+                $classes->apply('text-green-600 contrast-more:placeholder-green-400 focus-visible:outline-green-500');
                 break;
             case 'disabled':
                 break;
             default:
-                $classes->add('text-gray-900 contrast-more:placeholder-gray-700 focus-visible:outline-primary-500');
+                $classes->apply('text-gray-900 contrast-more:placeholder-gray-700 focus-visible:outline-primary-500');
                 break;
         }
 

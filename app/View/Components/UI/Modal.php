@@ -3,8 +3,8 @@
 namespace App\View\Components\UI;
 
 use Roots\Acorn\View\Component;
-use Consid\Helpers\ClassFactory;
-use Consid\Helpers\AttributeFactory;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
 
 class Modal extends Component
 {
@@ -93,7 +93,7 @@ class Modal extends Component
         $classes = new ClassFactory();
 
         // Base modal wrapper classes
-        $classes->add('modal-wrapper');
+        $classes->apply('modal-wrapper');
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());

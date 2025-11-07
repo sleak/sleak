@@ -3,8 +3,8 @@
 namespace App\View\Components\Forms;
 
 use Roots\Acorn\View\Component;
-use Consid\Helpers\ClassFactory;
-use Consid\Helpers\AttributeFactory;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
 
 class CheckboxRadio extends Component
 {
@@ -119,55 +119,55 @@ class CheckboxRadio extends Component
         $classes = new ClassFactory();
 
         // Input classes - hide visually but keep clickable, position to overlay custom element
-        $classes->add('appearance-none opacity-0 absolute inset-0 peer cursor-pointer z-10');
+        $classes->apply('appearance-none opacity-0 absolute inset-0 peer cursor-pointer z-10');
 
         // Custom checkbox/radio container classes
         $customClasses = new ClassFactory();
-        $customClasses->add('relative flex-shrink-0 border-2 rounded transition-colors duration-200 peer-focus:ring-1 peer-focus:ring-offset-1');
+        $customClasses->apply('relative flex-shrink-0 border-2 rounded transition-colors duration-200 peer-focus:ring-1 peer-focus:ring-offset-1');
 
         // Size variants for custom checkbox/radio
         switch ($this->size) {
             case 'xs':
-                $customClasses->add('w-3 h-3');
+                $customClasses->apply('w-3 h-3');
                 break;
             case 'sm':
-                $customClasses->add('w-4 h-4');
+                $customClasses->apply('w-4 h-4');
                 break;
             case 'md':
-                $customClasses->add('w-5 h-5');
+                $customClasses->apply('w-5 h-5');
                 break;
             case 'lg':
-                $customClasses->add('w-6 h-6');
+                $customClasses->apply('w-6 h-6');
                 break;
             case 'xl':
-                $customClasses->add('w-7 h-7');
+                $customClasses->apply('w-7 h-7');
                 break;
         }
 
         // Radio specific styling (circular)
         if ($this->type === 'radio') {
-            $customClasses->add('rounded-full');
+            $customClasses->apply('rounded-full');
         }
 
         // State variants
         switch ($this->state) {
             case 'error':
-                $customClasses->add('border-red-500 peer-focus:ring-red-500 peer-checked:bg-red-500 peer-checked:border-red-500');
+                $customClasses->apply('border-red-500 peer-focus:ring-red-500 peer-checked:bg-red-500 peer-checked:border-red-500');
                 break;
             case 'success':
-                $customClasses->add('border-green-500 peer-focus:ring-green-500 peer-checked:bg-green-500 peer-checked:border-green-500');
+                $customClasses->apply('border-green-500 peer-focus:ring-green-500 peer-checked:bg-green-500 peer-checked:border-green-500');
                 break;
             case 'disabled':
-                $customClasses->add('opacity-50 cursor-not-allowed');
-                $classes->add('cursor-not-allowed');
+                $customClasses->apply('opacity-50 cursor-not-allowed');
+                $classes->apply('cursor-not-allowed');
                 break;
             default:
-                $customClasses->add('border-gray-300 peer-focus:ring-primary-500 peer-checked:bg-primary-500 peer-checked:border-primary-500 contrast-more:border-black');
+                $customClasses->apply('border-gray-300 peer-focus:ring-primary-500 peer-checked:bg-primary-500 peer-checked:border-primary-500 contrast-more:border-black');
                 break;
         }
 
         // Default background
-        $customClasses->add('bg-white');
+        $customClasses->apply('bg-white');
 
         if ($this->class) {
             $classes->add($this->class);
@@ -209,23 +209,23 @@ class CheckboxRadio extends Component
     public function buildWrapperAttributes()
     {
         $wrapperClasses = new ClassFactory();
-        $wrapperClasses->add('relative inline-flex items-center');
+        $wrapperClasses->apply('relative inline-flex items-center');
 
         switch ($this->size) {
             case 'xs':
-                $wrapperClasses->add('gap-1.5');
+                $wrapperClasses->apply('gap-1.5');
                 break;
             case 'sm':
-                $wrapperClasses->add('gap-2');
+                $wrapperClasses->apply('gap-2');
                 break;
             case 'md':
-                $wrapperClasses->add('gap-2.5');
+                $wrapperClasses->apply('gap-2.5');
                 break;
             case 'lg':
-                $wrapperClasses->add('gap-3');
+                $wrapperClasses->apply('gap-3');
                 break;
             case 'xl':
-                $wrapperClasses->add('gap-3.5');
+                $wrapperClasses->apply('gap-3.5');
                 break;
         }
 

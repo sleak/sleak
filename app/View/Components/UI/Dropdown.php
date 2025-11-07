@@ -2,8 +2,8 @@
 
 namespace App\View\Components\UI;
 
-use Consid\Helpers\AttributeFactory;
-use Consid\Helpers\ClassFactory;
+use App\Utilities\AttributeFactory;
+use App\Utilities\ClassFactory;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Blade;
 use Roots\Acorn\View\Component;
@@ -148,7 +148,7 @@ class Dropdown extends Component
     protected function buildWrapperAttributes(): array
     {
         $classes = new ClassFactory();
-        $classes->add('relative w-fit');
+        $classes->apply('relative w-fit');
 
         if ($this->class) {
             $classes->add($this->class);
@@ -170,12 +170,12 @@ class Dropdown extends Component
     protected function buildTriggerAttributes(): string
     {
         $classes = new ClassFactory();
-        $classes->add('inline-flex items-center whitespace-nowrap transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2');
+        $classes->apply('inline-flex items-center whitespace-nowrap transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2');
 
         if ($this->showBorderPadding) {
-            $classes->add('border border-gray-300 gap-2 contrast-more:border-black rounded-lg bg-white px-4 py-2.5 text-sm text-gray-900 hover:bg-gray-50 focus-visible:ring-primary-500 focus-visible:ring-2 focus-visible:ring-offset-1 ring-offset-white');
+            $classes->apply('border border-gray-300 gap-2 contrast-more:border-black rounded-lg bg-white px-4 py-2.5 text-sm text-gray-900 hover:bg-gray-50 focus-visible:ring-primary-500 focus-visible:ring-2 focus-visible:ring-offset-1 ring-offset-white');
         } else {
-            $classes->add('px-0 py-0 text-sm gap-1 font-bold text-black');
+            $classes->apply('px-0 py-0 text-sm gap-1 font-bold text-black');
         }
 
         $attr = new AttributeFactory();
@@ -194,7 +194,7 @@ class Dropdown extends Component
     protected function buildMenuAttributes(): string
     {
         $classes = new ClassFactory();
-        $classes->add('absolute z-10 top-full mt-1 min-w-56 flex max-h-70 flex-col overflow-hidden overflow-y-auto border bg-white rounded-lg shadow-lg p-2');
+        $classes->apply('absolute z-10 top-full mt-1 min-w-56 flex max-h-70 flex-col overflow-hidden overflow-y-auto border bg-white rounded-lg shadow-lg p-2');
 
         $align = match ($this->align) {
             'center' => 'left-1/2 -translate-x-1/2',
@@ -202,8 +202,8 @@ class Dropdown extends Component
             default => 'left-0',
         };
 
-        $classes->add($align);
-        $classes->add('border-gray-300 contrast-more:border-black');
+        $classes->apply($align);
+        $classes->apply('border-gray-300 contrast-more:border-black');
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());

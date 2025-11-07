@@ -3,8 +3,8 @@
 namespace App\View\Components\Content;
 
 use Roots\Acorn\View\Component;
-use Consid\Helpers\ClassFactory;
-use Consid\Helpers\AttributeFactory;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
 
 class Card extends Component
 {
@@ -116,46 +116,46 @@ class Card extends Component
         $classes = new ClassFactory();
 
         // Base card classes
-        $classes->add('rounded-xl overflow-hidden relative');
+        $classes->apply('rounded-xl overflow-hidden relative');
 
         // Theme color
         if ($this->themeColor) {
             switch ($this->themeColor) {
                 case 'primary':
-                    $classes->add('bg-primary-50');
+                    $classes->apply('bg-primary-50');
                     break;
                 case 'secondary':
-                    $classes->add('bg-secondary-50');
+                    $classes->apply('bg-secondary-50');
                     break;
                 case 'green':
-                    $classes->add('bg-green-50');
+                    $classes->apply('bg-green-50');
                     break;
                 case 'orange':
-                    $classes->add('bg-orange-50');
+                    $classes->apply('bg-orange-50');
                     break;
                 case 'red':
-                    $classes->add('bg-red-50');
+                    $classes->apply('bg-red-50');
                     break;
                 case 'blue':
-                    $classes->add('bg-blue-50');
+                    $classes->apply('bg-blue-50');
                     break;
             }
         } else {
-            $classes->add('bg-gray-100');
+            $classes->apply('bg-gray-100');
         }
 
         // Stretch
         if ($this->stretch) {
-            $classes->add('h-full flex flex-col');
+            $classes->apply('h-full flex flex-col');
         }
 
         // Clickable - hover zoom effect
         if ($this->clickable) {
-            $classes->add('transition-transform duration-200 ease-in-out hover:scale-102');
+            $classes->apply('transition-transform duration-200 ease-in-out hover:scale-102');
         }
 
         // Focus ring
-        $classes->add('focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500');
+        $classes->apply('focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500');
 
         // Image aspect ratio
         if ($this->imageAspectRatio) {
@@ -198,7 +198,7 @@ class Card extends Component
     public function buildHeaderClasses()
     {
         $classes = new ClassFactory();
-        $classes->add('px-6 py-4 border-b border-gray-200 relative z-10');
+        $classes->apply('px-6 py-4 border-b border-gray-200 relative z-10');
         
         return $classes->get();
     }
@@ -211,11 +211,11 @@ class Card extends Component
     public function buildBodyClasses()
     {
         $classes = new ClassFactory();
-        $classes->add('px-6');
-        $classes->add('py-4');
+        $classes->apply('px-6');
+        $classes->apply('py-4');
 
         if ($this->stretch) {
-            $classes->add('flex-1');
+            $classes->apply('flex-1');
         }
 
         return $classes->get();
@@ -229,7 +229,7 @@ class Card extends Component
     public function buildFooterClasses()
     {
         $classes = new ClassFactory();
-        $classes->add('px-6 py-4 border-t border-gray-200');
+        $classes->apply('px-6 py-4 border-t border-gray-200');
 
         return $classes->get();
     }
@@ -242,10 +242,10 @@ class Card extends Component
     public function buildImageWrapperClasses()
     {
         $classes = new ClassFactory();
-        $classes->add('w-full overflow-hidden relative z-10');
+        $classes->apply('w-full overflow-hidden relative z-10');
 
         if ($this->imageAspectRatioClasses) {
-            $classes->add($this->imageAspectRatioClasses);
+            $classes->apply($this->imageAspectRatioClasses);
         }
 
         return $classes->get();
@@ -259,7 +259,7 @@ class Card extends Component
     public function buildAfterClasses()
     {
         $classes = new ClassFactory();
-        $classes->add('absolute inset-0 z-20');
+        $classes->apply('absolute inset-0 z-20');
 
         return $classes->get();
     }

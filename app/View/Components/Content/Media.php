@@ -3,8 +3,8 @@
 namespace App\View\Components\Content;
 
 use Roots\Acorn\View\Component;
-use Consid\Helpers\ClassFactory;
-use Consid\Helpers\AttributeFactory;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
 
 class Media extends Component
 {
@@ -115,87 +115,87 @@ class Media extends Component
         $classes = new ClassFactory();
 
         // Base media classes - always flex-row, never wrap
-        $classes->add('flex flex-row rounded-xl overflow-hidden relative');
+        $classes->apply('flex flex-row rounded-xl overflow-hidden relative');
 
         // Theme color - only add background if theme color is set (boxed)
         if ($this->themeColor) {
             switch ($this->themeColor) {
                 case 'primary':
-                    $classes->add('bg-primary-50');
+                    $classes->apply('bg-primary-50');
                     break;
                 case 'secondary':
-                    $classes->add('bg-secondary-50');
+                    $classes->apply('bg-secondary-50');
                     break;
                 case 'green':
-                    $classes->add('bg-green-50');
+                    $classes->apply('bg-green-50');
                     break;
                 case 'orange':
-                    $classes->add('bg-orange-50');
+                    $classes->apply('bg-orange-50');
                     break;
                 case 'red':
-                    $classes->add('bg-red-50');
+                    $classes->apply('bg-red-50');
                     break;
                 case 'blue':
-                    $classes->add('bg-blue-50');
+                    $classes->apply('bg-blue-50');
                     break;
                 case 'default':
-                    $classes->add('bg-gray-100');
+                    $classes->apply('bg-gray-100');
                     break;
             }
 
             // Boxed: ensure items stretch to fill height
-            $classes->add('items-stretch');
+            $classes->apply('items-stretch');
         } else {
             // Unboxed: add gap between image and body based on size
             switch ($this->size) {
                 case 'xs':
-                    $classes->add('gap-2 md:gap-4');
+                    $classes->apply('gap-2 md:gap-4');
                     break;
                 case 'sm':
-                    $classes->add('gap-3 md:gap-5');
+                    $classes->apply('gap-3 md:gap-5');
                     break;
                 case 'md':
-                    $classes->add('gap-5 md:gap-6');
+                    $classes->apply('gap-5 md:gap-6');
                     break;
                 case 'lg':
-                    $classes->add('gap-6 md:gap-7');
+                    $classes->apply('gap-6 md:gap-7');
                     break;
             }
         }
 
         // Image direction
         if ($this->imageDirection === 'right') {
-            $classes->add('flex-row-reverse');
+            $classes->apply('flex-row-reverse');
         }
 
         // Alignment - only apply if not boxed (boxed cards use items-stretch, alignment goes on body)
         if (!$this->themeColor) {
             switch ($this->alignment) {
                 case 'start':
-                    $classes->add('items-start');
+                    $classes->apply('items-start');
                     break;
                 case 'center':
-                    $classes->add('items-center');
+                    $classes->apply('items-center');
                     break;
                 case 'end':
-                    $classes->add('items-end');
+                    $classes->apply('items-end');
                     break;
             }
         }
 
         // Stretch
         if ($this->stretch) {
-            $classes->add('h-full');
+            $classes->apply('h-full');
         }
 
         // Clickable - hover zoom effect
         if ($this->clickable) {
-            $classes->add('transition-transform duration-200 ease-in-out hover:scale-102');
+            $classes->apply('transition-transform duration-200 ease-in-out hover:scale-102');
         }
 
         // Focus ring - only for boxed (has theme color)
         if ($this->themeColor) {
-            $classes->add('focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500');
+            $classes->apply('focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500');
         }
 
         // Class
@@ -223,19 +223,19 @@ class Media extends Component
         $classes = new ClassFactory();
 
         // Base classes - flex-1
-        $classes->add('flex-1');
+        $classes->apply('flex-1');
 
         // Alignment - apply to body when boxed (parent uses items-stretch)
         if ($this->themeColor) {
             switch ($this->alignment) {
                 case 'start':
-                    $classes->add('self-start');
+                    $classes->apply('self-start');
                     break;
                 case 'center':
-                    $classes->add('self-center');
+                    $classes->apply('self-center');
                     break;
                 case 'end':
-                    $classes->add('self-end');
+                    $classes->apply('self-end');
                     break;
             }
         }
@@ -244,32 +244,32 @@ class Media extends Component
         if ($this->themeColor) {
             switch ($this->size) {
                 case 'xs':
-                    $classes->add('p-2 md:p-4 text-xs');
+                    $classes->apply('p-2 md:p-4 text-xs');
                     break;
                 case 'sm':
-                    $classes->add('p-3 md:p-5 text-sm');
+                    $classes->apply('p-3 md:p-5 text-sm');
                     break;
                 case 'md':
-                    $classes->add('p-5 md:p-6');
+                    $classes->apply('p-5 md:p-6');
                     break;
                 case 'lg':
-                    $classes->add('p-6 md:p-7 text-lg');
+                    $classes->apply('p-6 md:p-7 text-lg');
                     break;
             }
         } else {
             // Unboxed: only add text size, no padding
             switch ($this->size) {
                 case 'xs':
-                    $classes->add('text-xs');
+                    $classes->apply('text-xs');
                     break;
                 case 'sm':
-                    $classes->add('text-sm');
+                    $classes->apply('text-sm');
                     break;
                 case 'md':
                     // Default text size
                     break;
                 case 'lg':
-                    $classes->add('text-lg');
+                    $classes->apply('text-lg');
                     break;
             }
         }
@@ -287,22 +287,22 @@ class Media extends Component
         $classes = new ClassFactory();
 
         // Base classes - flex-shrink-0 to prevent shrinking, relative z-10 for layering
-        $classes->add('flex-shrink-0 relative z-10');
+        $classes->apply('flex-shrink-0 relative z-10');
 
         // Image width based on size with responsive breakpoints
         // Smaller on mobile, larger on desktop
         switch ($this->size) {
             case 'xs':
-                $classes->add('w-14 sm:w-16 md:w-20 lg:w-24');
+                $classes->apply('w-14 sm:w-16 md:w-20 lg:w-24');
                 break;
             case 'sm':
-                $classes->add('w-18 sm:w-20 md:w-24 lg:w-28');
+                $classes->apply('w-18 sm:w-20 md:w-24 lg:w-28');
                 break;
             case 'md':
-                $classes->add('w-22 sm:w-24 md:w-28 lg:w-36');
+                $classes->apply('w-22 sm:w-24 md:w-28 lg:w-36');
                 break;
             case 'lg':
-                $classes->add('w-26 sm:w-28 md:w-40 lg:w-44');
+                $classes->apply('w-26 sm:w-28 md:w-40 lg:w-44');
                 break;
         }
 
@@ -317,10 +317,10 @@ class Media extends Component
     public function buildImageInnerWrapperClasses()
     {
         $classes = new ClassFactory();
-        $classes->add('w-full');
+        $classes->apply('w-full');
 
         if ($this->themeColor) {
-            $classes->add('h-full');
+            $classes->apply('h-full');
         }
 
         return $classes->get();
@@ -334,7 +334,7 @@ class Media extends Component
     public function buildAfterClasses()
     {
         $classes = new ClassFactory();
-        $classes->add('absolute inset-0 z-20');
+        $classes->apply('absolute inset-0 z-20');
         
         return $classes->get();
     }
