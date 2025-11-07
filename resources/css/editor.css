@@ -4,6 +4,9 @@
 @import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css" layer(utilities);
 
+@source "../views/";
+@source "../../app/";
+
 /* Theme */
 @import "./_theme/_colors.css";
 @import "./_theme/_typography.css";

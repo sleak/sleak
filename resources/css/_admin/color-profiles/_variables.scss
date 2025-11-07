@@ -7,10 +7,11 @@ $scheme-name: "sleak" !default;
 // core variables
 
 $text-color: #fff !default;
+$menu-background: #1c1c1c !default;
 $base-color: var(--wp-admin-color-primary) !default;
-$icon-color: color-mix(in srgb, $base-color 5%, white 95%) !default;
+$icon-color: color-mix(in srgb, $menu-background 5%, white 95%) !default;
 $highlight-color: color-mix(in srgb, $base-color 93%, black 15%) !default;
-$notification-color: var(--wp-admin-color-tertiary) !default;
+$notification-color: var(--wp-admin-color-primary) !default;
 
 
 // global
@@ -20,7 +21,7 @@ $body-background: #fbfbfb !default;
 $link: color-mix(in srgb, $highlight-color 90%, white 10%) !default;
 $link-focus: $highlight-color !default;
 
-$button-color: var(--wp-admin-color-secondary) !default;
+$button-color: var(--wp-admin-color-primary) !default;
 $button-text-color: $text-color !default;
 
 $form-checked: #7e8993 !default;
@@ -29,7 +30,6 @@ $form-checked: #7e8993 !default;
 
 $menu-text: $text-color !default;
 $menu-icon: $icon-color !default;
-$menu-background: $base-color !default;
 
 $menu-highlight-text: $text-color !default;
 $menu-highlight-icon: $text-color !default;
@@ -39,8 +39,8 @@ $menu-current-text: $menu-highlight-text !default;
 $menu-current-icon: $menu-highlight-icon !default;
 $menu-current-background: $menu-highlight-background !default;
 
-$menu-submenu-text: color-mix(in srgb, $base-color 30%, $text-color 70%) !default;
-$menu-submenu-background: color-mix(in srgb, $base-color 93%, black 7%) !default;
+$menu-submenu-text: color-mix(in srgb, $menu-background 30%, $text-color 70%) !default;
+$menu-submenu-background: color-mix(in srgb, $menu-background 93%, black 7%) !default;
 $menu-submenu-background-alt: color-mix(in srgb, $menu-background 93%, white 7%) !default;
 
 $menu-submenu-focus-text: #ffffff !default;

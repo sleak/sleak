@@ -1,15 +1,38 @@
+/* Ensure fonts remain correct when ACF blocks are registered */
+.block-editor-block-list__layout {
+  font-family: var(--font-sans) !important;
+}
+
 html .post-type-page .is-root-container > .wp-block {
     margin-bottom: 0 !important;
     margin-top: 0 !important;
 }
 
-.wp-block-post-title {
+:not(.block-editor-block-list__layout) > p,
+:not(.block-editor-block-list__layout) > h1,
+:not(.block-editor-block-list__layout) > h2,
+:not(.block-editor-block-list__layout) > h3,
+:not(.block-editor-block-list__layout) > h4,
+:not(.block-editor-block-list__layout) > h5,
+:not(.block-editor-block-list__layout) > h6 {
+  margin: revert-layer !important;
+}
+
+.edit-post-visual-editor__post-title-wrapper .wp-block-post-title {
+  @apply font-sans;
   @apply text-5xl;
+  @apply font-bold;
+
+  margin-bottom: 2rem !important;
 }
 
 .block-editor-inner-blocks,
 .block-editor-block-list__layout:not(.wp-block-list):not(.wp-block-list-item):not(.wp-block-group) {
     display: contents;
+}
+
+.block-editor__container img {
+  height: inherit;
 }
 
 ul.wp-block-list,

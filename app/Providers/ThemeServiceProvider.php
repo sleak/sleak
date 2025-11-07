@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Core\Theme;
 use App\Core\Blocks;
+use App\Core\Widgets;
 use Roots\Acorn\Sage\SageServiceProvider;
 
 class ThemeServiceProvider extends SageServiceProvider
@@ -23,8 +24,14 @@ class ThemeServiceProvider extends SageServiceProvider
         // Register blocks service
         $this->app->singleton(Blocks::class);
 
+        // Register widgets service
+        $this->app->singleton(Widgets::class);
+
         // Register other service providers
         $this->app->register(AdminServiceProvider::class);
+        
+        // Register integrations service provider (auto-loads all integration service providers)
+        $this->app->register(IntegrationsServiceProvider::class);
     }
 
     /**
@@ -41,5 +48,8 @@ class ThemeServiceProvider extends SageServiceProvider
 
         // Initialize blocks
         $this->app->make(Blocks::class);
+
+        // Initialize widgets
+        $this->app->make(Widgets::class);
     }
 }

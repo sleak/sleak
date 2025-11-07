@@ -21,11 +21,13 @@ class Assets
          * Enqueue custom login assets
          */
         add_action('login_enqueue_scripts', [$this, 'enqueueLoginAssets'], 0);
+        add_action('login_enqueue_scripts', [$this, 'enqueueColorVariables']);
 
         /**
          * Enqueue admin assets with CSS variables
          */
         add_action('admin_enqueue_scripts', [$this, 'enqueueAdminAssets']);
+        add_action('admin_enqueue_scripts', [$this, 'enqueueColorVariables']);
 
         // Set the color profile to only use the custom one
         //add_action('user_edit_form_tag', [$this, 'removeSchemePicker']);
@@ -49,9 +51,9 @@ class Assets
             __('sleak'),
             Vite::asset('resources/css/_admin/color-profiles/sleak/sleak.scss'),
             [
-                '#3893bd',
-                '#1eb85b',
-                '#e64949',
+                '#c335ca',
+                '#3089ce',
+                '#171717',
             ]
         );
     }
@@ -109,5 +111,49 @@ class Assets
         $color_scheme = 'sleak';
 
         return $color_scheme;
+    }
+
+    /**
+     * Enqueue admin assets with CSS variables for admin area and login pages.
+     *
+     * @return void
+     */
+    public function enqueueColorVariables():void
+    {
+        // Skip asset loading in CLI context
+        if (php_sapi_name() === 'cli') {
+            return;
+        }
+
+        // Get colors from settings
+        $primary_color = "#c335ca";
+        $secondary_color = "#3089ce";
+        $tertiary_color = "#171717";
+
+        // Build CSS variables
+        $css_vars = array();
+        array_push($css_vars, sprintf(
+            '--wp-admin-color-primary: %s',
+            esc_attr($primary_color)
+        ));
+        
+        array_push($css_vars, sprintf(
+            '--wp-admin-color-secondary: %s',
+            esc_attr($secondary_color)
+        ));
+
+        array_push($css_vars, sprintf(
+            '--wp-admin-color-tertiary: %s',
+            esc_attr($tertiary_color)
+        ));
+
+        $css_output = ':root {' . implode(';', array_map('esc_html', $css_vars)) . '}';
+        
+        // Determine if we're on login page or admin page
+        if (is_admin()) {
+            wp_add_inline_style('wp-admin', $css_output);
+        } else {
+            wp_add_inline_style('admin-css', $css_output);
+        }
     }
 }
