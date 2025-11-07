@@ -35,6 +35,11 @@ Application::configure()
     ->withProviders([
         App\Providers\ThemeServiceProvider::class,
     ])
+    ->withRouting(
+        web: base_path('routes/web.php'),
+        api: base_path('routes/api.php'),
+        wordpress: true,
+    )
     ->boot();
 
 /*

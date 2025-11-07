@@ -8,7 +8,7 @@
     <x-organizers.container size="8xl">
         <x-organizers.section size="2xl" theme-color="primary" class="rounded-xl">
             <x-organizers.container size="2xl" text-align="center">
-                @include('partials.page-header')
+                <x-ui.heading :level="1">Style guide</x-ui.heading>
 
                 <p class="text-center text-gray-700">
                     Sleak is a modern, clean, and responsive theme for WordPress. It is built with Tailwind CSS and Alpine.js, and is designed to be easy to use and customize.
@@ -199,6 +199,64 @@
         </x-organizers.container>
     </x-organizers.section>
 
+    <!-- Colors Section -->
+    <x-organizers.section>
+        <x-organizers.container size="6xl">
+            <x-ui.heading :level="3" size="xl">Colors</x-ui.heading>
+        
+            <div class="space-y-4">
+                <x-ui.heading :level="4" size="sm">Primary</x-ui.heading>
+                <x-organizers.grid cols="5" cols-md="11" gap="2">
+                    <div class="bg-primary-50 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-primary-950">50</div>
+                    <div class="bg-primary-100 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-primary-950">100</div>
+                    <div class="bg-primary-200 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-primary-950">200</div>
+                    <div class="bg-primary-300 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-primary-950">300</div>
+                    <div class="bg-primary-400 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-primary-950">400</div>
+                    <div class="bg-primary-500 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-primary-50">500</div>
+                    <div class="bg-primary-600 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-primary-50">600</div>
+                    <div class="bg-primary-700 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-primary-50">700</div>
+                    <div class="bg-primary-800 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-primary-50">800</div>
+                    <div class="bg-primary-900 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-primary-50">900</div>
+                    <div class="bg-primary-950 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-primary-50">950</div>
+                </x-organizers.grid>
+            </div>
+
+            <div class="space-y-4">
+                <x-ui.heading :level="4" size="sm">Secondary</x-ui.heading>
+                <x-organizers.grid cols="5" cols-md="11" gap="2">
+                    <div class="bg-secondary-50 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-secondary-950">50</div>
+                    <div class="bg-secondary-100 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-secondary-950">100</div>
+                    <div class="bg-secondary-200 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-secondary-950">200</div>
+                    <div class="bg-secondary-300 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-secondary-950">300</div>
+                    <div class="bg-secondary-400 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-secondary-950">400</div>
+                    <div class="bg-secondary-500 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-secondary-50">500</div>
+                    <div class="bg-secondary-600 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-secondary-50">600</div>
+                    <div class="bg-secondary-700 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-secondary-50">700</div>
+                    <div class="bg-secondary-800 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-secondary-50">800</div>
+                    <div class="bg-secondary-900 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-secondary-50">900</div>
+                    <div class="bg-secondary-950 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-secondary-50">950</div>
+                </x-organizers.grid>
+            </div>
+
+            <div class="space-y-4">
+                <x-ui.heading :level="4" size="sm">Green</x-ui.heading>
+                <x-organizers.grid cols="5" cols-md="11" gap="2">
+                    <div class="bg-green-50 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-950">50</div>
+                    <div class="bg-green-100 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-950">100</div>
+                    <div class="bg-green-200 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-950">200</div>
+                    <div class="bg-green-300 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-950">300</div>
+                    <div class="bg-green-400 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-950">400</div>
+                    <div class="bg-green-500 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-50">500</div>
+                    <div class="bg-green-600 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-50">600</div>
+                    <div class="bg-green-700 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-50">700</div>
+                    <div class="bg-green-800 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-50">800</div>
+                    <div class="bg-green-900 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-50">900</div>
+                    <div class="bg-green-950 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-50">950</div>
+                </x-organizers.grid>
+            </div>
+        </x-organizers.container>
+    </x-organizers.section>
+
     <x-organizers.section>
         <x-organizers.container size="6xl">
             <x-ui.heading :level="2" size="3xl">{!! __('Buttons', 'sleak') !!}</x-ui.heading>
@@ -298,11 +356,11 @@
                         Get Started
                     </x-ui.button>
 
-                    <x-ui.button theme-color="primary" theme-type="outline" chevron>
+                    <x-ui.button theme-color="primary" theme-type="outline" chevron="right">
                         Learn More
                     </x-ui.button>
 
-                    <x-ui.button theme-color="primary" chevron chevron-dir="left">
+                    <x-ui.button theme-color="primary" chevron="left">
                         Back
                     </x-ui.button>
                 </div>
@@ -324,6 +382,70 @@
                     <x-ui.button type="button" theme-color="primary">Button Type</x-ui.button>
                     <x-ui.button type="submit" theme-color="success">Submit Type</x-ui.button>
                     <x-ui.button type="reset" theme-color="secondary">Reset Type</x-ui.button>
+                </div>
+            </div>
+        </x-organizers.container>
+    </x-organizers.section>
+
+    <x-organizers.section>
+        <x-organizers.container size="6xl">
+            <x-ui.heading :level="2" size="3xl">Links</x-ui.heading>
+
+            <div class="space-y-4">
+                <x-ui.heading :level="3" size="xl">Basic Usage</x-ui.heading>
+                <div class="flex flex-wrap items-center gap-4">
+                    <x-ui.link :link="['href' => '#']">Default Link</x-ui.link>
+                    <x-ui.link :link="['href' => '#', 'target' => '_blank']">Opens in New Tab</x-ui.link>
+                    <x-ui.link :link="['href' => '#']">Primary Link</x-ui.link>
+                    <x-ui.link :link="['href' => '#']">Secondary Link</x-ui.link>
+                    <x-ui.link :link="['href' => '#']">Success Link</x-ui.link>
+                    <x-ui.link :link="['href' => '#']">Learn More</x-ui.link>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <x-ui.heading :level="3" size="xl">Theme Colors</x-ui.heading>
+                <div class="flex flex-wrap items-center gap-4">
+                    <x-ui.link theme-color="primary" :link="['href' => '#']">Primary Link</x-ui.link>
+                    <x-ui.link theme-color="secondary" :link="['href' => '#']">Secondary Link</x-ui.link>
+                    <x-ui.link theme-color="success" :link="['href' => '#']">Success Link</x-ui.link>
+                    <x-ui.link theme-color="warning" :link="['href' => '#']">Warning Link</x-ui.link>
+                    <x-ui.link theme-color="danger" :link="['href' => '#']">Danger Link</x-ui.link>
+                </div>
+            </div>
+
+            <!-- With Arrow -->
+            <div class="space-y-4">
+                <x-ui.heading :level="3" size="xl">With Arrow</x-ui.heading>
+                <div class="flex gap-3">
+                    <x-ui.link :link="['href' => 'javascript:void(0)']" arrow="right">Learn More</x-ui.link>
+                    <x-ui.link :link="['href' => 'https://www.google.com']" arrow="left">Go Back</x-ui.link>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <x-ui.heading :level="3" size="xl">Sizes</x-ui.heading>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">XS:</span>
+                        <x-ui.link size="xs" :link="['href' => '#']">Extra Small Link</x-ui.link>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">SM:</span>
+                        <x-ui.link size="sm" :link="['href' => '#']">Small Link</x-ui.link>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">MD:</span>
+                        <x-ui.link :link="['href' => '#']">Medium Link (Default)</x-ui.link>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">LG:</span>
+                        <x-ui.link size="lg" :link="['href' => '#']">Large Link</x-ui.link>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-medium text-gray-700 w-16">XL:</span>
+                        <x-ui.link size="xl" :link="['href' => '#']">Extra Large Link</x-ui.link>
+                    </div>
                 </div>
             </div>
         </x-organizers.container>
@@ -2198,6 +2320,101 @@
                             Delete Item
                         </x-ui.button>
                     </div>
+                </div>
+            </div>
+        </x-organizers.container>
+    </x-organizers.section>
+
+    <x-organizers.section>
+        <x-organizers.container size="6xl">
+            @php
+                $primaryMenu = [
+                    [
+                        'label' => __('Main', 'sleak'),
+                        'items' => [
+                            ['label' => __('Dashboard', 'sleak'), 'icon' => 'heroicon-o-home', 'link' => ['href' => '#']],
+                            ['label' => __('Projects', 'sleak'), 'icon' => 'resources.images.svg.icons.folder', 'link' => ['href' => '#']],
+                            ['label' => __('Calendar', 'sleak'), 'icon' => 'heroicon-o-calendar-days', 'link' => ['href' => '#']],
+                        ],
+                    ],
+                    [
+                        'label' => __('Teams', 'sleak'),
+                        'items' => [
+                            ['label' => __('Design', 'sleak'), 'icon' => 'resources.images.svg.icons.layers', 'link' => ['href' => '#']],
+                            ['label' => __('Sales', 'sleak'), 'icon' => 'resources.images.svg.icons.user', 'link' => ['href' => '#']],
+                        ],
+                    ],
+                    [
+                        'items' => [
+                            ['label' => __('Help Center', 'sleak'), 'icon' => 'resources.images.svg.icons.information', 'link' => ['href' => '#']],
+                        ],
+                    ],
+                ];
+
+                $compactMenu = [
+                    [
+                        'items' => [
+                            ['label' => __('Profile', 'sleak'), 'icon' => 'heroicon-o-user-circle', 'link' => ['href' => '#']],
+                            ['label' => __('Settings', 'sleak'), 'icon' => 'heroicon-o-cog-6-tooth', 'link' => ['href' => '#']],
+                            ['label' => __('Sign out', 'sleak'), 'icon' => 'heroicon-o-arrow-right-on-rectangle', 'link' => ['href' => '#']],
+                        ],
+                    ],
+                ];
+            @endphp
+
+            <div class="space-y-6">
+                <x-ui.heading :level="2" size="3xl">Dropdown Menu</x-ui.heading>
+
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <div class="space-y-3">
+                        <x-ui.heading :level="3" size="xl">Default Alignment</x-ui.heading>
+                        <p class="text-sm text-gray-600">Trigger uses combobox styling and menu items come from the <code class="bg-gray-100 px-1 py-0.5 rounded">menuItems</code> array.</p>
+
+                        <x-ui.dropdown :menu-items="$primaryMenu" trigger-label="{{ __('Actions Menu', 'sleak') }}" />
+                    </div>
+
+                    <div class="space-y-3">
+                        <x-ui.heading :level="3" size="xl">Centered Menu</x-ui.heading>
+                        <p class="text-sm text-gray-600">Use the <code class="bg-gray-100 px-1 py-0.5 rounded">align</code> prop to center the dropdown beneath its trigger.</p>
+
+                        <x-ui.dropdown :menu-items="$compactMenu" align="center" trigger-label="{{ __('Aligned Center', 'sleak') }}" />
+                    </div>
+
+                    <div class="space-y-3">
+                        <x-ui.heading :level="3" size="xl">Right Alignment</x-ui.heading>
+                        <p class="text-sm text-gray-600">Pass <code class="bg-gray-100 px-1 py-0.5 rounded">align="end"</code> when the dropdown should match the right edge of the trigger.</p>
+
+                        <x-ui.dropdown :menu-items="$compactMenu" align="end" trigger-label="{{ __('Aligned End', 'sleak') }}" />
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Clean Trigger (No Border)</x-ui.heading>
+                    <p class="text-sm text-gray-600">Set <code class="bg-gray-100 px-1 py-0.5 rounded">show-border-padding="false"</code> to remove the border and padding from the default trigger button.</p>
+
+                    <x-ui.dropdown :menu-items="$compactMenu" :show-border-padding="false" trigger-label="{{ __('Account Menu', 'sleak') }}" />
+                </div>
+
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Custom Trigger &amp; Slot Content</x-ui.heading>
+                    <p class="text-sm text-gray-600">Disable the trigger border/padding to wrap the dropdown around buttons and use the default slot to supply fully custom markup.</p>
+
+                    <x-ui.dropdown :menu-items="$compactMenu" :show-border-padding="false">
+                        <x-slot name="trigger">
+                            <x-ui.button theme-color="primary" theme-type="outline" size="sm" x-on:click="toggle()" x-on:keydown.enter.prevent="openWithKeyboard()" x-on:keydown.space.prevent="openWithKeyboard()">
+                                <span>New Item</span>
+                                <x-heroicon-o-chevron-down class="size-4 ml-2" />
+                            </x-ui.button>
+                        </x-slot>
+
+                        <div class="flex flex-col gap-1 py-1.5" role="menu">
+                            <div class="px-4 py-2 text-sm text-gray-600">{{ __('Use the slot to add additional sections, toggles, or descriptive content.', 'sleak') }}</div>
+                            <div class="flex items-center justify-between px-4 py-2">
+                                <span class="text-sm font-medium text-gray-900">{{ __('Dark Mode', 'sleak') }}</span>
+                                <x-forms.checkbox-radio type="checkbox" size="sm" id="dropdown-darkmode" input-name="dropdown-darkmode" />
+                            </div>
+                        </div>
+                    </x-ui.dropdown>
                 </div>
             </div>
         </x-organizers.container>

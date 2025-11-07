@@ -21,14 +21,26 @@ if (!empty($attributes['link'])) {
 // Get label - use content if available (from saved HTML), otherwise use label attribute
 $buttonLabel = !empty($content) ? $content : (!empty($attributes['label']) ? $attributes['label'] : '');
 
+$chevron = $attributes['chevron'] ?? false;
+
+$hasChevronDir = array_key_exists('chevronDir', $attributes);
+$chevronDir = $hasChevronDir ? strtolower((string) $attributes['chevronDir']) : null;
+
+if ($hasChevronDir && $chevronDir !== '') {
+    if ($chevron === false) {
+        $chevron = $chevronDir === 'right' ? false : $chevronDir;
+    } else {
+        $chevron = $chevronDir;
+    }
+}
+
 echo Blade::render('
     <x-ui.button
         :element="$attributes->element ?? \'button\'"
         :theme-type="$attributes->themeType ?? \'solid\'"
         :theme-color="$attributes->themeColor ?? false"
         :size="$attributes->size ?? \'md\'"
-        :chevron="$attributes->chevron ?? false"
-        :chevron-dir="$attributes->chevronDir ?? \'right\'"
+        :chevron="$chevron"
         :pill="$attributes->pill ?? false"
         :type="$buttonType ?? false"
         :link="$link"
@@ -41,7 +53,8 @@ echo Blade::render('
         'attributes' => (object) $attributes,
         'buttonType' => $buttonType,
         'link' => $link,
-        'buttonLabel' => $buttonLabel
+        'buttonLabel' => $buttonLabel,
+        'chevron' => $chevron,
     ]
 );
 

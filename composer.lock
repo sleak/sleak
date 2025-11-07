@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6553ff1e3af599f0746af96afb10a38e",
+    "content-hash": "5ad3b47220ca6267c748130e95dddd39",
     "packages": [
         {
             "name": "blade-ui-kit/blade-heroicons",
@@ -3143,6 +3143,66 @@
                 }
             ],
             "time": "2025-06-10T08:02:49+00:00"
+        },
+        {
+            "name": "log1x/acorn-disable-media-pages",
+            "version": "v1.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Log1x/acorn-disable-media-pages.git",
+                "reference": "4bffcc484afb52a9c175c998e0890cd60ae012ae"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Log1x/acorn-disable-media-pages/zipball/4bffcc484afb52a9c175c998e0890cd60ae012ae",
+                "reference": "4bffcc484afb52a9c175c998e0890cd60ae012ae",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.1"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.13"
+            },
+            "type": "package",
+            "extra": {
+                "acorn": {
+                    "providers": [
+                        "Log1x\\DisableMediaPages\\DisableMediaPagesServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Log1x\\DisableMediaPages\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Brandon Nifong",
+                    "email": "brandon@tendency.me"
+                }
+            ],
+            "description": "Disable media attachment pages in WordPress.",
+            "keywords": [
+                "acorn",
+                "wordpress"
+            ],
+            "support": {
+                "issues": "https://github.com/log1x/acorn-disable-media-pages/issues",
+                "source": "https://github.com/Log1x/acorn-disable-media-pages/tree/v1.0.2"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/Log1x",
+                    "type": "github"
+                }
+            ],
+            "time": "2024-01-02T21:53:20+00:00"
         },
         {
             "name": "log1x/navi",

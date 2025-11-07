@@ -35,7 +35,7 @@
             </div>
 
             <div class="mt-12 border-t border-gray-200 contrast-more:border-black pt-8">
-                <p class="text-xs leading-5 text-gray-500">
+                <p class="text-xs leading-5 text-gray-500 text-center">
                     &copy; {{ date('Y') }} {!! $siteName !!}. {!! __('All rights reserved.', 'sleak') !!}
                 </p>
             </div>

@@ -1,13 +1,11 @@
 <{!! $element !!} {!! $attributes->merge($attr) !!}>
-    @if($chevron && $chevronDir === 'left')
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-        </svg>
+    @if($chevronLeft)
+        <x-heroicon-o-chevron-left class="size-4" />
     @endif
+    
     {!! $slot !!}
-    @if($chevron && $chevronDir === 'right')
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-        </svg>
+
+    @if($chevronRight)
+        <x-heroicon-o-chevron-right class="size-4" />
     @endif
 </{!! $element !!}>

@@ -24,6 +24,20 @@ class Button extends Component
     public $attr = [];
 
     /**
+     * Display chevron on the left side.
+     *
+     * @var bool
+     */
+    public bool $chevronLeft = false;
+
+    /**
+     * Display chevron on the right side.
+     *
+     * @var bool
+     */
+    public bool $chevronRight = false;
+
+    /**
      * Create the component instance.
      */
     public function __construct(
@@ -58,16 +72,9 @@ class Button extends Component
         /**
          * The button chevron
          *
-         * @var bool
+         * @var string|bool
          */
         public $chevron = false,
-
-        /**
-         * The button chevron direction
-         *
-         * @var string
-         */
-        public $chevronDir = 'right',
 
         /**
          * The button pill
@@ -110,6 +117,7 @@ class Button extends Component
          */
         public $atts = false,
     ) {
+        $this->normaliseChevron();
         $this->attr = $this->buildAttributes();
     }
 
@@ -191,7 +199,7 @@ class Button extends Component
         }
 
         // Chevron styling
-        if ($this->chevron) {
+        if ($this->chevronLeft || $this->chevronRight) {
             $classes->add('gap-x-1');
         }
 
@@ -209,19 +217,22 @@ class Button extends Component
         if (gettype($this->link) === 'string') {
             $this->link = General::buildLink($this->link);
         } else {
-            $this->link = (object) $this->link;
+            $this->link = (object) ($this->link ?: []);
         }
 
-        if (isset($this->link->href) && $this->link->href) {
-            $attr->add('href', $this->link->href);
+        /** @var object $link */
+        $link = $this->link;
+
+        if (isset($link->href) && $link->href) {
+            $attr->add('href', $link->href);
             $attr->add('role', 'button');
             $attr->remove('type');
 
             $this->element = 'a';
         }
 
-        if (isset($this->link->url) && $this->link->url) {
-            $attr->add('href', $this->link->url);
+        if (isset($link->url) && $link->url) {
+            $attr->add('href', $link->url);
 
             $attr->add('role', 'button');
             $attr->remove('type');
@@ -229,20 +240,20 @@ class Button extends Component
             $this->element = 'a';
         }
 
-        if (isset($this->link->title) && $this->link->title) {
-            $attr->add('title', $this->link->title);
+        if (isset($link->title) && $link->title) {
+            $attr->add('title', $link->title);
         }
 
-        if (isset($this->link->target) && $this->link->target) {
-            $attr->add('target', $this->link->target);
+        if (isset($link->target) && $link->target) {
+            $attr->add('target', $link->target);
         }
 
-        if (isset($this->link->rel) && $this->link->rel) {
-            $attr->add('rel', $this->link->rel);
+        if (isset($link->rel) && $link->rel) {
+            $attr->add('rel', $link->rel);
         }
 
-        if (isset($this->link->download) && $this->link->download) {
-            $attr->add('download', $this->link->download);
+        if (isset($link->download) && $link->download) {
+            $attr->add('download', $link->download);
         }
 
         if ($this->name) {
@@ -250,6 +261,18 @@ class Button extends Component
         }
 
         return $attr->toArray();
+    }
+
+    protected function normaliseChevron($direction = null): void
+    {
+        $value = $this->chevron;
+
+        if (is_string($value)) {
+            $value = strtolower($value);
+        }
+
+        $this->chevronLeft = in_array($value, ['left'], true);
+        $this->chevronRight = in_array($value, ['right', true], true);
     }
 
     /**

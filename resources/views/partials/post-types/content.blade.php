@@ -1,7 +1,7 @@
 <x-content.card clickable>
     @if(has_post_thumbnail())
         <x-slot name="image">
-            <img src="{!! get_the_post_thumbnail_url(get_the_ID(), 'large') !!}" alt="Card image" class="w-full h-full object-cover" />
+            {!! the_post_thumbnail('large', ['class' => 'w-full h-full object-cover']) !!}
         </x-slot>
     @endif
 

@@ -44,7 +44,7 @@
                     
                     <x-ui.button
                         theme-type="outline"
-                        size="sm"
+                        size="xs"
                         x-on:click="open = false"
                         type="button"
                         aria-label="Close offcanvas"

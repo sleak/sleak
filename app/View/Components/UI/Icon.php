@@ -168,22 +168,22 @@ class Icon extends Component
             // Use light backgrounds with 500 text colors
             switch ($this->theme) {
                 case 'primary':
-                    $classes->add('bg-primary-50 text-primary-500 fill-primary-500');
+                    $classes->add('bg-primary-50 text-primary-500 fill-primary-500 contrast-more:ring-1 contrast-more:ring-black');
                     break;
                 case 'secondary':
-                    $classes->add('bg-secondary-50 text-secondary-500 fill-secondary-500');
+                    $classes->add('bg-secondary-50 text-secondary-500 fill-secondary-500 contrast-more:ring-1 contrast-more:ring-black');
                     break;
                 case 'success':
-                    $classes->add('bg-green-50 text-green-500 fill-green-500');
+                    $classes->add('bg-green-50 text-green-500 fill-green-500 contrast-more:ring-1 contrast-more:ring-black');
                     break;
                 case 'warning':
-                    $classes->add('bg-orange-50 text-orange-500 fill-orange-500');
+                    $classes->add('bg-orange-50 text-orange-500 fill-orange-500 contrast-more:ring-1 contrast-more:ring-black');
                     break;
                 case 'danger':
-                    $classes->add('bg-red-50 text-red-500 fill-red-500');
+                    $classes->add('bg-red-50 text-red-500 fill-red-500 contrast-more:ring-1 contrast-more:ring-black');
                     break;
                 default:
-                    $classes->add('bg-gray-100 text-gray-700 fill-gray-700');
+                    $classes->add('bg-gray-100 text-gray-700 fill-gray-700 contrast-more:ring-1 contrast-more:ring-black');
                     break;
             }
         } else {
