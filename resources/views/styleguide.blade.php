@@ -19,6 +19,8 @@
 
     <x-organizers.section>
         <x-organizers.container size="6xl">
+            <x-navigation.breadcrumb :breadcrumbs="$breadcrumbs" />
+
             <x-ui.heading :level="2" size="3xl">Alert</x-ui.heading>
 
             <div class="space-y-4">

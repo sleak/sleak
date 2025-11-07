@@ -1,5 +1,7 @@
 <x-organizers.section>
     <x-organizers.container size="6xl">
+        <x-navigation.breadcrumb :breadcrumbs="$breadcrumbs" />
+
         <article @php(post_class('h-entry'))>
             <header>
                 <x-ui.heading :level="1">{!! $title !!}</x-ui.heading>

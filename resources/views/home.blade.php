@@ -2,13 +2,15 @@
 
 @section('content')
     <x-organizers.section size="2xl" theme-color="primary" align="end" class="dark">
-        <x-organizers.container size="md" text-align="center" vertical-spacing="3">
+        <x-organizers.container size="md" text-align="center" vertical-spacing="2">            
            @include('partials.page-header')
         </x-organizers.container>
     </x-organizers.section>
 
     <x-organizers.section size="lg" :vertical-spacing="5">
         <x-organizers.container>
+            <x-navigation.breadcrumb :breadcrumbs="$breadcrumbs" />
+
             @noposts
                 <x-ui.alert theme-color="warning">
                     {{ __('Sorry, no results were found.', 'sleak') }}
