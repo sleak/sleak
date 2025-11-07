@@ -5,10 +5,12 @@ import { offcanvas, openOffcanvas } from './components/offcanvas.js'
 import { modal, openModal, confirmModal } from './components/modal.js'
 import { combobox } from './components/combobox.js'
 import { dropdown } from './components/dropdown.js'
+import { accordion } from './components/accordion.js'
 import { initCarousels } from './components/carousel.js'
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
 import mask from '@alpinejs/mask';
+import collapse from '@alpinejs/collapse';
 
 import.meta.glob([
     '../images/**',
@@ -27,6 +29,7 @@ Alpine.data('offcanvas', offcanvas);
 Alpine.data('modal', modal);
 Alpine.data('combobox', combobox);
 Alpine.data('dropdown', dropdown);
+Alpine.data('accordion', accordion);
 
 // Initialize carousels
 initCarousels();
@@ -34,6 +37,7 @@ initCarousels();
 // Register Alpine plugins
 Alpine.plugin(focus);
 Alpine.plugin(mask);
+Alpine.plugin(collapse);
 
 // Make helper functions available globally for Alpine templates
 window.openOffcanvas = openOffcanvas;

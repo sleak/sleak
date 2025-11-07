@@ -38,5 +38,5 @@ export default defineConfig({
             '@svg': '/resources/images/svg',
             '@utilities': '/resources/js/utilities',
         },
-    },
+    }
 })

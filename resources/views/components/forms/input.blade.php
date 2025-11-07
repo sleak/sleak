@@ -1,4 +1,4 @@
-<div {!! $wrapperAttrHtml !!} {!! $attributes !!}>
+<div {!! $wrapperAttrHtml !!}>
     @if($leadingIconComponent)
         <div class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-500 contrast-more:text-black">
             <x-dynamic-component :component="$leadingIconComponent" class="size-5" />
@@ -23,10 +23,10 @@
         </div>
     @elseif($hasMask)
         <div x-data class="contents">
-            <input {!! $attrHtml !!} x-mask="{!! e($mask) !!}">
+            <input {!! $attributes->merge($attr) !!} x-mask="{!! e($mask) !!}">
         </div>
     @else
-        <input {!! $attrHtml !!}>
+        <input {!! $attributes->merge($attr) !!}>
     @endif
 
     @if($trailingIconComponent && !$hasPasswordToggle)
