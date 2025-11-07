@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "018fb975dd6d6bc8aa685c60dfcdb9cd",
+    "content-hash": "f5a7ae8686f3aac46cb7d34718d28e27",
     "packages": [
         {
             "name": "blade-ui-kit/blade-heroicons",
@@ -3359,6 +3359,68 @@
                 }
             ],
             "time": "2025-03-20T11:01:55+00:00"
+        },
+        {
+            "name": "log1x/sage-html-forms",
+            "version": "v1.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Log1x/sage-html-forms.git",
+                "reference": "da9c902a0aa1439f03a8d348cef5fbbff8499cfc"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Log1x/sage-html-forms/zipball/da9c902a0aa1439f03a8d348cef5fbbff8499cfc",
+                "reference": "da9c902a0aa1439f03a8d348cef5fbbff8499cfc",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.0"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.25"
+            },
+            "type": "package",
+            "extra": {
+                "acorn": {
+                    "providers": [
+                        "Log1x\\HtmlForms\\HtmlFormsServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Log1x\\HtmlForms\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Brandon Nifong",
+                    "email": "brandon@tendency.me"
+                }
+            ],
+            "description": "Create forms using HTMLForms.io and Sage 10 Blade components",
+            "keywords": [
+                "htmlforms",
+                "roots",
+                "sage",
+                "wordpress"
+            ],
+            "support": {
+                "issues": "https://github.com/log1x/sage-html-forms/issues",
+                "source": "https://github.com/Log1x/sage-html-forms/tree/v1.1.0"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/Log1x",
+                    "type": "github"
+                }
+            ],
+            "time": "2025-09-18T08:11:23+00:00"
         },
         {
             "name": "log1x/sage-svg",

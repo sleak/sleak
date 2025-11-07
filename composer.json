@@ -31,6 +31,7 @@
     "log1x/navi": "^3.0",
     "log1x/pagi": "^1.1.1",
     "log1x/sage-directives": "^2.0",
+    "log1x/sage-html-forms": "^1.1",
     "log1x/sage-svg": "^2.0",
     "roots/acorn": "^5.0",
     "roots/acorn-prettify": "^1.0"
