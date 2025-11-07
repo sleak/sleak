@@ -74,7 +74,10 @@ body.login {
 
     #login h1 a,
     .login h1 a {
-        background-size: contain;
+        background-image: url("@images/sleak.png");
+        height: 50px;
+        width: 170px;
+        background-size: cover;
         background-repeat: no-repeat;
         background-position: left center;
         margin-bottom: 30px;
