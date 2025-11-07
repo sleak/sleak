@@ -2587,7 +2587,7 @@
             <div class="space-y-8">
                 <div class="space-y-2">
                     <x-organizers.container size="xs">
-                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="px-6 py-12 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">Extra small container</p>
                         </div>
                     </x-organizers.container>
@@ -2595,7 +2595,7 @@
 
                 <div class="space-y-2">
                     <x-organizers.container size="sm">
-                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="px-6 py-12 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">Small container</p>
                         </div>
                     </x-organizers.container>
@@ -2603,7 +2603,7 @@
 
                 <div class="space-y-2">
                     <x-organizers.container size="md">
-                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="px-6 py-12 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">Medium container</p>
                         </div>
                     </x-organizers.container>
@@ -2611,7 +2611,7 @@
 
                 <div class="space-y-2">
                     <x-organizers.container size="lg">
-                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="px-6 py-12 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">Large container</p>
                         </div>
                     </x-organizers.container>
@@ -2619,7 +2619,7 @@
 
                 <div class="space-y-2">
                     <x-organizers.container size="xl">
-                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="px-6 py-12 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">Extra large container</p>
                         </div>
                     </x-organizers.container>
@@ -2627,7 +2627,7 @@
 
                 <div class="space-y-2">
                     <x-organizers.container size="2xl">
-                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="px-6 py-12 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">2XL container</p>
                         </div>
                     </x-organizers.container>
@@ -2635,7 +2635,7 @@
 
                 <div class="space-y-2">
                     <x-organizers.container size="3xl">
-                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="px-6 py-12 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">3XL container</p>
                         </div>
                     </x-organizers.container>
@@ -2643,7 +2643,7 @@
 
                 <div class="space-y-2">
                     <x-organizers.container size="4xl">
-                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="px-6 py-12 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">4XL container</p>
                         </div>
                     </x-organizers.container>
@@ -2651,7 +2651,7 @@
 
                 <div class="space-y-2">
                     <x-organizers.container size="5xl">
-                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="px-6 py-12 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">5XL container</p>
                         </div>
                     </x-organizers.container>
@@ -2659,7 +2659,7 @@
 
                 <div class="space-y-2">
                     <x-organizers.container size="6xl">
-                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="px-6 py-12 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">6XL container</p>
                         </div>
                     </x-organizers.container>
@@ -2667,7 +2667,7 @@
 
                 <div class="space-y-2">
                     <x-organizers.container size="7xl">
-                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="px-6 py-12 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">7XL container (default)</p>
                         </div>
                     </x-organizers.container>
@@ -2675,7 +2675,7 @@
 
                 <div class="space-y-2">
                     <x-organizers.container size="8xl">
-                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="px-6 py-12 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">8XL container</p>
                         </div>
                     </x-organizers.container>
@@ -2683,7 +2683,7 @@
 
                 <div class="space-y-2">
                     <x-organizers.container fluid>
-                        <div class="p-6 text-center border-2 border-dashed border-gray-500 rounded-xl">
+                        <div class="px-6 py-12 text-center border-2 border-dashed border-gray-500 rounded-xl">
                             <p class="text-sm text-gray-700">Fluid container (full width with padding)</p>
                         </div>
                     </x-organizers.container>
@@ -4004,6 +4004,697 @@
                             </x-content.media>
                         </x-organizers.grid-column>
                     </x-organizers.grid>
+                </div>
+            </div>
+        </x-organizers.container>
+    </x-organizers.section>
+
+    <x-organizers.section>
+        <x-organizers.container size="6xl">
+            <x-ui.heading :level="2" size="3xl">Carousel</x-ui.heading>
+
+            <!-- Basic Carousel -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Basic Carousel</x-ui.heading>
+                    <p class="text-sm text-gray-600">Default carousel with arrows and dots navigation.</p>
+                </div>
+
+                <x-organizers.carousel :options="['loop' => false, 'align' => 'start']">
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 1</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 2</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 3</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 4</p>
+                        </div>
+                    </div>
+                </x-organizers.carousel>
+            </div>
+
+            <!-- Carousel with Offset (Partial Visibility) -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Carousel with Offset</x-ui.heading>
+                    <p class="text-sm text-gray-600">Carousel with partial visibility of next items using custom slide widths.</p>
+                </div>
+
+                <x-organizers.carousel :options="['containScroll' => 'trimSnaps', 'slidesToScroll' => 1, 'align' => 'start']">
+                    <div class="flex-[0_0_calc(100%-2rem)] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 1</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_calc(100%-2rem)] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 2</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_calc(100%-2rem)] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 3</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_calc(100%-2rem)] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 4</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_calc(100%-2rem)] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 5</p>
+                        </div>
+                    </div>
+                </x-organizers.carousel>
+            </div>
+
+            <!-- Carousel with Drag Free -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Carousel with Drag Free</x-ui.heading>
+                    <p class="text-sm text-gray-600">Carousel with dragFree enabled, showing 3 slides with partial visibility of next items. Users can freely drag without snapping to specific positions.</p>
+                </div>
+
+                <x-organizers.carousel :options="['dragFree' => true, 'containScroll' => 'trimSnaps', 'align' => 'start']">
+                    <div class="flex-[0_0_calc(33.333%)] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600 text-sm">Slide 1</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_calc(33.333%)] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600 text-sm">Slide 2</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_calc(33.333%)] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600 text-sm">Slide 3</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_calc(33.333%)] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600 text-sm">Slide 4</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_calc(33.333%)] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600 text-sm">Slide 5</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_calc(33.333%)] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600 text-sm">Slide 6</p>
+                        </div>
+                    </div>
+                </x-organizers.carousel>
+            </div>
+
+            <!-- Carousel Alignment -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Carousel Alignment</x-ui.heading>
+                    <p class="text-sm text-gray-600">Different alignment options for carousel slides.</p>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">Align: Start</x-ui.heading>
+                        <x-organizers.carousel :options="['align' => 'start', 'loop' => false]">
+                            <div class="flex-[0_0_80%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Start aligned slide 1</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_80%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Start aligned slide 2</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_80%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Start aligned slide 3</p>
+                                </div>
+                            </div>
+                        </x-organizers.carousel>
+                    </div>
+
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">Align: Center</x-ui.heading>
+                        <x-organizers.carousel :options="['align' => 'center', 'loop' => false]">
+                            <div class="flex-[0_0_80%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Center aligned slide 1</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_80%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Center aligned slide 2</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_80%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Center aligned slide 3</p>
+                                </div>
+                            </div>
+                        </x-organizers.carousel>
+                    </div>
+
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">Align: End</x-ui.heading>
+                        <x-organizers.carousel :options="['align' => 'end', 'loop' => false]">
+                            <div class="flex-[0_0_80%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">End aligned slide 1</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_80%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">End aligned slide 2</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_80%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">End aligned slide 3</p>
+                                </div>
+                            </div>
+                        </x-organizers.carousel>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel with Arrows Only -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Carousel with Arrows Only</x-ui.heading>
+                    <p class="text-sm text-gray-600">Carousel with navigation arrows but no dot indicators.</p>
+                </div>
+
+                <x-organizers.carousel :options="['loop' => false, 'align' => 'start']" :show-dots="false">
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 1</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 2</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 3</p>
+                        </div>
+                    </div>
+                </x-organizers.carousel>
+            </div>
+
+            <!-- Carousel with Dots Only -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Carousel with Dots Only</x-ui.heading>
+                    <p class="text-sm text-gray-600">Carousel with dot indicators but no navigation arrows.</p>
+                </div>
+
+                <x-organizers.carousel :options="['loop' => false, 'align' => 'start']" :show-arrows="false">
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 1</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 2</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 3</p>
+                        </div>
+                    </div>
+                </x-organizers.carousel>
+            </div>
+
+            <!-- Carousel with Progress Indicator -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Carousel with Progress Indicator</x-ui.heading>
+                    <p class="text-sm text-gray-600">Carousel with a progress bar showing scroll progress instead of dots.</p>
+                </div>
+
+                <x-organizers.carousel :options="['loop' => false, 'align' => 'start']" :show-dots="false" :show-progress="true">
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 1</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 2</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 3</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 4</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 5</p>
+                        </div>
+                    </div>
+                </x-organizers.carousel>
+            </div>
+
+            <!-- Carousel with Progress Indicator -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Carousel with Loop and Progress Indicator</x-ui.heading>
+                    <p class="text-sm text-gray-600">Carousel with loop enabled and a progress bar showing scroll progress instead of dots.</p>
+                </div>
+
+                <x-organizers.carousel :options="['loop' => true, 'align' => 'start']" :show-dots="false" :show-progress="true">
+                    @for($i = 1; $i <= 7; $i++)
+                        <div class="flex-[0_0_25%] min-w-0">
+                            <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                                <x-ui.placeholder-pattern />
+                                <p class="relative text-gray-600">Slide {{ $i }}</p>
+                            </div>
+                        </div>
+                    @endfor
+                </x-organizers.carousel>
+            </div>
+
+            <!-- Carousel without Navigation -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Carousel without Navigation</x-ui.heading>
+                    <p class="text-sm text-gray-600">Carousel with no navigation controls - users can swipe/drag to navigate.</p>
+                </div>
+
+                <x-organizers.carousel :options="['loop' => false, 'align' => 'start', 'draggable' => true]" :show-arrows="false" :show-dots="false">
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 1</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 2</p>
+                        </div>
+                    </div>
+                    <div class="flex-[0_0_100%] min-w-0">
+                        <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                            <x-ui.placeholder-pattern />
+                            <p class="relative text-gray-600">Slide 3</p>
+                        </div>
+                    </div>
+                </x-organizers.carousel>
+            </div>
+
+            <!-- Multiple Slides Visible -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Multiple Slides Visible</x-ui.heading>
+                    <p class="text-sm text-gray-600">Show multiple slides at once by adjusting slide widths. Use slidesToScroll to control how many slides scroll at a time.</p>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">2 Slides Visible, Scroll 1 at a Time</x-ui.heading>
+                        <x-organizers.carousel :options="['loop' => false, 'align' => 'start', 'slidesToScroll' => 1]">
+                            <div class="flex-[0_0_50%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 1</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_50%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 2</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_50%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 3</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_50%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 4</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_50%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 5</p>
+                                </div>
+                            </div>
+                        </x-organizers.carousel>
+                    </div>
+
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">2 Slides Visible, Scroll 2 at a Time</x-ui.heading>
+                        <x-organizers.carousel :options="['loop' => false, 'align' => 'start', 'slidesToScroll' => 2]">
+                            <div class="flex-[0_0_50%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 1</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_50%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 2</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_50%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 3</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_50%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 4</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_50%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 5</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_50%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 6</p>
+                                </div>
+                            </div>
+                        </x-organizers.carousel>
+                    </div>
+
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">3 Slides Visible, Scroll 1 at a Time</x-ui.heading>
+                        <x-organizers.carousel :options="['loop' => false, 'align' => 'start', 'slidesToScroll' => 1]">
+                            <div class="flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 1</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 2</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 3</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 4</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 5</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 6</p>
+                                </div>
+                            </div>
+                        </x-organizers.carousel>
+                    </div>
+
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">3 Slides Visible, Scroll 3 at a Time</x-ui.heading>
+                        <x-organizers.carousel :options="['loop' => false, 'align' => 'start', 'slidesToScroll' => 3]">
+                            <div class="flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 1</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 2</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 3</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 4</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 5</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 6</p>
+                                </div>
+                            </div>
+                        </x-organizers.carousel>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel with Breakpoints -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Carousel with Breakpoints</x-ui.heading>
+                    <p class="text-sm text-gray-600">Responsive carousel that changes behavior at different screen sizes using Tailwind breakpoints (sm: 640px, md: 768px, lg: 1024px, xl: 1280px).</p>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">Responsive Slides Per View</x-ui.heading>
+                        <p class="text-sm text-gray-500">1 slide on mobile, 2 on tablet (md), 3 on desktop (lg).</p>
+                        <x-organizers.carousel 
+                            :options="['loop' => false, 'align' => 'start']"
+                            :md="['slidesToScroll' => 2]"
+                            :lg="['slidesToScroll' => 3]"
+                        >
+                            <div class="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 1</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 2</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 3</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 4</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 5</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 6</p>
+                                </div>
+                            </div>
+                        </x-organizers.carousel>
+                    </div>
+
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">Responsive Loop Behavior</x-ui.heading>
+                        <p class="text-sm text-gray-500">Loop disabled on mobile, enabled on tablet (md) and up.</p>
+                        <x-organizers.carousel 
+                            :options="['loop' => false, 'align' => 'start']"
+                            :md="['loop' => true]"
+                        >
+                            <div class="flex-[0_0_100%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600">Slide 1</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_100%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600">Slide 2</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_100%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600">Slide 3</p>
+                                </div>
+                            </div>
+                        </x-organizers.carousel>
+                    </div>
+
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">Responsive Alignment</x-ui.heading>
+                        <p class="text-sm text-gray-500">Start aligned on mobile, center on tablet (md), end on desktop (lg).</p>
+                        <x-organizers.carousel 
+                            :options="['loop' => false, 'align' => 'start']"
+                            :md="['align' => 'center']"
+                            :lg="['align' => 'end']"
+                        >
+                            <div class="flex-[0_0_80%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 1</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_80%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 2</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_80%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 3</p>
+                                </div>
+                            </div>
+                        </x-organizers.carousel>
+                    </div>
+
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">Responsive Slides to Scroll</x-ui.heading>
+                        <p class="text-sm text-gray-500">Scroll 1 at a time on mobile, 2 on tablet (md), 3 on desktop (lg).</p>
+                        <x-organizers.carousel 
+                            :options="['loop' => false, 'align' => 'start', 'slidesToScroll' => 1]"
+                            :md="['slidesToScroll' => 2]"
+                            :lg="['slidesToScroll' => 3]"
+                        >
+                            <div class="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 1</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 2</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 3</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 4</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 5</p>
+                                </div>
+                            </div>
+                            <div class="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.333%] min-w-0">
+                                <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg px-6 py-12 text-center">
+                                    <x-ui.placeholder-pattern />
+                                    <p class="relative text-gray-600 text-sm">Slide 6</p>
+                                </div>
+                            </div>
+                        </x-organizers.carousel>
+                    </div>
                 </div>
             </div>
         </x-organizers.container>
