@@ -191,7 +191,7 @@ class Icon extends Component
             $classes->apply($sizeClasses);
             
             // Default black color for regular icons
-            $classes->apply('text-black fill-black');
+            $classes->apply('text-current fill-current');
             
             // Inner div fills the wrapper when not boxed
             $this->innerDivClasses = 'w-full h-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-full';

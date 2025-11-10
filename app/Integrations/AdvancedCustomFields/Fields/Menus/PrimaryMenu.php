@@ -17,7 +17,8 @@ class PrimaryMenu extends Field
         $primaryMenu = Builder::make('primary_navigation');
 
         $primaryMenu
-            ->setLocation('nav_menu_item', '==', 'location/primary_navigation');
+            ->setLocation('nav_menu_item', '==', 'location/primary_navigation')
+            ->setLocation('nav_menu_item', '==', 'location/mobile_navigation');
 
         $primaryMenu
             ->addGroup('nav_item_settings')

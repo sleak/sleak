@@ -90,7 +90,7 @@ class Container extends Component
         $classes = new ClassFactory();
 
         // Base container classes
-        $classes->apply('px-4 md:px-6 lg:px-8 mx-auto');
+        $classes->apply('px-4 md:px-6 lg:px-8 mx-auto w-full');
 
         // Size variations (max-width)
         if (!$this->fluid) {

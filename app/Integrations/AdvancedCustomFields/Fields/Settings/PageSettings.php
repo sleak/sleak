@@ -30,7 +30,13 @@ class PageSettings extends Field
                     'md' => __('Medium', 'sleak'),
                     'lg' => __('Large', 'sleak'),
                     'xl' => __('Extra large (Standard)', 'sleak'),
-                    'xxl' => __('Extra extra large', 'sleak'),
+                    '2xl' => __('2XL large', 'sleak'),
+                    '3xl' => __('3XL large', 'sleak'),
+                    '4xl' => __('4XL large', 'sleak'),
+                    '5xl' => __('5XL large', 'sleak'),
+                    '6xl' => __('6XL large', 'sleak'),
+                    '7xl' => __('7XL large', 'sleak'),
+                    '8xl' => __('8XL large', 'sleak'),
                 ])
 
             ->addTrueFalse('hide_page_header')

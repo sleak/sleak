@@ -40,17 +40,11 @@
                 <div
                     class="flex min-h-16 flex-none items-center justify-between border-b border-zinc-100 contrast-more:border-black px-5 md:px-7"
                 >
-                    <h3 id="offcanvas-title" class="py-5 font-semibold">{{ $title }}</h3>
+                    <x-ui.heading :level="3" size="2xl" id="offcanvas-title">{{ $title }}</x-ui.heading>
                     
-                    <x-ui.button
-                        theme-type="outline"
-                        size="xs"
-                        x-on:click="open = false"
-                        type="button"
-                        aria-label="Close offcanvas"
-                    >
+                    <x-ui.icon size="sm" type="boxed" element="button" x-on:click="open = false" aria-label="Close offcanvas" pill>
                         <x-heroicon-o-x-mark class="size-5" />
-                    </x-ui.button>
+                    </x-ui.icon>
                 </div>
             @endif
 

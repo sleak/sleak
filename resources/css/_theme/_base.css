@@ -3,6 +3,13 @@
   display: none !important;
 }
 
+
+html {
+  @media (min-width: 1200px) {
+    font-size: 18px;
+  }
+}
+
 body {
   @apply h-full bg-white dark:bg-gray-50 text-gray-900;
 }

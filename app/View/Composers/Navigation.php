@@ -26,6 +26,7 @@ class Navigation extends Composer
     {
         return [
             'primaryNavigation' => $this->primaryNavigation('primary_navigation'),
+            'mobileNavigation' => $this->primaryNavigation('mobile_navigation'),
         ];
     }
 
@@ -44,9 +45,27 @@ class Navigation extends Composer
 
         $menu = $menuData->toArray();
 
-        $this->applyPrimaryMenuFields($menu);
+        $this->applyAcfMenuFields($menu);
 
         return $menu;
+    }
+
+    /**
+     * Returns the mobile navigation.
+     *
+     * @return array
+     */
+    public function mobileNavigation($location)
+    {
+        $menuData = Navi::build($location);
+
+        if ($menuData->isEmpty()) {
+            return null;
+        }
+
+        $menu = $menuData->toArray();
+
+        $this->applyAcfMenuFields($menu);
     }
 
     /**
@@ -55,11 +74,11 @@ class Navigation extends Composer
      * @param array $array
      * @return array
      */
-    public function applyPrimaryMenuFields(&$array)
+    public function applyAcfMenuFields(&$array)
     {
         foreach ($array as $key => &$item) {
             if (is_array($item)) {
-                $this->applyPrimaryMenuFields($item);
+                $this->applyAcfMenuFields($item);
             } else {
                 $itemID = $item->id;
                 $itemSettings = Acf::getField('nav_item_settings', $itemID);
@@ -70,7 +89,7 @@ class Navigation extends Composer
             }
     
             if (is_object($item) && property_exists($item, 'children')) {
-                $item->children = $this->applyPrimaryMenuFields($item->children);
+                $item->children = $this->applyAcfMenuFields($item->children);
             }
         }
     

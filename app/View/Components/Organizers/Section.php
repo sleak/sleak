@@ -109,9 +109,9 @@ class Section extends Component
         /**
          * The segment overlay
          *
-         * @var bool
+         * @var string
          */
-        public $overlay = false,
+        public $overlay = null,
 
         /**
          * The segment vertical spacing
@@ -255,6 +255,10 @@ class Section extends Component
             }
         }
 
+        if ($this->justify || $this->align) {
+            $classes->apply('flex');
+        }
+
         // Vertical spacing
         if (!$this->noVerticalSpacing && $this->verticalSpacing !== null) {
             switch ($this->verticalSpacing) {
@@ -293,7 +297,13 @@ class Section extends Component
 
         // Overlay
         if ($this->overlay) {
-            $classes->apply('before:absolute before:inset-0 before:bg-black/50 dark:before:bg-white/50 before:z-10');
+            $classes->apply('relative before:absolute before:inset-0 before:bg-black/50 dark:before:bg-white/50 before:z-10 overflow-hidden');
+
+            if ($this->overlay === 'bottom') {
+                $classes->apply(' before:bottom-0');
+            } else if ($this->overlay === 'top') {
+                $classes->apply(' before:top-0');
+            }
         }
 
         // Background image and related styles

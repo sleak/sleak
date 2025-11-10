@@ -44,15 +44,9 @@
                     <h3 id="modal-title" class="text-lg font-semibold {{ $confirmation ? 'text-center' : '' }}">{{ $title }}</h3>
 
                     @if(!$confirmation)
-                        <x-ui.button 
-                            theme-type="outline"
-                            size="xs"
-                            x-on:click="open = false"
-                            type="button"
-                            aria-label="Close modal"
-                        >
+                        <x-ui.icon size="sm" type="boxed" element="button" x-on:click="open = false" aria-label="Close modal" pill>
                             <x-heroicon-o-x-mark class="size-5" />
-                        </x-ui.button>
+                        </x-ui.icon>
                     @endif
                 </div>
             @endif
@@ -62,21 +56,11 @@
 
                 @if($confirmation)
                     <div class="flex items-center justify-center gap-3">
-                        <x-ui.button 
-                            theme-type="outline"
-                            theme-color="secondary"
-                            x-on:click="handleReject()"
-                            type="button"
-                        >
+                        <x-ui.button theme-type="outline" theme-color="secondary" x-on:click="handleReject()" type="button">
                             {{ $rejectLabel }}
                         </x-ui.button>
                         
-                        <x-ui.button 
-                            theme-type="solid"
-                            theme-color="primary"
-                            x-on:click="handleAccept()"
-                            type="button"
-                        >
+                        <x-ui.button theme-type="solid" theme-color="primary" x-on:click="handleAccept()" type="button">
                             {{ $acceptLabel }}
                         </x-ui.button>
                     </div>

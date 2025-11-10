@@ -3,7 +3,7 @@
 @if(!empty($breadcrumbs))
     <nav
         @class([
-            'flex items-center space-x-1 text-gray-600 overflow-x-auto',
+            'flex items-center space-x-1 text-gray-600 overflow-x-auto -ml-2',
             'justify-center' => $justify === 'center',
             'justify-end' => $justify === 'end',
         ])
@@ -18,7 +18,7 @@
                     @if($isClickable)
                         <a class="flex items-center space-x-1.5 px-2 py-1 rounded-md hover:bg-gray-100 transition-colors duration-150 text-gray-600 hover:text-gray-900" href="{{ $breadcrumb['url'] }}">
                             @if($breadcrumb['icon'])
-                                <x-dynamic-component :component="$breadcrumb['icon']" class="w-3.5 h-3.5" />
+                                <x-dynamic-component :component="$breadcrumb['icon']" class="w-4 h-4" />
                             @endif
 
                             <span class="truncate max-w-[200px]">{{ $breadcrumb['label'] }}</span>
@@ -26,7 +26,7 @@
                     @else
                         <span class="flex items-center space-x-1.5 px-2 py-1 {{ $breadcrumb['current'] ? 'text-gray-900 font-medium' : 'text-gray-600' }}" {{ $breadcrumb['current'] ? 'aria-current="page"' : '' }}>
                             @if($breadcrumb['icon'])
-                                <x-dynamic-component :component="$breadcrumb['icon']" class="w-3.5 h-3.5" />
+                                <x-dynamic-component :component="$breadcrumb['icon']" class="w-4 h-4" />
                             @endif
                             
                             <span class="truncate max-w-[300px]">{{ $breadcrumb['label'] }}</span>

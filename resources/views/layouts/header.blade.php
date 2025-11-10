@@ -97,7 +97,7 @@
     </header>
 
     <x-ui.offcanvas position="end" size="sm" :title="__('Menu', 'sleak')" class="lg:hidden" data-ref="mobile-menu">
-        {{-- <x-navigation.menu :items="$primaryNavigation" class="flex! flex-col gap-y-2" /> --}}
+        <x-navigation.vertical-menu :items="$mobileNavigation" />
     </x-ui.offcanvas>
 
     <x-ui.offcanvas position="end" size="md" title="Search" data-ref="offcanvas-search">
@@ -115,36 +115,8 @@
     </x-ui.offcanvas>
 
     <x-ui.offcanvas position="end" title="Favorites" data-ref="offcanvas-favorites">
-        <div class="flex flex-col gap-y-4">
-            <x-content.media size="xs">
-                <x-slot name="image">
-                    <img src="https://picsum.photos/200/200?random=12" alt="Media image" class="w-full h-auto rounded-xl" />
-                </x-slot>
-                <div class="space-y-1">
-                    <x-ui.heading :level="5" size="sm">Extra Small Media Card</x-ui.heading>
-                    <p class="text-gray-700 text-xs">Extra small size with minimal padding.</p>
-                </div>
-            </x-content.media>
-
-            <x-content.media size="xs">
-                <x-slot name="image">
-                    <img src="https://picsum.photos/200/200?random=12" alt="Media image" class="w-full h-auto rounded-xl" />
-                </x-slot>
-                <div class="space-y-1">
-                    <x-ui.heading :level="5" size="sm">Extra Small Media Card</x-ui.heading>
-                    <p class="text-gray-700 text-xs">Extra small size with minimal padding.</p>
-                </div>
-            </x-content.media>
-
-            <x-content.media size="xs">
-                <x-slot name="image">
-                    <img src="https://picsum.photos/200/200?random=12" alt="Media image" class="w-full h-auto rounded-xl" />
-                </x-slot>
-                <div class="space-y-1">
-                    <x-ui.heading :level="5" size="sm">Extra Small Media Card</x-ui.heading>
-                    <p class="text-gray-700 text-xs">Extra small size with minimal padding.</p>
-                </div>
-            </x-content.media>
-        </div>
+        <x-ui.alert type="info">
+            <p>{!! __('No favorites yet', 'sleak') !!}</p>
+        </x-ui.alert>
     </x-ui.offcanvas>
 </div>

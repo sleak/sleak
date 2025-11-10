@@ -131,6 +131,7 @@ class Theme
          */
         register_nav_menus([
             'primary_navigation' => __('Primary Navigation', 'sleak'),
+            'mobile_navigation' => __('Mobile Navigation', 'sleak'),
         ]);
 
         /**

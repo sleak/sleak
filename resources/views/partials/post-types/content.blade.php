@@ -1,9 +1,11 @@
 <x-content.card clickable>
-    @if(has_post_thumbnail())
-        <x-slot name="image">
-            {!! the_post_thumbnail('large', ['class' => 'w-full h-full object-cover']) !!}
-        </x-slot>
-    @endif
+    <x-slot name="image">
+        @if(has_post_thumbnail())
+            {!! the_post_thumbnail('large', ['class' => 'w-full aspect-2/1 object-cover']) !!}
+        @else
+            <div class="w-full aspect-2/1 bg-gray-200"></div>
+        @endif
+    </x-slot>
 
     <div class="space-y-2">
         <x-ui.heading :level="4" class="entry-title">

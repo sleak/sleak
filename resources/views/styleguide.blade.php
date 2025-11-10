@@ -1,7 +1,3 @@
-{{--
-    Template Name: Style guide
---}}
-
 @extends('templates.app')
 
 @section('content')
