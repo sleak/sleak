@@ -158,11 +158,11 @@ class CheckboxRadio extends Component
                 $customClasses->apply('border-green-500 peer-focus:ring-green-500 peer-checked:bg-green-500 peer-checked:border-green-500');
                 break;
             case 'disabled':
-                $customClasses->apply('opacity-50 cursor-not-allowed');
+                $customClasses->apply('border-gray-700 opacity-50 cursor-not-allowed');
                 $classes->apply('cursor-not-allowed');
                 break;
             default:
-                $customClasses->apply('border-gray-300 peer-focus:ring-primary-500 peer-checked:bg-primary-500 peer-checked:border-primary-500 contrast-more:border-black');
+                $customClasses->apply('border-gray-700 peer-focus:ring-primary-500 peer-checked:bg-primary-500 peer-checked:border-primary-500 contrast-more:border-black');
                 break;
         }
 

@@ -2,47 +2,46 @@
   <x-organizers.grid gap="4">
     <x-organizers.grid-column size="12" size-md="6">
         <div class="space-y-2">
-            <x-forms.label for="form-name">Name</x-forms.label>
-            <x-forms.input id="form-name" input-name="your-name" placeholder="Enter your name" required  />
+            <x-forms.label for="form-name">{!! __('Name', 'sleak') !!}</x-forms.label>
+            <x-forms.input id="form-name" input-name="your-name" :placeholder="__('Enter your name', 'sleak')" required  />
         </div>
     </x-organizers.grid-column>
 
     <x-organizers.grid-column size="12" size-md="6">
         <div class="space-y-2">
-            <x-forms.label for="form-email">Email</x-forms.label>
-            <x-forms.input id="form-email" input-name="email" type="email" placeholder="Enter your email" required />
+            <x-forms.label for="form-email">{!! __('Email', 'sleak') !!}</x-forms.label>
+            <x-forms.input id="form-email" input-name="email" type="email" :placeholder="__('Enter your email', 'sleak')" required />
         </div>
     </x-organizers.grid-column>
 
     <x-organizers.grid-column size="12" size-md="6">
         <div class="space-y-2">
-            <x-forms.label for="form-phone" optional>Phone</x-forms.label>
-            <x-forms.input id="form-phone" input-name="phone" type="tel" placeholder="Enter your phone number" />
+            <x-forms.label for="form-phone" optional>{!! __('Phone', 'sleak') !!}</x-forms.label>
+            <x-forms.input id="form-phone" input-name="phone" type="tel" :placeholder="__('Enter your phone number', 'sleak')" />
         </div>
     </x-organizers.grid-column>
 
     <x-organizers.grid-column size="12" size-md="6">
         <div class="space-y-2">
-            <x-forms.label for="form-company" optional>Company</x-forms.label>
-            <x-forms.input id="form-company" input-name="company" placeholder="Enter your company" />
+            <x-forms.label for="form-company" optional>{!! __('Company', 'sleak') !!}</x-forms.label>
+            <x-forms.input id="form-company" input-name="company" :placeholder="__('Enter your company', 'sleak')" optional />
         </div>
     </x-organizers.grid-column>
 
     <x-organizers.grid-column size="12">
         <div class="space-y-2">
-            <x-forms.label for="form-message" optional>Message</x-forms.label>
-            <x-forms.textarea id="form-message" input-name="message" placeholder="Enter your message" rows="4" />
+            <x-forms.label for="form-message" optional>{!! __('Message', 'sleak') !!}</x-forms.label>
+            <x-forms.textarea id="form-message" input-name="message" :placeholder="__('Enter your message', 'sleak')" rows="4" />
         </div>
     </x-organizers.grid-column>
 
     <x-organizers.grid-column size="12">
-        <x-forms.checkbox-radio type="checkbox" id="form-terms" input-name="terms" label="I agree to the terms and conditions" required />
+        <x-forms.checkbox-radio type="checkbox" id="form-terms" input-name="terms" :label="__('I agree to the terms and conditions', 'sleak')" required />
     </x-organizers.grid-column>
     
     <x-organizers.grid-column size="12">
         <div class="flex gap-3">
-            <x-ui.button type="submit" name="submit" theme-color="primary">Submit Form</x-ui.button>
-            <x-ui.button type="reset" theme-type="outline">Reset</x-ui.button>
+            <x-ui.button type="submit" name="submit" theme-color="primary">{!! __('Submit Form', 'sleak') !!}</x-ui.button>
         </div>
     </x-organizers.grid-column>
 </x-organizers.grid>
