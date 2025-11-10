@@ -262,10 +262,10 @@ class Menu extends Component
     protected function defaultToggleIconClasses($item, int $depth)
     {
         if ($depth === 0) {
-            return 'size-5 flex-none text-gray-400 transition-transform duration-200';
+            return 'size-5 flex-none text-gray-600 transition-transform duration-200';
         }
 
-        return 'size-4 flex-none text-gray-400 transition-transform duration-200';
+        return 'size-4 flex-none text-gray-600 transition-transform duration-200';
     }
 
     /**
