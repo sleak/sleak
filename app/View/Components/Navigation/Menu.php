@@ -97,41 +97,64 @@ class Menu extends Component
             $hasChildren = $this->itemHasChildren($item);
 
             $item->hasChildren = $hasChildren;
+
+            $defaultWrapperClasses = '';
+
+            if ($depth === 0 && $hasChildren) {
+                $defaultWrapperClasses = 'relative flex';
+            } elseif ($depth > 0) {
+                $defaultWrapperClasses = 'group relative flex items-center gap-x-6 rounded-lg p-3 text-sm/6 hover:bg-gray-50';
+            }
+
             $item->wrapperClasses = $this->mergeClasses(
-                $this->defaultWrapperClasses($item, $hasChildren, $depth),
+                $defaultWrapperClasses,
                 $item->wrapperClasses ?? ''
             );
 
+            $defaultTriggerClasses = $depth === 0
+                ? 'flex items-center gap-x-2 text-sm/6 font-semibold'
+                : 'block text-md font-semibold flex items-center gap-x-3';
+
             $item->triggerClasses = $this->mergeClasses(
-                $this->defaultTriggerClasses($item, $hasChildren, $depth),
+                $defaultTriggerClasses,
                 $item->classes ?? ''
             );
 
             $item->classes = $item->triggerClasses;
             $item->linkClasses = $item->triggerClasses;
 
+            $defaultToggleIconClasses = $depth === 0
+                ? 'size-5 flex-none text-gray-600 transition-transform duration-200'
+                : 'size-4 flex-none text-gray-600 transition-transform duration-200';
+
             $item->toggleIconClasses = $hasChildren
                 ? $this->mergeClasses(
-                    $this->defaultToggleIconClasses($item, $depth),
+                    $defaultToggleIconClasses,
                     $item->toggleIconClasses ?? ''
                 )
                 : '';
 
+            $defaultIndicatorIconClasses = $depth === 0 ? '' : 'ml-auto';
+
             $item->indicatorIconClasses = $this->mergeClasses(
-                $this->defaultIndicatorIconClasses($item, $depth),
+                $defaultIndicatorIconClasses,
                 $item->indicatorIconClasses ?? ''
             );
 
+            $defaultDropdownClasses = 'absolute top-full -right-8 z-50 mt-3 w-screen max-w-2xs overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-gray-900/5';
+
             $item->dropdownClasses = $hasChildren
                 ? $this->mergeClasses(
-                    $this->defaultDropdownClasses($item, $depth),
+                    $defaultDropdownClasses,
                     $item->dropdownClasses ?? ''
                 )
                 : '';
 
+            $defaultDropdownInnerClasses = 'p-4';
+
             $item->dropdownInnerClasses = $hasChildren
                 ? $this->mergeClasses(
-                    $this->defaultDropdownInnerClasses($item, $depth),
+                    $defaultDropdownInnerClasses,
                     $item->dropdownInnerClasses ?? ''
                 )
                 : '';
@@ -194,93 +217,5 @@ class Menu extends Component
         return $classes->get();
     }
 
-    /**
-     * Get default wrapper classes for an item.
-     *
-     * @param  object  $item
-     * @param  bool  $hasChildren
-     * @return string
-     */
-    protected function defaultWrapperClasses($item, $hasChildren, int $depth)
-    {
-        if ($depth === 0 && $hasChildren) {
-            return 'relative flex';
-        }
-
-        if ($depth > 0) {
-            return 'group relative flex items-center gap-x-6 rounded-lg p-3 text-sm/6 hover:bg-gray-50';
-        }
-
-        return '';
-    }
-
-    /**
-     * Get default trigger classes for an item.
-     *
-     * @param  object  $item
-     * @param  bool  $hasChildren
-     * @return string
-     */
-    protected function defaultTriggerClasses($item, $hasChildren, int $depth)
-    {
-        if ($depth === 0) {
-            return 'flex items-center gap-x-1 text-sm/6 font-semibold';
-        }
-
-        return 'block text-md font-semibold flex items-center gap-x-2';
-    }
-
-    /**
-     * Get default dropdown panel classes.
-     *
-     * @param  object  $item
-     * @return string
-     */
-    protected function defaultDropdownClasses($item, int $depth)
-    {
-        return 'absolute top-full -right-8 z-50 mt-3 w-screen max-w-2xs overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-gray-900/5';
-    }
-
-    /**
-     * Get default dropdown inner wrapper classes.
-     *
-     * @param  object  $item
-     * @return string
-     */
-    protected function defaultDropdownInnerClasses($item, int $depth)
-    {
-        return 'p-4';
-    }
-
-    /**
-     * Get default toggle icon classes.
-     *
-     * @param  object  $item
-     * @param  int  $depth
-     * @return string
-     */
-    protected function defaultToggleIconClasses($item, int $depth)
-    {
-        if ($depth === 0) {
-            return 'size-5 flex-none text-gray-600 transition-transform duration-200';
-        }
-
-        return 'size-4 flex-none text-gray-600 transition-transform duration-200';
-    }
-
-    /**
-     * Get default indicator icon classes.
-     *
-     * @param  object  $item
-     * @param  int  $depth
-     * @return string
-     */
-    protected function defaultIndicatorIconClasses($item, int $depth)
-    {
-        if ($depth === 0) {
-            return '';
-        }
-
-        return 'ml-auto';
-    }
+    // Class definitions are handled entirely within normaliseItems().
 }

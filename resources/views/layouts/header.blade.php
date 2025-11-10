@@ -27,7 +27,7 @@
                             <x-navigation.menu :items="$primaryNavigation" />
                         </div>
 
-                        <div class="h-4 w-px bg-gray-200"></div>
+                        <div class="h-4 w-px bg-gray-400 hidden lg:block"></div>
 
                         <div class="flex items-center gap-3">
                             <x-ui.icon @click="openOffcanvas('offcanvas-search')" cursor="pointer">
@@ -44,20 +44,44 @@
                         </div>
 
                         <div class="hidden lg:block">
-                            @set($compactMenu, [
-                                [
-                                    'items' => [
-                                        ['label' => __('Profile', 'sleak'), 'icon' => 'heroicon-o-user-circle', 'link' => ['href' => '#']],
-                                        ['label' => __('Settings', 'sleak'), 'icon' => 'heroicon-o-cog-6-tooth', 'link' => ['href' => '#']],
-                                        ['label' => __('Sign out', 'sleak'), 'icon' => 'heroicon-o-arrow-right-on-rectangle', 'link' => ['href' => '#']],
+                            @user
+                                @set($compactMenu, [
+                                    [
+                                        'items' => [
+                                            ['label' => __('Profile', 'sleak'), 'icon' => 'heroicon-o-user-circle', 'link' => ['href' => get_edit_user_link()]],
+                                            ['label' => __('Settings', 'sleak'), 'icon' => 'heroicon-o-cog-6-tooth', 'link' => ['href' => admin_url('options-general.php')]],
+                                            ['label' => __('Sign out', 'sleak'), 'icon' => 'heroicon-o-arrow-right-on-rectangle', 'link' => ['href' => wp_logout_url(home_url('/'))]],
+                                        ],
                                     ],
-                                ],
-                            ])
+                                ])
+        
+                                <x-ui.dropdown :menu-items="$compactMenu" align="end">
+                                    <x-slot name="trigger">
+                                        <x-ui.button theme-type="outline" size="sm" x-on:click="toggle()" x-on:keydown.enter.prevent="openWithKeyboard()" x-on:keydown.space.prevent="openWithKeyboard()">
+                                            <x-ui.icon size="xs" class="mr-2">
+                                                @svg('icons.user')
+                                            </x-ui.icon>
 
-                            <x-ui.dropdown :menu-items="$compactMenu" align="end" trigger-label="{{ __('Profile Menu', 'sleak') }}" />
+                                            <span>{{ __('Profile', 'sleak') }}</span>
+
+                                            <x-heroicon-o-chevron-down class="size-4 ml-2" />
+                                        </x-ui.button>
+                                    </x-slot>
+                                </x-ui.dropdown>
+                            @enduser
+
+                            @guest
+                                <x-ui.button theme-color="primary" size="sm" :aria-label="__('Sign in', 'sleak')" :link="['href' => wp_login_url(home_url('/'))]">
+                                    <x-ui.icon size="xs" class="fill-white mr-1">
+                                        @svg('icons.user')
+                                    </x-ui.icon>
+
+                                    <span>{{ __('Sign in', 'sleak') }}</span>
+                                </x-ui.button>
+                            @endguest
                         </div>
 
-                        <div class="h-4 w-px bg-gray-200"></div>
+                        <div class="h-4 w-px bg-gray-400"></div>
 
                         <x-ui.theme-switcher />
 
@@ -77,15 +101,6 @@
     </x-ui.offcanvas>
 
     <x-ui.offcanvas position="end" size="md" title="Search" data-ref="offcanvas-search">
-        {{-- <form action="#">
-            <x-forms.input 
-                id="input-search" 
-                input-name="search" 
-                type="search" 
-                placeholder="Search" 
-                leading-icon="magnifying-glass"
-            />
-        </form> --}}
         <form role="search" method="get" id="searchform" action="{!! home_url('/') !!}" >
             <x-forms.label class="sr-only" for="s">{!! __('Search', 'sleak') !!}: </x-forms.label>
             <x-forms.input 
