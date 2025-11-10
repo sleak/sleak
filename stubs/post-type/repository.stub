@@ -1,0 +1,47 @@
+<?php
+
+namespace DummyNamespace;
+
+use App\Abstracts\BaseRepository;
+use WP_Post;
+
+class DummyPostTypeName extends BaseRepository
+{
+    /**
+     * Get the post type slug
+     *
+     * @return string
+     */
+    protected static function getPostType(): string
+    {
+        return 'DummyPostTypeSlug';
+    }
+
+    /**
+     * Transform the hydrated data for DummyPostTypeName
+     *
+     * @param array $data Hydrated data
+     * @param WP_Post $post Original post object
+     * @return array Transformed data
+     */
+    protected static function transform(array $data, WP_Post $post): array
+    {
+        // Flatten ACF fields to top level for easier access
+        if (isset($data['fields'])) {
+            $data = array_merge($data, $data['fields']);
+        }
+
+        return $data;
+    }
+
+    /**
+     * Add custom query methods here
+     * Example:
+     *
+     * public static function published(): array
+     * {
+     *     return static::query()->where('post_status', 'publish')->all();
+     * }
+     */
+}
+

@@ -29,6 +29,8 @@ class ThemeServiceProvider extends SageServiceProvider
 
         // Register other service providers
         $this->app->register(AdminServiceProvider::class);
+        $this->app->register(PostTypeServiceProvider::class);
+        $this->app->register(TaxonomyServiceProvider::class);
         
         // Register integrations service provider (auto-loads all integration service providers)
         $this->app->register(IntegrationsServiceProvider::class);

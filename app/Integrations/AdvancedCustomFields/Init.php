@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Integrations\AdvancedCustomFields\Providers;
+namespace App\Integrations\AdvancedCustomFields;
 
 use App\Integrations\AdvancedCustomFields\Console\Commands\BlockMakeCommand;
 use App\Integrations\AdvancedCustomFields\Console\Commands\FieldMakeCommand;
@@ -12,7 +12,7 @@ use App\Integrations\AdvancedCustomFields\FieldTypes\SvgPicker\Fields\FieldSvgPi
 use Illuminate\Support\ServiceProvider as BaseServiceProvider;
 use Illuminate\Support\Str;
 
-class ServiceProvider extends BaseServiceProvider
+class Init extends BaseServiceProvider
 {
     /**
      * Track if custom fields have been registered to prevent duplicate registration.
@@ -28,6 +28,11 @@ class ServiceProvider extends BaseServiceProvider
      */
     public function register()
     {
+        // Don't register if ACF Pro is not installed
+        if (!static::isInstalled()) {
+            return;
+        }
+
         // Register custom ACF Composer classes BEFORE ACF Composer boots
         // This ensures they're registered when ACF Composer processes composers
         $this->registerAcfComposerClasses();
@@ -182,6 +187,16 @@ class ServiceProvider extends BaseServiceProvider
             // Mark as registered
             self::$customFieldsRegistered = true;
         }
+    }
+
+    /**
+     * Check if ACF Pro is installed and active.
+     *
+     * @return bool
+     */
+    public static function isInstalled(): bool
+    {
+        return function_exists('acf') && defined('ACF_PRO') && ACF_PRO;
     }
 }
 

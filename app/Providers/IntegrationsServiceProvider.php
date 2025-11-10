@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Console\Commands\IntegrationMakeCommand;
 use Symfony\Component\Finder\Finder;
 use Illuminate\Support\ServiceProvider;
 
@@ -25,27 +26,20 @@ class IntegrationsServiceProvider extends ServiceProvider
 
         foreach ($directoryFinder as $integrationDir) {
             $integrationName = $integrationDir->getFilename();
-            $providersPath = $integrationDir->getPathname() . DIRECTORY_SEPARATOR . 'Providers';
+            $initPath = $integrationDir->getPathname() . DIRECTORY_SEPARATOR . 'Init.php';
             
-            if (!is_dir($providersPath)) {
+            if (!file_exists($initPath)) {
                 continue;
             }
 
-            $fileFinder = new Finder();
-            $fileFinder->files()->in($providersPath)->name('*ServiceProvider.php');
+            $namespace = $this->app->getNamespace();
+            $className = $namespace . 'Integrations\\' . $integrationName . '\\Init';
 
-            foreach ($fileFinder as $serviceProviderFile) {
-                $fileName = $serviceProviderFile->getFilenameWithoutExtension();
+            if (class_exists($className)) {
+                $reflection = new \ReflectionClass($className);
                 
-                $namespace = $this->app->getNamespace();
-                $className = $namespace . 'Integrations\\' . $integrationName . '\\Providers\\' . $fileName;
-
-                if (class_exists($className)) {
-                    $reflection = new \ReflectionClass($className);
-                    
-                    if ($reflection->isSubclassOf(ServiceProvider::class)) {
-                        $this->app->register($className);
-                    }
+                if ($reflection->isSubclassOf(ServiceProvider::class)) {
+                    $this->app->register($className);
                 }
             }
         }
@@ -58,7 +52,12 @@ class IntegrationsServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
+        // Register console commands
+        if ($this->app->runningInConsole()) {
+            $this->commands([
+                IntegrationMakeCommand::class,
+            ]);
+        }
     }
 }
 
