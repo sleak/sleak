@@ -5,7 +5,11 @@
 
 
 html {
-  @media (min-width: 1200px) {
+  @media (min-width: 1050px) {
+    font-size: 17px;
+  }
+  
+  @media (min-width: 1250px) {
     font-size: 18px;
   }
 }
