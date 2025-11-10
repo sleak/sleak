@@ -22,20 +22,7 @@ class PrimaryMenu extends Field
         $primaryMenu
             ->addGroup('nav_item_settings')
                 ->setLabel(__('Settings', 'sleak'))
-
-                ->addTrueFalse('label')
-                    ->setLabel(__('Use as heading', 'sleak'))
-                    ->setInstructions(__('Check to make menu item a heading / divider', 'sleak'))
-                    
-                ->addSelect('size')
-                    ->setLabel(__('Size', 'sleak'))
-                    ->setInstructions(__('Select size of menu item', 'sleak'))
-                    ->setChoices([
-                        'normal' => __('Normal', 'sleak'),
-                        'lg' => __('Large', 'sleak'),
-                    ])
-                    ->conditional('label', '!=', '1')
-
+                
                 ->addField('icon', 'icon-picker')
                     ->setLabel(__('Icon', 'sleak'))
                     ->setInstructions(__('Select icon to display before menu item', 'sleak'))

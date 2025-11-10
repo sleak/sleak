@@ -2,6 +2,8 @@
 
 namespace App;
 
+use App\Utilities\ClassFactory;
+
 /**
  * Helper function to splice associative array
  */
@@ -53,6 +55,35 @@ function replaceArrayKey($array, $oldKey, $newKey)
 function is_iterable($var)
 {
     return (\is_iterable($var) && !empty($var));
+}
+
+/**
+ * Normalise the navigation array.
+ *
+ * @param array $array
+ * @return array
+ */
+function navigationArrayStandard(&$array)
+{
+    if (is_array($array)) {
+        foreach ($array as $key => &$item) {
+            if (is_array($item)) {
+                navigationArrayStandard($item);
+            } else {
+                $item->link = [
+                    'href' => $item->url ?? false,
+                    'target' => $item->target ?? false,
+                    'title' => $item->title ?? false,
+                ];
+            }
+
+            if (is_object($item) && property_exists($item, 'children')) {
+                $item->children = navigationArrayStandard($item->children);
+            }
+        }
+    }
+
+    return $array;
 }
 
 /**

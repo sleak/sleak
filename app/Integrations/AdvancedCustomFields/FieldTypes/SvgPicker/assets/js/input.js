@@ -1,19 +1,15 @@
 (function($) {
     var active_item;
-    var item_width = 125;
-    var item_height = 116 + 6;
-    var recycled_items = [];
 
     jQuery(document).on('click', 'li[data-svg]', function() {
         var val = jQuery(this).attr('data-svg');
         active_item.find('input').val(val);
-        active_item.find('.acf-icon-picker__svg').html(
-            '<img src="' +
-                jQuery(this)
-                    .find('img')
-                    .attr('src') +
-                '" alt=""/>'
-        );
+        var markup = jQuery(this).find('.acf-icon-picker__popup-svg').html();
+        if (markup && markup.trim().length) {
+            active_item.find('.acf-icon-picker__svg').html(markup);
+        } else {
+            active_item.find('.acf-icon-picker__svg').html('<span class="acf-icon-picker__svg--span">+</span>');
+        }
         jQuery('.acf-icon-picker__popup-holder').trigger('close');
         jQuery('.acf-icon-picker__popup-holder').remove();
         jQuery('.acf-icon-picker__img input').trigger('change');
@@ -30,148 +26,186 @@
             var is_open = true;
             active_item = $(this);
 
-            if (iv.svgs.length == 0) {
-                var list = '<p>' + iv.no_icons_msg + '</p>';
-            } else {
-                var list = `<ul id="icons-list">`;
-                list += `</ul>`;
+            var groups = Array.isArray(iv.groups) ? iv.groups.filter(function(group) {
+                return group && Array.isArray(group.icons);
+            }) : [];
+
+            var fallbackIcons = Array.isArray(iv.svgs) ? iv.svgs : [];
+
+            if (!groups.length && fallbackIcons.length) {
+                groups = [
+                    {
+                        id: 'all',
+                        label: iv.all_icons_label || 'All Icons',
+                        icons: fallbackIcons
+                    }
+                ];
             }
+
+            var iconGroups = {};
+            groups.forEach(function(group) {
+                iconGroups[group.id] = group.icons || [];
+            });
+
+            var defaultGroupId = iv.default_group && iconGroups[iv.default_group]
+                ? iv.default_group
+                : (groups[0] ? groups[0].id : null);
+
+            var activeGroupId = defaultGroupId;
+            var svgs = iconGroups[activeGroupId] || [];
+            var iconsFilter;
+
+            var tabsMarkup = '';
+            if (groups.length > 1) {
+                tabsMarkup = '<div class="acf-icon-picker__tabs" role="tablist">';
+                groups.forEach(function(group) {
+                    var isActive = group.id === activeGroupId;
+                    tabsMarkup += '<button type="button" role="tab" class="acf-icon-picker__tab' + (isActive ? ' acf-icon-picker__tab--active' : '') + '" data-group="' + group.id + '" aria-selected="' + (isActive ? 'true' : 'false') + '">' + (group.label || group.id) + '</button>';
+                });
+                tabsMarkup += '</div>';
+            }
+
+            var list = `<ul id="icons-list"></ul>`;
 
             jQuery('body').append(
                 `<div class="acf-icon-picker__popup-holder">
-                <div class="acf-icon-picker__popup">
-                <a class="acf-icon-picker__popup__close" href="javascript:">Stäng</a>
-                <h4 class="acf-icon-picker__popup__title">Välj ikon</h4>
-                <input class="acf-icon-picker__filter" type="text" id="filterIcons" placeholder="Börja skriva för att filtrera ikoner" />
-                    ${list}
+                <div class="acf-icon-picker__popup" role="dialog" aria-modal="true">
+                    <div class="acf-icon-picker__header">
+                        <h4 class="acf-icon-picker__popup__title">Välj ikon</h4>
+                        <button type="button" class="acf-icon-picker__popup__close" aria-label="Stäng">✕</button>
+                    </div>
+                    ${tabsMarkup ? `<div class="acf-icon-picker__tabs-wrapper">${tabsMarkup}</div>` : ''}
+                    <div class="acf-icon-picker__filter-wrapper">
+                        <svg class="acf-icon-picker__filter-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M10.5 3a7.5 7.5 0 105.196 13.043l3.63 3.631a1.125 1.125 0 001.59-1.59l-3.63-3.63A7.5 7.5 0 0010.5 3zm0 2.25a5.25 5.25 0 110 10.5 5.25 5.25 0 010-10.5z" />
+                        </svg>
+                        <input class="acf-icon-picker__filter" type="text" id="filterIcons" placeholder="Börja skriva för att filtrera ikoner" />
+                    </div>
+                    <div class="acf-icon-picker__list-wrapper">
+                        ${list}
+                    </div>
                 </div>
             </div>`
             );
 
-            jQuery('.acf-icon-picker__popup-holder').on('close', function() {
+            var $popupHolder = jQuery('.acf-icon-picker__popup-holder').last();
+            var $popup = $popupHolder.find('.acf-icon-picker__popup');
+            var $scrollContainer = $popup.find('.acf-icon-picker__list-wrapper');
+            var $list = $scrollContainer.find('#icons-list');
+
+            $popupHolder.on('close', function() {
                 is_open = false;
             });
 
-            var $list = $('#icons-list');
-            var margin = 200; // number of px to show above and below.
-            var columns = 4;
-            var svgs = iv.svgs;
+            var baseIcons = iconGroups[activeGroupId] || [];
 
-            function setListHeight() {
-                var total_lines = Math.ceil(svgs.length / columns);
-                $list.height(total_lines * item_height);
-            }
+            function renderIcons() {
+                $list.empty();
 
-            function removeAllItems() {
-                $('[data-acf-icon-index]').each(function(i, el) {
-                    var $el = $(el);
-                    recycled_items.push($el);
-                    $el.remove();
-                });
-            }
-
-            function render() {
-                if (!is_open) return;
-
-                var scroll_top = $('.acf-icon-picker__popup').scrollTop();
-                var scroll_min = scroll_top - item_height - margin;
-                var scroll_max = scroll_top + $('.acf-icon-picker__popup').height() + margin;
-                // Get the index of the first and last element from array we will show.
-                var index_min = Math.ceil(scroll_min / item_height) * columns;
-                var index_max = Math.ceil(scroll_max / item_height) * columns;
-
-                // remove unneeded items and add them to recycled items.
-                $('[data-acf-icon-index]').each(function(i, el) {
-                    var $el = $(el);
-                    var index = $el.attr('data-acf-icon-index');
-                    var name = $el.attr('data-svg');
-                    // Check if we have the element in the resulting array.
-                    var elementExist = function() {
-                        return svgs.find(function (svg) {
-                            return svg.name === name;
-                        });
-                    }
-
-                    if (index < index_min || index > index_max || !elementExist()) {
-                        recycled_items.push($el);
-                        $el.remove();
-                    }
-                });
-
-                for (var i = index_min; i < index_max; i++) {
-                    if (i < 0 || i >= svgs.length) continue;
-                    var svg = svgs[i];
-                    // Calculate the position of the item.
-                    var y = Math.floor(i / columns) * item_height;
-                    var x = i % columns * item_width;
-
-                    // If we already have the element visible we can continue
-                    var $el = $(`[data-acf-icon-index="${i}"][data-svg="${svg.name}"]`);
-                    // If item already exist we can skip.
-                    if ($el.length) continue;
-
-                    if (recycled_items.length) {
-                        // If there are recycled items reuse one.
-                        $el = recycled_items.pop();
-                    }
-                    else {
-                        // Or create a new element.
-                        $el = $(`<li>
-                            <div class="acf-icon-picker__popup-svg">
-                                <img src="" alt=""/>
-                            </div>
-                            <span class="icons-list__name"></span>
-                        </li>`);
-                    }
-
-                    // We use attr instead of data since we want to use css selector.
-                    $el.attr({
-                        'data-svg': svg.name,
-                        'data-acf-icon-index': i
-                    }).css({
-                        transform: `translate(${x}px, ${y}px)`
-                    });
-                    $el.find('.icons-list__name').text(svg['name'].replace(
-                        /[-_]/g,
-                        ' '
-                    ));
-                    const iconPath = iv.path + svg['icon'];
-                    $el.find('img').attr('src', iconPath);
-                    $list.append($el);
+                if (!svgs.length) {
+                    $list.append('<li class="acf-icon-picker__empty">' + iv.no_icons_msg + '</li>');
+                    return;
                 }
 
-                requestAnimationFrame(render);
-            }
-            if (svgs.length) {
-                setListHeight();
-                render();
-            }
+                svgs.forEach(function(svg) {
+                    var $el = $(`<li>
+                        <div class="acf-icon-picker__popup-svg"></div>
+                        <span class="icons-list__name"></span>
+                    </li>`);
 
-            const iconsFilter = document.querySelector('#filterIcons');
+                    $el.attr({
+                        'data-svg': svg.name
+                    });
 
-            function filterIcons(wordToMatch) {
-                return iv.svgs.filter(icon => {
-                    var name = icon.name.replace(/[-_]/g, ' ');
-                    const regex = new RegExp(wordToMatch, 'gi');
-                    return name.match(regex);
+                    var displayName = svg['label'] || svg['name'].replace(/[._-]/g, ' ');
+                    $el.find('.icons-list__name').text(displayName);
+                    var $container = $el.find('.acf-icon-picker__popup-svg');
+                    if (svg['svg']) {
+                        $container.html(svg['svg']);
+                    } else if (svg['icon']) {
+                        $container.html(`<img src="${svg['icon']}" alt=""/>`);
+                    } else {
+                        $container.empty();
+                    }
+
+                    $list.append($el);
                 });
             }
 
-            function displayResults() {
-                svgs = filterIcons($(this).val());
-                removeAllItems();
-                setListHeight();
+            renderIcons();
+
+            iconsFilter = $popup.find('#filterIcons').get(0);
+
+            function escapeRegExp(string) {
+                return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             }
 
-            iconsFilter.focus();
+            function setActiveGroup(groupId) {
+                if (!iconGroups[groupId]) {
+                    groupId = groups[0] ? groups[0].id : null;
+                }
 
-            iconsFilter.addEventListener('keyup', displayResults);
+                activeGroupId = groupId;
+                baseIcons = iconGroups[activeGroupId] || [];
+                applyFilter();
+            }
+
+            function filterIcons(wordToMatch, source) {
+                if (!wordToMatch.length) {
+                    return source;
+                }
+
+                var regex = new RegExp(escapeRegExp(wordToMatch), 'gi');
+
+                return source.filter(function(icon) {
+                    var label = icon.label || icon.name.replace(/[-_]/g, ' ');
+
+                    return label.match(regex);
+                });
+            }
+
+            function applyFilter() {
+                var value = iconsFilter ? iconsFilter.value.trim() : '';
+
+                svgs = filterIcons(value, baseIcons);
+                renderIcons();
+            }
+
+            if (iconsFilter) {
+                iconsFilter.focus();
+                iconsFilter.addEventListener('keyup', function() {
+                    applyFilter();
+                });
+            }
+
+            if (groups.length > 1) {
+                $popup.find('.acf-icon-picker__tab').on('click', function() {
+                    var $button = $(this);
+                    var groupId = $button.data('group');
+
+                    if (groupId === activeGroupId) {
+                        return;
+                    }
+
+                    $popup.find('.acf-icon-picker__tab')
+                        .removeClass('acf-icon-picker__tab--active')
+                        .attr('aria-selected', 'false');
+
+                    $button
+                        .addClass('acf-icon-picker__tab--active')
+                        .attr('aria-selected', 'true');
+
+                    setActiveGroup(groupId);
+                });
+            }
+
+            setActiveGroup(activeGroupId);
 
             // Closing
-            jQuery('.acf-icon-picker__popup__close').on('click', function(e) {
+            $popup.find('.acf-icon-picker__popup__close').on('click', function(e) {
                 e.stopPropagation();
                 is_open = false;
-                jQuery('.acf-icon-picker__popup-holder').remove();
+                $popupHolder.remove();
             });
         });
 

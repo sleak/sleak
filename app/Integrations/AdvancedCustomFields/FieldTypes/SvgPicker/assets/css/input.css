@@ -14,16 +14,14 @@
 }
 
 .acf-icon-picker__popup-svg img,
-.acf-icon-picker__svg img{
+.acf-icon-picker__svg img,
+.acf-icon-picker__popup-svg svg,
+.acf-icon-picker__svg svg{
     max-width: 50px;
     max-height: 50px;
+    width: 100%;
+    height: 100%;
     display: block;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    -webkit-transform: translate(-50%, -50%);
-    -ms-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
 }
 
 .acf-icon-picker__img{
@@ -35,32 +33,66 @@
     position: fixed;
     z-index: 999999;
     background-color: #fff;
-    -webkit-box-shadow: 0 2px 2px rgba(0,0,0,0.1);
-            box-shadow: 0 2px 2px rgba(0,0,0,0.1);
-    padding: 20px;
-    width: 500px;
-    height: 400px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+    padding: 24px;
+    width: min(90vw, 620px);
+    height: min(90vh, 560px);
     top: 50%;
     left: 50%;
-    -webkit-transform: translate3d(-50%,-50%,0);
-            transform: translate3d(-50%,-50%,0);
-    overflow: auto;
+    transform: translate3d(-50%,-50%,0);
+    overflow: hidden;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.acf-icon-picker__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
 }
 
 .acf-icon-picker__popup__title {
-    float: left;
-     margin: 0 0 10px 0;
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #111827;
 }
 
 .acf-icon-picker__popup__close {
-    display: inline-block;
-    margin: 0 0 10px 0;
-    text-align: right;
-    float: right;
-    float: right;
+    border: none;
+    background: rgba(15, 23, 42, 0.05);
+    color: #111827;
+    line-height: 1;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
+
+.acf-icon-picker__popup__close:hover {
+    background: rgba(15, 23, 42, 0.1);
+}
+
+.acf-icon-picker__popup__close:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+.acf-icon-picker__list-wrapper{
+    position: relative;
+    flex: 1 1 auto;
+    overflow: auto;
+}
+
 .acf-icon-picker__popup ul{
-  position: relative;
+    position: relative;
     margin: 0;
 }
 .acf-icon-picker__popup ul:before,
@@ -70,16 +102,47 @@
     width: 100%;
 }
 
-.acf-icon-picker__popup ul li{
-  position: absolute;
-    width: 25%;
-    float: left;
-    padding: 10px;
-    cursor: pointer;
+.acf-icon-picker__popup ul{
+    position: relative;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 12px;
 }
-
-.acf-icon-picker__popup ul li:nth-child(4n+1){
-    clear: left;
+.acf-icon-picker__popup ul:before,
+.acf-icon-picker__popup ul:after{
+    display: none;
+}
+.acf-icon-picker__popup ul li{
+    width: auto;
+    position: relative;
+    padding: 14px 12px;
+    cursor: pointer;
+    border-radius: 12px;
+    background-color: #fff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.acf-icon-picker__popup ul li:hover{
+    background-color: #fff;
+    border-color: color-mix(in srgb, var(--wp-admin-color-primary) 35%, transparent);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    transform: translateY(-2px);
+}
+.acf-icon-picker__popup ul li span{
+    text-transform: capitalize;
+    text-align: center;
+    font-size: 12px;
+    color: #1e293b;
+    display: block;
+    margin: 0;
+    line-height: 1.3;
 }
 
 .acf-icon-picker__popup ul li:hover{
@@ -102,7 +165,8 @@
     top: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0,0,0,0.8);
+    background-color: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
     z-index: 999998;
 }
 .acf-icon-picker__svg--span{
@@ -139,8 +203,79 @@
     display: inline-block;
 }
 
+.acf-icon-picker__filter-wrapper {
+    position: relative;
+}
+
+.acf-icon-picker__filter-icon {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    fill: #94a3b8;
+}
+
 .acf-icon-picker__filter {
-    padding: 12px;
-    border-radius: 4px;
+    padding: 12px 16px 12px 46px;
+    border-radius: 999px;
     width: 100%;
+    height: 40px;
+    border: 0 !important;
+    border-radius: 50rem !important;
+    background-color: #f5f5f5 !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    padding-left: 40px !important;
+}
+
+.acf-icon-picker__filter:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.acf-icon-picker__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.acf-icon-picker__tab {
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: #475569;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.acf-icon-picker__tab:hover {
+    background-color: color-mix(in srgb, var(--wp-admin-color-primary) 10%, transparent);
+}
+
+.acf-icon-picker__tab:focus-visible {
+    outline: 2px solid var(--wp-admin-color-primary);
+    outline-offset: 2px;
+}
+
+.acf-icon-picker__tab--active {
+    background-color: color-mix(in srgb, var(--wp-admin-color-primary) 10%, transparent);
+    color: var(--wp-admin-color-primary);
+    border-color: color-mix(in srgb, var(--wp-admin-color-primary) 40%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wp-admin-color-primary) 40%, transparent);
+}
+
+.acf-icon-picker__empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 40px 0;
+    text-align: center;
+    color: #64748b;
+    font-size: 0.95rem;
 }

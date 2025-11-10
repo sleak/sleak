@@ -4,7 +4,7 @@
     </div>
     
     @isset($badge)
-        <div class="absolute -top-1 -right-1 z-10">
+        <div class="absolute -top-2 -right-2 z-10">
             {!! $badge !!}
         </div>
     @endisset

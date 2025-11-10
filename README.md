@@ -154,7 +154,6 @@ wp acorn sage-native-block:create sleak/example
 - [Sage documentation](https://roots.io/sage/docs/)
 - [Acorn](https://roots.io/acorn/docs/installation/)
 - [Sage Directives](https://github.com/Log1x/sage-directives)
-- [Sage SVG](https://github.com/Log1x/sage-svg)
 - [ACF Composer documentation](https://github.com/Log1x/acf-composer)
 - [Sage Native Block](https://github.com/imagewize/sage-native-block)
 - [Sage HTML Forms](https://github.com/Log1x/sage-html-forms)

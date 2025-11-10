@@ -1,33 +1,33 @@
-@props([
-    'name' => null,
-    'inactive' => 'text-gray-900',
-    'active' => 'text-primary-600',
-])
-
-@php($menu = Navi::build($name))
-
-@if ($menu->isNotEmpty())
-    <div {{ $attributes->merge(['class' => 'hidden lg:flex lg:gap-x-6']) }}>
-        @foreach ($menu->all() as $item)
+@if (isset($items) && $items)
+    <div {!! $attributes->merge($attr) !!}>
+        @foreach ($items as $item)
             @if ($item->children)
-                <div class="relative flex">
-                    <button 
-                        type="button" 
-                        :aria-expanded="dropdownMenuOpen ? 'true' : 'false'"
-                        @click="dropdownMenuOpen = !dropdownMenuOpen"
-                        @click.away="dropdownMenuOpen = false"
-                        @class([
-                            'flex items-center gap-x-1 text-sm/6 font-semibold',
-                            $item->classes,
-                            $inactive => ! $item->active,
-                            $active => $item->active,
-                        ])
+                <div 
+                    x-data="{ open: false }"
+                    x-id="['menu-dropdown-trigger', 'menu-dropdown-panel']"
+                    class="{{ $item->wrapperClasses }}"
+                    @click.away="open = false"
+                    @keydown.escape.window="open = false"
+                >
+                    <button
+                        type="button"
+                        :id="$id('menu-dropdown-trigger')"
+                        :aria-controls="$id('menu-dropdown-panel')"
+                        :aria-expanded="open ? 'true' : 'false'"
+                        @click="open = !open"
+                        class="{{ $item->triggerClasses }}"
                     >
+                        @if (isset($item->acf) && $item->acf->icon)
+                            <x-ui.icon size="xs">
+                                @svg($item->acf->icon)
+                            </x-ui.icon>   
+                        @endif
+
                         {{ $item->label }}
                         
                         <svg 
-                            class="size-5 flex-none text-gray-400 transition-transform duration-200" 
-                            :class="{ 'rotate-180': dropdownMenuOpen }"
+                            class="{{ $item->toggleIconClasses }}"
+                            :class="{ 'rotate-180': open }"
                             viewBox="0 0 20 20" 
                             fill="currentColor" 
                             aria-hidden="true" 
@@ -37,28 +37,38 @@
                         </svg>
                     </button>
 
-                    <div 
-                        x-show="dropdownMenuOpen"
+                    <div
+                        :id="$id('menu-dropdown-panel')"
+                        x-show="open"
                         x-transition:enter="transition ease-out duration-200"
                         x-transition:enter-start="opacity-0 translate-y-1"
                         x-transition:enter-end="opacity-100 translate-y-0"
                         x-transition:leave="transition ease-in duration-150"
                         x-transition:leave-start="opacity-100 translate-y-0"
                         x-transition:leave-end="opacity-0 translate-y-1"
-                        class="absolute top-full -right-8 z-50 mt-3 w-screen max-w-xs overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-gray-900/5"
+                        class="{{ $item->dropdownClasses }}"
                         x-cloak
                     >
-                        <div class="p-4">
+                        <div class="{{ $item->dropdownInnerClasses }}">
                             @foreach ($item->children as $child)
-                                <div class="group relative flex items-center gap-x-6 rounded-lg p-4 text-sm/6 hover:bg-gray-50">
+                                <div class="{{ $child->wrapperClasses }}">
                                     <div class="flex-auto">
-                                        <a href="{{ $child->url }}" @class([
-                                            'block text-md font-semibold',
-                                            $child->classes,
-                                            $inactive => ! $child->active,
-                                            $active => $child->active,
-                                        ])>
+                                        <a 
+                                            href="{{ $child->url }}"
+                                            class="{{ $child->triggerClasses }}"
+                                        >
+                                            @if (isset($item->acf) && $item->acf->icon)
+                                                <x-ui.icon size="sm" type="boxed" theme="primary">
+                                                    @svg($item->acf->icon)
+                                                </x-ui.icon>   
+                                            @endif
+
                                             {{ $child->label }}
+
+                                            <x-ui.icon size="xs" class="{{ $child->indicatorIconClasses }}">
+                                                <x-heroicon-o-chevron-right />
+                                            </x-ui.icon>
+
                                             <span class="absolute inset-0"></span>
                                         </a>
                                     </div>
@@ -69,14 +79,15 @@
                 </div>
             @else
                 <a 
-                    @class([
-                        'flex items-center gap-x-1 text-sm/6 font-semibold',
-                        $item->classes,
-                        $inactive => ! $item->active,
-                        $active => $item->active,
-                    ])
+                    class="{{ $item->triggerClasses }}"
                     href="{{ $item->url }}"
                 >
+                    @if (isset($item->acf) && $item->acf->icon)
+                        <x-ui.icon size="xs">
+                            @svg($item->acf->icon)
+                        </x-ui.icon>   
+                    @endif
+
                     {{ $item->label }}
                 </a>
             @endif

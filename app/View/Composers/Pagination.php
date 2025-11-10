@@ -14,6 +14,7 @@ class Pagination extends Composer
      */
     protected static $views = [
         'home',
+        'search',
     ];
 
     /**

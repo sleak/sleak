@@ -115,7 +115,7 @@ class Media extends Component
         $classes = new ClassFactory();
 
         // Base media classes - always flex-row, never wrap
-        $classes->apply('flex flex-row rounded-xl overflow-hidden relative');
+        $classes->apply('flex flex-row relative');
 
         // Theme color - only add background if theme color is set (boxed)
         if ($this->themeColor) {
@@ -195,7 +195,7 @@ class Media extends Component
 
         // Focus ring - only for boxed (has theme color)
         if ($this->themeColor) {
-            $classes->apply('focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500');
+            $classes->apply('rounded-xl overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500');
         }
 
         // Class
@@ -321,6 +321,8 @@ class Media extends Component
 
         if ($this->themeColor) {
             $classes->apply('h-full');
+        } else {
+            $classes->apply('rounded-xl overflow-hidden');
         }
 
         return $classes->get();

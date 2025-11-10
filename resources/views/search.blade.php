@@ -15,5 +15,9 @@
                 @includeFirst(['partials.post-types.content-search', 'partials.post-types.content'])
             @endposts
         </x-organizers.container>
+
+        <x-organizers.container text-align="center">
+            {!! $pagination !!}
+        </x-organizers.container>
     </x-organizers.section>
 @endsection

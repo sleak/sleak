@@ -6,7 +6,7 @@
                     @if ($siteName)
                         <a href="{{ home_url('/') }}" class="inline-block">
                             <span class="sr-only">{!! $siteName !!}</span>
-                            @svg('resources.images.svg.logotypes.sleak', 'h-8 w-auto')
+                            @svg('logotypes.sleak', 'h-8 w-auto')
                         </a>
                     @endif
 

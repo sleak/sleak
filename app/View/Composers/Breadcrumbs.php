@@ -94,7 +94,7 @@ class Breadcrumbs extends Composer
             case 'post':
                 $breadcrumbs[] = [
                     'label' => __('Posts', 'sleak'),
-                    'url' => '#',
+                    'url' => get_post_type_archive_link($post_type),
                     'icon' => 'heroicon-o-newspaper',
                     'current' => false,
                 ];
