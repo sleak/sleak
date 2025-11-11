@@ -11,19 +11,6 @@ body {
 	background: $body-background;
 }
 
-
-/* Links */
-
-a {
-	color: $link;
-
-	&:hover,
-	&:active,
-	&:focus {
-		color: $link-focus;
-	}
-}
-
 #post-body .misc-pub-post-status:before,
 #post-body #visibility:before,
 .curtime #timestamp:before,

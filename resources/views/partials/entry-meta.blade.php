@@ -12,12 +12,12 @@
     <div class="w-px h-4 bg-gray-200"></div>
 
     <div class="flex items-center gap-3">
-        <a href="{{ get_author_posts_url(get_the_author_meta('ID')) }}" class="p-author h-card inline-flex items-center gap-2">
+        <span class="p-author h-card inline-flex items-center gap-2">
             <span class="inline-flex size-6 overflow-hidden rounded-full ring-1 ring-gray-200">
                 {!! get_avatar(get_the_author_meta('ID'), 64, '', get_the_author(), ['class' => 'size-full object-cover']) !!}
             </span>
 
             <span class="font-medium text-gray-900">{{ get_the_author() }}</span>
-        </a>
+        </span>
     </div>
 </div>

@@ -8,10 +8,15 @@ import domReady from '@wordpress/dom-ready';
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
 import mask from '@alpinejs/mask';
+import { initCarousels } from './components/carousel.js';
 
 domReady(() => {
     Alpine.plugin(focus);
     Alpine.plugin(mask);
     window.Alpine = Alpine;
     Alpine.start();
+
+    setTimeout(() => {
+        initCarousels();
+    }, 2000);
 });

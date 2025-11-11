@@ -157,6 +157,7 @@ class Blocks
             'sleak/section',
             'sleak/grid',
             'sleak/grid-column',
+            'acf/posts',
             'contact-form-7/contact-form-selector',
         );
     }

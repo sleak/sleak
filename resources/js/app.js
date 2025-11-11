@@ -1,12 +1,14 @@
 import { ThemeManager } from './core/themeManager.js'
 import { themeSwitcher } from './components/themeSwitcher.js'
 import { header } from './layouts/header.js'
-import { offcanvas, openOffcanvas } from './components/offcanvas.js'
+import { offcanvas, openOffcanvas, closeAllOffcanvases } from './components/offcanvas.js'
 import { modal, openModal, confirmModal } from './components/modal.js'
 import { combobox } from './components/combobox.js'
 import { dropdown } from './components/dropdown.js'
 import { accordion } from './components/accordion.js'
 import { initCarousels } from './components/carousel.js'
+import { initSmoothScroll } from './core/smoothScroll.js'
+import { initScrollSpy } from './core/scrollSpy.js'
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
 import mask from '@alpinejs/mask';
@@ -33,6 +35,8 @@ Alpine.data('accordion', accordion);
 
 // Initialize carousels
 initCarousels();
+initSmoothScroll();
+initScrollSpy();
 
 // Register Alpine plugins
 Alpine.plugin(focus);
@@ -41,6 +45,7 @@ Alpine.plugin(collapse);
 
 // Make helper functions available globally for Alpine templates
 window.openOffcanvas = openOffcanvas;
+window.closeAllOffcanvases = closeAllOffcanvases;
 window.openModal = openModal;
 window.confirmModal = confirmModal;
 

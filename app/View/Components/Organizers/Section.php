@@ -135,6 +135,13 @@ class Section extends Component
         public $class = null,
 
         /**
+         * The segment id
+         *
+         * @var string
+         */
+        public $id = null,
+
+        /**
          * The segment content width
          *
          * @var string
@@ -204,7 +211,7 @@ class Section extends Component
         // Full height
         if ($this->fullHeight) {
             if ($this->fullHeightRespectHeader) {
-                $classes->apply('min-h-[calc(100vh-theme(spacing.header))]');
+                $classes->apply('min-h-[calc(100vh-70px)]');
             } else {
                 $classes->apply('min-h-screen');
             }
@@ -243,6 +250,7 @@ class Section extends Component
                 case 'center':
                     $classes->apply('items-center');
                     break;
+                case 'bottom':
                 case 'end':
                     $classes->apply('items-end');
                     break;
@@ -297,12 +305,14 @@ class Section extends Component
 
         // Overlay
         if ($this->overlay) {
-            $classes->apply('relative before:absolute before:inset-0 before:bg-black/50 dark:before:bg-white/50 before:z-10 overflow-hidden');
+            $classes->apply('relative before:absolute before:inset-0 before:z-10 overflow-hidden');
 
-            if ($this->overlay === 'bottom') {
-                $classes->apply(' before:bottom-0');
+            if ($this->overlay === 'default') {
+                $classes->apply('before:bg-black/35 dark:before:bg-white/35');
+            } else if ($this->overlay === 'bottom') {
+                $classes->apply('before:bg-gradient-to-t before:from-black/35 before:to-transparent dark:before:from-white/35');
             } else if ($this->overlay === 'top') {
-                $classes->apply(' before:top-0');
+                $classes->apply('before:bg-gradient-to-b before:from-black/35 before:to-transparent dark:before:from-white/35');
             }
         }
 
@@ -378,6 +388,10 @@ class Section extends Component
 
         if ($this->name) {
             $attr->add('data-component', $this->name);
+        }
+
+        if ($this->id) {
+            $attr->add('id', $this->id);
         }
 
         return $attr->toArray();

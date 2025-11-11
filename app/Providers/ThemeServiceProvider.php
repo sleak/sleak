@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Core\Theme;
 use App\Core\Blocks;
 use App\Core\Widgets;
+use App\Core\DocumentSidebar;
 use Roots\Acorn\Sage\SageServiceProvider;
 
 class ThemeServiceProvider extends SageServiceProvider
@@ -26,6 +27,9 @@ class ThemeServiceProvider extends SageServiceProvider
 
         // Register widgets service
         $this->app->singleton(Widgets::class);
+
+        // Register document sidebar service
+        $this->app->singleton(DocumentSidebar::class);
 
         // Register other service providers
         $this->app->register(AdminServiceProvider::class);
@@ -53,5 +57,8 @@ class ThemeServiceProvider extends SageServiceProvider
 
         // Initialize widgets
         $this->app->make(Widgets::class);
+
+        // Initialize document sidebar
+        $this->app->make(DocumentSidebar::class);
     }
 }

@@ -88,6 +88,7 @@ class Assets
         }
 
         wp_enqueue_style('admin-css', Vite::asset('resources/css/admin.scss'), false, '');
+        wp_enqueue_script('admin-js', Vite::asset('resources/js/admin.js'), false, '');
     }
 
         /**

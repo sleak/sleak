@@ -14,6 +14,7 @@ export default defineConfig({
                 'resources/css/editor.css',
                 'resources/js/editor.js',
                 'resources/css/admin.scss',
+                'resources/js/admin.js',
                 'resources/css/_admin/color-profiles/sleak/sleak.scss',
             ],
             refresh: true,

@@ -75,6 +75,26 @@ function navigationArrayStandard(&$array)
                     'target' => $item->target ?? false,
                     'title' => $item->title ?? false,
                 ];
+
+                $itemClasses = new ClassFactory();
+                $linkClasses = new ClassFactory();
+
+                /**
+                 * Add the default classes before return
+                 */
+
+                foreach (explode(' ', $item->classes) as $key => $class) {
+                    $itemClasses->add($class);
+                }
+
+                if (isset($item->linkClasses)) {
+                    foreach (explode(' ', $item->linkClasses) as $key => $linkClass) {
+                        $linkClasses->add($linkClass);
+                    }
+                }
+
+                $item->classes = $itemClasses->get();
+                $item->linkClasses = $linkClasses->get();
             }
 
             if (is_object($item) && property_exists($item, 'children')) {

@@ -87,6 +87,9 @@
         "gridTemplate": {
             "type": "string",
             "default": "1"
+        },
+        "id": {
+            "type": "string"
         }
     },
     "usesContext": ["postId", "postType"],

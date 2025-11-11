@@ -126,7 +126,7 @@ class Button extends Component
         $classes = new ClassFactory();
 
         // Base button classes
-        $classes->apply('inline-flex items-center justify-center font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 no-underline contrast-more:ring-1 contrast-more:ring-black');
+        $classes->apply('inline-flex items-center justify-center cursor-pointer font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 no-underline contrast-more:ring-1 contrast-more:ring-black');
 
         // Theme type and color combinations
         switch ($this->themeColor) {

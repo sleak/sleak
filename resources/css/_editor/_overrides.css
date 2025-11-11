@@ -1,17 +1,17 @@
 /* Ensure fonts remain correct when ACF blocks are registered */
 .block-editor-block-list__layout {
-  font-family: var(--font-sans) !important;
+    font-family: var(--font-sans) !important;
 }
 
 html .post-type-page .is-root-container > .wp-block:not([data-type="sleak/section"]),
 html .post-type-post .is-root-container > .wp-block:not([data-type="sleak/section"]) {
-  margin-bottom: 1rem !important;
-  margin-top: 1rem !important;
+    margin-bottom: 1rem !important;
+    margin-top: 1rem !important;
 }
 
 html .post-type-page .is-root-container > .wp-block > .wp-block {
-  margin-bottom: 0 !important;
-  margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
 }
 
 :not(.block-editor-block-list__layout) > p,
@@ -21,15 +21,32 @@ html .post-type-page .is-root-container > .wp-block > .wp-block {
 :not(.block-editor-block-list__layout) > h4,
 :not(.block-editor-block-list__layout) > h5,
 :not(.block-editor-block-list__layout) > h6 {
-  margin: revert-layer !important;
+    margin: revert-layer !important;
+}
+
+:where(.editor-styles-wrapper) h1, 
+:where(.editor-styles-wrapper) h2, 
+:where(.editor-styles-wrapper) h3, 
+:where(.editor-styles-wrapper) h4, 
+:where(.editor-styles-wrapper) h5, 
+:where(.editor-styles-wrapper) h6 {
+    color: revert-layer;
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    line-height: revert-layer;
+    margin: revert-layer;
+}
+
+html .post-type-page .is-root-container a {
+    color: inherit;
 }
 
 .edit-post-visual-editor__post-title-wrapper .wp-block-post-title {
-  @apply font-sans;
-  @apply text-5xl;
-  @apply font-bold;
+    @apply font-sans;
+    @apply text-5xl;
+    @apply font-bold;
 
-  margin-bottom: 2rem !important;
+    margin-bottom: 2rem !important;
 }
 
 .block-editor-inner-blocks,
@@ -38,7 +55,7 @@ html .post-type-page .is-root-container > .wp-block > .wp-block {
 }
 
 .block-editor__container img {
-  height: inherit;
+    height: inherit;
 }
 
 ul.wp-block-list,
@@ -53,177 +70,177 @@ html .post-type-page .wp-block-post-title {
 }
 
 .editor-sidebar .acf-block-panel {
-    display: none;
+        display: none;
 }
 
 /* Space nested-y utilities for Gutenberg editor using Tailwind spacing scale */
 /* These utilities handle nested spacing through Gutenberg wrapper divs */
 /* TODO: This is a temporary solution to handle nested spacing through Gutenberg wrapper divs */
 @layer utilities {
-  /* Helper: Reset margins on all nested children (3 levels deep) */
-  .space-nested-y-0 > *:not(style),
-  .space-nested-y-0 > *:not(style) > *:not(style),
-  .space-nested-y-0 > *:not(style) > *:not(style) > *:not(style),
-  .space-nested-y-1 > *:not(style),
-  .space-nested-y-1 > *:not(style) > *:not(style),
-  .space-nested-y-1 > *:not(style) > *:not(style) > *:not(style),
-  .space-nested-y-2 > *:not(style),
-  .space-nested-y-2 > *:not(style) > *:not(style),
-  .space-nested-y-2 > *:not(style) > *:not(style) > *:not(style),
-  .space-nested-y-3 > *:not(style),
-  .space-nested-y-3 > *:not(style) > *:not(style),
-  .space-nested-y-3 > *:not(style) > *:not(style) > *:not(style),
-  .space-nested-y-4 > *:not(style),
-  .space-nested-y-4 > *:not(style) > *:not(style),
-  .space-nested-y-4 > *:not(style) > *:not(style) > *:not(style),
-  .space-nested-y-5 > *:not(style),
-  .space-nested-y-5 > *:not(style) > *:not(style),
-  .space-nested-y-5 > *:not(style) > *:not(style) > *:not(style),
-  .space-nested-y-6 > *:not(style),
-  .space-nested-y-6 > *:not(style) > *:not(style),
-  .space-nested-y-6 > *:not(style) > *:not(style) > *:not(style),
-  .space-nested-y-7 > *:not(style),
-  .space-nested-y-7 > *:not(style) > *:not(style),
-  .space-nested-y-7 > *:not(style) > *:not(style) > *:not(style),
-  .space-nested-y-8 > *:not(style),
-  .space-nested-y-8 > *:not(style) > *:not(style),
-  .space-nested-y-8 > *:not(style) > *:not(style) > *:not(style),
-  .space-nested-y-9 > *:not(style),
-  .space-nested-y-9 > *:not(style) > *:not(style),
-  .space-nested-y-9 > *:not(style) > *:not(style) > *:not(style),
-  .space-nested-y-10 > *:not(style),
-  .space-nested-y-10 > *:not(style) > *:not(style),
-  .space-nested-y-10 > *:not(style) > *:not(style) > *:not(style),
-  .space-nested-y-11 > *:not(style),
-  .space-nested-y-11 > *:not(style) > *:not(style),
-  .space-nested-y-11 > *:not(style) > *:not(style) > *:not(style),
-  .space-nested-y-12 > *:not(style),
-  .space-nested-y-12 > *:not(style) > *:not(style),
-  .space-nested-y-12 > *:not(style) > *:not(style) > *:not(style) {
-    margin-top: 0;
-    margin-bottom: 0;
-  }
+    /* Helper: Reset margins on all nested children (3 levels deep) */
+    .space-nested-y-0 > *:not(style),
+    .space-nested-y-0 > *:not(style) > *:not(style),
+    .space-nested-y-0 > *:not(style) > *:not(style) > *:not(style),
+    .space-nested-y-1 > *:not(style),
+    .space-nested-y-1 > *:not(style) > *:not(style),
+    .space-nested-y-1 > *:not(style) > *:not(style) > *:not(style),
+    .space-nested-y-2 > *:not(style),
+    .space-nested-y-2 > *:not(style) > *:not(style),
+    .space-nested-y-2 > *:not(style) > *:not(style) > *:not(style),
+    .space-nested-y-3 > *:not(style),
+    .space-nested-y-3 > *:not(style) > *:not(style),
+    .space-nested-y-3 > *:not(style) > *:not(style) > *:not(style),
+    .space-nested-y-4 > *:not(style),
+    .space-nested-y-4 > *:not(style) > *:not(style),
+    .space-nested-y-4 > *:not(style) > *:not(style) > *:not(style),
+    .space-nested-y-5 > *:not(style),
+    .space-nested-y-5 > *:not(style) > *:not(style),
+    .space-nested-y-5 > *:not(style) > *:not(style) > *:not(style),
+    .space-nested-y-6 > *:not(style),
+    .space-nested-y-6 > *:not(style) > *:not(style),
+    .space-nested-y-6 > *:not(style) > *:not(style) > *:not(style),
+    .space-nested-y-7 > *:not(style),
+    .space-nested-y-7 > *:not(style) > *:not(style),
+    .space-nested-y-7 > *:not(style) > *:not(style) > *:not(style),
+    .space-nested-y-8 > *:not(style),
+    .space-nested-y-8 > *:not(style) > *:not(style),
+    .space-nested-y-8 > *:not(style) > *:not(style) > *:not(style),
+    .space-nested-y-9 > *:not(style),
+    .space-nested-y-9 > *:not(style) > *:not(style),
+    .space-nested-y-9 > *:not(style) > *:not(style) > *:not(style),
+    .space-nested-y-10 > *:not(style),
+    .space-nested-y-10 > *:not(style) > *:not(style),
+    .space-nested-y-10 > *:not(style) > *:not(style) > *:not(style),
+    .space-nested-y-11 > *:not(style),
+    .space-nested-y-11 > *:not(style) > *:not(style),
+    .space-nested-y-11 > *:not(style) > *:not(style) > *:not(style),
+    .space-nested-y-12 > *:not(style),
+    .space-nested-y-12 > *:not(style) > *:not(style),
+    .space-nested-y-12 > *:not(style) > *:not(style) > *:not(style) {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
 
-  /* Apply spacing to adjacent siblings using Tailwind spacing scale */
-  .space-nested-y-0 > * + *:not(style),
-  .space-nested-y-0 > *:not(style) > * + *:not(style),
-  .space-nested-y-0 > *:not(style) > *:not(style) > * + *:not(style) {
-    margin-top: 0;
-  }
+    /* Apply spacing to adjacent siblings using Tailwind spacing scale */
+    .space-nested-y-0 > * + *:not(style),
+    .space-nested-y-0 > *:not(style) > * + *:not(style),
+    .space-nested-y-0 > *:not(style) > *:not(style) > * + *:not(style) {
+        margin-top: 0 !important;
+    }
 
-  .space-nested-y-1 > * + *:not(style),
-  .space-nested-y-1 > *:not(style) > * + *:not(style),
-  .space-nested-y-1 > *:not(style) > *:not(style) > * + *:not(style) {
-    margin-top: calc(var(--spacing) * 1);
-  }
+    .space-nested-y-1 > * + *:not(style),
+    .space-nested-y-1 > *:not(style) > * + *:not(style),
+    .space-nested-y-1 > *:not(style) > *:not(style) > * + *:not(style) {
+        margin-top: calc(var(--spacing) * 1) !important;
+    }
 
-  .space-nested-y-2 > * + *:not(style),
-  .space-nested-y-2 > *:not(style) > * + *:not(style),
-  .space-nested-y-2 > *:not(style) > *:not(style) > * + *:not(style) {
-    margin-top: calc(var(--spacing) * 2);
-  }
+    .space-nested-y-2 > * + *:not(style),
+    .space-nested-y-2 > *:not(style) > * + *:not(style),
+    .space-nested-y-2 > *:not(style) > *:not(style) > * + *:not(style) {
+        margin-top: calc(var(--spacing) * 2) !important;
+    }
 
-  .space-nested-y-3 > * + *:not(style),
-  .space-nested-y-3 > *:not(style) > * + *:not(style),
-  .space-nested-y-3 > *:not(style) > *:not(style) > * + *:not(style) {
-    margin-top: calc(var(--spacing) * 3);
-  }
+    .space-nested-y-3 > * + *:not(style),
+    .space-nested-y-3 > *:not(style) > * + *:not(style),
+    .space-nested-y-3 > *:not(style) > *:not(style) > * + *:not(style) {
+        margin-top: calc(var(--spacing) * 3) !important;
+    }
 
-  .space-nested-y-4 > * + *:not(style),
-  .space-nested-y-4 > *:not(style) > * + *:not(style),
-  .space-nested-y-4 > *:not(style) > *:not(style) > * + *:not(style) {
-    margin-top: calc(var(--spacing) * 4);
-  }
+    .space-nested-y-4 > * + *:not(style),
+    .space-nested-y-4 > *:not(style) > * + *:not(style),
+    .space-nested-y-4 > *:not(style) > *:not(style) > * + *:not(style) {
+        margin-top: calc(var(--spacing) * 4) !important;
+    }
 
-  .space-nested-y-5 > * + *:not(style),
-  .space-nested-y-5 > *:not(style) > * + *:not(style),
-  .space-nested-y-5 > *:not(style) > *:not(style) > * + *:not(style) {
-    margin-top: calc(var(--spacing) * 5);
-  }
+    .space-nested-y-5 > * + *:not(style),
+    .space-nested-y-5 > *:not(style) > * + *:not(style),
+    .space-nested-y-5 > *:not(style) > *:not(style) > * + *:not(style) {
+        margin-top: calc(var(--spacing) * 5) !important;
+    }
 
-  .space-nested-y-6 > * + *:not(style),
-  .space-nested-y-6 > *:not(style) > * + *:not(style),
-  .space-nested-y-6 > *:not(style) > *:not(style) > * + *:not(style) {
-    margin-top: calc(var(--spacing) * 6);
-  }
+    .space-nested-y-6 > * + *:not(style),
+    .space-nested-y-6 > *:not(style) > * + *:not(style),
+    .space-nested-y-6 > *:not(style) > *:not(style) > * + *:not(style) {
+        margin-top: calc(var(--spacing) * 6) !important;
+    }
 
-  .space-nested-y-7 > * + *:not(style),
-  .space-nested-y-7 > *:not(style) > * + *:not(style),
-  .space-nested-y-7 > *:not(style) > *:not(style) > * + *:not(style) {
-    margin-top: calc(var(--spacing) * 7);
-  }
+    .space-nested-y-7 > * + *:not(style),
+    .space-nested-y-7 > *:not(style) > * + *:not(style),
+    .space-nested-y-7 > *:not(style) > *:not(style) > * + *:not(style) {
+        margin-top: calc(var(--spacing) * 7) !important;
+    }
 
-  .space-nested-y-8 > * + *:not(style),
-  .space-nested-y-8 > *:not(style) > * + *:not(style),
-  .space-nested-y-8 > *:not(style) > *:not(style) > * + *:not(style) {
-    margin-top: calc(var(--spacing) * 8);
-  }
+    .space-nested-y-8 > * + *:not(style),
+    .space-nested-y-8 > *:not(style) > * + *:not(style),
+    .space-nested-y-8 > *:not(style) > *:not(style) > * + *:not(style) {
+        margin-top: calc(var(--spacing) * 8) !important;
+    }
 
-  .space-nested-y-9 > * + *:not(style),
-  .space-nested-y-9 > *:not(style) > * + *:not(style),
-  .space-nested-y-9 > *:not(style) > *:not(style) > * + *:not(style) {
-    margin-top: calc(var(--spacing) * 9);
-  }
+    .space-nested-y-9 > * + *:not(style),
+    .space-nested-y-9 > *:not(style) > * + *:not(style),
+    .space-nested-y-9 > *:not(style) > *:not(style) > * + *:not(style) {
+        margin-top: calc(var(--spacing) * 9) !important;
+    }
 
-  .space-nested-y-10 > * + *:not(style),
-  .space-nested-y-10 > *:not(style) > * + *:not(style),
-  .space-nested-y-10 > *:not(style) > *:not(style) > * + *:not(style) {
-    margin-top: calc(var(--spacing) * 10);
-  }
+    .space-nested-y-10 > * + *:not(style),
+    .space-nested-y-10 > *:not(style) > * + *:not(style),
+    .space-nested-y-10 > *:not(style) > *:not(style) > * + *:not(style) {
+        margin-top: calc(var(--spacing) * 10) !important;
+    }
 
-  .space-nested-y-11 > * + *:not(style),
-  .space-nested-y-11 > *:not(style) > * + *:not(style),
-  .space-nested-y-11 > *:not(style) > *:not(style) > * + *:not(style) {
-    margin-top: calc(var(--spacing) * 11);
-  }
+    .space-nested-y-11 > * + *:not(style),
+    .space-nested-y-11 > *:not(style) > * + *:not(style),
+    .space-nested-y-11 > *:not(style) > *:not(style) > * + *:not(style) {
+        margin-top: calc(var(--spacing) * 11) !important;
+    }
 
-  .space-nested-y-12 > * + *:not(style),
-  .space-nested-y-12 > *:not(style) > * + *:not(style),
-  .space-nested-y-12 > *:not(style) > *:not(style) > * + *:not(style) {
-    margin-top: calc(var(--spacing) * 12);
-  }
+    .space-nested-y-12 > * + *:not(style),
+    .space-nested-y-12 > *:not(style) > * + *:not(style),
+    .space-nested-y-12 > *:not(style) > *:not(style) > * + *:not(style) {
+        margin-top: calc(var(--spacing) * 12) !important;
+    }
 
-  /* Reset margin-bottom for all */
-  .space-nested-y-0 > * + *:not(style),
-  .space-nested-y-0 > *:not(style) > * + *:not(style),
-  .space-nested-y-0 > *:not(style) > *:not(style) > * + *:not(style),
-  .space-nested-y-1 > * + *:not(style),
-  .space-nested-y-1 > *:not(style) > * + *:not(style),
-  .space-nested-y-1 > *:not(style) > *:not(style) > * + *:not(style),
-  .space-nested-y-2 > * + *:not(style),
-  .space-nested-y-2 > *:not(style) > * + *:not(style),
-  .space-nested-y-2 > *:not(style) > *:not(style) > * + *:not(style),
-  .space-nested-y-3 > * + *:not(style),
-  .space-nested-y-3 > *:not(style) > * + *:not(style),
-  .space-nested-y-3 > *:not(style) > *:not(style) > * + *:not(style),
-  .space-nested-y-4 > * + *:not(style),
-  .space-nested-y-4 > *:not(style) > * + *:not(style),
-  .space-nested-y-4 > *:not(style) > *:not(style) > * + *:not(style),
-  .space-nested-y-5 > * + *:not(style),
-  .space-nested-y-5 > *:not(style) > * + *:not(style),
-  .space-nested-y-5 > *:not(style) > *:not(style) > * + *:not(style),
-  .space-nested-y-6 > * + *:not(style),
-  .space-nested-y-6 > *:not(style) > * + *:not(style),
-  .space-nested-y-6 > *:not(style) > *:not(style) > * + *:not(style),
-  .space-nested-y-7 > * + *:not(style),
-  .space-nested-y-7 > *:not(style) > * + *:not(style),
-  .space-nested-y-7 > *:not(style) > *:not(style) > * + *:not(style),
-  .space-nested-y-8 > * + *:not(style),
-  .space-nested-y-8 > *:not(style) > * + *:not(style),
-  .space-nested-y-8 > *:not(style) > *:not(style) > * + *:not(style),
-  .space-nested-y-9 > * + *:not(style),
-  .space-nested-y-9 > *:not(style) > * + *:not(style),
-  .space-nested-y-9 > *:not(style) > *:not(style) > * + *:not(style),
-  .space-nested-y-10 > * + *:not(style),
-  .space-nested-y-10 > *:not(style) > * + *:not(style),
-  .space-nested-y-10 > *:not(style) > *:not(style) > * + *:not(style),
-  .space-nested-y-11 > * + *:not(style),
-  .space-nested-y-11 > *:not(style) > * + *:not(style),
-  .space-nested-y-11 > *:not(style) > *:not(style) > * + *:not(style),
-  .space-nested-y-12 > * + *:not(style),
-  .space-nested-y-12 > *:not(style) > * + *:not(style),
-  .space-nested-y-12 > *:not(style) > *:not(style) > * + *:not(style) {
-    margin-bottom: 0;
-  }
+    /* Reset margin-bottom for all */
+    .space-nested-y-0 > * + *:not(style),
+    .space-nested-y-0 > *:not(style) > * + *:not(style),
+    .space-nested-y-0 > *:not(style) > *:not(style) > * + *:not(style),
+    .space-nested-y-1 > * + *:not(style),
+    .space-nested-y-1 > *:not(style) > * + *:not(style),
+    .space-nested-y-1 > *:not(style) > *:not(style) > * + *:not(style),
+    .space-nested-y-2 > * + *:not(style),
+    .space-nested-y-2 > *:not(style) > * + *:not(style),
+    .space-nested-y-2 > *:not(style) > *:not(style) > * + *:not(style),
+    .space-nested-y-3 > * + *:not(style),
+    .space-nested-y-3 > *:not(style) > * + *:not(style),
+    .space-nested-y-3 > *:not(style) > *:not(style) > * + *:not(style),
+    .space-nested-y-4 > * + *:not(style),
+    .space-nested-y-4 > *:not(style) > * + *:not(style),
+    .space-nested-y-4 > *:not(style) > *:not(style) > * + *:not(style),
+    .space-nested-y-5 > * + *:not(style),
+    .space-nested-y-5 > *:not(style) > * + *:not(style),
+    .space-nested-y-5 > *:not(style) > *:not(style) > * + *:not(style),
+    .space-nested-y-6 > * + *:not(style),
+    .space-nested-y-6 > *:not(style) > * + *:not(style),
+    .space-nested-y-6 > *:not(style) > *:not(style) > * + *:not(style),
+    .space-nested-y-7 > * + *:not(style),
+    .space-nested-y-7 > *:not(style) > * + *:not(style),
+    .space-nested-y-7 > *:not(style) > *:not(style) > * + *:not(style),
+    .space-nested-y-8 > * + *:not(style),
+    .space-nested-y-8 > *:not(style) > * + *:not(style),
+    .space-nested-y-8 > *:not(style) > *:not(style) > * + *:not(style),
+    .space-nested-y-9 > * + *:not(style),
+    .space-nested-y-9 > *:not(style) > * + *:not(style),
+    .space-nested-y-9 > *:not(style) > *:not(style) > * + *:not(style),
+    .space-nested-y-10 > * + *:not(style),
+    .space-nested-y-10 > *:not(style) > * + *:not(style),
+    .space-nested-y-10 > *:not(style) > *:not(style) > * + *:not(style),
+    .space-nested-y-11 > * + *:not(style),
+    .space-nested-y-11 > *:not(style) > * + *:not(style),
+    .space-nested-y-11 > *:not(style) > *:not(style) > * + *:not(style),
+    .space-nested-y-12 > * + *:not(style),
+    .space-nested-y-12 > *:not(style) > * + *:not(style),
+    .space-nested-y-12 > *:not(style) > *:not(style) > * + *:not(style) {
+        margin-bottom: 0 !important;
+    }
 }
 

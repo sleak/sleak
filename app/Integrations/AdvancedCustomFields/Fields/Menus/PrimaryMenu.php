@@ -18,7 +18,7 @@ class PrimaryMenu extends Field
 
         $primaryMenu
             ->setLocation('nav_menu_item', '==', 'location/primary_navigation')
-            ->setLocation('nav_menu_item', '==', 'location/mobile_navigation');
+                ->or('nav_menu_item', '==', 'location/mobile_navigation');
 
         $primaryMenu
             ->addGroup('nav_item_settings')

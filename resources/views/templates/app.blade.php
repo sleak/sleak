@@ -9,7 +9,7 @@
         @vite(['resources/css/app.css'])
     </head>
 
-    <body {!! apply_filters('body_attributes', ['class' => implode(' ', get_body_class())]) !!}>
+    <body {!! apply_filters('body_attributes', [])->get() !!}>
         @php(wp_body_open())
 
         <div id="app">

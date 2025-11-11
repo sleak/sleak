@@ -4,7 +4,12 @@
     $controlId = 'vm-' . Str::uuid()->toString();
 @endphp
 
-<li class="{{ $item->wrapperClasses }}" x-data="{ open: {{ $item->defaultOpen ? 'true' : 'false' }}, isActive: {{ $item->active ? 'true' : 'false' }} }">
+<li 
+    class="{{ $item->wrapperClasses }}" 
+    @if ($item->hasChildren)
+        x-data="{ open: {{ $item->defaultOpen ? 'true' : 'false' }}, isActive: {{ $item->active ? 'true' : 'false' }} }"
+    @endif
+>
     <div
         class="{{ $item->contentClasses }}"
         @if (! empty($item->contentStyle))
@@ -16,7 +21,7 @@
     >
         <a
             href="{{ esc_url($item->href) }}"
-            class="{{ $item->labelClasses }}"
+            class="{{ $item->linkClasses }}"
             @if (! empty($item->target))
                 target="{{ esc_attr($item->target) }}"
             @endif
@@ -36,7 +41,7 @@
                 @endif
             @endif
 
-            <span class="truncate">{{ $item->label ?? $item->title ?? '' }}</span>
+            <span>{{ $item->label ?? $item->title ?? '' }}</span>
         </a>
 
         @if ($item->hasChildren)

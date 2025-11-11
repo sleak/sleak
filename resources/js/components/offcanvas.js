@@ -36,62 +36,48 @@ export function offcanvas() {
                 });
             }
 
+            // Listen for close-all event
+            window.addEventListener('close-all-offcanvases', () => {
+                this.open = false;
+            });
+
             // Handle escape key to close offcanvas (focus management handled by x-trap)
         },
 
         // Set transition classes based on position
         get transitionClasses() {
-            const self = this;
-            const isVertical = self.position === 'top' || self.position === 'bottom';
-            return {
-                'x-transition:enter-start'() {
-                    if (self.position === 'start') {
-                        return '-translate-x-[calc(100%+1rem)] rtl:translate-x-[calc(100%+1rem)]';
-                    } else if (self.position === 'end') {
-                        return 'translate-x-[calc(100%+1rem)] rtl:-translate-x-[calc(100%+1rem)]';
-                    } else if (self.position === 'top') {
-                        // For vertical positions, preserve centering and add Y translation
-                        return '-translate-x-1/2 -translate-y-[calc(100%+1rem)]';
-                    } else if (self.position === 'bottom') {
-                        // For vertical positions, preserve centering and add Y translation
-                        return '-translate-x-1/2 translate-y-[calc(100%+1rem)]';
-                    }
-                },
-                'x-transition:enter-end'() {
-                    if (isVertical) {
-                        // For vertical positions, preserve -translate-x-1/2 for centering
-                        return '-translate-x-1/2 translate-y-0';
-                    } else {
-                        return 'translate-x-0 translate-y-0';
-                    }
-                },
-                'x-transition:leave-start'() {
-                    if (isVertical) {
-                        // For vertical positions, preserve -translate-x-1/2 for centering
-                        return '-translate-x-1/2 translate-y-0';
-                    } else {
-                        return 'translate-x-0 translate-y-0';
-                    }
-                },
-                'x-transition:leave-end'() {
-                    if (self.position === 'start') {
-                        return '-translate-x-[calc(100%+1rem)] rtl:translate-x-[calc(100%+1rem)]';
-                    } else if (self.position === 'end') {
-                        return 'translate-x-[calc(100%+1rem)] rtl:-translate-x-[calc(100%+1rem)]';
-                    } else if (self.position === 'top') {
-                        // For vertical positions, preserve centering and add Y translation
-                        return '-translate-x-1/2 -translate-y-[calc(100%+1rem)]';
-                    } else if (self.position === 'bottom') {
-                        // For vertical positions, preserve centering and add Y translation
-                        return '-translate-x-1/2 translate-y-[calc(100%+1rem)]';
-                    }
-                },
+            const classes = {
+                'x-transition:enter-start': ['opacity-0'],
+                'x-transition:enter-end': ['opacity-100'],
+                'x-transition:leave-start': ['opacity-100'],
+                'x-transition:leave-end': ['opacity-0'],
             };
-        },
 
-        // Custom easing function for bouncy animation
-        get easingFunction() {
-            return 'linear(0, 0.002 0.5%, 0.007 1%, 0.016 1.5%, 0.028 2%, 0.063 3.1%, 0.117 4.4%, 0.166 5.4%, 0.231 6.6%, 0.498 11.2%, 0.614 13.3%, 0.675 14.5%, 0.727 15.6%, 0.775 16.7%, 0.819 17.8%, 0.859 18.9%, 0.894 20%, 0.926 21.1%, 0.955 22.3%, 0.981 23.5%, 1.002 24.7%, 1.019 25.9%, 1.034 27.2%, 1.047 28.8%, 1.056 30.4%, 1.061 32.2%, 1.062 34.1%, 1.059 36%, 1.054 38.2%, 1.025 46.6%, 1.013 50.6%, 1.005 54.6%, 1 58.7%, 0.997 62.8%, 0.996 67.6%, 1)';
+            if (this.position === 'start') {
+                classes['x-transition:enter-start'].push('-translate-x-14', 'rtl:translate-x-14');
+                classes['x-transition:enter-end'].push('translate-x-0');
+                classes['x-transition:leave-start'].push('translate-x-0');
+                classes['x-transition:leave-end'].push('-translate-x-14', 'rtl:translate-x-14');
+            } else if (this.position === 'end') {
+                classes['x-transition:enter-start'].push('translate-x-14', 'rtl:-translate-x-14');
+                classes['x-transition:enter-end'].push('translate-x-0');
+                classes['x-transition:leave-start'].push('translate-x-0');
+                classes['x-transition:leave-end'].push('translate-x-14', 'rtl:-translate-x-14');
+            } else if (this.position === 'top') {
+                classes['x-transition:enter-start'].push('-translate-y-10');
+                classes['x-transition:enter-end'].push('translate-y-0');
+                classes['x-transition:leave-start'].push('translate-y-0');
+                classes['x-transition:leave-end'].push('-translate-y-10');
+            } else if (this.position === 'bottom') {
+                classes['x-transition:enter-start'].push('translate-y-10');
+                classes['x-transition:enter-end'].push('translate-y-0');
+                classes['x-transition:leave-start'].push('translate-y-0');
+                classes['x-transition:leave-end'].push('translate-y-10');
+            }
+
+            return Object.fromEntries(
+                Object.entries(classes).map(([key, value]) => [key, value.join(' ')])
+            );
         },
 
         // Size to max-width mapping (for horizontal positions)
@@ -164,5 +150,13 @@ export function offcanvas() {
  */
 export function openOffcanvas(ref) {
     window.dispatchEvent(new CustomEvent(`open-offcanvas-${ref}`));
+}
+
+/**
+ * Helper function to close all offcanvases
+ * Usage: closeAllOffcanvases()
+ */
+export function closeAllOffcanvases() {
+    window.dispatchEvent(new CustomEvent('close-all-offcanvases'));
 }
 

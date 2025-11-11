@@ -38,7 +38,7 @@
                                 @svg('icons.heart')
 
                                 <x-slot name="badge">
-                                    <x-ui.badge size="sm" theme-color="primary" pill equilateral>12</x-ui.badge>
+                                    <x-ui.badge size="sm" theme-color="primary" pill equilateral>3</x-ui.badge>
                                 </x-slot>
                             </x-ui.icon>
                         </div>

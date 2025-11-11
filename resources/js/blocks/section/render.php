@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Blade;
 
+use function Ramsey\Uuid\v1;
+
 $darkClass = !empty($attributes['dark']) ? 'dark' : '';
 
 if (empty($attributes['align'])) {
@@ -22,6 +24,7 @@ echo Blade::render('
         :background-repeat="$attributes->backgroundRepeat ?? \'no-repeat\'"
         :overlay="$attributes->overlay ?? false"
         :content-width="$attributes->align ?? \'boxed\'"
+        :id="$attributes->id ?? null"
         class="' . $darkClass . '"
     >
         <x-organizers.container

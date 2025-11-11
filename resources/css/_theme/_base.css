@@ -1,23 +1,7 @@
-/* Alpine.js compatibility */
-[x-cloak] {
-  display: none !important;
-}
-
-
-html {
-  @media (min-width: 1050px) {
-    font-size: 17px;
-  }
-  
-  @media (min-width: 1250px) {
-    font-size: 18px;
-  }
-}
-
 body {
-  @apply h-full bg-white dark:bg-gray-50 text-gray-900;
+    @apply h-full bg-white dark:bg-gray-50 text-gray-900;
 }
 
 a:where(:not(.wp-element-button)) {
-  text-decoration: initial;
+    text-decoration: initial;
 }

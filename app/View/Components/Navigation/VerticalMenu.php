@@ -41,6 +41,13 @@ class VerticalMenu extends Component
          * @var string|null
          */
         public $class = null,
+
+        /**
+         * The menu type (e.g., 'table-of-contents').
+         *
+         * @var string|null
+         */
+        public $type = null,
     ) {
         $this->attr = $this->buildAttributes();
         $this->items = $this->normaliseItems($this->items);
@@ -49,7 +56,13 @@ class VerticalMenu extends Component
     protected function buildAttributes(): array
     {
         $classes = new ClassFactory();
-        $classes->apply('flex flex-col space-y-2 w-full');
+        
+        // Adjust spacing based on type
+        if ($this->type === 'table-of-contents') {
+            $classes->apply('flex flex-col space-y-1 w-full');
+        } else {
+            $classes->apply('flex flex-col space-y-2 w-full');
+        }
 
         if ($this->class) {
             $classes->add($this->class);
@@ -60,6 +73,10 @@ class VerticalMenu extends Component
 
         if ($this->name) {
             $attr->add('data-component', $this->name);
+        }
+
+        if ($this->type) {
+            $attr->add('data-type', $this->type);
         }
 
         return $attr->toArray();
@@ -101,9 +118,12 @@ class VerticalMenu extends Component
                 $item->wrapperClasses ?? ''
             );
 
-            $contentBaseClasses = $depth === 0
-                ? 'flex w-full items-center gap-x-4 rounded-2xl px-3 py-2 text-lg font-semibold text-gray-900 transition-colors duration-150 hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500'
-                : 'flex w-full items-center gap-x-3 rounded-xl px-3 py-2 text-base font-medium text-gray-900 transition-colors duration-150 hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500';
+            // Adjust classes based on type and depth
+            if ($depth === 0) {
+                $contentBaseClasses = 'flex w-full items-center gap-x-4 rounded-xl px-3 py-2 text-lg font-semibold text-gray-900 transition-colors duration-150 hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500';
+            } else {
+                $contentBaseClasses = 'flex w-full items-center gap-x-3 rounded-xl px-3 py-2 text-base font-medium text-gray-900 transition-colors duration-150 hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500';
+            }
 
             if ($item->active) {
                 $contentBaseClasses = $this->mergeClasses(
@@ -117,20 +137,25 @@ class VerticalMenu extends Component
                 $item->contentClasses ?? ''
             );
 
-            $labelBaseClasses = $depth === 0
-                ? 'flex-1 min-w-0 text-left inline-flex items-center gap-x-3'
-                : 'flex-1 min-w-0 text-left text-base inline-flex items-center gap-x-2';
+            // Adjust link classes based on type and depth
+            if ($this->type === 'table-of-contents' && $depth === 0) {
+                $linkBaseClasses = 'flex-1 min-w-0 text-left text-base inline-flex items-center gap-x-2';
+            } elseif ($depth === 0) {
+                $linkBaseClasses = 'flex-1 min-w-0 text-left inline-flex items-center gap-x-3';
+            } else {
+                $linkBaseClasses = 'flex-1 min-w-0 text-left text-base inline-flex items-center gap-x-2';
+            }
 
             if ($item->active) {
-                $labelBaseClasses = $this->mergeClasses(
-                    $labelBaseClasses,
+                $linkBaseClasses = $this->mergeClasses(
+                    $linkBaseClasses,
                     'text-white'
                 );
             }
 
-            $item->labelClasses = $this->mergeClasses(
-                $labelBaseClasses,
-                $item->labelClasses ?? ''
+            $item->linkClasses = $this->mergeClasses(
+                $linkBaseClasses,
+                $item->linkClasses ?? ''
             );
 
             $toggleBaseClasses = $depth === 0
@@ -142,9 +167,14 @@ class VerticalMenu extends Component
                 $item->toggleIconClasses ?? ''
             );
 
-            $childrenWrapperDefault = $depth === 0
-                ? 'mt-3 mb-2 flex flex-col space-y-2'
-                : 'mt-2 mb-1 flex flex-col space-y-2';
+            // Adjust children wrapper spacing based on type and depth
+            if ($this->type === 'table-of-contents' && $depth === 0) {
+                $childrenWrapperDefault = 'mt-2 mb-1 flex flex-col space-y-1';
+            } elseif ($depth === 0) {
+                $childrenWrapperDefault = 'mt-3 mb-2 flex flex-col space-y-2';
+            } else {
+                $childrenWrapperDefault = 'mt-2 mb-1 flex flex-col space-y-2';
+            }
 
             $item->childrenWrapperClasses = $this->mergeClasses(
                 $childrenWrapperDefault,

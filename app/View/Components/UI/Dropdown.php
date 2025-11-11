@@ -196,7 +196,6 @@ class Dropdown extends Component
         $classes = new ClassFactory();
         $classes->apply('absolute z-100 top-full mt-1 min-w-56 flex max-h-70 flex-col overflow-hidden overflow-y-auto border bg-white rounded-lg shadow-lg p-2');
         $classes->apply('border-gray-300 contrast-more:border-black');
-        $classes->apply('dark:bg-gray-900 dark:border-gray-800 dark:text-white');
         
         $align = match ($this->align) {
             'center' => 'left-1/2 -translate-x-1/2',
@@ -250,7 +249,7 @@ class Dropdown extends Component
             return Blade::render(sprintf('<x-%s class="w-full h-full" />', $trimmed));
         }
 
-        return Blade::render(sprintf('@svg("%s")', $trimmed));
+        return Blade::render(sprintf('@svg("%s", \'fill-current\')', $trimmed));
     }
 }
 
