@@ -29,7 +29,7 @@
 
                         <div class="h-4 w-px bg-gray-400 hidden lg:block"></div>
 
-                        <div class="flex items-center gap-3">
+                        <div class="items-center gap-2 hidden sm:flex">
                             <x-ui.icon @click="openOffcanvas('offcanvas-search')" cursor="pointer">
                                 @svg('icons.search')
                             </x-ui.icon>
@@ -81,7 +81,7 @@
                             @endguest
                         </div>
 
-                        <div class="h-4 w-px bg-gray-400"></div>
+                        <div class="h-4 w-px bg-gray-400 hidden sm:block"></div>
 
                         <x-ui.theme-switcher />
 
