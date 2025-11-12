@@ -137,11 +137,13 @@ class Blocks
      *
      * @param bool|array $allowed_block_types Array of block type slugs, or boolean to enable/disable all.
      * @param \WP_Block_Editor_Context $block_editor_context The current block editor context.
-     * @return array
+     * @return array|bool
      */
-    public function filter_allowed_blocks($allowed_block_types)
+    public function filter_allowed_blocks($allowed_block_types, $block_editor_context = null)
     {
-        return array(
+        // Base allowed blocks
+        $allowed = array(
+            'core/block',
             'core/image',
             'core/paragraph',
             'core/heading',
@@ -160,5 +162,7 @@ class Blocks
             'acf/posts',
             'contact-form-7/contact-form-selector',
         );
+
+        return $allowed;
     }
 }

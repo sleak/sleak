@@ -41,7 +41,7 @@ class Posts extends Block
      *
      * @var array
      */
-    public $post_types = ['page'];
+    public $post_types = [];
 
     /**
      * The parent block type allow list.
