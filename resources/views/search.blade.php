@@ -13,6 +13,10 @@
             
             @posts
                 @includeFirst(['partials.post-types.content-search', 'partials.post-types.content'])
+
+                @if (!$loop->last)
+                    <hr class="my-4 border-gray-200">
+                @endif
             @endposts
         </x-organizers.container>
 
