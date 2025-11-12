@@ -97,24 +97,24 @@ class Textarea extends Component
         $classes = new ClassFactory();
 
         // Base textarea classes
-        $classes->apply('block w-full border rounded-md transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 ring-offset-white');
+        $classes->apply('block w-full border text-[16px] rounded-md transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 ring-offset-white');
 
         // Size variants matching Button sizes
         switch ($this->size) {
             case 'xs':
-                $classes->apply('px-2 py-1.5 text-xs');
+                $classes->apply('px-2 py-1.5 sm:text-xs');
                 break;
             case 'sm':
-                $classes->apply('px-3 py-2.5 text-sm');
+                $classes->apply('px-3 py-2.5 sm:text-sm');
                 break;
             case 'md':
-                $classes->apply('px-4 py-3 text-sm');
+                $classes->apply('px-4 py-3 sm:text-sm');
                 break;
             case 'lg':
-                $classes->apply('px-5 py-3.5 text-base');
+                $classes->apply('px-5 py-3.5 sm:text-base');
                 break;
             case 'xl':
-                $classes->apply('px-7 py-4 text-lg');
+                $classes->apply('px-7 py-4 sm:text-lg');
                 break;
         }
 

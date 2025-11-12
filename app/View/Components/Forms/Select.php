@@ -151,17 +151,6 @@ class Select extends Component
         // Base wrapper classes - matching Input component wrapper
         $classes->apply('relative w-full');
 
-        // Size variants for wrapper
-        $sizeClasses = match ($this->size) {
-            'xs' => 'text-xs',
-            'sm' => 'text-sm',
-            'md' => 'text-sm',
-            'lg' => 'text-base',
-            'xl' => 'text-lg',
-            default => 'text-sm',
-        };
-        
-        $classes->apply($sizeClasses);
 
         // State variants - border and background on wrapper (matching Input)
         switch ($this->state) {
@@ -196,33 +185,33 @@ class Select extends Component
         $classes = new ClassFactory();
 
         // Base select classes - minimal styling, matching Input component input styling
-        $classes->apply('w-full bg-transparent border-0 focus:outline-none transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-75 appearance-none');
+        $classes->apply('w-full bg-transparent text-[16px] border-0 focus:outline-none transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-75 appearance-none');
 
         // Size variants - padding based on size (matching Input)
         // For multiple selects, use standard padding (no extra right padding for icon)
         switch ($this->size) {
             case 'xs':
-                $classes->apply('py-1.5 text-xs');
+                $classes->apply('py-1.5 sm:text-xs');
                 $classes->apply('pl-2');
                 $classes->apply($this->multiple ? 'pr-2' : 'pr-8');
                 break;
             case 'sm':
-                $classes->apply('py-2 text-sm');
+                $classes->apply('py-2 sm:text-sm');
                 $classes->apply('pl-3');
                 $classes->apply($this->multiple ? 'pr-3' : 'pr-8');
                 break;
             case 'md':
-                $classes->apply('py-2.5 text-sm');
+                $classes->apply('py-2.5 sm:text-sm');
                 $classes->apply('pl-4');
                 $classes->apply($this->multiple ? 'pr-4' : 'pr-10');
                 break;
             case 'lg':
-                $classes->apply('py-3 text-base');
+                $classes->apply('py-3 sm:text-base');
                 $classes->apply('pl-5');
                 $classes->apply($this->multiple ? 'pr-5' : 'pr-10');
                 break;
             case 'xl':
-                $classes->apply('py-3.5 text-lg');
+                $classes->apply('py-3.5 sm:text-lg');
                 $classes->apply('pl-6');
                 $classes->apply($this->multiple ? 'pr-6' : 'pr-12');
                 break;

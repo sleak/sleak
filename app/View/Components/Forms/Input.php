@@ -199,17 +199,6 @@ class Input extends Component
         // Base wrapper classes - relative positioning for absolute icon placement
         $classes->apply('relative w-full');
 
-        // Size variants for wrapper (affects input padding)
-        $sizeClasses = match ($this->size) {
-            'xs' => 'text-xs',
-            'sm' => 'text-sm',
-            'md' => 'text-sm',
-            'lg' => 'text-base',
-            'xl' => 'text-lg',
-            default => 'text-sm',
-        };
-        $classes->apply($sizeClasses);
-
         // State variants - border and background on wrapper
         switch ($this->state) {
             case 'error':
@@ -243,7 +232,7 @@ class Input extends Component
         $classes = new ClassFactory();
 
         // Base input classes - minimal styling, padding adjusted for icons
-        $classes->apply('w-full bg-transparent border-0 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-75');
+        $classes->apply('w-full bg-transparent border-0 text-[16px] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-75');
 
         // Size variants - padding based on size and icon presence
         $hasLeadingIcon = $this->leadingIcon !== null;
@@ -251,27 +240,27 @@ class Input extends Component
 
         switch ($this->size) {
             case 'xs':
-                $classes->apply('py-1.5 text-xs');
+                $classes->apply('py-1.5 sm:text-xs');
                 $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-2');
                 $classes->apply($hasTrailing ? 'pr-10' : 'pr-2');
                 break;
             case 'sm':
-                $classes->apply('py-2 text-sm');
+                $classes->apply('py-2 sm:text-sm');
                 $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-3');
                 $classes->apply($hasTrailing ? 'pr-10' : 'pr-3');
                 break;
             case 'md':
-                $classes->apply('py-2.5 text-sm');
+                $classes->apply('py-2.5 sm:text-sm');
                 $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-4');
                 $classes->apply($hasTrailing ? 'pr-10' : 'pr-4');
                 break;
             case 'lg':
-                $classes->apply('py-3 text-base');
+                $classes->apply('py-3 sm:text-base');
                 $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-5');
                 $classes->apply($hasTrailing ? 'pr-10' : 'pr-5');
                 break;
             case 'xl':
-                $classes->apply('py-3.5 text-lg');
+                $classes->apply('py-3.5 sm:text-lg');
                 $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-7');
                 $classes->apply($hasTrailing ? 'pr-10' : 'pr-7');
                 break;
