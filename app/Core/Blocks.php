@@ -2,8 +2,6 @@
 
 namespace App\Core;
 
-use Illuminate\Support\Facades\Vite;
-
 class Blocks
 {
     public function __construct()
