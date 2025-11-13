@@ -26,6 +26,20 @@ class Section extends Component
     public $attr = [];
 
     /**
+     * The section config.
+     *
+     * @var array
+     */
+    protected $config;
+
+    /**
+     * The common config.
+     *
+     * @var array
+     */
+    protected $commonConfig;
+
+    /**
      * Create the component instance.
      */
     public function __construct(
@@ -63,6 +77,41 @@ class Section extends Component
          * @var bool
          */
         public $fullHeightRespectHeader = false,
+
+        /**
+         * The segment min height
+         *
+         * @var string
+         */
+        public $minHeight = null,
+
+        /**
+         * The segment min height small
+         *
+         * @var string
+         */
+        public $minHeightSm = null,
+
+        /**
+         * The segment min height medium
+         *
+         * @var string
+         */
+        public $minHeightMd = null,
+
+        /**
+         * The segment min height large
+         *
+         * @var string
+         */
+        public $minHeightLg = null,
+
+        /**
+         * The segment min height extra large
+         *
+         * @var string
+         */
+        public $minHeightXl = null,
 
         /**
          * The segment justify
@@ -155,6 +204,8 @@ class Section extends Component
          */
         public $style = null,
     ) {
+        $this->config = config('components.section', []);
+        $this->commonConfig = config('components.common', []);
         $this->attr = $this->buildAttributes();
     }
 
@@ -164,155 +215,87 @@ class Section extends Component
         $styles = new InlineStyleFactory();
 
         // Base section classes
-        $classes->apply('relative');
+        if (isset($this->config['base'])) {
+            $classes->apply($this->config['base']);
+        }
 
         // Theme color
-        if ($this->themeColor) {
-            switch ($this->themeColor) {
-                case 'primary':
-                    $classes->apply('bg-primary-50');
-                    break;
-                case 'secondary':
-                    $classes->apply('bg-secondary-50');
-                    break;
-                case 'dark':
-                    $classes->apply('bg-gray-100 dark');
-                    break;
-                case 'light':
-                    $classes->apply('bg-gray-100');
-                    break;
-            }
+        if ($this->themeColor && isset($this->config['themeColor'][$this->themeColor])) {
+            $classes->apply($this->config['themeColor'][$this->themeColor]);
         }
 
         // Size variations (padding)
-        if ($this->size) {
-            switch ($this->size) {
-                case 'xs':
-                    $classes->apply('py-4');
-                    break;
-                case 'sm':
-                    $classes->apply('py-6');
-                    break;
-                case 'md':
-                    $classes->apply('py-8');
-                    break;
-                case 'lg':
-                    $classes->apply('py-12');
-                    break;
-                case 'xl':
-                    $classes->apply('py-16');
-                    break;
-                case '2xl':
-                    $classes->apply('py-20');
-                    break;
-            }
+        if ($this->size && isset($this->config['size'][$this->size])) {
+            $classes->apply($this->config['size'][$this->size]);
         }
 
         // Full height
         if ($this->fullHeight) {
-            if ($this->fullHeightRespectHeader) {
-                $classes->apply('min-h-[calc(100vh-70px)]');
-            } else {
-                $classes->apply('min-h-screen');
+            if ($this->fullHeightRespectHeader && isset($this->config['fullHeight']['withHeader'])) {
+                $classes->apply($this->config['fullHeight']['withHeader']);
+            } else if (isset($this->config['fullHeight']['withoutHeader'])) {
+                $classes->apply($this->config['fullHeight']['withoutHeader']);
+            }
+        } else {
+            // Min height (only when full height is disabled)
+            // Base min height
+            if ($this->minHeight !== null && $this->minHeight !== '') {
+                if (isset($this->config['minHeight']['base'][$this->minHeight])) {
+                    $classes->apply($this->config['minHeight']['base'][$this->minHeight]);
+                }
+            }
+
+            // Responsive min height
+            if (isset($this->config['minHeight']['responsive'])) {
+                $responsiveProps = [
+                    'minHeightSm' => 'sm',
+                    'minHeightMd' => 'md',
+                    'minHeightLg' => 'lg',
+                    'minHeightXl' => 'xl',
+                ];
+
+                foreach ($responsiveProps as $prop => $breakpoint) {
+                    $value = $this->$prop;
+                    if ($value !== null && $value !== '') {
+                        if (isset($this->config['minHeight'][$breakpoint][$value])) {
+                            $classes->apply($this->config['minHeight'][$breakpoint][$value]);
+                        }
+                    }
+                }
             }
         }
 
         // Justify content (for flexbox)
-        if ($this->justify) {
-            switch ($this->justify) {
-                case 'start':
-                    $classes->apply('justify-start');
-                    break;
-                case 'center':
-                    $classes->apply('justify-center');
-                    break;
-                case 'end':
-                    $classes->apply('justify-end');
-                    break;
-                case 'between':
-                    $classes->apply('justify-between');
-                    break;
-                case 'around':
-                    $classes->apply('justify-around');
-                    break;
-                case 'evenly':
-                    $classes->apply('justify-evenly');
-                    break;
-            }
+        if ($this->justify && isset($this->commonConfig['justify'][$this->justify])) {
+            $classes->apply($this->commonConfig['justify'][$this->justify]);
         }
 
         // Align items (vertical alignment for flexbox)
-        if ($this->align) {
-            switch ($this->align) {
-                case 'start':
-                    $classes->apply('items-start');
-                    break;
-                case 'center':
-                    $classes->apply('items-center');
-                    break;
-                case 'bottom':
-                case 'end':
-                    $classes->apply('items-end');
-                    break;
-                case 'stretch':
-                    $classes->apply('items-stretch');
-                    break;
-                case 'baseline':
-                    $classes->apply('items-baseline');
-                    break;
-            }
+        if ($this->align && isset($this->commonConfig['verticalAlign'][$this->align])) {
+            $classes->apply($this->commonConfig['verticalAlign'][$this->align]);
         }
 
         if ($this->justify || $this->align) {
-            $classes->apply('flex');
+            if (isset($this->config['flex'])) {
+                $classes->apply($this->config['flex']);
+            }
         }
 
-        // Vertical spacing
+        // Vertical spacing (using space-y-* for Laravel)
         if (!$this->noVerticalSpacing && $this->verticalSpacing !== null) {
-            switch ($this->verticalSpacing) {
-                case 0:
-                    $classes->apply('space-y-0');
-                    break;
-                case 1:
-                    $classes->apply('space-y-1');
-                    break;
-                case 2:
-                    $classes->apply('space-y-2');
-                    break;
-                case 3:
-                    $classes->apply('space-y-3');
-                    break;
-                case 4:
-                    $classes->apply('space-y-4');
-                    break;
-                case 5:
-                    $classes->apply('space-y-5');
-                    break;
-                case 6:
-                    $classes->apply('space-y-6');
-                    break;
-                case 8:
-                    $classes->apply('space-y-8');
-                    break;
-                case 10:
-                    $classes->apply('space-y-10');
-                    break;
-                case 12:
-                    $classes->apply('space-y-12');
-                    break;
+            if (isset($this->commonConfig['verticalSpacing'][$this->verticalSpacing])) {
+                $classes->apply($this->commonConfig['verticalSpacing'][$this->verticalSpacing]);
             }
         }
 
         // Overlay
         if ($this->overlay) {
-            $classes->apply('relative before:absolute before:inset-0 before:z-10 overflow-hidden');
+            if (isset($this->config['overlayBase'])) {
+                $classes->apply($this->config['overlayBase']);
+            }
 
-            if ($this->overlay === 'default') {
-                $classes->apply('before:bg-black/35 dark:before:bg-white/35');
-            } else if ($this->overlay === 'bottom') {
-                $classes->apply('before:bg-gradient-to-t before:from-black/35 before:to-transparent dark:before:from-white/35');
-            } else if ($this->overlay === 'top') {
-                $classes->apply('before:bg-gradient-to-b before:from-black/35 before:to-transparent dark:before:from-white/35');
+            if (isset($this->config['overlay'][$this->overlay])) {
+                $classes->apply($this->config['overlay'][$this->overlay]);
             }
         }
 
@@ -341,24 +324,20 @@ class Section extends Component
                 $styles->add('background-repeat', $this->backgroundRepeat);
             }
             
-            $classes->apply('bg-cover bg-center bg-no-repeat');
+            if (isset($this->config['backgroundImage'])) {
+                $classes->apply($this->config['backgroundImage']);
+            }
         }
 
         if (($this->backgroundImage || $this->themeColor) && $this->contentWidth !== 'full') {
-            $classes->apply('contrast-more:border contrast-more:border-black');
+            if (isset($this->config['contrastBorder'])) {
+                $classes->apply($this->config['contrastBorder']);
+            }
         }
 
         // Content width
-        if ($this->contentWidth !== null) {
-            switch ($this->contentWidth) {
-                case 'wide':
-                    $classes->apply('max-w-7xl mx-auto');
-                    break;
-
-                case 'boxed':
-                    $classes->apply('max-w-6xl mx-auto');
-                    break;
-            }
+        if ($this->contentWidth !== null && isset($this->config['contentWidth'][$this->contentWidth])) {
+            $classes->apply($this->config['contentWidth'][$this->contentWidth]);
         }
 
         // Class

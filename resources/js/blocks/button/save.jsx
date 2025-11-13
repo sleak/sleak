@@ -11,6 +11,5 @@ import { RichText } from '@wordpress/block-editor';
 export default function Save({ attributes }) {
     const { label } = attributes;
     
-    // Save the RichText content - this will be available as $content in render.php
     return <RichText.Content value={label} tagName="span" />;
 }

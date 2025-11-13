@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-11-13T15:52:57+00:00\n"
+"POT-Creation-Date: 2025-11-13T19:57:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sleak\n"
@@ -34,7 +34,7 @@ msgstr ""
 msgid "https://consid.se"
 msgstr ""
 
-#: app/Core/Blocks.php:50
+#: app/Core/Blocks.php:119
 msgid "sleak"
 msgstr ""
 
@@ -42,11 +42,11 @@ msgstr ""
 msgid "On this page:"
 msgstr ""
 
-#: app/Core/Theme.php:133
+#: app/Core/Theme.php:76
 msgid "Primary Navigation"
 msgstr ""
 
-#: app/Core/Theme.php:134
+#: app/Core/Theme.php:77
 msgid "Mobile Navigation"
 msgstr ""
 
@@ -76,7 +76,6 @@ msgid "A block that displays posts in a grid or carousel"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:183
-#: resources/js/blocks/alert/editor.jsx:37
 msgid "Type"
 msgstr ""
 
@@ -89,7 +88,7 @@ msgid "Latest posts"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:187
-#: resources/js/blocks/grid/editor.jsx:217
+#: resources/js/blocks/grid/templates.jsx:163
 msgid "Custom"
 msgstr ""
 
@@ -126,7 +125,6 @@ msgid "Select specific posts to display"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:25
-#: resources/views/styleguide.blade.php:2414
 msgid "Settings"
 msgstr ""
 
@@ -159,7 +157,7 @@ msgid "Extra small"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:29
-#: resources/js/blocks/button/editor.jsx:139
+#: resources/js/blocks/button/editor.jsx:144
 msgid "Small"
 msgstr ""
 
@@ -168,7 +166,7 @@ msgid "Medium"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:31
-#: resources/js/blocks/button/editor.jsx:141
+#: resources/js/blocks/button/editor.jsx:146
 msgid "Large"
 msgstr ""
 
@@ -276,7 +274,7 @@ msgid "Search Results for %s"
 msgstr ""
 
 #: app/View/Composers/Post.php:50
-#: resources/views/404.blade.php:13
+#: resources/views/404.blade.php:12
 msgid "Page not found"
 msgstr ""
 
@@ -288,15 +286,15 @@ msgstr ""
 msgid "Fullwidth page template"
 msgstr ""
 
-#: resources/views/404.blade.php:18
-msgid "Sorry, but the page you are trying to view does not exist."
+#: resources/views/404.blade.php:17
+msgid "Whoops! That page doesn’t exist."
 msgstr ""
 
-#: resources/views/404.blade.php:29
+#: resources/views/404.blade.php:24
 msgid "Go to homepage"
 msgstr ""
 
-#: resources/views/404.blade.php:39
+#: resources/views/404.blade.php:29
 msgid "Go back"
 msgstr ""
 
@@ -350,20 +348,16 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
-#: resources/views/layouts/header.blade.php:61
-#: resources/views/styleguide.blade.php:2413
-msgid "Profile"
+#: resources/views/layouts/header.blade.php:53
+#: resources/views/layouts/header.blade.php:81
+msgid "Style guide"
 msgstr ""
 
-#: resources/views/layouts/header.blade.php:75
-msgid "Sign in"
-msgstr ""
-
-#: resources/views/layouts/header.blade.php:101
+#: resources/views/layouts/header.blade.php:88
 msgid "Search"
 msgstr ""
 
-#: resources/views/layouts/header.blade.php:115
+#: resources/views/layouts/header.blade.php:95
 msgid "No favorites yet"
 msgstr ""
 
@@ -380,71 +374,6 @@ msgstr ""
 msgid "Read More"
 msgstr ""
 
-#: resources/views/styleguide.blade.php:260
-msgid "Buttons"
-msgstr ""
-
-#: resources/views/styleguide.blade.php:2389
-msgid "Main"
-msgstr ""
-
-#: resources/views/styleguide.blade.php:2391
-msgid "Dashboard"
-msgstr ""
-
-#: resources/views/styleguide.blade.php:2392
-msgid "Projects"
-msgstr ""
-
-#: resources/views/styleguide.blade.php:2393
-msgid "Calendar"
-msgstr ""
-
-#: resources/views/styleguide.blade.php:2397
-msgid "Teams"
-msgstr ""
-
-#: resources/views/styleguide.blade.php:2399
-msgid "Design"
-msgstr ""
-
-#: resources/views/styleguide.blade.php:2400
-msgid "Sales"
-msgstr ""
-
-#: resources/views/styleguide.blade.php:2405
-msgid "Help Center"
-msgstr ""
-
-#: resources/views/styleguide.blade.php:2415
-msgid "Sign out"
-msgstr ""
-
-#: resources/views/styleguide.blade.php:2429
-msgid "Actions Menu"
-msgstr ""
-
-#: resources/views/styleguide.blade.php:2436
-msgid "Aligned Center"
-msgstr ""
-
-#: resources/views/styleguide.blade.php:2443
-msgid "Aligned End"
-msgstr ""
-
-#: resources/views/styleguide.blade.php:2451
-msgid "Account Menu"
-msgstr ""
-
-#: resources/views/styleguide.blade.php:2467
-msgid "Use the slot to add additional sections, toggles, or descriptive content."
-msgstr ""
-
-#: resources/views/styleguide.blade.php:2469
-#: resources/js/blocks/section/editor.jsx:509
-msgid "Dark Mode"
-msgstr ""
-
 #: resources/views/template-document.blade.php:15
 msgid "Menu"
 msgstr ""
@@ -453,386 +382,391 @@ msgstr ""
 msgid "No content was found"
 msgstr ""
 
-#: resources/js/blocks/alert/editor.jsx:24
+#: resources/js/blocks/alert/editor.jsx:28
 msgid "Alert Settings"
 msgstr ""
 
-#: resources/js/blocks/alert/editor.jsx:26
+#: resources/js/blocks/alert/editor.jsx:30
 msgid "Theme"
 msgstr ""
 
-#: resources/js/blocks/alert/editor.jsx:29
+#: resources/js/blocks/alert/editor.jsx:33
 msgid "Info"
 msgstr ""
 
-#: resources/js/blocks/alert/editor.jsx:30
+#: resources/js/blocks/alert/editor.jsx:34
 msgid "Success"
 msgstr ""
 
-#: resources/js/blocks/alert/editor.jsx:31
+#: resources/js/blocks/alert/editor.jsx:35
 msgid "Warning"
 msgstr ""
 
-#: resources/js/blocks/alert/editor.jsx:32
+#: resources/js/blocks/alert/editor.jsx:36
 msgid "Error"
 msgstr ""
 
-#: resources/js/blocks/alert/editor.jsx:40
-msgid "Default"
-msgstr ""
-
-#: resources/js/blocks/alert/editor.jsx:41
-msgid "Dismissible"
-msgstr ""
-
-#: resources/js/blocks/button/editor.jsx:103
-#: resources/js/blocks/buttons/editor.jsx:85
+#: resources/js/blocks/button/editor.jsx:107
+#: resources/js/blocks/buttons/editor.jsx:56
 msgid "Button Settings"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:105
+#: resources/js/blocks/button/editor.jsx:109
 msgid "Theme Type"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:108
+#: resources/js/blocks/button/editor.jsx:112
 msgid "Solid"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:109
+#: resources/js/blocks/button/editor.jsx:113
 msgid "Outline"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:116
-#: resources/js/blocks/section/editor.jsx:517
+#: resources/js/blocks/button/editor.jsx:120
+#: resources/js/blocks/section/editor.jsx:327
 msgid "Theme Color"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:135
-#: resources/js/blocks/grid-column/editor.jsx:217
-#: resources/js/blocks/section/editor.jsx:434
+#: resources/js/blocks/button/editor.jsx:140
+#: resources/js/blocks/grid-column/editor.jsx:80
+#: resources/js/blocks/section/editor.jsx:169
 msgid "Size"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:138
+#: resources/js/blocks/button/editor.jsx:143
 msgid "Extra Small"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:140
+#: resources/js/blocks/button/editor.jsx:145
 msgid "Standard"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:142
+#: resources/js/blocks/button/editor.jsx:147
 msgid "Extra Large"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:148
+#: resources/js/blocks/button/editor.jsx:153
 msgid "Pill"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:154
+#: resources/js/blocks/button/editor.jsx:159
 msgid "Chevron"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:161
+#: resources/js/blocks/button/editor.jsx:166
 msgid "Chevron Direction"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:164
+#: resources/js/blocks/button/editor.jsx:169
 msgid "Right"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:165
+#: resources/js/blocks/button/editor.jsx:170
 msgid "Left"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:179
+#: resources/js/blocks/button/editor.jsx:184
 msgid "Button text..."
 msgstr ""
 
-#: resources/js/blocks/buttons/editor.jsx:87
+#: resources/js/blocks/buttons/editor.jsx:58
 msgid "Wrap buttons"
 msgstr ""
 
-#: resources/js/blocks/buttons/editor.jsx:92
-#: resources/js/blocks/grid/editor.jsx:334
+#: resources/js/blocks/buttons/editor.jsx:63
+#: resources/js/blocks/grid/editor.jsx:72
 msgid "Gap"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:215
+#: resources/js/blocks/grid-column/editor.jsx:78
 msgid "Size Settings"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:224
+#: resources/js/blocks/grid-column/editor.jsx:87
 msgid "Size (Small)"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:231
+#: resources/js/blocks/grid-column/editor.jsx:94
 msgid "Size (Medium)"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:238
+#: resources/js/blocks/grid-column/editor.jsx:101
 msgid "Size (Large)"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:245
+#: resources/js/blocks/grid-column/editor.jsx:108
 msgid "Size (Extra Large)"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:253
+#: resources/js/blocks/grid-column/editor.jsx:116
 msgid "Start Position"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:255
+#: resources/js/blocks/grid-column/editor.jsx:118
 msgid "Start"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:262
+#: resources/js/blocks/grid-column/editor.jsx:125
 msgid "Start (Small)"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:269
+#: resources/js/blocks/grid-column/editor.jsx:132
 msgid "Start (Medium)"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:276
+#: resources/js/blocks/grid-column/editor.jsx:139
 msgid "Start (Large)"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:283
+#: resources/js/blocks/grid-column/editor.jsx:146
 msgid "Start (Extra Large)"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:291
-#: resources/js/blocks/grid-column/editor.jsx:293
+#: resources/js/blocks/grid-column/editor.jsx:154
+#: resources/js/blocks/grid-column/editor.jsx:156
 msgid "Order"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:307
+#: resources/js/blocks/grid-column/editor.jsx:170
 msgid "Order (Small)"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:321
+#: resources/js/blocks/grid-column/editor.jsx:184
 msgid "Order (Medium)"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:335
+#: resources/js/blocks/grid-column/editor.jsx:198
 msgid "Order (Large)"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:349
+#: resources/js/blocks/grid-column/editor.jsx:212
 msgid "Order (Extra Large)"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:364
+#: resources/js/blocks/grid-column/editor.jsx:227
 msgid "Spacing"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:366
-#: resources/js/blocks/section/editor.jsx:473
+#: resources/js/blocks/grid-column/editor.jsx:229
+#: resources/js/blocks/section/editor.jsx:208
 msgid "No Vertical Spacing"
 msgstr ""
 
-#: resources/js/blocks/grid-column/editor.jsx:372
-#: resources/js/blocks/section/editor.jsx:480
+#: resources/js/blocks/grid-column/editor.jsx:235
+#: resources/js/blocks/section/editor.jsx:215
 msgid "Vertical Spacing"
 msgstr ""
 
-#: resources/js/blocks/grid/editor.jsx:27
-msgid "1 Column"
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:37
-msgid "Single column layout"
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:38
-msgid "This is a single column layout. You can add any content here including text, images, buttons, and other blocks. This example text will help you see how your content will look in this layout."
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:45
-msgid "2 Columns (Centered)"
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:64
-msgid "Title column"
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:65
-msgid "This is the main content area in a centered two-column layout. The content is centered and takes up a reasonable amount of space for optimal readability."
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:74
-msgid "Main content area"
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:75
-msgid "This is the main content area."
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:82
-msgid "2 Columns (6:6)"
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:93
-msgid "Left Column"
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:94
-msgid "This is the left column in a two-column layout. On mobile devices, this content will stack above the right column. On medium screens and larger, both columns will display side by side."
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:104
-msgid "Right Column"
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:105
-msgid "This is the right column in a two-column layout. You can add different types of content here such as images, forms, or additional text content to complement the left column."
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:112
-msgid "2 Columns (4:8)"
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:124
-#: resources/js/blocks/grid/editor.jsx:136
-#: resources/js/blocks/grid/editor.jsx:156
-#: resources/js/blocks/grid/editor.jsx:168
-msgid "Column"
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:125
-msgid "This is a smaller sidebar column. It's perfect for navigation, contact information, or supplementary content that doesn't need as much space as the main content area."
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:137
-msgid "You can add multiple paragraphs, images, and other content blocks here to create rich, engaging content for your visitors."
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:144
-msgid "2 Columns (8:4)"
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:157
-msgid "This is the primary content area that takes up most of the available space. It's perfect for detailed articles, product descriptions, or any content that needs to be the main focus of the page."
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:169
-msgid "This smaller column is great for quick links, contact details, or related content that supports the main article without taking up too much space."
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:176
-msgid "3 Columns (4:4:4)"
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:187
-msgid "Column One"
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:188
-msgid "This is the first column in a three-column layout. Each column gets equal space and can contain different types of content such as features, services, or product highlights."
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:198
-msgid "Column Two"
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:199
-msgid "This is the second column. Three-column layouts are great for comparing features, displaying testimonials, or organizing content into logical groups."
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:209
-msgid "Column Three"
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:210
-msgid "This is the third column. On mobile devices, all three columns will stack vertically for better readability and user experience."
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:225
-msgid "Custom Layout"
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:226
-msgid "This is a custom grid layout. You can add as many columns as you need and customize their sizes and positioning to create the perfect layout for your content."
-msgstr ""
-
-#: resources/js/blocks/grid/editor.jsx:332
+#: resources/js/blocks/grid/editor.jsx:70
 msgid "Gap Settings"
 msgstr ""
 
-#: resources/js/blocks/grid/editor.jsx:341
+#: resources/js/blocks/grid/editor.jsx:79
 msgid "Gap (Small)"
 msgstr ""
 
-#: resources/js/blocks/grid/editor.jsx:348
+#: resources/js/blocks/grid/editor.jsx:86
 msgid "Gap (Medium)"
 msgstr ""
 
-#: resources/js/blocks/grid/editor.jsx:355
+#: resources/js/blocks/grid/editor.jsx:93
 msgid "Gap (Large)"
 msgstr ""
 
-#: resources/js/blocks/grid/editor.jsx:362
+#: resources/js/blocks/grid/editor.jsx:100
 msgid "Gap (Extra Large)"
 msgstr ""
 
-#: resources/js/blocks/grid/editor.jsx:380
+#: resources/js/blocks/grid/editor.jsx:118
 msgid "Choose a layout"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:422
+#: resources/js/blocks/grid/templates.jsx:10
+msgid "1 Column"
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:20
+msgid "Single column layout"
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:21
+msgid "This is a single column layout. You can add any content here including text, images, buttons, and other blocks. This example text will help you see how your content will look in this layout."
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:28
+msgid "2 Columns (6:6)"
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:39
+msgid "Left Column"
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:40
+msgid "This is the left column in a two-column layout. On mobile devices, this content will stack above the right column. On medium screens and larger, both columns will display side by side."
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:50
+msgid "Right Column"
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:51
+msgid "This is the right column in a two-column layout. You can add different types of content here such as images, forms, or additional text content to complement the left column."
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:58
+msgid "2 Columns (4:8)"
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:70
+#: resources/js/blocks/grid/templates.jsx:82
+#: resources/js/blocks/grid/templates.jsx:102
+#: resources/js/blocks/grid/templates.jsx:114
+msgid "Column"
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:71
+msgid "This is a smaller sidebar column. It's perfect for navigation, contact information, or supplementary content that doesn't need as much space as the main content area."
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:83
+msgid "You can add multiple paragraphs, images, and other content blocks here to create rich, engaging content for your visitors."
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:90
+msgid "2 Columns (8:4)"
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:103
+msgid "This is the primary content area that takes up most of the available space. It's perfect for detailed articles, product descriptions, or any content that needs to be the main focus of the page."
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:115
+msgid "This smaller column is great for quick links, contact details, or related content that supports the main article without taking up too much space."
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:122
+msgid "3 Columns (4:4:4)"
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:133
+msgid "Column One"
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:134
+msgid "This is the first column in a three-column layout. Each column gets equal space and can contain different types of content such as features, services, or product highlights."
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:144
+msgid "Column Two"
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:145
+msgid "This is the second column. Three-column layouts are great for comparing features, displaying testimonials, or organizing content into logical groups."
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:155
+msgid "Column Three"
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:156
+msgid "This is the third column. On mobile devices, all three columns will stack vertically for better readability and user experience."
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:171
+msgid "Custom Layout"
+msgstr ""
+
+#: resources/js/blocks/grid/templates.jsx:172
+msgid "This is a custom grid layout. You can add as many columns as you need and customize their sizes and positioning to create the perfect layout for your content."
+msgstr ""
+
+#: resources/js/blocks/section/editor.jsx:157
 msgid "General Settings"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:425
+#: resources/js/blocks/section/editor.jsx:160
 msgid "Anchor ID"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:428
+#: resources/js/blocks/section/editor.jsx:163
 msgid "Add an ID for anchor links (e.g., #section-1)"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:451
+#: resources/js/blocks/section/editor.jsx:186
 msgid "Container Size"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:491
+#: resources/js/blocks/section/editor.jsx:226
 msgid "Full Height"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:498
+#: resources/js/blocks/section/editor.jsx:233
 msgid "Respect Header"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:506
+#: resources/js/blocks/section/editor.jsx:242
+#: resources/js/blocks/section/editor.jsx:245
+msgid "Min Height"
+msgstr ""
+
+#: resources/js/blocks/section/editor.jsx:248
+#: resources/js/blocks/section/editor.jsx:262
+#: resources/js/blocks/section/editor.jsx:276
+#: resources/js/blocks/section/editor.jsx:290
+#: resources/js/blocks/section/editor.jsx:304
+msgid "None"
+msgstr ""
+
+#: resources/js/blocks/section/editor.jsx:259
+msgid "Min Height (Small)"
+msgstr ""
+
+#: resources/js/blocks/section/editor.jsx:273
+msgid "Min Height (Medium)"
+msgstr ""
+
+#: resources/js/blocks/section/editor.jsx:287
+msgid "Min Height (Large)"
+msgstr ""
+
+#: resources/js/blocks/section/editor.jsx:301
+msgid "Min Height (Extra Large)"
+msgstr ""
+
+#: resources/js/blocks/section/editor.jsx:316
 msgid "Background Settings"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:548
+#: resources/js/blocks/section/editor.jsx:319
+msgid "Dark Mode"
+msgstr ""
+
+#: resources/js/blocks/section/editor.jsx:358
 msgid "Set background image"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:581
+#: resources/js/blocks/section/editor.jsx:391
 msgid "Replace image"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:590
+#: resources/js/blocks/section/editor.jsx:400
 msgid "Remove image"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:603
+#: resources/js/blocks/section/editor.jsx:413
 msgid "Background Position"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:620
+#: resources/js/blocks/section/editor.jsx:430
 msgid "Background Size"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:631
+#: resources/js/blocks/section/editor.jsx:441
 msgid "Background Repeat"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:643
+#: resources/js/blocks/section/editor.jsx:453
 msgid "Overlay"
 msgstr ""
 

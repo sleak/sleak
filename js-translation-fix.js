@@ -4,17 +4,17 @@ import fs from 'fs';
 import path from 'path';
 
 const DOMAIN = 'sleak';
-const HANDLE = 'app-js';
+const HANDLES = ['app-js', 'editor-js'];
 const LANG_DIR = './resources/lang';
 
 // Helper functions
 const getLocale = (filename) => filename.match(/([a-z]{2}_[A-Z]{2})/)?.[1];
 const isTargetFile = (filename) => {
-    return filename.endsWith('.json') && 
-           filename.includes('_') && 
-           !filename.endsWith(`-${HANDLE}.json`);
+    if (!filename.endsWith('.json')) return false;
+    // Skip files that already have any of our handles in them
+    return !HANDLES.some(handle => filename.includes(`-${handle}.json`));
 };
-const createFilename = (locale) => `${DOMAIN}-${locale}-${HANDLE}.json`;
+const createFilename = (locale, handle) => `${DOMAIN}-${locale}-${handle}.json`;
 
 // Get all translation files that need processing
 const filesToProcess = fs.readdirSync(LANG_DIR).filter(isTargetFile);
@@ -53,10 +53,8 @@ filesToProcess.forEach(filename => {
     }
 });
 
-// Create merged files
+// Create merged files for each handle
 locales.forEach(({ files, translations }, locale) => {
-    const outputFile = createFilename(locale);
-    
     const mergedData = {
         "domain": DOMAIN,
         "locale_data": {
@@ -67,9 +65,13 @@ locales.forEach(({ files, translations }, locale) => {
         }
     };
 
-    fs.writeFileSync(path.join(LANG_DIR, outputFile), JSON.stringify(mergedData, null, 2));
-    console.log(`✓ ${outputFile} (${Object.keys(translations).length} strings from ${files.length} files)`);
+    // Create a file for each handle with the same translations
+    HANDLES.forEach(handle => {
+        const outputFile = createFilename(locale, handle);
+        fs.writeFileSync(path.join(LANG_DIR, outputFile), JSON.stringify(mergedData, null, 2));
+        console.log(`✓ ${outputFile} (${Object.keys(translations).length} strings from ${files.length} files)`);
+    });
 
-    // Clean up old files
+    // Clean up old files after creating all handle variants
     files.forEach(file => fs.unlinkSync(path.join(LANG_DIR, file)));
 });

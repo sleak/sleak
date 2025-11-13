@@ -18,8 +18,6 @@ class Theme
         }
 
         add_filter('theme_file_path', [$this, 'themeFilePath'], 10, 2);
-        add_filter('block_editor_settings_all', [$this, 'blockEditorSettings']);
-        add_filter('admin_head', [$this, 'adminHead']);
         add_action('wp_enqueue_scripts', [$this, 'enqueueScripts'], 100);
         add_action('after_setup_theme', [$this, 'afterSetupTheme'], 20);
     }
@@ -36,61 +34,6 @@ class Theme
         return $file === 'theme.json'
             ? public_path('build/assets/theme.json')
             : $path;
-    }
-
-    /**
-     * Inject styles into the block editor.
-     *
-     * @param array $settings
-     * @return array
-     */
-    public function blockEditorSettings($settings)
-    {
-        $style = Vite::asset('resources/css/editor.css');
-
-        $settings['styles'][] = [
-            'css' => "@import url('{$style}')",
-        ];
-
-        return $settings;
-    }
-
-    /**
-     * Inject scripts into the block editor.
-     *
-     * @return void
-     */
-    public function adminHead()
-    {
-        if (! get_current_screen()?->is_block_editor()) {
-            return;
-        }
-
-        $dependencies = json_decode(Vite::content('editor.deps.json'));
-
-        foreach ($dependencies as $dependency) {
-            if (! wp_script_is($dependency)) {
-                wp_enqueue_script($dependency);
-            }
-        }
-
-        // Localize component configs for blocks
-        $gridConfig = config('components.grid', []);
-        $gridColumnConfig = config('components.grid-column', []);
-        $headingConfig = config('components.heading', []);
-        
-        // Output inline script with config data before Vite scripts
-        echo '<script>';
-        echo 'window.sleakConfig = ' . wp_json_encode([
-            'grid' => $gridConfig,
-            'gridColumn' => $gridColumnConfig,
-            'heading' => $headingConfig,
-        ]) . ';';
-        echo '</script>';
-
-        echo Vite::withEntryPoints([
-            'resources/js/editor.js',
-        ])->toHtml();
     }
 
     /**

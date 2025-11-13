@@ -29,28 +29,12 @@ import {
 
 import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
-import ClassFactory from '@utilities/classFactory';
-import InlineStyleFactory from '@utilities/inlineStyleFactory';
+import { getSectionAttributes, getSectionContainerAttributes } from './attributes';
 
 // Define the template for the section block
 const TEMPLATE = [
     ['sleak/grid']
 ];
-
-/**
- * Map text align values for compatibility
- *
- * @param {string} textAlign
- * @return {string}
- */
-function mapTextAlign(textAlign) {
-    const mapping = {
-        'left': 'start',
-        'right': 'end'
-    };
-
-    return mapping[textAlign] || textAlign;
-}
 
 /**
  * Edit function that renders in the admin
@@ -76,7 +60,12 @@ export default function Edit({ attributes, setAttributes }) {
         align,
         textAlign,
         dark = false,
-        id
+        id,
+        minHeight,
+        minHeightSm,
+        minHeightMd,
+        minHeightLg,
+        minHeightXl
     } = attributes;
 
     const imageObject = useSelect((select) => {
@@ -84,274 +73,20 @@ export default function Edit({ attributes, setAttributes }) {
         return select(coreStore).getMedia(parseInt(backgroundImage));
     }, [backgroundImage]);
 
-    const classes = new ClassFactory();
-
-    // Base section classes
-    classes.apply('relative');
-
-    // Theme color
-    if (themeColor) {
-        switch (themeColor) {
-            case 'primary':
-                classes.apply('bg-primary-50');
-                break;
-            case 'secondary':
-                classes.apply('bg-secondary-50');
-                break;
-            case 'dark':
-                classes.apply('bg-gray-100 dark');
-                break;
-            case 'light':
-                classes.apply('bg-gray-100');
-                break;
-        }
-    }
-
-    // Size variations (padding)
-    if (size && size !== 'none') {
-        switch (size) {
-            case 'xs':
-                classes.apply('py-4');
-                break;
-            case 'sm':
-                classes.apply('py-6');
-                break;
-            case 'md':
-                classes.apply('py-8');
-                break;
-            case 'lg':
-                classes.apply('py-12');
-                break;
-            case 'xl':
-                classes.apply('py-16');
-                break;
-            case '2xl':
-                classes.apply('py-20');
-                break;
-        }
-    }
-
-    // Full height
-    if (fullHeight) {
-        if (fullHeightRespectHeader) {
-            classes.apply('min-h-[calc(100vh-70px)]');
-        } else {
-            classes.apply('min-h-screen');
-        }
-    }
-
-    // Justify content (for flexbox)
-    if (justify) {
-        switch (justify) {
-            case 'start':
-                classes.apply('justify-start');
-                break;
-            case 'center':
-                classes.apply('justify-center');
-                break;
-            case 'end':
-                classes.apply('justify-end');
-                break;
-            case 'between':
-                classes.apply('justify-between');
-                break;
-            case 'around':
-                classes.apply('justify-around');
-                break;
-            case 'evenly':
-                classes.apply('justify-evenly');
-                break;
-        }
-    }
-
-    // Align items (vertical alignment for flexbox)
-    if (verticalAlign) {
-        switch (verticalAlign) {
-            case 'start':
-                classes.apply('items-start');
-                break;
-            case 'center':
-                classes.apply('items-center');
-                break;
-            case 'bottom':
-                classes.apply('items-end');
-                break;
-        }
-    }
-
-    if (justify || verticalAlign) {
-        classes.apply('flex');
-    }
-
-    // Overlay
-    if (overlay) {
-        classes.apply('relative before:absolute before:inset-0 before:z-10 overflow-hidden');
-
-        if (overlay === 'default') {
-            classes.apply('before:bg-black/35 dark:before:bg-white/35');
-        } else if (overlay === 'bottom') {
-            classes.apply('before:bg-gradient-to-t before:from-black/35 before:to-transparent dark:before:from-white/35');
-        } else if (overlay === 'top') {
-            classes.apply('before:bg-gradient-to-b before:from-black/35 before:to-transparent dark:before:from-white/35');
-        }
-    }
-
-    // Background image classes
-    if (imageObject && backgroundImage) {
-        classes.apply('bg-cover bg-center bg-no-repeat');
-    }
-
-    if (imageObject && backgroundImage || themeColor) {
-        classes.apply('contrast-more:border contrast-more:border-black');
-    }
-
-    // Content width
-    if (align === 'wide') {
-        classes.apply('max-w-7xl mx-auto');
-    }
-
-    // No max-width class
-    if (align === '') {
-        classes.apply('max-w-6xl mx-auto');
-    }
-
-    // Dark mode class
-    if (dark) {
-        classes.apply('dark');
-    }
-
-    if (blockProps.className) {
-        classes.apply(blockProps.className);
-    }
-
-    const styles = new InlineStyleFactory();
+    const config = window.componentConfig?.section || {};
+    const commonConfig = window.componentConfig?.common || {};
 
     // Generate a unique ID for this block instance
     const blockId = `section-${Math.random().toString(36).substr(2, 9)}`;
 
-    if (imageObject && backgroundImage) {
-        styles.add('--background-image-light', `url(${imageObject.source_url})`);
-        styles.add('background-image', 'var(--background-image-light)');
-        
-        if (backgroundPosition) {
-            styles.add('background-position', backgroundPosition);
-        }
-        
-        if (backgroundSize) {
-            styles.add('background-size', backgroundSize);
-        }
-        
-        if (backgroundRepeat) {
-            styles.add('background-repeat', backgroundRepeat);
-        }
-    }
-
-    const containerClasses = new ClassFactory();
-
-    // Base container classes
-    containerClasses.apply('px-4 md:px-6 lg:px-8 mx-auto');
-
-    if (overlay) {
-        containerClasses.apply('relative z-10');
-    }
-
-    // Size variations (max-width)
-    if (containerSize) {
-        switch (containerSize) {
-            case 'xs':
-                containerClasses.apply('max-w-xs');
-                break;
-            case 'sm':
-                containerClasses.apply('max-w-sm');
-                break;
-            case 'md':
-                containerClasses.apply('max-w-md');
-                break;
-            case 'lg':
-                containerClasses.apply('max-w-lg');
-                break;
-            case 'xl':
-                containerClasses.apply('max-w-xl');
-                break;
-            case '2xl':
-                containerClasses.apply('max-w-2xl');
-                break;
-            case '3xl':
-                containerClasses.apply('max-w-3xl');
-                break;
-            case '4xl':
-                containerClasses.apply('max-w-4xl');
-                break;
-            case '5xl':
-                containerClasses.apply('max-w-5xl');
-                break;
-            case '6xl':
-                containerClasses.apply('max-w-6xl');
-                break;
-            case '7xl':
-                containerClasses.apply('max-w-7xl');
-                break;
-            case '8xl':
-                containerClasses.apply('max-w-8xl');
-                break;
-        }
-    }
-
-    // Vertical spacing with space-nested-y- classes (for Gutenberg editor wrapper divs)
-    if (!noVerticalSpacing && verticalSpacing !== null) {
-        switch (verticalSpacing) {
-            case 0:
-                containerClasses.apply('space-nested-y-0');
-                break;
-            case 1:
-                containerClasses.apply('space-nested-y-1');
-                break;
-            case 2:
-                containerClasses.apply('space-nested-y-2');
-                break;
-            case 3:
-                containerClasses.apply('space-nested-y-3');
-                break;
-            case 4:
-                containerClasses.apply('space-nested-y-4');
-                break;
-            case 5:
-                containerClasses.apply('space-nested-y-5');
-                break;
-            case 6:
-                containerClasses.apply('space-nested-y-6');
-                break;
-        }
-    }
-
-    // Text alignment
-    if (textAlign) {
-        const mappedAlign = mapTextAlign(textAlign);
-        switch (mappedAlign) {
-            case 'left':
-                containerClasses.apply('text-left');
-                break;
-            case 'center':
-                containerClasses.apply('text-center');
-                break;
-            case 'right':
-                containerClasses.apply('text-right');
-                break;
-            case 'justify':
-                containerClasses.apply('text-justify');
-                break;
-            default:
-                containerClasses.apply(`text-${mappedAlign}`);
-        }
-    }
-
+    // Get section attributes
     const updatedBlockProps = {
-        ...blockProps, 
-        className: `${classes.get()}`.trim(), 
-        style: styles.get(),
-        'data-block-id': blockId,
-        ...(id && { id })
+        ...blockProps,
+        ...getSectionAttributes(attributes, config, commonConfig, blockProps, imageObject, blockId)
     };
+
+    // Get container attributes
+    const containerAttributes = getSectionContainerAttributes(attributes, config, commonConfig);
 
     // Get Gutenberg's theme color palette
     const wpColorPalette = useSetting('color.palette') || [];
@@ -502,6 +237,81 @@ export default function Edit({ attributes, setAttributes }) {
                         )}
                     </div>
                 </PanelBody>
+
+                {!fullHeight && (
+                    <PanelBody title={__('Min Height', 'sleak')} initialOpen={false}>
+                        <div style={{ marginBottom: '1rem' }}>
+                            <SelectControl
+                                label={__('Min Height', 'sleak')}
+                                value={minHeight || ''}
+                                options={[
+                                    { label: __('None', 'sleak'), value: '' },
+                                    ...Object.keys(config.minHeight?.base || {}).map((key) => ({
+                                        label: key,
+                                        value: key
+                                    }))
+                                ]}
+                                onChange={(value) => setAttributes({ minHeight: value || null })}
+                            />
+                        </div>
+                        <div style={{ marginBottom: '1rem' }}>
+                            <SelectControl
+                                label={__('Min Height (Small)', 'sleak')}
+                                value={minHeightSm || ''}
+                                options={[
+                                    { label: __('None', 'sleak'), value: '' },
+                                    ...Object.keys(config.minHeight?.base || {}).map((key) => ({
+                                        label: key,
+                                        value: key
+                                    }))
+                                ]}
+                                onChange={(value) => setAttributes({ minHeightSm: value || null })}
+                            />
+                        </div>
+                        <div style={{ marginBottom: '1rem' }}>
+                            <SelectControl
+                                label={__('Min Height (Medium)', 'sleak')}
+                                value={minHeightMd || ''}
+                                options={[
+                                    { label: __('None', 'sleak'), value: '' },
+                                    ...Object.keys(config.minHeight?.base || {}).map((key) => ({
+                                        label: key,
+                                        value: key
+                                    }))
+                                ]}
+                                onChange={(value) => setAttributes({ minHeightMd: value || null })}
+                            />
+                        </div>
+                        <div style={{ marginBottom: '1rem' }}>
+                            <SelectControl
+                                label={__('Min Height (Large)', 'sleak')}
+                                value={minHeightLg || ''}
+                                options={[
+                                    { label: __('None', 'sleak'), value: '' },
+                                    ...Object.keys(config.minHeight?.base || {}).map((key) => ({
+                                        label: key,
+                                        value: key
+                                    }))
+                                ]}
+                                onChange={(value) => setAttributes({ minHeightLg: value || null })}
+                            />
+                        </div>
+                        <div style={{ marginBottom: '1rem' }}>
+                            <SelectControl
+                                label={__('Min Height (Extra Large)', 'sleak')}
+                                value={minHeightXl || ''}
+                                options={[
+                                    { label: __('None', 'sleak'), value: '' },
+                                    ...Object.keys(config.minHeight?.base || {}).map((key) => ({
+                                        label: key,
+                                        value: key
+                                    }))
+                                ]}
+                                onChange={(value) => setAttributes({ minHeightXl: value || null })}
+                            />
+                        </div>
+                    </PanelBody>
+                )}
 
                 <PanelBody title={__('Background Settings', 'sleak')} initialOpen={true}>
                     <div style={{ marginBottom: '1rem' }}>
@@ -656,7 +466,7 @@ export default function Edit({ attributes, setAttributes }) {
             </InspectorControls>
 
             <div {...updatedBlockProps}>
-                <div className={containerClasses.get()}>
+                <div {...containerAttributes}>
                     <InnerBlocks
                         template={TEMPLATE}
                         templateLock={false}

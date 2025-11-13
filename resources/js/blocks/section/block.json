@@ -90,6 +90,21 @@
         },
         "id": {
             "type": "string"
+        },
+        "minHeight": {
+            "type": "string"
+        },
+        "minHeightSm": {
+            "type": "string"
+        },
+        "minHeightMd": {
+            "type": "string"
+        },
+        "minHeightLg": {
+            "type": "string"
+        },
+        "minHeightXl": {
+            "type": "string"
         }
     },
     "usesContext": ["postId", "postType"],

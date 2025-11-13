@@ -23,6 +23,20 @@ class Alert extends Component
     public $attr = [];
 
     /**
+     * The alert config.
+     *
+     * @var array
+     */
+    protected $config;
+
+    /**
+     * The common config.
+     *
+     * @var array
+     */
+    protected $commonConfig;
+
+    /**
      * Create the component instance.
      */
     public function __construct(
@@ -61,6 +75,8 @@ class Alert extends Component
          */
         public $icon = null,
     ) {
+        $this->config = config('components.alert', []);
+        $this->commonConfig = config('components.common', []);
         $this->textColorClass = $this->getTextColorClass();
         $this->iconColorClass = $this->getIconColorClass();
         $this->iconComponent = $this->getIconComponent();
@@ -93,23 +109,13 @@ class Alert extends Component
         $classes = new ClassFactory();
 
         // Base alert classes
-        $classes->apply('rounded-lg border p-4 contrast-more:ring-1 contrast-more:ring-black');
+        if (isset($this->config['base'])) {
+            $classes->apply($this->config['base']);
+        }
 
         // Type-based styling
-        switch ($this->type) {
-            case 'success':
-                $classes->apply('bg-green-50 border-green-200');
-                break;
-            case 'warning':
-                $classes->apply('bg-orange-50 border-orange-200');
-                break;
-            case 'error':
-                $classes->apply('bg-red-50 border-red-200');
-                break;
-            case 'info':
-            default:
-                $classes->apply('bg-blue-50 border-blue-200');
-                break;
+        if ($this->type && isset($this->config['themeColor'][$this->type])) {
+            $classes->apply($this->config['themeColor'][$this->type]);
         }
 
         if ($this->class) {

@@ -13,53 +13,24 @@ import {
 
 import { __ } from '@wordpress/i18n';
 import { PanelBody, SelectControl, ToggleControl } from '@wordpress/components';
-import ClassFactory from '@utilities/classFactory';
+import { getButtonsAttributes } from './attributes';
 
 /**
  * Edit function that renders in the admin
  */
 export default function Edit({ attributes, setAttributes }) {
-    const { wrap, gap, verticalAlign, justify } = attributes;
-    const classes = new ClassFactory();
+    const {
+        wrap,
+        gap,
+        verticalAlign,
+        justify
+    } = attributes;
 
-    // Base flex container
-    classes.apply('flex');
+    const config = window.componentConfig?.buttons || {};
+    const commonConfig = window.componentConfig?.common || {};
     
-    if (wrap) {
-        classes.apply('flex-wrap');
-    }
-    
-    if (gap) {
-        classes.apply(`gap-${gap}`);
-    }
-    
-    // Map justify values to Tailwind classes
-    if (justify) {
-        const justifyMap = {
-            'left': 'justify-start',
-            'center': 'justify-center',
-            'right': 'justify-end',
-            'space-between': 'justify-between',
-            'space-around': 'justify-around',
-            'space-evenly': 'justify-evenly',
-        };
-        classes.apply(justifyMap[justify] || `justify-${justify}`);
-    }
-    
-    // Map verticalAlign values to Tailwind classes
-    if (verticalAlign) {
-        const alignMap = {
-            'top': 'items-start',
-            'center': 'items-center',
-            'bottom': 'items-end',
-            'stretch': 'items-stretch',
-            'baseline': 'items-baseline',
-        };
-        classes.apply(alignMap[verticalAlign] || `items-${verticalAlign}`);
-    }
-
     const blockProps = useBlockProps({
-        className: classes.get()
+        ...getButtonsAttributes(attributes, config, commonConfig)
     });
 
     const ALLOWED_BLOCKS = ['sleak/button'];

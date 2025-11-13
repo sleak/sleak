@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Sleak 11.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sleak\n"
 "POT-Creation-Date: 2025-11-03T00:11:15+00:00\n"
-"PO-Revision-Date: 2025-11-13 16:59+0100\n"
+"PO-Revision-Date: 2025-11-13 20:58+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: sv_SE\n"
@@ -33,7 +33,7 @@ msgstr "Consid Borås AB"
 msgid "https://consid.se"
 msgstr "https://consid.se"
 
-#: app/Core/Theme.php:133
+#: app/Core/Theme.php:76
 msgid "Primary Navigation"
 msgstr "Primär navigering"
 
@@ -46,10 +46,6 @@ msgstr "Senaste inlägg"
 #, php-format
 msgid "Search Results for %s"
 msgstr "Sökresultat för %s"
-
-#: resources/views/404.blade.php:18
-msgid "Sorry, but the page you are trying to view does not exist."
-msgstr "Tyvärr, sidan du försöker visa finns inte."
 
 #: resources/views/home.blade.php:16 resources/views/index.blade.php:10
 #: resources/views/search.blade.php:10
@@ -344,34 +340,6 @@ msgctxt "Color name"
 msgid "Secondary (950)"
 msgstr "Sekundär (950)"
 
-#: resources/views/styleguide.blade.php:260
-msgid "Buttons"
-msgstr "Knappar"
-
-#: resources/js/components/themeSwitcher.js:66
-msgid "Light theme"
-msgstr "Ljust tema"
-
-#: resources/js/components/themeSwitcher.js:67
-msgid "Dark theme"
-msgstr "Mörkt tema"
-
-#: resources/js/components/themeSwitcher.js:68
-msgid "Auto theme"
-msgstr "Automatiskt tema"
-
-#: resources/js/components/themeSwitcher.js:78
-msgid "Switch to dark theme"
-msgstr "Växla till mörkt tema"
-
-#: resources/js/components/themeSwitcher.js:79
-msgid "Switch to auto theme"
-msgstr "Växla till automatiskt tema"
-
-#: resources/js/components/themeSwitcher.js:80
-msgid "Switch to light theme"
-msgstr "Växla till ljust tema"
-
 #: app/View/Components/UI/Modal.php:87
 msgid "Accept"
 msgstr "Acceptera"
@@ -380,7 +348,7 @@ msgstr "Acceptera"
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: app/Core/Blocks.php:50
+#: app/Core/Blocks.php:119
 msgid "sleak"
 msgstr "sleak"
 
@@ -421,7 +389,7 @@ msgstr "Ta bort"
 msgid "To add icons, add your svg files in the /%s folder in your theme."
 msgstr "För att lägga till ikoner, lägg till dina svg-filer i mappen /%s i ditt tema."
 
-#: app/View/Composers/Post.php:50 resources/views/404.blade.php:13
+#: app/View/Composers/Post.php:50 resources/views/404.blade.php:12
 msgid "Page not found"
 msgstr "Sidan hittades inte"
 
@@ -429,11 +397,11 @@ msgstr "Sidan hittades inte"
 msgid "Fullwidth page template"
 msgstr "Fullbredds sidmall"
 
-#: resources/views/404.blade.php:29
+#: resources/views/404.blade.php:24
 msgid "Go to homepage"
 msgstr "Gå till startsidan"
 
-#: resources/views/404.blade.php:39
+#: resources/views/404.blade.php:29
 msgid "Go back"
 msgstr "Gå tillbaka"
 
@@ -449,403 +417,373 @@ msgstr "Växla lösenordssynlighet"
 msgid "Optional"
 msgstr "Valfritt"
 
-#: resources/js/blocks/alert/editor.jsx:24
+#: resources/js/blocks/alert/editor.jsx:28
 msgid "Alert Settings"
 msgstr "Varningsinställningar"
 
-#: resources/js/blocks/alert/editor.jsx:26
+#: resources/js/blocks/alert/editor.jsx:30
 msgid "Theme"
 msgstr "Tema"
 
-#: resources/js/blocks/alert/editor.jsx:29
+#: resources/js/blocks/alert/editor.jsx:33
 msgid "Info"
 msgstr "Info"
 
-#: resources/js/blocks/alert/editor.jsx:30
+#: resources/js/blocks/alert/editor.jsx:34
 msgid "Success"
 msgstr "Framgång"
 
-#: resources/js/blocks/alert/editor.jsx:31
+#: resources/js/blocks/alert/editor.jsx:35
 msgid "Warning"
 msgstr "Varning"
 
-#: resources/js/blocks/alert/editor.jsx:32
+#: resources/js/blocks/alert/editor.jsx:36
 msgid "Error"
 msgstr "Fel"
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:183
-#: resources/js/blocks/alert/editor.jsx:37
 msgid "Type"
 msgstr "Typ"
 
-#: resources/js/blocks/alert/editor.jsx:40
-msgid "Default"
-msgstr "Standard"
-
-#: resources/js/blocks/alert/editor.jsx:41
-msgid "Dismissible"
-msgstr "Avvisbar"
-
-#: resources/js/blocks/button/editor.jsx:103
-#: resources/js/blocks/buttons/editor.jsx:85
+#: resources/js/blocks/button/editor.jsx:107
+#: resources/js/blocks/buttons/editor.jsx:56
 msgid "Button Settings"
 msgstr "Knappinställningar"
 
-#: resources/js/blocks/button/editor.jsx:105
+#: resources/js/blocks/button/editor.jsx:109
 msgid "Theme Type"
 msgstr "Tematyp"
 
-#: resources/js/blocks/button/editor.jsx:108
+#: resources/js/blocks/button/editor.jsx:112
 msgid "Solid"
 msgstr "Solid"
 
-#: resources/js/blocks/button/editor.jsx:109
+#: resources/js/blocks/button/editor.jsx:113
 msgid "Outline"
 msgstr "Kontur"
 
-#: resources/js/blocks/button/editor.jsx:116
-#: resources/js/blocks/section/editor.jsx:517
+#: resources/js/blocks/button/editor.jsx:120
+#: resources/js/blocks/section/editor.jsx:327
 msgid "Theme Color"
 msgstr "Temafärg"
 
-#: resources/js/blocks/button/editor.jsx:135
-#: resources/js/blocks/grid-column/editor.jsx:217
-#: resources/js/blocks/section/editor.jsx:434
+#: resources/js/blocks/button/editor.jsx:140
+#: resources/js/blocks/grid-column/editor.jsx:80
+#: resources/js/blocks/section/editor.jsx:169
 msgid "Size"
 msgstr "Storlek"
 
-#: resources/js/blocks/button/editor.jsx:138
+#: resources/js/blocks/button/editor.jsx:143
 msgid "Extra Small"
 msgstr "Extra liten"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:29
-#: resources/js/blocks/button/editor.jsx:139
+#: resources/js/blocks/button/editor.jsx:144
 msgid "Small"
 msgstr "Liten"
 
-#: resources/js/blocks/button/editor.jsx:140
+#: resources/js/blocks/button/editor.jsx:145
 msgid "Standard"
 msgstr "Standard"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:31
-#: resources/js/blocks/button/editor.jsx:141
+#: resources/js/blocks/button/editor.jsx:146
 msgid "Large"
 msgstr "Stor"
 
-#: resources/js/blocks/button/editor.jsx:142
+#: resources/js/blocks/button/editor.jsx:147
 msgid "Extra Large"
 msgstr "Extra stor"
 
-#: resources/js/blocks/button/editor.jsx:148
+#: resources/js/blocks/button/editor.jsx:153
 msgid "Pill"
 msgstr "Pill"
 
-#: resources/js/blocks/button/editor.jsx:154
+#: resources/js/blocks/button/editor.jsx:159
 msgid "Chevron"
 msgstr "Chevron"
 
-#: resources/js/blocks/button/editor.jsx:161
+#: resources/js/blocks/button/editor.jsx:166
 msgid "Chevron Direction"
 msgstr "Chevronriktning"
 
-#: resources/js/blocks/button/editor.jsx:164
+#: resources/js/blocks/button/editor.jsx:169
 msgid "Right"
 msgstr "Höger"
 
-#: resources/js/blocks/button/editor.jsx:165
+#: resources/js/blocks/button/editor.jsx:170
 msgid "Left"
 msgstr "Vänster"
 
-#: resources/js/blocks/button/editor.jsx:179
+#: resources/js/blocks/button/editor.jsx:184
 msgid "Button text..."
 msgstr "Knapptext..."
 
-#: resources/js/blocks/buttons/editor.jsx:87
+#: resources/js/blocks/buttons/editor.jsx:58
 msgid "Wrap buttons"
 msgstr "Radbryt knappar"
 
-#: resources/js/blocks/buttons/editor.jsx:92
-#: resources/js/blocks/grid/editor.jsx:334
+#: resources/js/blocks/buttons/editor.jsx:63
+#: resources/js/blocks/grid/editor.jsx:72
 msgid "Gap"
 msgstr "Mellanrum"
 
-#: resources/js/blocks/grid-column/editor.jsx:215
+#: resources/js/blocks/grid-column/editor.jsx:78
 msgid "Size Settings"
 msgstr "Storleksinställningar"
 
-#: resources/js/blocks/grid-column/editor.jsx:224
+#: resources/js/blocks/grid-column/editor.jsx:87
 msgid "Size (Small)"
 msgstr "Storlek (Liten)"
 
-#: resources/js/blocks/grid-column/editor.jsx:231
+#: resources/js/blocks/grid-column/editor.jsx:94
 msgid "Size (Medium)"
 msgstr "Storlek (Medium)"
 
-#: resources/js/blocks/grid-column/editor.jsx:238
+#: resources/js/blocks/grid-column/editor.jsx:101
 msgid "Size (Large)"
 msgstr "Storlek (Stor)"
 
-#: resources/js/blocks/grid-column/editor.jsx:245
+#: resources/js/blocks/grid-column/editor.jsx:108
 msgid "Size (Extra Large)"
 msgstr "Storlek (Extra stor)"
 
-#: resources/js/blocks/grid-column/editor.jsx:253
+#: resources/js/blocks/grid-column/editor.jsx:116
 msgid "Start Position"
 msgstr "Startposition"
 
-#: resources/js/blocks/grid-column/editor.jsx:255
+#: resources/js/blocks/grid-column/editor.jsx:118
 msgid "Start"
 msgstr "Start"
 
-#: resources/js/blocks/grid-column/editor.jsx:262
+#: resources/js/blocks/grid-column/editor.jsx:125
 msgid "Start (Small)"
 msgstr "Start (Liten)"
 
-#: resources/js/blocks/grid-column/editor.jsx:269
+#: resources/js/blocks/grid-column/editor.jsx:132
 msgid "Start (Medium)"
 msgstr "Start (Medium)"
 
-#: resources/js/blocks/grid-column/editor.jsx:276
+#: resources/js/blocks/grid-column/editor.jsx:139
 msgid "Start (Large)"
 msgstr "Start (Stor)"
 
-#: resources/js/blocks/grid-column/editor.jsx:283
+#: resources/js/blocks/grid-column/editor.jsx:146
 msgid "Start (Extra Large)"
 msgstr "Start (Extra stor)"
 
-#: resources/js/blocks/grid-column/editor.jsx:291
-#: resources/js/blocks/grid-column/editor.jsx:293
+#: resources/js/blocks/grid-column/editor.jsx:154
+#: resources/js/blocks/grid-column/editor.jsx:156
 msgid "Order"
 msgstr "Ordning"
 
-#: resources/js/blocks/grid-column/editor.jsx:307
+#: resources/js/blocks/grid-column/editor.jsx:170
 msgid "Order (Small)"
 msgstr "Ordning (Liten)"
 
-#: resources/js/blocks/grid-column/editor.jsx:321
+#: resources/js/blocks/grid-column/editor.jsx:184
 msgid "Order (Medium)"
 msgstr "Ordning (Medium)"
 
-#: resources/js/blocks/grid-column/editor.jsx:335
+#: resources/js/blocks/grid-column/editor.jsx:198
 msgid "Order (Large)"
 msgstr "Ordning (Stor)"
 
-#: resources/js/blocks/grid-column/editor.jsx:349
+#: resources/js/blocks/grid-column/editor.jsx:212
 msgid "Order (Extra Large)"
 msgstr "Ordning (Extra stor)"
 
-#: resources/js/blocks/grid-column/editor.jsx:364
+#: resources/js/blocks/grid-column/editor.jsx:227
 msgid "Spacing"
 msgstr "Mellanrum"
 
-#: resources/js/blocks/grid-column/editor.jsx:366
-#: resources/js/blocks/section/editor.jsx:473
+#: resources/js/blocks/grid-column/editor.jsx:229
+#: resources/js/blocks/section/editor.jsx:208
 msgid "No Vertical Spacing"
 msgstr "Inget vertikalt mellanrum"
 
-#: resources/js/blocks/grid-column/editor.jsx:372
-#: resources/js/blocks/section/editor.jsx:480
+#: resources/js/blocks/grid-column/editor.jsx:235
+#: resources/js/blocks/section/editor.jsx:215
 msgid "Vertical Spacing"
 msgstr "Vertikalt mellanrum"
 
-#: resources/js/blocks/grid/editor.jsx:27
+#: resources/js/blocks/grid/templates.jsx:10
 msgid "1 Column"
 msgstr "1 kolumn"
 
-#: resources/js/blocks/grid/editor.jsx:37
+#: resources/js/blocks/grid/templates.jsx:20
 msgid "Single column layout"
 msgstr "Enkolumnslayout"
 
-#: resources/js/blocks/grid/editor.jsx:38
+#: resources/js/blocks/grid/templates.jsx:21
 msgid "This is a single column layout. You can add any content here including text, images, buttons, and other blocks. This example text will help you see how your content will look in this layout."
 msgstr "Detta är en enkolumnslayout. Du kan lägga till vilket innehåll som helst här inklusive text, bilder, knappar och andra block. Denna exempeltext hjälper dig att se hur ditt innehåll kommer att se ut i denna layout."
 
-#: resources/js/blocks/grid/editor.jsx:45
-msgid "2 Columns (Centered)"
-msgstr "2 kolumner (Centrerad)"
-
-#: resources/js/blocks/grid/editor.jsx:64
-msgid "Title column"
-msgstr "Titelkolumn"
-
-#: resources/js/blocks/grid/editor.jsx:65
-msgid "This is the main content area in a centered two-column layout. The content is centered and takes up a reasonable amount of space for optimal readability."
-msgstr "Detta är huvudinnehållsområdet i en centrerad tvåkolumnslayout. Innehållet är centrerat och tar upp en rimlig mängd utrymme för optimal läsbarhet."
-
-#: resources/js/blocks/grid/editor.jsx:74
-msgid "Main content area"
-msgstr "Huvudinnehållsområde"
-
-#: resources/js/blocks/grid/editor.jsx:75
-msgid "This is the main content area."
-msgstr "Detta är huvudinnehållsområdet."
-
-#: resources/js/blocks/grid/editor.jsx:82
+#: resources/js/blocks/grid/templates.jsx:28
 msgid "2 Columns (6:6)"
 msgstr "2 kolumner (6:6)"
 
-#: resources/js/blocks/grid/editor.jsx:93
+#: resources/js/blocks/grid/templates.jsx:39
 msgid "Left Column"
 msgstr "Vänster kolumn"
 
-#: resources/js/blocks/grid/editor.jsx:94
+#: resources/js/blocks/grid/templates.jsx:40
 msgid "This is the left column in a two-column layout. On mobile devices, this content will stack above the right column. On medium screens and larger, both columns will display side by side."
 msgstr "Detta är den vänstra kolumnen i en tvåkolumnslayout. På mobila enheter kommer detta innehåll att staplas ovanför den högra kolumnen. På medelstora skärmar och större kommer båda kolumnerna att visas sida vid sida."
 
-#: resources/js/blocks/grid/editor.jsx:104
+#: resources/js/blocks/grid/templates.jsx:50
 msgid "Right Column"
 msgstr "Höger kolumn"
 
-#: resources/js/blocks/grid/editor.jsx:105
+#: resources/js/blocks/grid/templates.jsx:51
 msgid "This is the right column in a two-column layout. You can add different types of content here such as images, forms, or additional text content to complement the left column."
 msgstr "Detta är den högra kolumnen i en tvåkolumnslayout. Du kan lägga till olika typer av innehåll här såsom bilder, formulär eller ytterligare textinnehåll för att komplettera den vänstra kolumnen."
 
-#: resources/js/blocks/grid/editor.jsx:112
+#: resources/js/blocks/grid/templates.jsx:58
 msgid "2 Columns (4:8)"
 msgstr "2 kolumner (4:8)"
 
-#: resources/js/blocks/grid/editor.jsx:124
-#: resources/js/blocks/grid/editor.jsx:136
-#: resources/js/blocks/grid/editor.jsx:156
-#: resources/js/blocks/grid/editor.jsx:168
+#: resources/js/blocks/grid/templates.jsx:70
+#: resources/js/blocks/grid/templates.jsx:82
+#: resources/js/blocks/grid/templates.jsx:102
+#: resources/js/blocks/grid/templates.jsx:114
 msgid "Column"
 msgstr "Kolumn"
 
-#: resources/js/blocks/grid/editor.jsx:125
+#: resources/js/blocks/grid/templates.jsx:71
 msgid "This is a smaller sidebar column. It's perfect for navigation, contact information, or supplementary content that doesn't need as much space as the main content area."
 msgstr "Detta är en mindre sidokolumn. Den är perfekt för navigering, kontaktinformation eller kompletterande innehåll som inte behöver lika mycket utrymme som huvudinnehållsområdet."
 
-#: resources/js/blocks/grid/editor.jsx:137
+#: resources/js/blocks/grid/templates.jsx:83
 msgid "You can add multiple paragraphs, images, and other content blocks here to create rich, engaging content for your visitors."
 msgstr "Du kan lägga till flera stycken, bilder och andra innehållsblock här för att skapa rikt, engagerande innehåll för dina besökare."
 
-#: resources/js/blocks/grid/editor.jsx:144
+#: resources/js/blocks/grid/templates.jsx:90
 msgid "2 Columns (8:4)"
 msgstr "2 kolumner (8:4)"
 
-#: resources/js/blocks/grid/editor.jsx:157
+#: resources/js/blocks/grid/templates.jsx:103
 msgid "This is the primary content area that takes up most of the available space. It's perfect for detailed articles, product descriptions, or any content that needs to be the main focus of the page."
 msgstr "Detta är det primära innehållsområdet som tar upp det mesta av det tillgängliga utrymmet. Det är perfekt för detaljerade artiklar, produktbeskrivningar eller vilket innehåll som helst som behöver vara sidans huvudfokus."
 
-#: resources/js/blocks/grid/editor.jsx:169
+#: resources/js/blocks/grid/templates.jsx:115
 msgid "This smaller column is great for quick links, contact details, or related content that supports the main article without taking up too much space."
 msgstr "Denna mindre kolumn är perfekt för snabblänkar, kontaktuppgifter eller relaterat innehåll som stödjer huvudartikeln utan att ta upp för mycket utrymme."
 
-#: resources/js/blocks/grid/editor.jsx:176
+#: resources/js/blocks/grid/templates.jsx:122
 msgid "3 Columns (4:4:4)"
 msgstr "3 kolumner (4:4:4)"
 
-#: resources/js/blocks/grid/editor.jsx:187
+#: resources/js/blocks/grid/templates.jsx:133
 msgid "Column One"
 msgstr "Kolumn ett"
 
-#: resources/js/blocks/grid/editor.jsx:188
+#: resources/js/blocks/grid/templates.jsx:134
 msgid "This is the first column in a three-column layout. Each column gets equal space and can contain different types of content such as features, services, or product highlights."
 msgstr "Detta är den första kolumnen i en trekolumnslayout. Varje kolumn får lika mycket utrymme och kan innehålla olika typer av innehåll såsom funktioner, tjänster eller produktframhävanden."
 
-#: resources/js/blocks/grid/editor.jsx:198
+#: resources/js/blocks/grid/templates.jsx:144
 msgid "Column Two"
 msgstr "Kolumn två"
 
-#: resources/js/blocks/grid/editor.jsx:199
+#: resources/js/blocks/grid/templates.jsx:145
 msgid "This is the second column. Three-column layouts are great for comparing features, displaying testimonials, or organizing content into logical groups."
 msgstr "Detta är den andra kolumnen. Trekolumnslayouter är perfekta för att jämföra funktioner, visa rekommendationer eller organisera innehåll i logiska grupper."
 
-#: resources/js/blocks/grid/editor.jsx:209
+#: resources/js/blocks/grid/templates.jsx:155
 msgid "Column Three"
 msgstr "Kolumn tre"
 
-#: resources/js/blocks/grid/editor.jsx:210
+#: resources/js/blocks/grid/templates.jsx:156
 msgid "This is the third column. On mobile devices, all three columns will stack vertically for better readability and user experience."
 msgstr "Detta är den tredje kolumnen. På mobila enheter kommer alla tre kolumnerna att staplas vertikalt för bättre läsbarhet och användarupplevelse."
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:187
-#: resources/js/blocks/grid/editor.jsx:217
+#: resources/js/blocks/grid/templates.jsx:163
 msgid "Custom"
 msgstr "Anpassad"
 
-#: resources/js/blocks/grid/editor.jsx:225
+#: resources/js/blocks/grid/templates.jsx:171
 msgid "Custom Layout"
 msgstr "Anpassad layout"
 
-#: resources/js/blocks/grid/editor.jsx:226
+#: resources/js/blocks/grid/templates.jsx:172
 msgid "This is a custom grid layout. You can add as many columns as you need and customize their sizes and positioning to create the perfect layout for your content."
 msgstr "Detta är en anpassad rutnätslayout. Du kan lägga till så många kolumner du behöver och anpassa deras storlekar och positionering för att skapa den perfekta layouten för ditt innehåll."
 
-#: resources/js/blocks/grid/editor.jsx:332
+#: resources/js/blocks/grid/editor.jsx:70
 msgid "Gap Settings"
 msgstr "Mellanrumsinställningar"
 
-#: resources/js/blocks/grid/editor.jsx:341
+#: resources/js/blocks/grid/editor.jsx:79
 msgid "Gap (Small)"
 msgstr "Mellanrum (Liten)"
 
-#: resources/js/blocks/grid/editor.jsx:348
+#: resources/js/blocks/grid/editor.jsx:86
 msgid "Gap (Medium)"
 msgstr "Mellanrum (Medium)"
 
-#: resources/js/blocks/grid/editor.jsx:355
+#: resources/js/blocks/grid/editor.jsx:93
 msgid "Gap (Large)"
 msgstr "Mellanrum (Stor)"
 
-#: resources/js/blocks/grid/editor.jsx:362
+#: resources/js/blocks/grid/editor.jsx:100
 msgid "Gap (Extra Large)"
 msgstr "Mellanrum (Extra stor)"
 
-#: resources/js/blocks/grid/editor.jsx:380
+#: resources/js/blocks/grid/editor.jsx:118
 msgid "Choose a layout"
 msgstr "Välj en layout"
 
-#: resources/js/blocks/section/editor.jsx:422
+#: resources/js/blocks/section/editor.jsx:157
 msgid "General Settings"
 msgstr "Allmänna inställningar"
 
-#: resources/js/blocks/section/editor.jsx:451
+#: resources/js/blocks/section/editor.jsx:186
 msgid "Container Size"
 msgstr "Containerstorlek"
 
-#: resources/js/blocks/section/editor.jsx:491
+#: resources/js/blocks/section/editor.jsx:226
 msgid "Full Height"
 msgstr "Full höjd"
 
-#: resources/js/blocks/section/editor.jsx:498
+#: resources/js/blocks/section/editor.jsx:233
 msgid "Respect Header"
 msgstr "Respektera header"
 
-#: resources/js/blocks/section/editor.jsx:506
+#: resources/js/blocks/section/editor.jsx:316
 msgid "Background Settings"
 msgstr "Bakgrundsinställningar"
 
-#: resources/views/styleguide.blade.php:2469
-#: resources/js/blocks/section/editor.jsx:509
+#: resources/js/blocks/section/editor.jsx:319
 msgid "Dark Mode"
 msgstr "Mörkt läge"
 
-#: resources/js/blocks/section/editor.jsx:548
+#: resources/js/blocks/section/editor.jsx:358
 msgid "Set background image"
 msgstr "Ange bakgrundsbild"
 
-#: resources/js/blocks/section/editor.jsx:581
+#: resources/js/blocks/section/editor.jsx:391
 msgid "Replace image"
 msgstr "Ersätt bild"
 
-#: resources/js/blocks/section/editor.jsx:590
+#: resources/js/blocks/section/editor.jsx:400
 msgid "Remove image"
 msgstr "Ta bort bild"
 
-#: resources/js/blocks/section/editor.jsx:603
+#: resources/js/blocks/section/editor.jsx:413
 msgid "Background Position"
 msgstr "Bakgrundsposition"
 
-#: resources/js/blocks/section/editor.jsx:620
+#: resources/js/blocks/section/editor.jsx:430
 msgid "Background Size"
 msgstr "Bakgrundsstorlek"
 
-#: resources/js/blocks/section/editor.jsx:631
+#: resources/js/blocks/section/editor.jsx:441
 msgid "Background Repeat"
 msgstr "Bakgrundsupprepning"
 
-#: resources/js/blocks/section/editor.jsx:643
+#: resources/js/blocks/section/editor.jsx:453
 msgid "Overlay"
 msgstr "Överlägg"
 
@@ -1050,7 +988,6 @@ msgid "6xl"
 msgstr "6xl"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:25
-#: resources/views/styleguide.blade.php:2414
 msgid "Settings"
 msgstr "Inställningar"
 
@@ -1090,7 +1027,7 @@ msgstr "Kryssa i för att dölja sidhuvud med titel och brödsmulor"
 msgid "On this page:"
 msgstr "På denna sida:"
 
-#: app/Core/Theme.php:134
+#: app/Core/Theme.php:77
 msgid "Mobile Navigation"
 msgstr "Mobil navigering"
 
@@ -1235,20 +1172,11 @@ msgstr "Meddelande"
 msgid "Submit Form"
 msgstr "Skicka formulär"
 
-#: resources/views/layouts/header.blade.php:61
-#: resources/views/styleguide.blade.php:2413
-msgid "Profile"
-msgstr "Profil"
-
-#: resources/views/layouts/header.blade.php:75
-msgid "Sign in"
-msgstr "Logga in"
-
-#: resources/views/layouts/header.blade.php:101
+#: resources/views/layouts/header.blade.php:88
 msgid "Search"
 msgstr "Sök"
 
-#: resources/views/layouts/header.blade.php:115
+#: resources/views/layouts/header.blade.php:95
 msgid "No favorites yet"
 msgstr "Inga favoriter ännu"
 
@@ -1265,62 +1193,6 @@ msgstr "Nästa sida"
 msgid "Read More"
 msgstr "Läs mer"
 
-#: resources/views/styleguide.blade.php:2389
-msgid "Main"
-msgstr "Huvud"
-
-#: resources/views/styleguide.blade.php:2391
-msgid "Dashboard"
-msgstr "Instrumentpanel"
-
-#: resources/views/styleguide.blade.php:2392
-msgid "Projects"
-msgstr "Projekt"
-
-#: resources/views/styleguide.blade.php:2393
-msgid "Calendar"
-msgstr "Kalender"
-
-#: resources/views/styleguide.blade.php:2397
-msgid "Teams"
-msgstr "Team"
-
-#: resources/views/styleguide.blade.php:2399
-msgid "Design"
-msgstr "Design"
-
-#: resources/views/styleguide.blade.php:2400
-msgid "Sales"
-msgstr "Försäljning"
-
-#: resources/views/styleguide.blade.php:2405
-msgid "Help Center"
-msgstr "Hjälpcenter"
-
-#: resources/views/styleguide.blade.php:2415
-msgid "Sign out"
-msgstr "Logga ut"
-
-#: resources/views/styleguide.blade.php:2429
-msgid "Actions Menu"
-msgstr "Åtgärdsmeny"
-
-#: resources/views/styleguide.blade.php:2436
-msgid "Aligned Center"
-msgstr "Centrerad"
-
-#: resources/views/styleguide.blade.php:2443
-msgid "Aligned End"
-msgstr "Justerad till slut"
-
-#: resources/views/styleguide.blade.php:2451
-msgid "Account Menu"
-msgstr "Kontomeny"
-
-#: resources/views/styleguide.blade.php:2467
-msgid "Use the slot to add additional sections, toggles, or descriptive content."
-msgstr "Använd platshållaren för att lägga till ytterligare sektioner, växlar eller beskrivande innehåll."
-
 #: resources/views/template-document.blade.php:15
 msgid "Menu"
 msgstr "Meny"
@@ -1329,11 +1201,11 @@ msgstr "Meny"
 msgid "No content was found"
 msgstr "Inget innehåll hittades"
 
-#: resources/js/blocks/section/editor.jsx:425
+#: resources/js/blocks/section/editor.jsx:160
 msgid "Anchor ID"
 msgstr "Ankar-ID"
 
-#: resources/js/blocks/section/editor.jsx:428
+#: resources/js/blocks/section/editor.jsx:163
 msgid "Add an ID for anchor links (e.g., #section-1)"
 msgstr "Lägg till ett ID för ankarlänkar (t.ex. #section-1)"
 
@@ -1381,3 +1253,65 @@ msgstr "Grön (950)"
 msgctxt "Color name"
 msgid "Zinc (500)"
 msgstr "Zink (500)"
+
+#: resources/views/404.blade.php:17
+msgid "Whoops! That page doesn’t exist."
+msgstr "Hoppsan! Den sidan finns inte."
+
+#: resources/views/layouts/header.blade.php:53
+#: resources/views/layouts/header.blade.php:81
+msgid "Style guide"
+msgstr "Stilguide"
+
+#: resources/js/blocks/section/editor.jsx:242
+#: resources/js/blocks/section/editor.jsx:245
+msgid "Min Height"
+msgstr "Minsta höjd"
+
+#: resources/js/blocks/section/editor.jsx:248
+#: resources/js/blocks/section/editor.jsx:262
+#: resources/js/blocks/section/editor.jsx:276
+#: resources/js/blocks/section/editor.jsx:290
+#: resources/js/blocks/section/editor.jsx:304
+msgid "None"
+msgstr "Ingen"
+
+#: resources/js/blocks/section/editor.jsx:259
+msgid "Min Height (Small)"
+msgstr "Minsta höjd (Liten)"
+
+#: resources/js/blocks/section/editor.jsx:273
+msgid "Min Height (Medium)"
+msgstr "Minsta höjd (Medium)"
+
+#: resources/js/blocks/section/editor.jsx:287
+msgid "Min Height (Large)"
+msgstr "Minsta höjd (Stor)"
+
+#: resources/js/blocks/section/editor.jsx:301
+msgid "Min Height (Extra Large)"
+msgstr "Minsta höjd (Extra Stor)"
+
+#: resources/js/components/themeSwitcher.js:66
+msgid "Light theme"
+msgstr "Ljust tema"
+
+#: resources/js/components/themeSwitcher.js:67
+msgid "Dark theme"
+msgstr "Mörkt tema"
+
+#: resources/js/components/themeSwitcher.js:68
+msgid "Auto theme"
+msgstr "Automatiskt tema"
+
+#: resources/js/components/themeSwitcher.js:78
+msgid "Switch to dark theme"
+msgstr "Växla till mörkt tema"
+
+#: resources/js/components/themeSwitcher.js:79
+msgid "Switch to auto theme"
+msgstr "Växla till automatiskt tema"
+
+#: resources/js/components/themeSwitcher.js:80
+msgid "Switch to light theme"
+msgstr "Växla till ljust tema"

@@ -15,15 +15,11 @@
         @endposts
     </x-organizers.grid>
 @elseif ($appearance === 'carousel')
-    <x-organizers.carousel 
-        :options="['loop' => false, 'align' => 'start']"
-        :md="['slidesToScroll' => 2]"
-        :lg="['slidesToScroll' => 3]"
-    >
+    <x-organizers.carousel :options="['loop' => false, 'align' => 'start']" :md="['slidesToScroll' => 2]" :lg="['slidesToScroll' => 3]">
         @posts
-            <div class="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.333%] min-w-0">
+            <x-organizers.carousel-slide :size="100" :size-md="50" :size-lg="33">
                 @includeFirst(['partials.post-types.content-' . get_post_type(), 'partials.post-types.content'])
-            </div>
+            </x-organizers.carousel-slide>
         @endposts
     </x-organizers.carousel>
 @endif

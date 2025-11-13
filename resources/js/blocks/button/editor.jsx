@@ -4,7 +4,7 @@
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, RichText, InspectorControls, useSetting } from '@wordpress/block-editor';
 import { PanelBody, SelectControl, ToggleControl, ColorPalette } from '@wordpress/components';
-import { getButtonAttributes } from './utils';
+import { getButtonAttributes } from './attributes';
 import ButtonToolbar from './toolbar';
 
 /**
@@ -40,7 +40,11 @@ export default function Edit({ attributes, setAttributes }) {
     } = attributes;
 
     const blockProps = useBlockProps();
-    const { TagName, buttonAttributes } = getButtonAttributes(attributes);
+    
+    const config = window.componentConfig?.button || {};
+    const commonConfig = window.componentConfig?.common || {};
+    
+    const { TagName, buttonAttributes } = getButtonAttributes(attributes, config, commonConfig);
 
     // Get Gutenberg's theme color palette
     const wpColorPalette = useSetting('color.palette') || [];

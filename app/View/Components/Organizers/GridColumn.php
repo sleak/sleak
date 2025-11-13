@@ -30,6 +30,13 @@ class GridColumn extends Component
     protected $config;
 
     /**
+     * The common config.
+     *
+     * @var array
+     */
+    protected $commonConfig;
+
+    /**
      * Create the component instance.
      */
     public function __construct(
@@ -181,6 +188,7 @@ class GridColumn extends Component
         public $class = false,
     ) {
         $this->config = config('components.grid-column', []);
+        $this->commonConfig = config('components.common', []);
         $this->attr = $this->buildAttributes();
     }
 
@@ -189,70 +197,70 @@ class GridColumn extends Component
         $classes = new ClassFactory();
 
         // Size
-        if ($this->size !== null && isset($this->config['size'][$this->size])) {
-            $classes->apply($this->config['size'][$this->size]);
+        if ($this->size !== null && isset($this->config['size']['base'][$this->size])) {
+            $classes->apply($this->config['size']['base'][$this->size]);
         }
 
         // Responsive sizes
-        $responsiveSizes = ['sizeSm' => 'sizeSm','sizeMd' => 'sizeMd', 'sizeLg' => 'sizeLg', 'sizeXl' => 'sizeXl'];
-
-        foreach ($responsiveSizes as $prop => $configKey) {
-            $value = $this->$prop;
-            if ($value !== null && isset($this->config[$configKey][$value])) {
-                $classes->apply($this->config[$configKey][$value]);
+        if (isset($this->config['size']['responsive'])) {
+            foreach ($this->config['size']['responsive'] as $prop => $breakpoint) {
+                $value = $this->$prop;
+                if ($value !== null && isset($this->config['size'][$breakpoint][$value])) {
+                    $classes->apply($this->config['size'][$breakpoint][$value]);
+                }
             }
         }
 
         // Start
-        if ($this->start !== null && isset($this->config['start'][$this->start])) {
-            $classes->apply($this->config['start'][$this->start]);
+        if ($this->start !== null && isset($this->config['start']['base'][$this->start])) {
+            $classes->apply($this->config['start']['base'][$this->start]);
         }
 
         // Responsive starts
-        $responsiveStarts = ['startSm' => 'startSm', 'startMd' => 'startMd', 'startLg' => 'startLg', 'startXl' => 'startXl'];
-
-        foreach ($responsiveStarts as $prop => $configKey) {
-            $value = $this->$prop;
-            if ($value !== null && isset($this->config[$configKey][$value])) {
-                $classes->apply($this->config[$configKey][$value]);
+        if (isset($this->config['start']['responsive'])) {
+            foreach ($this->config['start']['responsive'] as $prop => $breakpoint) {
+                $value = $this->$prop;
+                if ($value !== null && isset($this->config['start'][$breakpoint][$value])) {
+                    $classes->apply($this->config['start'][$breakpoint][$value]);
+                }
             }
         }
 
         // Order
-        if ($this->order !== null && isset($this->config['order'][$this->order])) {
-            $classes->apply($this->config['order'][$this->order]);
+        if ($this->order !== null && isset($this->config['order']['base'][$this->order])) {
+            $classes->apply($this->config['order']['base'][$this->order]);
         }
 
         // Responsive orders
-        $responsiveOrders = ['orderSm' => 'orderSm', 'orderMd' => 'orderMd', 'orderLg' => 'orderLg', 'orderXl' => 'orderXl'];
-
-        foreach ($responsiveOrders as $prop => $configKey) {
-            $value = $this->$prop;
-            if ($value !== null && isset($this->config[$configKey][$value])) {
-                $classes->apply($this->config[$configKey][$value]);
+        if (isset($this->config['order']['responsive'])) {
+            foreach ($this->config['order']['responsive'] as $prop => $breakpoint) {
+                $value = $this->$prop;
+                if ($value !== null && isset($this->config['order'][$breakpoint][$value])) {
+                    $classes->apply($this->config['order'][$breakpoint][$value]);
+                }
             }
         }
 
         // Vertical spacing
         if (!$this->noVerticalSpacing && $this->verticalSpacing !== null) {
-            if (isset($this->config['verticalSpacing'][$this->verticalSpacing])) {
-                $classes->apply($this->config['verticalSpacing'][$this->verticalSpacing]);
+            if (isset($this->commonConfig['verticalSpacing'][$this->verticalSpacing])) {
+                $classes->apply($this->commonConfig['verticalSpacing'][$this->verticalSpacing]);
             }
         }
 
         // Align
-        if ($this->align && isset($this->config['align'][$this->align])) {
-            $classes->apply($this->config['align'][$this->align]);
+        if ($this->align && isset($this->commonConfig['align'][$this->align])) {
+            $classes->apply($this->commonConfig['align'][$this->align]);
         }
 
         // Justify
-        if ($this->justify && isset($this->config['justify'][$this->justify])) {
-            $classes->apply($this->config['justify'][$this->justify]);
+        if ($this->justify && isset($this->commonConfig['justify'][$this->justify])) {
+            $classes->apply($this->commonConfig['justify'][$this->justify]);
         }
 
         // Text align
-        if ($this->textAlign && isset($this->config['textAlign'][$this->textAlign])) {
-            $classes->apply($this->config['textAlign'][$this->textAlign]);
+        if ($this->textAlign && isset($this->commonConfig['textAlign'][$this->textAlign])) {
+            $classes->apply($this->commonConfig['textAlign'][$this->textAlign]);
         }
 
         // Class

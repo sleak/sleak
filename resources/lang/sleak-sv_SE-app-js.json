@@ -24,6 +24,294 @@
       ],
       "Switch to light theme": [
         "Växla till ljust tema"
+      ],
+      "Alert Settings": [
+        "Varningsinställningar"
+      ],
+      "Theme": [
+        "Tema"
+      ],
+      "Info": [
+        "Info"
+      ],
+      "Success": [
+        "Framgång"
+      ],
+      "Warning": [
+        "Varning"
+      ],
+      "Error": [
+        "Fel"
+      ],
+      "Theme Color": [
+        "Temafärg"
+      ],
+      "Size": [
+        "Storlek"
+      ],
+      "No Vertical Spacing": [
+        "Inget vertikalt mellanrum"
+      ],
+      "Vertical Spacing": [
+        "Vertikalt mellanrum"
+      ],
+      "General Settings": [
+        "Allmänna inställningar"
+      ],
+      "Container Size": [
+        "Containerstorlek"
+      ],
+      "Full Height": [
+        "Full höjd"
+      ],
+      "Respect Header": [
+        "Respektera header"
+      ],
+      "Background Settings": [
+        "Bakgrundsinställningar"
+      ],
+      "Dark Mode": [
+        "Mörkt läge"
+      ],
+      "Set background image": [
+        "Ange bakgrundsbild"
+      ],
+      "Replace image": [
+        "Ersätt bild"
+      ],
+      "Remove image": [
+        "Ta bort bild"
+      ],
+      "Background Position": [
+        "Bakgrundsposition"
+      ],
+      "Background Size": [
+        "Bakgrundsstorlek"
+      ],
+      "Background Repeat": [
+        "Bakgrundsupprepning"
+      ],
+      "Overlay": [
+        "Överlägg"
+      ],
+      "Anchor ID": [
+        "Ankar-ID"
+      ],
+      "Add an ID for anchor links (e.g., #section-1)": [
+        "Lägg till ett ID för ankarlänkar (t.ex. #section-1)"
+      ],
+      "Min Height": [
+        "Minsta höjd"
+      ],
+      "None": [
+        "Ingen"
+      ],
+      "Min Height (Small)": [
+        "Minsta höjd (Liten)"
+      ],
+      "Min Height (Medium)": [
+        "Minsta höjd (Medium)"
+      ],
+      "Min Height (Large)": [
+        "Minsta höjd (Stor)"
+      ],
+      "Min Height (Extra Large)": [
+        "Minsta höjd (Extra Stor)"
+      ],
+      "1 Column": [
+        "1 kolumn"
+      ],
+      "Single column layout": [
+        "Enkolumnslayout"
+      ],
+      "This is a single column layout. You can add any content here including text, images, buttons, and other blocks. This example text will help you see how your content will look in this layout.": [
+        "Detta är en enkolumnslayout. Du kan lägga till vilket innehåll som helst här inklusive text, bilder, knappar och andra block. Denna exempeltext hjälper dig att se hur ditt innehåll kommer att se ut i denna layout."
+      ],
+      "2 Columns (6:6)": [
+        "2 kolumner (6:6)"
+      ],
+      "Left Column": [
+        "Vänster kolumn"
+      ],
+      "This is the left column in a two-column layout. On mobile devices, this content will stack above the right column. On medium screens and larger, both columns will display side by side.": [
+        "Detta är den vänstra kolumnen i en tvåkolumnslayout. På mobila enheter kommer detta innehåll att staplas ovanför den högra kolumnen. På medelstora skärmar och större kommer båda kolumnerna att visas sida vid sida."
+      ],
+      "Right Column": [
+        "Höger kolumn"
+      ],
+      "This is the right column in a two-column layout. You can add different types of content here such as images, forms, or additional text content to complement the left column.": [
+        "Detta är den högra kolumnen i en tvåkolumnslayout. Du kan lägga till olika typer av innehåll här såsom bilder, formulär eller ytterligare textinnehåll för att komplettera den vänstra kolumnen."
+      ],
+      "2 Columns (4:8)": [
+        "2 kolumner (4:8)"
+      ],
+      "Column": [
+        "Kolumn"
+      ],
+      "This is a smaller sidebar column. It's perfect for navigation, contact information, or supplementary content that doesn't need as much space as the main content area.": [
+        "Detta är en mindre sidokolumn. Den är perfekt för navigering, kontaktinformation eller kompletterande innehåll som inte behöver lika mycket utrymme som huvudinnehållsområdet."
+      ],
+      "You can add multiple paragraphs, images, and other content blocks here to create rich, engaging content for your visitors.": [
+        "Du kan lägga till flera stycken, bilder och andra innehållsblock här för att skapa rikt, engagerande innehåll för dina besökare."
+      ],
+      "2 Columns (8:4)": [
+        "2 kolumner (8:4)"
+      ],
+      "This is the primary content area that takes up most of the available space. It's perfect for detailed articles, product descriptions, or any content that needs to be the main focus of the page.": [
+        "Detta är det primära innehållsområdet som tar upp det mesta av det tillgängliga utrymmet. Det är perfekt för detaljerade artiklar, produktbeskrivningar eller vilket innehåll som helst som behöver vara sidans huvudfokus."
+      ],
+      "This smaller column is great for quick links, contact details, or related content that supports the main article without taking up too much space.": [
+        "Denna mindre kolumn är perfekt för snabblänkar, kontaktuppgifter eller relaterat innehåll som stödjer huvudartikeln utan att ta upp för mycket utrymme."
+      ],
+      "3 Columns (4:4:4)": [
+        "3 kolumner (4:4:4)"
+      ],
+      "Column One": [
+        "Kolumn ett"
+      ],
+      "This is the first column in a three-column layout. Each column gets equal space and can contain different types of content such as features, services, or product highlights.": [
+        "Detta är den första kolumnen i en trekolumnslayout. Varje kolumn får lika mycket utrymme och kan innehålla olika typer av innehåll såsom funktioner, tjänster eller produktframhävanden."
+      ],
+      "Column Two": [
+        "Kolumn två"
+      ],
+      "This is the second column. Three-column layouts are great for comparing features, displaying testimonials, or organizing content into logical groups.": [
+        "Detta är den andra kolumnen. Trekolumnslayouter är perfekta för att jämföra funktioner, visa rekommendationer eller organisera innehåll i logiska grupper."
+      ],
+      "Column Three": [
+        "Kolumn tre"
+      ],
+      "This is the third column. On mobile devices, all three columns will stack vertically for better readability and user experience.": [
+        "Detta är den tredje kolumnen. På mobila enheter kommer alla tre kolumnerna att staplas vertikalt för bättre läsbarhet och användarupplevelse."
+      ],
+      "Custom": [
+        "Anpassad"
+      ],
+      "Custom Layout": [
+        "Anpassad layout"
+      ],
+      "This is a custom grid layout. You can add as many columns as you need and customize their sizes and positioning to create the perfect layout for your content.": [
+        "Detta är en anpassad rutnätslayout. Du kan lägga till så många kolumner du behöver och anpassa deras storlekar och positionering för att skapa den perfekta layouten för ditt innehåll."
+      ],
+      "Button Settings": [
+        "Knappinställningar"
+      ],
+      "Wrap buttons": [
+        "Radbryt knappar"
+      ],
+      "Gap": [
+        "Mellanrum"
+      ],
+      "Theme Type": [
+        "Tematyp"
+      ],
+      "Solid": [
+        "Solid"
+      ],
+      "Outline": [
+        "Kontur"
+      ],
+      "Extra Small": [
+        "Extra liten"
+      ],
+      "Small": [
+        "Liten"
+      ],
+      "Standard": [
+        "Standard"
+      ],
+      "Large": [
+        "Stor"
+      ],
+      "Extra Large": [
+        "Extra stor"
+      ],
+      "Pill": [
+        "Pill"
+      ],
+      "Chevron": [
+        "Chevron"
+      ],
+      "Chevron Direction": [
+        "Chevronriktning"
+      ],
+      "Right": [
+        "Höger"
+      ],
+      "Left": [
+        "Vänster"
+      ],
+      "Button text...": [
+        "Knapptext..."
+      ],
+      "Size Settings": [
+        "Storleksinställningar"
+      ],
+      "Size (Small)": [
+        "Storlek (Liten)"
+      ],
+      "Size (Medium)": [
+        "Storlek (Medium)"
+      ],
+      "Size (Large)": [
+        "Storlek (Stor)"
+      ],
+      "Size (Extra Large)": [
+        "Storlek (Extra stor)"
+      ],
+      "Start Position": [
+        "Startposition"
+      ],
+      "Start": [
+        "Start"
+      ],
+      "Start (Small)": [
+        "Start (Liten)"
+      ],
+      "Start (Medium)": [
+        "Start (Medium)"
+      ],
+      "Start (Large)": [
+        "Start (Stor)"
+      ],
+      "Start (Extra Large)": [
+        "Start (Extra stor)"
+      ],
+      "Order": [
+        "Ordning"
+      ],
+      "Order (Small)": [
+        "Ordning (Liten)"
+      ],
+      "Order (Medium)": [
+        "Ordning (Medium)"
+      ],
+      "Order (Large)": [
+        "Ordning (Stor)"
+      ],
+      "Order (Extra Large)": [
+        "Ordning (Extra stor)"
+      ],
+      "Spacing": [
+        "Mellanrum"
+      ],
+      "Gap Settings": [
+        "Mellanrumsinställningar"
+      ],
+      "Gap (Small)": [
+        "Mellanrum (Liten)"
+      ],
+      "Gap (Medium)": [
+        "Mellanrum (Medium)"
+      ],
+      "Gap (Large)": [
+        "Mellanrum (Stor)"
+      ],
+      "Gap (Extra Large)": [
+        "Mellanrum (Extra stor)"
+      ],
+      "Choose a layout": [
+        "Välj en layout"
       ]
     }
   }

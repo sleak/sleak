@@ -14,8 +14,8 @@ import ClassFactory from '@utilities/classFactory';
 const getHeadingClasses = (attributes, existingClassName = '') => {
     const { fontSize, level } = attributes;
     
-    // Get config from window.sleakConfig
-    const config = window.sleakConfig?.heading || {};
+    // Get config from window.componentConfig
+    const config = window.componentConfig?.heading || {};
     const { levels = {}, sizes = {} } = config;
     
     // Initialize ClassFactory with existing classes

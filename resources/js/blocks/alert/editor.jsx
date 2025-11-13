@@ -4,7 +4,7 @@
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, InnerBlocks, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, SelectControl, ToggleControl } from '@wordpress/components';
-import { getAlertAttributes } from './utils';
+import { getAlertAttributes } from './attributes';
 
 /**
  * Edit function that defines the editor interface
@@ -16,7 +16,11 @@ export default function Edit({ attributes, setAttributes }) {
     } = attributes;
 
     const blockProps = useBlockProps();
-    const { alertAttributes } = getAlertAttributes(attributes);
+    
+    const config = window.componentConfig?.alert || {};
+    const commonConfig = window.componentConfig?.common || {};
+    
+    const { alertAttributes } = getAlertAttributes(attributes, config, commonConfig);
 
     return (
         <>
@@ -32,15 +36,6 @@ export default function Edit({ attributes, setAttributes }) {
                             { label: __('Error', 'sleak'), value: 'error' }
                         ]}
                         onChange={(value) => setAttributes({ themeColor: value })}
-                    />
-                    <SelectControl
-                        label={__('Type', 'sleak')}
-                        value={type}
-                        options={[
-                            { label: __('Default', 'sleak'), value: '' },
-                            { label: __('Dismissible', 'sleak'), value: 'dismissible' }
-                        ]}
-                        onChange={(value) => setAttributes({ type: value })}
                     />
                 </PanelBody>
             </InspectorControls>

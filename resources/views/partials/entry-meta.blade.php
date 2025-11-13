@@ -1,8 +1,6 @@
 <div class="flex flex-wrap items-center gap-6 text-sm text-gray-600">
     <div class="flex items-center gap-2">
-        <x-ui.icon size="sm" class="text-gray-500">
-            @svg('icons.news')
-        </x-ui.icon>
+        <x-heroicon-o-calendar class="size-5 text-gray-500" />
 
         <time class="dt-published flex flex-col leading-tight" datetime="{{ get_post_time('c', true) }}">
             <span class="font-medium text-gray-900">{{ get_the_date() }}</span>

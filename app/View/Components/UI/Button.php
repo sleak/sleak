@@ -24,6 +24,20 @@ class Button extends Component
     public $attr = [];
 
     /**
+     * The button config.
+     *
+     * @var array
+     */
+    protected $config;
+
+    /**
+     * The common config.
+     *
+     * @var array
+     */
+    protected $commonConfig;
+
+    /**
      * Display chevron on the left side.
      *
      * @var bool
@@ -117,6 +131,8 @@ class Button extends Component
          */
         public $atts = false,
     ) {
+        $this->config = config('components.button', []);
+        $this->commonConfig = config('components.common', []);
         $this->normaliseChevron();
         $this->attr = $this->buildAttributes();
     }
@@ -126,81 +142,30 @@ class Button extends Component
         $classes = new ClassFactory();
 
         // Base button classes
-        $classes->apply('inline-flex items-center justify-center cursor-pointer font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 no-underline contrast-more:ring-1 contrast-more:ring-black');
+        if (isset($this->config['base'])) {
+            $classes->apply($this->config['base']);
+        }
 
         // Theme type and color combinations
-        switch ($this->themeColor) {
-            case 'primary':
-                if ($this->themeType == 'outline') {
-                    $classes->apply('border border-primary-500 text-primary-600 hover:bg-primary-50 focus-visible:outline-primary-600');
-                } else {
-                    $classes->apply('bg-primary-500 text-white shadow-sm hover:bg-primary-600 focus-visible:outline-primary-600');
-                }
-                break;
-            case 'secondary':
-                if ($this->themeType == 'outline') {
-                    $classes->apply('border border-secondary-300 text-secondary-700 hover:bg-secondary-50 focus-visible:outline-secondary-600');
-                } else {
-                    $classes->apply('bg-secondary-500 text-white shadow-sm hover:bg-secondary-600 focus-visible:outline-secondary-600');
-                }
-                break;
-            case 'success':
-                if ($this->themeType == 'outline') {
-                    $classes->apply('border border-green-500 text-green-600 hover:bg-green-50 focus-visible:outline-green-600');
-                } else {
-                    $classes->apply('bg-green-500 text-white shadow-sm hover:bg-green-600 focus-visible:outline-green-600');
-                }
-                break;
-            case 'danger':
-                if ($this->themeType == 'outline') {
-                    $classes->apply('border border-red-500 text-red-600 hover:bg-red-50 focus-visible:outline-red-600');
-                } else {
-                    $classes->apply('bg-red-500 text-white shadow-sm hover:bg-red-600 focus-visible:outline-red-600');
-                }
-                break;
-            case 'warning':
-                if ($this->themeType == 'outline') {
-                    $classes->apply('border border-yellow-500 text-yellow-600 hover:bg-yellow-50 focus-visible:outline-yellow-600');
-                } else {
-                    $classes->apply('bg-yellow-500 text-white shadow-sm hover:bg-yellow-600 focus-visible:outline-yellow-600');
-                }
-                break;
-            default:
-                if ($this->themeType == 'outline') {
-                    $classes->apply('border border-gray-800 text-gray-800 hover:bg-gray-100/50 dark:hover:bg-gray-900/20 focus-visible:outline-gray-600');
-                } else {
-                    $classes->apply('bg-gray-900 text-white shadow-sm hover:bg-gray-700 focus-visible:outline-gray-600');
-                }
+        $colorKey = $this->themeColor ?: 'default';
+        if (isset($this->config['themeColor'][$colorKey][$this->themeType])) {
+            $classes->apply($this->config['themeColor'][$colorKey][$this->themeType]);
         }
 
         // Pill styling
-        if ($this->pill) {
-            $classes->apply('rounded-full');
-        } else {
-            $classes->apply('rounded-lg');
+        $pillKey = $this->pill ? 'true' : 'false';
+        if (isset($this->config['pill'][$pillKey])) {
+            $classes->apply($this->config['pill'][$pillKey]);
         }
 
-        switch ($this->size) {
-            case 'xs':
-                $classes->apply('px-3 py-1.5 text-xs');
-                break;
-            case 'sm':
-                $classes->apply('px-4 py-2.5 text-sm');
-                break;
-            case 'md':
-                $classes->apply('px-6 py-3 text-sm');
-                break;
-            case 'lg':
-                $classes->apply('px-7 py-3.5 text-base');
-                break;
-            case 'xl':
-                $classes->apply('px-9 py-4 text-lg');
-                break;
+        // Size mapping
+        if ($this->size && isset($this->config['size'][$this->size])) {
+            $classes->apply($this->config['size'][$this->size]);
         }
 
         // Chevron styling
-        if ($this->chevronLeft || $this->chevronRight) {
-            $classes->apply('gap-x-1');
+        if (($this->chevronLeft || $this->chevronRight) && isset($this->config['chevron'])) {
+            $classes->apply($this->config['chevron']);
         }
 
         if ($this->class) {

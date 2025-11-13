@@ -2,6 +2,8 @@
 
 namespace App\Core;
 
+use Illuminate\Support\Facades\Vite;
+
 class Blocks
 {
     public function __construct()
@@ -11,6 +13,9 @@ class Blocks
         }
 
         add_action('init', [$this, 'registerBlocks']);
+        add_filter('block_editor_settings_all', [$this, 'blockEditorSettings']);
+        add_filter('admin_head', [$this, 'adminHead']);
+        add_action('admin_enqueue_scripts', [$this, 'enqueueScripts'], 100);
         add_action('block_categories_all', [$this, 'registerBlockCategory']);
         add_filter('allowed_block_types_all', [$this, 'filterAllowedBlocks'], 10, 2);
     }
@@ -38,6 +43,65 @@ class Blocks
                 register_block_type($block_json_path);
             }
         }
+    }
+
+    /**
+     * Inject styles into the block editor.
+     *
+     * @param array $settings
+     * @return array
+     */
+    public function blockEditorSettings($settings)
+    {
+        $style = Vite::asset('resources/css/editor.css');
+
+        $settings['styles'][] = [
+            'css' => "@import url('{$style}')",
+        ];
+
+        return $settings;
+    }
+
+    /**
+     * Inject scripts into the block editor.
+     *
+     * @return void
+     */
+    public function adminHead()
+    {
+        if (! get_current_screen()?->is_block_editor()) {
+            return;
+        }
+
+        $dependencies = json_decode(Vite::content('editor.deps.json'));
+
+        foreach ($dependencies as $dependency) {
+            if (! wp_script_is($dependency)) {
+                wp_enqueue_script($dependency);
+            }
+        }
+    }
+
+    /**
+     * Enqueue scripts for the block editor.
+     *
+     * @return void
+     */
+    public function enqueueScripts()
+    {
+        wp_enqueue_script('editor-js', Vite::asset('resources/js/editor.js'), ['wp-i18n'], null, true);
+        wp_set_script_translations('editor-js', 'sleak', get_stylesheet_directory() . '/resources/lang/');
+
+        wp_localize_script('editor-js', 'componentConfig', [
+            'grid' => config('components.grid', []),
+            'gridColumn' => config('components.grid-column', []),
+            'heading' => config('components.heading', []),
+            'section' => config('components.section', []),
+            'alert' => config('components.alert', []),
+            'button' => config('components.button', []),
+            'buttons' => config('components.buttons', []),
+            'common' => config('components.common', []),
+        ]);
     }
 
     /**
