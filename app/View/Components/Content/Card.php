@@ -116,7 +116,7 @@ class Card extends Component
         $classes = new ClassFactory();
 
         // Base card classes
-        $classes->apply('rounded-xl overflow-hidden relative');
+        $classes->apply('rounded-xl overflow-hidden relative contrast-more:ring-1 contrast-more:ring-black');
 
         // Theme color
         if ($this->themeColor) {

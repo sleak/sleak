@@ -82,14 +82,30 @@
         </x-slot>
     </x-ui.offcanvas>
 
-    <x-ui.offcanvas position="end" size="md" title="Search" data-ref="offcanvas-search">
+    <x-ui.offcanvas position="end" size="md" :title="__('Search', 'sleak')" data-ref="offcanvas-search">
         <form role="search" method="get" id="searchform" action="{!! home_url('/') !!}" >
             <x-forms.label class="sr-only" for="s">{!! __('Search', 'sleak') !!}: </x-forms.label>
             <x-forms.input id="s" input-name="s" type="search" :value="get_search_query()" placeholder="Search" leading-icon="magnifying-glass" />
         </form>
     </x-ui.offcanvas>
 
-    <x-ui.offcanvas position="end" title="Favorites" data-ref="offcanvas-favorites">
+    <x-ui.offcanvas position="end" data-ref="offcanvas-favorites">
+        <x-slot name="header">
+            @set($titleId, $component->titleId())
+            
+            <x-ui.heading :level="3" size="xl" :id="$titleId" class="flex items-center gap-2">
+                <x-ui.icon class="mr-2">
+                    <x-icon-icons.heart />
+
+                    <x-slot name="badge">
+                        <x-ui.badge size="sm" theme-color="primary" pill equilateral>3</x-ui.badge>
+                    </x-slot>
+                </x-ui.icon>
+
+                {!! __('Favorites', 'sleak') !!}
+            </x-ui.heading>
+        </x-slot>
+
         <x-ui.alert type="info">
             <p>{!! __('No favorites yet', 'sleak') !!}</p>
         </x-ui.alert>

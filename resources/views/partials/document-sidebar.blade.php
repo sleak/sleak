@@ -6,7 +6,7 @@
             </x-ui.heading>
         @endif
 
-        <div class="p-4 rounded-xl border border-gray-200">
+        <div class="p-4 rounded-xl border border-gray-200 contrast-more:border-black">
             @if($navigation)
                 <x-navigation.vertical-menu :items="$navigation" id="on-page-navigation" type="table-of-contents"></x-navigation.vertical-menu>
             @else

@@ -20,7 +20,7 @@
         x-on:keydown.esc.prevent="!confirmation && (open = false)"
         tabindex="-1"
         role="dialog"
-        aria-labelledby="modal-title"
+        aria-labelledby="{{ $titleId }}"
         class="z-90 fixed inset-0 flex items-center justify-center overflow-y-auto overflow-x-hidden bg-gray-700/75 dark:bg-gray-300/50 backdrop-blur-xs p-4 will-change-auto lg:p-8"
     >
         <div
@@ -41,7 +41,11 @@
                 <div
                     class="flex items-center {{ $confirmation ? 'justify-center' : 'justify-between' }} border-b border-zinc-100 contrast-more:border-black px-5 py-4 md:px-7"
                 >
-                    <h3 id="modal-title" class="text-lg font-semibold {{ $confirmation ? 'text-center' : '' }}">{{ $title }}</h3>
+                    @isset($header)
+                        {!! $header !!}
+                    @elseif($title)
+                        <h3 :id="$titleId" class="text-lg font-semibold {{ $confirmation ? 'text-center' : '' }}">{{ $title }}</h3>
+                    @endif
 
                     @if(!$confirmation)
                         <x-ui.icon size="sm" type="boxed" element="button" x-on:click="open = false" aria-label="Close modal" pill>

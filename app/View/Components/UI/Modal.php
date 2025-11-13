@@ -23,9 +23,23 @@ class Modal extends Component
     public $attr = [];
 
     /**
+     * The offcanvas title id
+     *
+     * @var string
+     */
+    public $titleId;
+
+    /**
      * Create the component instance.
      */
     public function __construct(
+        /**
+         * The modal data ref
+         *
+         * @var string
+         */
+        public $dataRef = '',
+
         /**
          * The modal size
          * 'xs', 'sm', 'md', 'lg', 'xl'
@@ -102,7 +116,21 @@ class Modal extends Component
             $attr->add('data-component', $this->name);
         }
 
+        if ($this->dataRef) {
+            $attr->add('data-ref', $this->dataRef);
+        }
+
         return $attr->toArray();
+    }
+
+    /**
+     * Get the title id
+     *
+     * @return string
+     */
+    public function titleId():string
+    {
+        return $this->dataRef . '-title';
     }
 
     /**

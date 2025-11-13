@@ -2,7 +2,6 @@
     x-data="offcanvas"
     data-position="{{ $position }}"
     data-size="{{ $size }}"
-    data-mobile-full-width="{{ $mobileFullWidth ? 'true' : 'false' }}"
     {!! $attributes->merge($attr) !!}
 >
     {{ $trigger ?? '' }}
@@ -33,15 +32,19 @@
         x-on:keydown.escape.prevent="open = false"
         tabindex="-1"
         role="dialog"
-        aria-labelledby="offcanvas-title"
+        aria-labelledby="{{ $titleId }}"
         class="fixed z-100 flex flex-col bg-white shadow-lg will-change-transform rounded-xl contrast-more:ring-1 contrast-more:ring-black"
         x-bind:class="containerClasses"
     >
-        @if($title)
+        @if($title || isset($header))
             <div
                 class="flex min-h-16 flex-none items-center justify-between border-b border-zinc-100 contrast-more:border-black px-5 md:px-7"
             >
-                <x-ui.heading :level="3" size="xl" id="offcanvas-title">{{ $title }}</x-ui.heading>
+                @isset($header)
+                    {!! $header !!}
+                @elseif($title)
+                    <x-ui.heading :level="3" size="xl" :id="$titleId">{{ $title }}</x-ui.heading>
+                @endif
                 
                 <x-ui.icon size="sm" type="boxed" element="button" x-on:click="open = false" aria-label="Close offcanvas" pill>
                     <x-heroicon-o-x-mark class="size-5" />
@@ -50,12 +53,12 @@
         @endif
 
         <div class="flex grow flex-col overflow-y-auto p-5 md:p-7 space-y-4">
-            {{ $slot }}
+            {!! $slot !!}
         </div>
 
         @isset($footer)
             <div class="flex items-center justify-end gap-3 border-t border-zinc-100 contrast-more:border-black px-5 py-4 md:px-7">
-                {{ $footer }}
+                {!! $footer !!}
             </div>
         @endisset
     </div>

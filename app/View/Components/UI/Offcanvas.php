@@ -23,9 +23,23 @@ class Offcanvas extends Component
     public $attr = [];
 
     /**
+     * The offcanvas title id
+     *
+     * @var string
+     */
+    public $titleId;
+
+    /**
      * Create the component instance.
      */
     public function __construct(
+        /**
+         * The offcanvas data ref
+         *
+         * @var string
+         */
+        public $dataRef = '',
+
         /**
          * The offcanvas position/align
          * 'start', 'end', 'top', 'bottom'
@@ -48,13 +62,6 @@ class Offcanvas extends Component
          * @var string
          */
         public $title = '',
-
-        /**
-         * Mobile full width
-         *
-         * @var bool
-         */
-        public $mobileFullWidth = false,
 
         /**
          * Disable page scrolling when offcanvas is open
@@ -94,7 +101,21 @@ class Offcanvas extends Component
             $attr->add('data-component', $this->name);
         }
 
+        if ($this->dataRef) {
+            $attr->add('data-ref', $this->dataRef);
+        }
+
         return $attr->toArray();
+    }
+
+    /**
+     * Get the title id
+     *
+     * @return string
+     */
+    public function titleId():string
+    {
+        return $this->dataRef . '-title';
     }
 
     /**

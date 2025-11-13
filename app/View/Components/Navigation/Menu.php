@@ -141,7 +141,7 @@ class Menu extends Component
                 $item->indicatorIconClasses ?? ''
             );
 
-            $defaultDropdownClasses = 'absolute top-full -right-8 z-50 mt-3 w-screen max-w-2xs overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-gray-900/5';
+            $defaultDropdownClasses = 'absolute top-full -right-8 z-50 mt-3 w-screen max-w-2xs overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-gray-900/5 contrast-more:ring-black';
 
             $item->dropdownClasses = $hasChildren
                 ? $this->mergeClasses(
