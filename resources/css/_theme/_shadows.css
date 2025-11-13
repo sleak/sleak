@@ -11,12 +11,14 @@
 
 /* Dark mode shadow overrides */
 .dark {
-    --shadow-sm: "none";
-    --shadow: "none";
-    --shadow-md: "none";
-    --shadow-lg: "none";
-    --shadow-xl: "none";
-    --shadow-2xl: "none";
-    --shadow-inner: "none";
+    .shadow-sm,
+    .shadow,
+    .shadow-md,
+    .shadow-lg,
+    .shadow-xl,
+    .shadow-2xl,
+    .shadow-inner {
+        --tw-shadow: none;
+    }
 }
 

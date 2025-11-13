@@ -2,37 +2,27 @@
 
 @section('content')
     <x-organizers.section size="2xl" class="min-h-[60vh] flex items-center">
-        <x-organizers.container size="3xl" class="text-center">
-            <div class="mb-8">
-                <h1 class="text-[8rem] font-bold text-gray-200 mb-4 tracking-tight">
-                    404
-                </h1>
+        <x-organizers.container size="3xl" vertical-spacing="6" class="text-center">
+            <div class="mb-6">
+                @svg('general.404', 'w-full max-w-[500px] h-auto text-primary-600 mx-auto')
             </div>
 
-            <x-ui.heading :level="1" size="5xl" class="text-gray-900 mb-4 font-bold">
-                {!! __('Page not found', 'sleak') !!}
-            </x-ui.heading>
+            <div class="space-y-1">
+                <x-ui.heading :level="5" class="text-primary-600 font-bold">
+                    {!! __('Page not found', 'sleak') !!}
+                </x-ui.heading>
 
-            <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-                {!! __('Sorry, but the page you are trying to view does not exist.', 'sleak') !!}
-            </p>
+                <x-ui.heading :level="2">
+                    {!! __('Whoops! That page doesn’t exist.', 'sleak') !!}
+                </x-ui.heading>
+            </div>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <x-ui.button 
-                    theme-color="primary" 
-                    size="lg"
-                    :link="['href' => home_url('/')]"
-                    chevron
-                >
+            <div class="flex items-center justify-center gap-4">
+                <x-ui.button theme-color="primary" :link="['href' => home_url('/')]" chevron>
                     {!! __('Go to homepage', 'sleak') !!}
                 </x-ui.button>
                 
-                <x-ui.button 
-                    theme-color="primary" 
-                    theme-type="outline" 
-                    size="lg"
-                    onclick="window.history.back()"
-                >
+                <x-ui.button theme-color="primary" theme-type="outline" onclick="window.history.back()" chevron>
                     {!! __('Go back', 'sleak') !!}
                 </x-ui.button>
             </div>

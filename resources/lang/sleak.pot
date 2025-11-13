@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-11-07T03:19:41+00:00\n"
+"POT-Creation-Date: 2025-11-13T15:52:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sleak\n"
@@ -34,12 +34,20 @@ msgstr ""
 msgid "https://consid.se"
 msgstr ""
 
-#: app/Core/Blocks.php:28
+#: app/Core/Blocks.php:50
 msgid "sleak"
+msgstr ""
+
+#: app/Core/DocumentSidebar.php:210
+msgid "On this page:"
 msgstr ""
 
 #: app/Core/Theme.php:133
 msgid "Primary Navigation"
+msgstr ""
+
+#: app/Core/Theme.php:134
+msgid "Mobile Navigation"
 msgstr ""
 
 #: app/Core/Widgets.php:49
@@ -58,45 +66,84 @@ msgstr ""
 msgid "Footer - Column 4"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:24
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:132
+#: app/View/Composers/Breadcrumbs.php:96
+msgid "Posts"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:140
+msgid "A block that displays posts in a grid or carousel"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:183
+#: resources/js/blocks/alert/editor.jsx:37
+msgid "Type"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:184
+msgid "Choose how to select posts"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:186
+msgid "Latest posts"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:187
+#: resources/js/blocks/grid/editor.jsx:217
+msgid "Custom"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:196
+msgid "Appearance"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:197
+msgid "Choose how to display the posts"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:199
+msgid "Grid"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:200
+msgid "Carousel"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:209
+msgid "Number of posts"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:210
+msgid "How many posts to display"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:218
+msgid "Custom posts"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:219
+msgid "Select specific posts to display"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:25
+#: resources/views/styleguide.blade.php:2414
 msgid "Settings"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:27
-msgid "Use as heading"
-msgstr ""
-
 #: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:28
-msgid "Check to make menu item a heading / divider"
-msgstr ""
-
-#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:31
-#: resources/js/blocks/button/editor.jsx:135
-#: resources/js/blocks/grid-column/editor.jsx:217
-#: resources/js/blocks/section/editor.jsx:412
-msgid "Size"
-msgstr ""
-
-#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:32
-msgid "Select size of menu item"
-msgstr ""
-
-#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:34
-msgid "Normal"
-msgstr ""
-
-#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:35
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:31
-#: resources/js/blocks/button/editor.jsx:141
-msgid "Large"
-msgstr ""
-
-#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:40
 msgid "Icon"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:41
+#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:29
 msgid "Select icon to display before menu item"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/DocumentSettings.php:25
+msgid "Heading level for table of contents"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/DocumentSettings.php:26
+msgid "Select the heading level that will be used for the table of contents. Default is H3."
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:24
@@ -120,37 +167,86 @@ msgstr ""
 msgid "Medium"
 msgstr ""
 
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:31
+#: resources/js/blocks/button/editor.jsx:141
+msgid "Large"
+msgstr ""
+
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:32
 msgid "Extra large (Standard)"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:33
-msgid "Extra extra large"
+msgid "2XL large"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:34
+msgid "3XL large"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:35
+msgid "4XL large"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:36
+msgid "5XL large"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:37
-msgid "Hide page header"
+msgid "6XL large"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:38
+msgid "7XL large"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:39
+msgid "8XL large"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:43
+msgid "Hide page header"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:44
 msgid "Check to hide page header with title and breadcrumbs"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:21
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:26
 msgid "Icon Picker"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:30
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:35
 msgid "Error!"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:100
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:134
+msgid "Custom Icons"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:138
+msgid "Hero icons"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:221
 msgid "Remove"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:119
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:242
+msgid "All Icons"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:243
 #, php-format
 msgid "To add icons, add your svg files in the /%s folder in your theme."
+msgstr ""
+
+#: app/View/Components/UI/Dropdown.php:90
+msgid "Dropdown Menu"
+msgstr ""
+
+#: app/View/Components/UI/Dropdown.php:212
+msgid "Dropdown menu"
 msgstr ""
 
 #: app/View/Components/UI/Modal.php:87
@@ -159,6 +255,14 @@ msgstr ""
 
 #: app/View/Components/UI/Modal.php:88
 msgid "Cancel"
+msgstr ""
+
+#: app/View/Composers/Breadcrumbs.php:47
+msgid "Home"
+msgstr ""
+
+#: app/View/Composers/Breadcrumbs.php:124
+msgid "Style Guide"
 msgstr ""
 
 #: app/View/Composers/Post.php:34
@@ -177,11 +281,11 @@ msgid "Page not found"
 msgstr ""
 
 #. Template Name of the theme
-msgid "Fullwidth page template"
+msgid "Document page template"
 msgstr ""
 
 #. Template Name of the theme
-msgid "Style guide"
+msgid "Fullwidth page template"
 msgstr ""
 
 #: resources/views/404.blade.php:18
@@ -208,6 +312,31 @@ msgstr ""
 msgid "Optional"
 msgstr ""
 
+#: resources/views/forms/contactform.blade.php:5
+msgid "Name"
+msgstr ""
+
+#: resources/views/forms/contactform.blade.php:12
+msgid "Email"
+msgstr ""
+
+#: resources/views/forms/contactform.blade.php:19
+msgid "Phone"
+msgstr ""
+
+#: resources/views/forms/contactform.blade.php:26
+msgid "Company"
+msgstr ""
+
+#: resources/views/forms/contactform.blade.php:33
+msgid "Message"
+msgstr ""
+
+#: resources/views/forms/contactform.blade.php:44
+msgid "Submit Form"
+msgstr ""
+
+#: resources/views/home.blade.php:16
 #: resources/views/index.blade.php:10
 #: resources/views/search.blade.php:10
 msgid "Sorry, no results were found."
@@ -221,12 +350,107 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
-#: resources/views/partials/entry-meta.blade.php:7
-msgid "By"
+#: resources/views/layouts/header.blade.php:61
+#: resources/views/styleguide.blade.php:2413
+msgid "Profile"
 msgstr ""
 
-#: resources/views/template-style-guide.blade.php:204
+#: resources/views/layouts/header.blade.php:75
+msgid "Sign in"
+msgstr ""
+
+#: resources/views/layouts/header.blade.php:101
+msgid "Search"
+msgstr ""
+
+#: resources/views/layouts/header.blade.php:115
+msgid "No favorites yet"
+msgstr ""
+
+#: resources/views/partials/pagination.blade.php:43
+#: resources/views/partials/pagination.blade.php:48
+msgid "Page"
+msgstr ""
+
+#: resources/views/partials/pagination.blade.php:69
+msgid "Next page"
+msgstr ""
+
+#: resources/views/partials/post-types/content-search.blade.php:22
+msgid "Read More"
+msgstr ""
+
+#: resources/views/styleguide.blade.php:260
 msgid "Buttons"
+msgstr ""
+
+#: resources/views/styleguide.blade.php:2389
+msgid "Main"
+msgstr ""
+
+#: resources/views/styleguide.blade.php:2391
+msgid "Dashboard"
+msgstr ""
+
+#: resources/views/styleguide.blade.php:2392
+msgid "Projects"
+msgstr ""
+
+#: resources/views/styleguide.blade.php:2393
+msgid "Calendar"
+msgstr ""
+
+#: resources/views/styleguide.blade.php:2397
+msgid "Teams"
+msgstr ""
+
+#: resources/views/styleguide.blade.php:2399
+msgid "Design"
+msgstr ""
+
+#: resources/views/styleguide.blade.php:2400
+msgid "Sales"
+msgstr ""
+
+#: resources/views/styleguide.blade.php:2405
+msgid "Help Center"
+msgstr ""
+
+#: resources/views/styleguide.blade.php:2415
+msgid "Sign out"
+msgstr ""
+
+#: resources/views/styleguide.blade.php:2429
+msgid "Actions Menu"
+msgstr ""
+
+#: resources/views/styleguide.blade.php:2436
+msgid "Aligned Center"
+msgstr ""
+
+#: resources/views/styleguide.blade.php:2443
+msgid "Aligned End"
+msgstr ""
+
+#: resources/views/styleguide.blade.php:2451
+msgid "Account Menu"
+msgstr ""
+
+#: resources/views/styleguide.blade.php:2467
+msgid "Use the slot to add additional sections, toggles, or descriptive content."
+msgstr ""
+
+#: resources/views/styleguide.blade.php:2469
+#: resources/js/blocks/section/editor.jsx:509
+msgid "Dark Mode"
+msgstr ""
+
+#: resources/views/template-document.blade.php:15
+msgid "Menu"
+msgstr ""
+
+#: resources/views/template-document.blade.php:29
+msgid "No content was found"
 msgstr ""
 
 #: resources/js/blocks/alert/editor.jsx:24
@@ -251,10 +475,6 @@ msgstr ""
 
 #: resources/js/blocks/alert/editor.jsx:32
 msgid "Error"
-msgstr ""
-
-#: resources/js/blocks/alert/editor.jsx:37
-msgid "Type"
 msgstr ""
 
 #: resources/js/blocks/alert/editor.jsx:40
@@ -283,8 +503,14 @@ msgid "Outline"
 msgstr ""
 
 #: resources/js/blocks/button/editor.jsx:116
-#: resources/js/blocks/section/editor.jsx:495
+#: resources/js/blocks/section/editor.jsx:517
 msgid "Theme Color"
+msgstr ""
+
+#: resources/js/blocks/button/editor.jsx:135
+#: resources/js/blocks/grid-column/editor.jsx:217
+#: resources/js/blocks/section/editor.jsx:434
+msgid "Size"
 msgstr ""
 
 #: resources/js/blocks/button/editor.jsx:138
@@ -402,12 +628,12 @@ msgid "Spacing"
 msgstr ""
 
 #: resources/js/blocks/grid-column/editor.jsx:366
-#: resources/js/blocks/section/editor.jsx:451
+#: resources/js/blocks/section/editor.jsx:473
 msgid "No Vertical Spacing"
 msgstr ""
 
 #: resources/js/blocks/grid-column/editor.jsx:372
-#: resources/js/blocks/section/editor.jsx:458
+#: resources/js/blocks/section/editor.jsx:480
 msgid "Vertical Spacing"
 msgstr ""
 
@@ -522,10 +748,6 @@ msgstr ""
 msgid "This is the third column. On mobile devices, all three columns will stack vertically for better readability and user experience."
 msgstr ""
 
-#: resources/js/blocks/grid/editor.jsx:217
-msgid "Custom"
-msgstr ""
-
 #: resources/js/blocks/grid/editor.jsx:225
 msgid "Custom Layout"
 msgstr ""
@@ -558,55 +780,59 @@ msgstr ""
 msgid "Choose a layout"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:409
+#: resources/js/blocks/section/editor.jsx:422
 msgid "General Settings"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:429
+#: resources/js/blocks/section/editor.jsx:425
+msgid "Anchor ID"
+msgstr ""
+
+#: resources/js/blocks/section/editor.jsx:428
+msgid "Add an ID for anchor links (e.g., #section-1)"
+msgstr ""
+
+#: resources/js/blocks/section/editor.jsx:451
 msgid "Container Size"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:469
+#: resources/js/blocks/section/editor.jsx:491
 msgid "Full Height"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:476
+#: resources/js/blocks/section/editor.jsx:498
 msgid "Respect Header"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:484
+#: resources/js/blocks/section/editor.jsx:506
 msgid "Background Settings"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:487
-msgid "Dark Mode"
-msgstr ""
-
-#: resources/js/blocks/section/editor.jsx:526
+#: resources/js/blocks/section/editor.jsx:548
 msgid "Set background image"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:559
+#: resources/js/blocks/section/editor.jsx:581
 msgid "Replace image"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:568
+#: resources/js/blocks/section/editor.jsx:590
 msgid "Remove image"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:581
+#: resources/js/blocks/section/editor.jsx:603
 msgid "Background Position"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:598
+#: resources/js/blocks/section/editor.jsx:620
 msgid "Background Size"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:609
+#: resources/js/blocks/section/editor.jsx:631
 msgid "Background Repeat"
 msgstr ""
 
-#: resources/js/blocks/section/editor.jsx:621
+#: resources/js/blocks/section/editor.jsx:643
 msgid "Overlay"
 msgstr ""
 
@@ -726,6 +952,11 @@ msgstr ""
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
+msgid "Red (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
 msgid "Red (800)"
 msgstr ""
 
@@ -766,6 +997,21 @@ msgstr ""
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
+msgid "Amber (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Amber (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Amber (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
 msgid "Yellow (50)"
 msgstr ""
 
@@ -787,6 +1033,11 @@ msgstr ""
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Green (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (100)"
 msgstr ""
 
 #: public/build/assets/theme.json
@@ -816,7 +1067,22 @@ msgstr ""
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
+msgid "Green (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
 msgid "Green (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (950)"
 msgstr ""
 
 #: public/build/assets/theme.json
@@ -932,6 +1198,11 @@ msgstr ""
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Zinc (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Zinc (500)"
 msgstr ""
 
 #: public/build/assets/theme.json
@@ -1112,9 +1383,4 @@ msgstr ""
 #: public/build/assets/theme.json
 msgctxt "Font size name"
 msgid "6xl"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Font size name"
-msgid "9xl"
 msgstr ""

@@ -144,12 +144,7 @@ class Grid extends Component
         }
 
         // Responsive column counts
-        $responsiveCols = [
-            'colsSm' => 'colsSm',
-            'colsMd' => 'colsMd',
-            'colsLg' => 'colsLg',
-            'colsXl' => 'colsXl',
-        ];
+        $responsiveCols = ['colsSm' => 'colsSm', 'colsMd' => 'colsMd', 'colsLg' => 'colsLg', 'colsXl' => 'colsXl'];
 
         foreach ($responsiveCols as $prop => $configKey) {
             $value = $this->$prop;
@@ -165,12 +160,7 @@ class Grid extends Component
         }
 
         // Responsive gaps
-        $responsiveGaps = [
-            'gapSm' => 'gapSm',
-            'gapMd' => 'gapMd',
-            'gapLg' => 'gapLg',
-            'gapXl' => 'gapXl',
-        ];
+        $responsiveGaps = ['gapSm' => 'gapSm', 'gapMd' => 'gapMd', 'gapLg' => 'gapLg', 'gapXl' => 'gapXl'];
 
         foreach ($responsiveGaps as $prop => $configKey) {
             $value = $this->$prop;

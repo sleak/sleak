@@ -257,7 +257,7 @@
 
     <x-organizers.section>
         <x-organizers.container size="6xl">
-            <x-ui.heading :level="2" size="3xl">{!! __('Buttons', 'sleak') !!}</x-ui.heading>
+            <x-ui.heading :level="2" size="3xl">Buttons</x-ui.heading>
             
             <!-- Theme Colors -->
             <div class="space-y-4">
@@ -266,43 +266,43 @@
                     <div class="space-y-2">
                         <x-ui.heading :level="4" size="sm">Primary</x-ui.heading>
                         <div class="flex gap-3">
-                            <x-ui.button theme-color="primary" :link="['href' => 'https://www.google.com', 'target' => '_blank']">Primary Button</x-ui.button>
-                            <x-ui.button theme-color="primary" theme-type="outline">Primary Outline</x-ui.button>
+                            <x-ui.button theme-color="primary" :link="['href' => 'https://www.google.com', 'target' => '_blank']">Primary</x-ui.button>
+                            <x-ui.button theme-color="primary" theme-type="outline">Primary</x-ui.button>
                         </div>
                     </div>
                     <div class="space-y-2">
                         <x-ui.heading :level="4" size="sm">Secondary</x-ui.heading>
                         <div class="flex gap-3">
-                            <x-ui.button theme-color="secondary">Secondary Button</x-ui.button>
-                            <x-ui.button theme-color="secondary" theme-type="outline">Secondary Outline</x-ui.button>
+                            <x-ui.button theme-color="secondary">Secondary</x-ui.button>
+                            <x-ui.button theme-color="secondary" theme-type="outline">Secondary</x-ui.button>
                         </div>
                     </div>
                     <div class="space-y-2">
                         <x-ui.heading :level="4" size="sm">Success</x-ui.heading>
                         <div class="flex gap-3">
-                            <x-ui.button theme-color="success">Success Button</x-ui.button>
-                            <x-ui.button theme-color="success" theme-type="outline">Success Outline</x-ui.button>
+                            <x-ui.button theme-color="success">Success</x-ui.button>
+                            <x-ui.button theme-color="success" theme-type="outline">Success</x-ui.button>
                         </div>
                     </div>
                     <div class="space-y-2">
                         <x-ui.heading :level="4" size="sm">Danger</x-ui.heading>
                         <div class="flex gap-3">
-                            <x-ui.button theme-color="danger">Danger Button</x-ui.button>
-                            <x-ui.button theme-color="danger" theme-type="outline">Danger Outline</x-ui.button>
+                            <x-ui.button theme-color="danger">Danger</x-ui.button>
+                            <x-ui.button theme-color="danger" theme-type="outline">Danger</x-ui.button>
                         </div>
                     </div>
                     <div class="space-y-2">
                         <x-ui.heading :level="4" size="sm">Warning</x-ui.heading>
                         <div class="flex gap-3">
-                            <x-ui.button theme-color="warning">Warning Button</x-ui.button>
-                            <x-ui.button theme-color="warning" theme-type="outline">Warning Outline</x-ui.button>
+                            <x-ui.button theme-color="warning">Warning</x-ui.button>
+                            <x-ui.button theme-color="warning" theme-type="outline">Warning</x-ui.button>
                         </div>
                     </div>
                     <div class="space-y-2">
                         <x-ui.heading :level="4" size="sm">Default</x-ui.heading>
                         <div class="flex gap-3">
-                            <x-ui.button>Default Button</x-ui.button>
-                            <x-ui.button theme-type="outline">Default Outline</x-ui.button>
+                            <x-ui.button>Default</x-ui.button>
+                            <x-ui.button theme-type="outline">Default</x-ui.button>
                         </div>
                     </div>
                 </x-organizers.grid>
@@ -2386,23 +2386,23 @@
             @php
                 $primaryMenu = [
                     [
-                        'label' => __('Main', 'sleak'),
+                        'label' => 'Main',
                         'items' => [
-                            ['label' => __('Dashboard', 'sleak'), 'icon' => 'heroicon-o-home', 'link' => ['href' => '#']],
-                            ['label' => __('Projects', 'sleak'), 'icon' => 'icons.folder', 'link' => ['href' => '#']],
-                            ['label' => __('Calendar', 'sleak'), 'icon' => 'heroicon-o-calendar-days', 'link' => ['href' => '#']],
+                            ['label' => 'Dashboard', 'icon' => 'heroicon-o-home', 'link' => ['href' => '#']],
+                            ['label' => 'Projects', 'icon' => 'icons.folder', 'link' => ['href' => '#']],
+                            ['label' => 'Calendar', 'icon' => 'heroicon-o-calendar-days', 'link' => ['href' => '#']],
                         ],
                     ],
                     [
-                        'label' => __('Teams', 'sleak'),
+                        'label' => 'Teams',
                         'items' => [
-                            ['label' => __('Design', 'sleak'), 'icon' => 'icons.layers', 'link' => ['href' => '#']],
-                            ['label' => __('Sales', 'sleak'), 'icon' => 'icons.user', 'link' => ['href' => '#']],
+                            ['label' => 'Design', 'icon' => 'icons.layers', 'link' => ['href' => '#']],
+                            ['label' => 'Sales', 'icon' => 'icons.user', 'link' => ['href' => '#']],
                         ],
                     ],
                     [
                         'items' => [
-                            ['label' => __('Help Center', 'sleak'), 'icon' => 'icons.information', 'link' => ['href' => '#']],
+                            ['label' => 'Help Center', 'icon' => 'icons.information', 'link' => ['href' => '#']],
                         ],
                     ],
                 ];
@@ -2410,9 +2410,9 @@
                 $compactMenu = [
                     [
                         'items' => [
-                            ['label' => __('Profile', 'sleak'), 'icon' => 'heroicon-o-user-circle', 'link' => ['href' => '#']],
-                            ['label' => __('Settings', 'sleak'), 'icon' => 'heroicon-o-cog-6-tooth', 'link' => ['href' => '#']],
-                            ['label' => __('Sign out', 'sleak'), 'icon' => 'heroicon-o-arrow-right-on-rectangle', 'link' => ['href' => '#']],
+                            ['label' => 'Profile', 'icon' => 'heroicon-o-user-circle', 'link' => ['href' => '#']],
+                            ['label' => 'Settings', 'icon' => 'heroicon-o-cog-6-tooth', 'link' => ['href' => '#']],
+                            ['label' => 'Sign out', 'icon' => 'heroicon-o-arrow-right-on-rectangle', 'link' => ['href' => '#']],
                         ],
                     ],
                 ];
@@ -2426,21 +2426,21 @@
                         <x-ui.heading :level="3" size="xl">Default Alignment</x-ui.heading>
                         <p class="text-sm text-gray-600">Trigger uses combobox styling and menu items come from the <code class="bg-gray-100 px-1 py-0.5 rounded">menuItems</code> array.</p>
 
-                        <x-ui.dropdown :menu-items="$primaryMenu" trigger-label="{{ __('Actions Menu', 'sleak') }}" />
+                        <x-ui.dropdown :menu-items="$primaryMenu" trigger-label="Actions Menu" />
                     </div>
 
                     <div class="space-y-3">
                         <x-ui.heading :level="3" size="xl">Centered Menu</x-ui.heading>
                         <p class="text-sm text-gray-600">Use the <code class="bg-gray-100 px-1 py-0.5 rounded">align</code> prop to center the dropdown beneath its trigger.</p>
 
-                        <x-ui.dropdown :menu-items="$compactMenu" align="center" trigger-label="{{ __('Aligned Center', 'sleak') }}" />
+                        <x-ui.dropdown :menu-items="$compactMenu" align="center" trigger-label="Aligned Center" />
                     </div>
 
                     <div class="space-y-3">
                         <x-ui.heading :level="3" size="xl">Right Alignment</x-ui.heading>
                         <p class="text-sm text-gray-600">Pass <code class="bg-gray-100 px-1 py-0.5 rounded">align="end"</code> when the dropdown should match the right edge of the trigger.</p>
 
-                        <x-ui.dropdown :menu-items="$compactMenu" align="end" trigger-label="{{ __('Aligned End', 'sleak') }}" />
+                        <x-ui.dropdown :menu-items="$compactMenu" align="end" trigger-label="Aligned End" />
                     </div>
                 </div>
 
@@ -2448,7 +2448,7 @@
                     <x-ui.heading :level="3" size="xl">Clean Trigger (No Border)</x-ui.heading>
                     <p class="text-sm text-gray-600">Set <code class="bg-gray-100 px-1 py-0.5 rounded">show-border-padding="false"</code> to remove the border and padding from the default trigger button.</p>
 
-                    <x-ui.dropdown :menu-items="$compactMenu" :show-border-padding="false" trigger-label="{{ __('Account Menu', 'sleak') }}" />
+                    <x-ui.dropdown :menu-items="$compactMenu" :show-border-padding="false" trigger-label="Account Menu" />
                 </div>
 
                 <div class="space-y-3">
@@ -2464,9 +2464,9 @@
                         </x-slot>
 
                         <div class="flex flex-col gap-1 py-1.5" role="menu">
-                            <div class="px-4 py-2 text-sm text-gray-600">{{ __('Use the slot to add additional sections, toggles, or descriptive content.', 'sleak') }}</div>
+                            <div class="px-4 py-2 text-sm text-gray-600">Use the slot to add additional sections, toggles, or descriptive content.</div>
                             <div class="flex items-center justify-between px-4 py-2">
-                                <span class="text-sm font-medium text-gray-900">{{ __('Dark Mode', 'sleak') }}</span>
+                                <span class="text-sm font-medium text-gray-900">Dark Mode</span>
                                 <x-forms.checkbox-radio type="checkbox" size="sm" id="dropdown-darkmode" input-name="dropdown-darkmode" />
                             </div>
                         </div>

@@ -2,13 +2,11 @@
     <div {{ $attributes }}>
 @endunless
 
-{{-- @query($query) --}}
-
-{{-- @noposts($query)
-    <p>{{ $block->preview ? 'Configure the posts block...' : 'No posts found!' }}</p>
-@endnoposts --}}
-
 @query($query_args)
+
+@noposts($query)
+    <p>{{ $block->preview ? 'Configure the posts block...' : 'No posts found!' }}</p>
+@endnoposts
 
 @if ($appearance === 'grid')
     <x-organizers.grid cols="1" cols-sm="2" cols-lg="3" gap="4" gap-lg="6">

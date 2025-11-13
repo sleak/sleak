@@ -21,10 +21,6 @@
         "themeColor": {
             "type": "string",
             "default": "info"
-        },
-        "type": {
-            "type": "string",
-            "default": ""
         }
     },
     "usesContext": ["postId", "postType"],

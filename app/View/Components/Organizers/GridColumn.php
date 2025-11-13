@@ -194,12 +194,7 @@ class GridColumn extends Component
         }
 
         // Responsive sizes
-        $responsiveSizes = [
-            'sizeSm' => 'sizeSm',
-            'sizeMd' => 'sizeMd',
-            'sizeLg' => 'sizeLg',
-            'sizeXl' => 'sizeXl',
-        ];
+        $responsiveSizes = ['sizeSm' => 'sizeSm','sizeMd' => 'sizeMd', 'sizeLg' => 'sizeLg', 'sizeXl' => 'sizeXl'];
 
         foreach ($responsiveSizes as $prop => $configKey) {
             $value = $this->$prop;
@@ -214,12 +209,7 @@ class GridColumn extends Component
         }
 
         // Responsive starts
-        $responsiveStarts = [
-            'startSm' => 'startSm',
-            'startMd' => 'startMd',
-            'startLg' => 'startLg',
-            'startXl' => 'startXl',
-        ];
+        $responsiveStarts = ['startSm' => 'startSm', 'startMd' => 'startMd', 'startLg' => 'startLg', 'startXl' => 'startXl'];
 
         foreach ($responsiveStarts as $prop => $configKey) {
             $value = $this->$prop;
@@ -234,12 +224,7 @@ class GridColumn extends Component
         }
 
         // Responsive orders
-        $responsiveOrders = [
-            'orderSm' => 'orderSm',
-            'orderMd' => 'orderMd',
-            'orderLg' => 'orderLg',
-            'orderXl' => 'orderXl',
-        ];
+        $responsiveOrders = ['orderSm' => 'orderSm', 'orderMd' => 'orderMd', 'orderLg' => 'orderLg', 'orderXl' => 'orderXl'];
 
         foreach ($responsiveOrders as $prop => $configKey) {
             $value = $this->$prop;

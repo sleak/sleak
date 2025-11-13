@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Sleak 11.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sleak\n"
 "POT-Creation-Date: 2025-11-03T00:11:15+00:00\n"
-"PO-Revision-Date: 2025-11-07 04:20+0100\n"
+"PO-Revision-Date: 2025-11-13 16:59+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: sv_SE\n"
@@ -47,15 +47,12 @@ msgstr "Senaste inlägg"
 msgid "Search Results for %s"
 msgstr "Sökresultat för %s"
 
-#. Template Name of the theme
-msgid "Style guide"
-msgstr "Stilguide"
-
 #: resources/views/404.blade.php:18
 msgid "Sorry, but the page you are trying to view does not exist."
 msgstr "Tyvärr, sidan du försöker visa finns inte."
 
-#: resources/views/index.blade.php:10 resources/views/search.blade.php:10
+#: resources/views/home.blade.php:16 resources/views/index.blade.php:10
+#: resources/views/search.blade.php:10
 msgid "Sorry, no results were found."
 msgstr "Tyvärr, inga resultat hittades."
 
@@ -67,10 +64,6 @@ msgstr "Alla rättigheter förbehållna."
 msgid "Skip to content"
 msgstr "Hoppa till innehåll"
 
-#: resources/views/partials/entry-meta.blade.php:7
-msgid "By"
-msgstr "Av"
-
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Red (50)"
@@ -79,279 +72,279 @@ msgstr "Röd (50)"
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Red (200)"
-msgstr ""
+msgstr "Röd (200)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Red (500)"
-msgstr ""
+msgstr "Röd (500)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Red (600)"
-msgstr ""
+msgstr "Röd (600)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Red (800)"
-msgstr ""
+msgstr "Röd (800)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Orange (50)"
-msgstr ""
+msgstr "Orange (50)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Orange (200)"
-msgstr ""
+msgstr "Orange (200)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Orange (600)"
-msgstr ""
+msgstr "Orange (600)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Orange (800)"
-msgstr ""
+msgstr "Orange (800)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Yellow (50)"
-msgstr ""
+msgstr "Gul (50)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Yellow (500)"
-msgstr ""
+msgstr "Gul (500)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Yellow (600)"
-msgstr ""
+msgstr "Gul (600)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Green (50)"
-msgstr ""
+msgstr "Grön (50)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Green (200)"
-msgstr ""
+msgstr "Grön (200)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Green (500)"
-msgstr ""
+msgstr "Grön (500)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Green (600)"
-msgstr ""
+msgstr "Grön (600)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Green (800)"
-msgstr ""
+msgstr "Grön (800)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Blue (50)"
-msgstr ""
+msgstr "Blå (50)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Blue (200)"
-msgstr ""
+msgstr "Blå (200)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Blue (600)"
-msgstr ""
+msgstr "Blå (600)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Blue (700)"
-msgstr ""
+msgstr "Blå (700)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Blue (800)"
-msgstr ""
+msgstr "Blå (800)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Gray (50)"
-msgstr ""
+msgstr "Grå (50)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Gray (100)"
-msgstr ""
+msgstr "Grå (100)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Gray (200)"
-msgstr ""
+msgstr "Grå (200)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Gray (300)"
-msgstr ""
+msgstr "Grå (300)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Gray (400)"
-msgstr ""
+msgstr "Grå (400)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Gray (500)"
-msgstr ""
+msgstr "Grå (500)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Gray (600)"
-msgstr ""
+msgstr "Grå (600)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Gray (700)"
-msgstr ""
+msgstr "Grå (700)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Gray (900)"
-msgstr ""
+msgstr "Grå (900)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Zinc (100)"
-msgstr ""
+msgstr "Zink (100)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Black"
-msgstr ""
+msgstr "Svart"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "White"
-msgstr ""
+msgstr "Vit"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Primary (50)"
-msgstr ""
+msgstr "Primär (50)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Primary (100)"
-msgstr ""
+msgstr "Primär (100)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Primary (200)"
-msgstr ""
+msgstr "Primär (200)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Primary (300)"
-msgstr ""
+msgstr "Primär (300)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Primary (400)"
-msgstr ""
+msgstr "Primär (400)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Primary (500)"
-msgstr ""
+msgstr "Primär (500)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Primary (600)"
-msgstr ""
+msgstr "Primär (600)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Primary (700)"
-msgstr ""
+msgstr "Primär (700)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Primary (800)"
-msgstr ""
+msgstr "Primär (800)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Primary (900)"
-msgstr ""
+msgstr "Primär (900)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Primary (950)"
-msgstr ""
+msgstr "Primär (950)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Secondary (50)"
-msgstr ""
+msgstr "Sekundär (50)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Secondary (100)"
-msgstr ""
+msgstr "Sekundär (100)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Secondary (200)"
-msgstr ""
+msgstr "Sekundär (200)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Secondary (300)"
-msgstr ""
+msgstr "Sekundär (300)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Secondary (400)"
-msgstr ""
+msgstr "Sekundär (400)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Secondary (500)"
-msgstr ""
+msgstr "Sekundär (500)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Secondary (600)"
-msgstr ""
+msgstr "Sekundär (600)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Secondary (700)"
-msgstr ""
+msgstr "Sekundär (700)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Secondary (800)"
-msgstr ""
+msgstr "Sekundär (800)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Secondary (900)"
-msgstr ""
+msgstr "Sekundär (900)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Secondary (950)"
-msgstr ""
+msgstr "Sekundär (950)"
 
-#: resources/views/template-style-guide.blade.php:204
+#: resources/views/styleguide.blade.php:260
 msgid "Buttons"
 msgstr "Knappar"
 
@@ -387,731 +380,1004 @@ msgstr "Acceptera"
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: app/Core/Blocks.php:28
+#: app/Core/Blocks.php:50
 msgid "sleak"
-msgstr ""
+msgstr "sleak"
 
 #: app/Core/Widgets.php:49
 msgid "Footer - Column 1"
-msgstr ""
+msgstr "Sidfot - Kolumn 1"
 
 #: app/Core/Widgets.php:54
 msgid "Footer - Column 2"
-msgstr ""
+msgstr "Sidfot - Kolumn 2"
 
 #: app/Core/Widgets.php:59
 msgid "Footer - Column 3"
-msgstr ""
+msgstr "Sidfot - Kolumn 3"
 
 #: app/Core/Widgets.php:64
 msgid "Footer - Column 4"
-msgstr ""
+msgstr "Sidfot - Kolumn 4"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:24
 msgid "Content Width"
 msgstr "Innehållsbred"
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:21
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:26
 msgid "Icon Picker"
 msgstr "Ikonväljare"
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:30
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:35
 msgid "Error!"
-msgstr ""
+msgstr "Fel!"
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:100
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:221
 msgid "Remove"
-msgstr ""
+msgstr "Ta bort"
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:119
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:243
 #, php-format
 msgid "To add icons, add your svg files in the /%s folder in your theme."
-msgstr ""
+msgstr "För att lägga till ikoner, lägg till dina svg-filer i mappen /%s i ditt tema."
 
 #: app/View/Composers/Post.php:50 resources/views/404.blade.php:13
 msgid "Page not found"
-msgstr ""
+msgstr "Sidan hittades inte"
 
 #. Template Name of the theme
 msgid "Fullwidth page template"
-msgstr ""
+msgstr "Fullbredds sidmall"
 
 #: resources/views/404.blade.php:29
 msgid "Go to homepage"
-msgstr ""
+msgstr "Gå till startsidan"
 
 #: resources/views/404.blade.php:39
 msgid "Go back"
-msgstr ""
+msgstr "Gå tillbaka"
 
 #: resources/views/components/forms/combobox.blade.php:57
 msgid "No matches found"
-msgstr ""
+msgstr "Inga matchningar hittades"
 
 #: resources/views/components/forms/input.blade.php:19
 msgid "Toggle password visibility"
-msgstr ""
+msgstr "Växla lösenordssynlighet"
 
 #: resources/views/components/forms/label.blade.php:6
 msgid "Optional"
-msgstr ""
+msgstr "Valfritt"
 
 #: resources/js/blocks/alert/editor.jsx:24
 msgid "Alert Settings"
-msgstr ""
+msgstr "Varningsinställningar"
 
 #: resources/js/blocks/alert/editor.jsx:26
 msgid "Theme"
-msgstr ""
+msgstr "Tema"
 
 #: resources/js/blocks/alert/editor.jsx:29
 msgid "Info"
-msgstr ""
+msgstr "Info"
 
 #: resources/js/blocks/alert/editor.jsx:30
 msgid "Success"
-msgstr ""
+msgstr "Framgång"
 
 #: resources/js/blocks/alert/editor.jsx:31
 msgid "Warning"
-msgstr ""
+msgstr "Varning"
 
 #: resources/js/blocks/alert/editor.jsx:32
 msgid "Error"
-msgstr ""
+msgstr "Fel"
 
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:183
 #: resources/js/blocks/alert/editor.jsx:37
 msgid "Type"
-msgstr ""
+msgstr "Typ"
 
 #: resources/js/blocks/alert/editor.jsx:40
 msgid "Default"
-msgstr ""
+msgstr "Standard"
 
 #: resources/js/blocks/alert/editor.jsx:41
 msgid "Dismissible"
-msgstr ""
+msgstr "Avvisbar"
 
 #: resources/js/blocks/button/editor.jsx:103
 #: resources/js/blocks/buttons/editor.jsx:85
 msgid "Button Settings"
-msgstr ""
+msgstr "Knappinställningar"
 
 #: resources/js/blocks/button/editor.jsx:105
 msgid "Theme Type"
-msgstr ""
+msgstr "Tematyp"
 
 #: resources/js/blocks/button/editor.jsx:108
 msgid "Solid"
-msgstr ""
+msgstr "Solid"
 
 #: resources/js/blocks/button/editor.jsx:109
 msgid "Outline"
-msgstr ""
+msgstr "Kontur"
 
 #: resources/js/blocks/button/editor.jsx:116
-#: resources/js/blocks/section/editor.jsx:495
+#: resources/js/blocks/section/editor.jsx:517
 msgid "Theme Color"
-msgstr ""
+msgstr "Temafärg"
 
-#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:31
 #: resources/js/blocks/button/editor.jsx:135
 #: resources/js/blocks/grid-column/editor.jsx:217
-#: resources/js/blocks/section/editor.jsx:412
+#: resources/js/blocks/section/editor.jsx:434
 msgid "Size"
-msgstr ""
+msgstr "Storlek"
 
 #: resources/js/blocks/button/editor.jsx:138
 msgid "Extra Small"
-msgstr ""
+msgstr "Extra liten"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:29
 #: resources/js/blocks/button/editor.jsx:139
 msgid "Small"
-msgstr ""
+msgstr "Liten"
 
 #: resources/js/blocks/button/editor.jsx:140
 msgid "Standard"
-msgstr ""
+msgstr "Standard"
 
-#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:35
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:31
 #: resources/js/blocks/button/editor.jsx:141
 msgid "Large"
-msgstr ""
+msgstr "Stor"
 
 #: resources/js/blocks/button/editor.jsx:142
 msgid "Extra Large"
-msgstr ""
+msgstr "Extra stor"
 
 #: resources/js/blocks/button/editor.jsx:148
 msgid "Pill"
-msgstr ""
+msgstr "Pill"
 
 #: resources/js/blocks/button/editor.jsx:154
 msgid "Chevron"
-msgstr ""
+msgstr "Chevron"
 
 #: resources/js/blocks/button/editor.jsx:161
 msgid "Chevron Direction"
-msgstr ""
+msgstr "Chevronriktning"
 
 #: resources/js/blocks/button/editor.jsx:164
 msgid "Right"
-msgstr ""
+msgstr "Höger"
 
 #: resources/js/blocks/button/editor.jsx:165
 msgid "Left"
-msgstr ""
+msgstr "Vänster"
 
 #: resources/js/blocks/button/editor.jsx:179
 msgid "Button text..."
-msgstr ""
+msgstr "Knapptext..."
 
 #: resources/js/blocks/buttons/editor.jsx:87
 msgid "Wrap buttons"
-msgstr ""
+msgstr "Radbryt knappar"
 
 #: resources/js/blocks/buttons/editor.jsx:92
 #: resources/js/blocks/grid/editor.jsx:334
 msgid "Gap"
-msgstr ""
+msgstr "Mellanrum"
 
 #: resources/js/blocks/grid-column/editor.jsx:215
 msgid "Size Settings"
-msgstr ""
+msgstr "Storleksinställningar"
 
 #: resources/js/blocks/grid-column/editor.jsx:224
 msgid "Size (Small)"
-msgstr ""
+msgstr "Storlek (Liten)"
 
 #: resources/js/blocks/grid-column/editor.jsx:231
 msgid "Size (Medium)"
-msgstr ""
+msgstr "Storlek (Medium)"
 
 #: resources/js/blocks/grid-column/editor.jsx:238
 msgid "Size (Large)"
-msgstr ""
+msgstr "Storlek (Stor)"
 
 #: resources/js/blocks/grid-column/editor.jsx:245
 msgid "Size (Extra Large)"
-msgstr ""
+msgstr "Storlek (Extra stor)"
 
 #: resources/js/blocks/grid-column/editor.jsx:253
 msgid "Start Position"
-msgstr ""
+msgstr "Startposition"
 
 #: resources/js/blocks/grid-column/editor.jsx:255
 msgid "Start"
-msgstr ""
+msgstr "Start"
 
 #: resources/js/blocks/grid-column/editor.jsx:262
 msgid "Start (Small)"
-msgstr ""
+msgstr "Start (Liten)"
 
 #: resources/js/blocks/grid-column/editor.jsx:269
 msgid "Start (Medium)"
-msgstr ""
+msgstr "Start (Medium)"
 
 #: resources/js/blocks/grid-column/editor.jsx:276
 msgid "Start (Large)"
-msgstr ""
+msgstr "Start (Stor)"
 
 #: resources/js/blocks/grid-column/editor.jsx:283
 msgid "Start (Extra Large)"
-msgstr ""
+msgstr "Start (Extra stor)"
 
 #: resources/js/blocks/grid-column/editor.jsx:291
 #: resources/js/blocks/grid-column/editor.jsx:293
 msgid "Order"
-msgstr ""
+msgstr "Ordning"
 
 #: resources/js/blocks/grid-column/editor.jsx:307
 msgid "Order (Small)"
-msgstr ""
+msgstr "Ordning (Liten)"
 
 #: resources/js/blocks/grid-column/editor.jsx:321
 msgid "Order (Medium)"
-msgstr ""
+msgstr "Ordning (Medium)"
 
 #: resources/js/blocks/grid-column/editor.jsx:335
 msgid "Order (Large)"
-msgstr ""
+msgstr "Ordning (Stor)"
 
 #: resources/js/blocks/grid-column/editor.jsx:349
 msgid "Order (Extra Large)"
-msgstr ""
+msgstr "Ordning (Extra stor)"
 
 #: resources/js/blocks/grid-column/editor.jsx:364
 msgid "Spacing"
-msgstr ""
+msgstr "Mellanrum"
 
 #: resources/js/blocks/grid-column/editor.jsx:366
-#: resources/js/blocks/section/editor.jsx:451
+#: resources/js/blocks/section/editor.jsx:473
 msgid "No Vertical Spacing"
-msgstr ""
+msgstr "Inget vertikalt mellanrum"
 
 #: resources/js/blocks/grid-column/editor.jsx:372
-#: resources/js/blocks/section/editor.jsx:458
+#: resources/js/blocks/section/editor.jsx:480
 msgid "Vertical Spacing"
-msgstr ""
+msgstr "Vertikalt mellanrum"
 
 #: resources/js/blocks/grid/editor.jsx:27
 msgid "1 Column"
-msgstr ""
+msgstr "1 kolumn"
 
 #: resources/js/blocks/grid/editor.jsx:37
 msgid "Single column layout"
-msgstr ""
+msgstr "Enkolumnslayout"
 
 #: resources/js/blocks/grid/editor.jsx:38
 msgid "This is a single column layout. You can add any content here including text, images, buttons, and other blocks. This example text will help you see how your content will look in this layout."
-msgstr ""
+msgstr "Detta är en enkolumnslayout. Du kan lägga till vilket innehåll som helst här inklusive text, bilder, knappar och andra block. Denna exempeltext hjälper dig att se hur ditt innehåll kommer att se ut i denna layout."
 
 #: resources/js/blocks/grid/editor.jsx:45
 msgid "2 Columns (Centered)"
-msgstr ""
+msgstr "2 kolumner (Centrerad)"
 
 #: resources/js/blocks/grid/editor.jsx:64
 msgid "Title column"
-msgstr ""
+msgstr "Titelkolumn"
 
 #: resources/js/blocks/grid/editor.jsx:65
 msgid "This is the main content area in a centered two-column layout. The content is centered and takes up a reasonable amount of space for optimal readability."
-msgstr ""
+msgstr "Detta är huvudinnehållsområdet i en centrerad tvåkolumnslayout. Innehållet är centrerat och tar upp en rimlig mängd utrymme för optimal läsbarhet."
 
 #: resources/js/blocks/grid/editor.jsx:74
 msgid "Main content area"
-msgstr ""
+msgstr "Huvudinnehållsområde"
 
 #: resources/js/blocks/grid/editor.jsx:75
 msgid "This is the main content area."
-msgstr ""
+msgstr "Detta är huvudinnehållsområdet."
 
 #: resources/js/blocks/grid/editor.jsx:82
 msgid "2 Columns (6:6)"
-msgstr ""
+msgstr "2 kolumner (6:6)"
 
 #: resources/js/blocks/grid/editor.jsx:93
 msgid "Left Column"
-msgstr ""
+msgstr "Vänster kolumn"
 
 #: resources/js/blocks/grid/editor.jsx:94
 msgid "This is the left column in a two-column layout. On mobile devices, this content will stack above the right column. On medium screens and larger, both columns will display side by side."
-msgstr ""
+msgstr "Detta är den vänstra kolumnen i en tvåkolumnslayout. På mobila enheter kommer detta innehåll att staplas ovanför den högra kolumnen. På medelstora skärmar och större kommer båda kolumnerna att visas sida vid sida."
 
 #: resources/js/blocks/grid/editor.jsx:104
 msgid "Right Column"
-msgstr ""
+msgstr "Höger kolumn"
 
 #: resources/js/blocks/grid/editor.jsx:105
 msgid "This is the right column in a two-column layout. You can add different types of content here such as images, forms, or additional text content to complement the left column."
-msgstr ""
+msgstr "Detta är den högra kolumnen i en tvåkolumnslayout. Du kan lägga till olika typer av innehåll här såsom bilder, formulär eller ytterligare textinnehåll för att komplettera den vänstra kolumnen."
 
 #: resources/js/blocks/grid/editor.jsx:112
 msgid "2 Columns (4:8)"
-msgstr ""
+msgstr "2 kolumner (4:8)"
 
 #: resources/js/blocks/grid/editor.jsx:124
 #: resources/js/blocks/grid/editor.jsx:136
 #: resources/js/blocks/grid/editor.jsx:156
 #: resources/js/blocks/grid/editor.jsx:168
 msgid "Column"
-msgstr ""
+msgstr "Kolumn"
 
 #: resources/js/blocks/grid/editor.jsx:125
 msgid "This is a smaller sidebar column. It's perfect for navigation, contact information, or supplementary content that doesn't need as much space as the main content area."
-msgstr ""
+msgstr "Detta är en mindre sidokolumn. Den är perfekt för navigering, kontaktinformation eller kompletterande innehåll som inte behöver lika mycket utrymme som huvudinnehållsområdet."
 
 #: resources/js/blocks/grid/editor.jsx:137
 msgid "You can add multiple paragraphs, images, and other content blocks here to create rich, engaging content for your visitors."
-msgstr ""
+msgstr "Du kan lägga till flera stycken, bilder och andra innehållsblock här för att skapa rikt, engagerande innehåll för dina besökare."
 
 #: resources/js/blocks/grid/editor.jsx:144
 msgid "2 Columns (8:4)"
-msgstr ""
+msgstr "2 kolumner (8:4)"
 
 #: resources/js/blocks/grid/editor.jsx:157
 msgid "This is the primary content area that takes up most of the available space. It's perfect for detailed articles, product descriptions, or any content that needs to be the main focus of the page."
-msgstr ""
+msgstr "Detta är det primära innehållsområdet som tar upp det mesta av det tillgängliga utrymmet. Det är perfekt för detaljerade artiklar, produktbeskrivningar eller vilket innehåll som helst som behöver vara sidans huvudfokus."
 
 #: resources/js/blocks/grid/editor.jsx:169
 msgid "This smaller column is great for quick links, contact details, or related content that supports the main article without taking up too much space."
-msgstr ""
+msgstr "Denna mindre kolumn är perfekt för snabblänkar, kontaktuppgifter eller relaterat innehåll som stödjer huvudartikeln utan att ta upp för mycket utrymme."
 
 #: resources/js/blocks/grid/editor.jsx:176
 msgid "3 Columns (4:4:4)"
-msgstr ""
+msgstr "3 kolumner (4:4:4)"
 
 #: resources/js/blocks/grid/editor.jsx:187
 msgid "Column One"
-msgstr ""
+msgstr "Kolumn ett"
 
 #: resources/js/blocks/grid/editor.jsx:188
 msgid "This is the first column in a three-column layout. Each column gets equal space and can contain different types of content such as features, services, or product highlights."
-msgstr ""
+msgstr "Detta är den första kolumnen i en trekolumnslayout. Varje kolumn får lika mycket utrymme och kan innehålla olika typer av innehåll såsom funktioner, tjänster eller produktframhävanden."
 
 #: resources/js/blocks/grid/editor.jsx:198
 msgid "Column Two"
-msgstr ""
+msgstr "Kolumn två"
 
 #: resources/js/blocks/grid/editor.jsx:199
 msgid "This is the second column. Three-column layouts are great for comparing features, displaying testimonials, or organizing content into logical groups."
-msgstr ""
+msgstr "Detta är den andra kolumnen. Trekolumnslayouter är perfekta för att jämföra funktioner, visa rekommendationer eller organisera innehåll i logiska grupper."
 
 #: resources/js/blocks/grid/editor.jsx:209
 msgid "Column Three"
-msgstr ""
+msgstr "Kolumn tre"
 
 #: resources/js/blocks/grid/editor.jsx:210
 msgid "This is the third column. On mobile devices, all three columns will stack vertically for better readability and user experience."
-msgstr ""
+msgstr "Detta är den tredje kolumnen. På mobila enheter kommer alla tre kolumnerna att staplas vertikalt för bättre läsbarhet och användarupplevelse."
 
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:187
 #: resources/js/blocks/grid/editor.jsx:217
 msgid "Custom"
-msgstr ""
+msgstr "Anpassad"
 
 #: resources/js/blocks/grid/editor.jsx:225
 msgid "Custom Layout"
-msgstr ""
+msgstr "Anpassad layout"
 
 #: resources/js/blocks/grid/editor.jsx:226
 msgid "This is a custom grid layout. You can add as many columns as you need and customize their sizes and positioning to create the perfect layout for your content."
-msgstr ""
+msgstr "Detta är en anpassad rutnätslayout. Du kan lägga till så många kolumner du behöver och anpassa deras storlekar och positionering för att skapa den perfekta layouten för ditt innehåll."
 
 #: resources/js/blocks/grid/editor.jsx:332
 msgid "Gap Settings"
-msgstr ""
+msgstr "Mellanrumsinställningar"
 
 #: resources/js/blocks/grid/editor.jsx:341
 msgid "Gap (Small)"
-msgstr ""
+msgstr "Mellanrum (Liten)"
 
 #: resources/js/blocks/grid/editor.jsx:348
 msgid "Gap (Medium)"
-msgstr ""
+msgstr "Mellanrum (Medium)"
 
 #: resources/js/blocks/grid/editor.jsx:355
 msgid "Gap (Large)"
-msgstr ""
+msgstr "Mellanrum (Stor)"
 
 #: resources/js/blocks/grid/editor.jsx:362
 msgid "Gap (Extra Large)"
-msgstr ""
+msgstr "Mellanrum (Extra stor)"
 
 #: resources/js/blocks/grid/editor.jsx:380
 msgid "Choose a layout"
-msgstr ""
+msgstr "Välj en layout"
 
-#: resources/js/blocks/section/editor.jsx:409
+#: resources/js/blocks/section/editor.jsx:422
 msgid "General Settings"
-msgstr ""
+msgstr "Allmänna inställningar"
 
-#: resources/js/blocks/section/editor.jsx:429
+#: resources/js/blocks/section/editor.jsx:451
 msgid "Container Size"
-msgstr ""
+msgstr "Containerstorlek"
 
-#: resources/js/blocks/section/editor.jsx:469
+#: resources/js/blocks/section/editor.jsx:491
 msgid "Full Height"
-msgstr ""
+msgstr "Full höjd"
 
-#: resources/js/blocks/section/editor.jsx:476
+#: resources/js/blocks/section/editor.jsx:498
 msgid "Respect Header"
-msgstr ""
+msgstr "Respektera header"
 
-#: resources/js/blocks/section/editor.jsx:484
+#: resources/js/blocks/section/editor.jsx:506
 msgid "Background Settings"
-msgstr ""
+msgstr "Bakgrundsinställningar"
 
-#: resources/js/blocks/section/editor.jsx:487
+#: resources/views/styleguide.blade.php:2469
+#: resources/js/blocks/section/editor.jsx:509
 msgid "Dark Mode"
-msgstr ""
+msgstr "Mörkt läge"
 
-#: resources/js/blocks/section/editor.jsx:526
+#: resources/js/blocks/section/editor.jsx:548
 msgid "Set background image"
-msgstr ""
-
-#: resources/js/blocks/section/editor.jsx:559
-msgid "Replace image"
-msgstr ""
-
-#: resources/js/blocks/section/editor.jsx:568
-msgid "Remove image"
-msgstr ""
+msgstr "Ange bakgrundsbild"
 
 #: resources/js/blocks/section/editor.jsx:581
+msgid "Replace image"
+msgstr "Ersätt bild"
+
+#: resources/js/blocks/section/editor.jsx:590
+msgid "Remove image"
+msgstr "Ta bort bild"
+
+#: resources/js/blocks/section/editor.jsx:603
 msgid "Background Position"
-msgstr ""
+msgstr "Bakgrundsposition"
 
-#: resources/js/blocks/section/editor.jsx:598
+#: resources/js/blocks/section/editor.jsx:620
 msgid "Background Size"
-msgstr ""
+msgstr "Bakgrundsstorlek"
 
-#: resources/js/blocks/section/editor.jsx:609
+#: resources/js/blocks/section/editor.jsx:631
 msgid "Background Repeat"
-msgstr ""
+msgstr "Bakgrundsupprepning"
 
-#: resources/js/blocks/section/editor.jsx:621
+#: resources/js/blocks/section/editor.jsx:643
 msgid "Overlay"
-msgstr ""
+msgstr "Överlägg"
 
 #: resources/js/blocks/alert/block.json
 msgctxt "block title"
 msgid "Notification"
-msgstr ""
+msgstr "Notifikation"
 
 #: resources/js/blocks/alert/block.json
 msgctxt "block description"
 msgid "Notification block"
-msgstr ""
+msgstr "Notifikationsblock"
 
 #: resources/js/blocks/button/block.json
 msgctxt "block title"
 msgid "Knapp"
-msgstr ""
+msgstr "Knapp"
 
 #: resources/js/blocks/button/block.json
 msgctxt "block description"
 msgid "A button component."
-msgstr ""
+msgstr "En knappkomponent."
 
 #: resources/js/blocks/buttons/block.json
 msgctxt "block title"
 msgid "Buttons"
-msgstr ""
+msgstr "Knappar"
 
 #: resources/js/blocks/buttons/block.json
 msgctxt "block description"
 msgid "A block to display multiple buttons."
-msgstr ""
+msgstr "Ett block för att visa flera knappar."
 
 #: resources/js/blocks/grid-column/block.json
 msgctxt "block title"
 msgid "Grid Column"
-msgstr ""
+msgstr "Rutnätskolumn"
 
 #: resources/js/blocks/grid-column/block.json
 msgctxt "block description"
 msgid "A column block for the grid block"
-msgstr ""
+msgstr "Ett kolumnblock för rutnätsblocket"
 
 #: resources/js/blocks/grid/block.json
 msgctxt "block title"
 msgid "Grid"
-msgstr ""
+msgstr "Rutnät"
 
 #: resources/js/blocks/grid/block.json
 msgctxt "block description"
 msgid "A grid block"
-msgstr ""
+msgstr "Ett rutnätsblock"
 
 #: resources/js/blocks/section/block.json
 msgctxt "block title"
 msgid "Sektion"
-msgstr ""
+msgstr "Sektion"
 
 #: resources/js/blocks/section/block.json
 msgctxt "block description"
 msgid "A section block"
-msgstr ""
+msgstr "Ett sektionsblock"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Red (300)"
-msgstr ""
+msgstr "Röd (300)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Red (400)"
-msgstr ""
+msgstr "Röd (400)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Orange (300)"
-msgstr ""
+msgstr "Orange (300)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Orange (400)"
-msgstr ""
+msgstr "Orange (400)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Orange (500)"
-msgstr ""
+msgstr "Orange (500)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Yellow (400)"
-msgstr ""
+msgstr "Gul (400)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Green (300)"
-msgstr ""
+msgstr "Grön (300)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Green (400)"
-msgstr ""
+msgstr "Grön (400)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Teal (400)"
-msgstr ""
+msgstr "Turkos (400)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Cyan (400)"
-msgstr ""
+msgstr "Cyan (400)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Blue (400)"
-msgstr ""
+msgstr "Blå (400)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Indigo (400)"
-msgstr ""
+msgstr "Indigo (400)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Violet (400)"
-msgstr ""
+msgstr "Violett (400)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Purple (400)"
-msgstr ""
+msgstr "Lila (400)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Pink (400)"
-msgstr ""
+msgstr "Rosa (400)"
 
 #: public/build/assets/theme.json
 msgctxt "Color name"
 msgid "Gray (800)"
-msgstr ""
+msgstr "Grå (800)"
 
 #: public/build/assets/theme.json
 msgctxt "Font family name"
 msgid "sans"
-msgstr ""
+msgstr "sans"
 
 #: public/build/assets/theme.json
 msgctxt "Font family name"
 msgid "mono"
-msgstr ""
+msgstr "mono"
 
 #: public/build/assets/theme.json
 msgctxt "Font size name"
 msgid "xs"
-msgstr ""
+msgstr "xs"
 
 #: public/build/assets/theme.json
 msgctxt "Font size name"
 msgid "sm"
-msgstr ""
+msgstr "sm"
 
 #: public/build/assets/theme.json
 msgctxt "Font size name"
 msgid "base"
-msgstr ""
+msgstr "base"
 
 #: public/build/assets/theme.json
 msgctxt "Font size name"
 msgid "lg"
-msgstr ""
+msgstr "lg"
 
 #: public/build/assets/theme.json
 msgctxt "Font size name"
 msgid "xl"
-msgstr ""
+msgstr "xl"
 
 #: public/build/assets/theme.json
 msgctxt "Font size name"
 msgid "2xl"
-msgstr ""
+msgstr "2xl"
 
 #: public/build/assets/theme.json
 msgctxt "Font size name"
 msgid "3xl"
-msgstr ""
+msgstr "3xl"
 
 #: public/build/assets/theme.json
 msgctxt "Font size name"
 msgid "4xl"
-msgstr ""
+msgstr "4xl"
 
 #: public/build/assets/theme.json
 msgctxt "Font size name"
 msgid "5xl"
-msgstr ""
+msgstr "5xl"
 
 #: public/build/assets/theme.json
 msgctxt "Font size name"
 msgid "6xl"
-msgstr ""
+msgstr "6xl"
 
-#: public/build/assets/theme.json
-msgctxt "Font size name"
-msgid "9xl"
-msgstr ""
-
-#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:24
+#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:25
+#: resources/views/styleguide.blade.php:2414
 msgid "Settings"
 msgstr "Inställningar"
 
-#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:27
-msgid "Use as heading"
-msgstr "Använd som rubrik"
-
 #: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:28
-msgid "Check to make menu item a heading / divider"
-msgstr ""
-
-#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:32
-msgid "Select size of menu item"
-msgstr ""
-
-#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:34
-msgid "Normal"
-msgstr ""
-
-#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:40
 msgid "Icon"
-msgstr ""
+msgstr "Ikon"
 
-#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:41
+#: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:29
 msgid "Select icon to display before menu item"
-msgstr ""
+msgstr "Välj ikon att visa före menyalternativ"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:25
 msgid "Select content width for the page"
-msgstr ""
+msgstr "Välj innehållsbredd för sidan"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:28
 msgid "Extra small"
-msgstr ""
+msgstr "Extra liten"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:30
 msgid "Medium"
-msgstr ""
+msgstr "Medium"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:32
 msgid "Extra large (Standard)"
-msgstr ""
+msgstr "Extra stor (Standard)"
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:43
+msgid "Hide page header"
+msgstr "Dölj sidhuvud"
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:44
+msgid "Check to hide page header with title and breadcrumbs"
+msgstr "Kryssa i för att dölja sidhuvud med titel och brödsmulor"
+
+#: app/Core/DocumentSidebar.php:210
+msgid "On this page:"
+msgstr "På denna sida:"
+
+#: app/Core/Theme.php:134
+msgid "Mobile Navigation"
+msgstr "Mobil navigering"
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:132
+#: app/View/Composers/Breadcrumbs.php:96
+msgid "Posts"
+msgstr "Inlägg"
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:140
+msgid "A block that displays posts in a grid or carousel"
+msgstr "Ett block som visar inlägg i ett rutnät eller karusell"
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:184
+msgid "Choose how to select posts"
+msgstr "Välj hur inlägg ska väljas"
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:186
+msgid "Latest posts"
+msgstr "Senaste inlägg"
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:196
+msgid "Appearance"
+msgstr "Utseende"
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:197
+msgid "Choose how to display the posts"
+msgstr "Välj hur inläggen ska visas"
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:199
+msgid "Grid"
+msgstr "Rutnät"
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:200
+msgid "Carousel"
+msgstr "Karusell"
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:209
+msgid "Number of posts"
+msgstr "Antal inlägg"
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:210
+msgid "How many posts to display"
+msgstr "Hur många inlägg som ska visas"
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:218
+msgid "Custom posts"
+msgstr "Anpassade inlägg"
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:219
+msgid "Select specific posts to display"
+msgstr "Välj specifika inlägg att visa"
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/DocumentSettings.php:25
+msgid "Heading level for table of contents"
+msgstr "Rubriknivå för innehållsförteckning"
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/DocumentSettings.php:26
+msgid "Select the heading level that will be used for the table of contents. Default is H3."
+msgstr "Välj rubriknivån som ska användas för innehållsförteckningen. Standard är H3."
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:33
-msgid "Extra extra large"
-msgstr ""
+msgid "2XL large"
+msgstr "2XL stor"
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:34
+msgid "3XL large"
+msgstr "3XL stor"
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:35
+msgid "4XL large"
+msgstr "4XL stor"
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:36
+msgid "5XL large"
+msgstr "5XL stor"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:37
-msgid "Hide page header"
-msgstr ""
+msgid "6XL large"
+msgstr "6XL stor"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:38
-msgid "Check to hide page header with title and breadcrumbs"
-msgstr ""
+msgid "7XL large"
+msgstr "7XL stor"
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:39
+msgid "8XL large"
+msgstr "8XL stor"
+
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:134
+msgid "Custom Icons"
+msgstr "Anpassade ikoner"
+
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:138
+msgid "Hero icons"
+msgstr "Hero-ikoner"
+
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:242
+msgid "All Icons"
+msgstr "Alla ikoner"
+
+#: app/View/Components/UI/Dropdown.php:90
+msgid "Dropdown Menu"
+msgstr "Rullgardinsmeny"
+
+#: app/View/Components/UI/Dropdown.php:212
+msgid "Dropdown menu"
+msgstr "Rullgardinsmeny"
+
+#: app/View/Composers/Breadcrumbs.php:47
+msgid "Home"
+msgstr "Hem"
+
+#: app/View/Composers/Breadcrumbs.php:124
+msgid "Style Guide"
+msgstr "Stilguide"
+
+#. Template Name of the theme
+msgid "Document page template"
+msgstr "Dokumentsidmall"
+
+#: resources/views/forms/contactform.blade.php:5
+msgid "Name"
+msgstr "Namn"
+
+#: resources/views/forms/contactform.blade.php:12
+msgid "Email"
+msgstr "E-post"
+
+#: resources/views/forms/contactform.blade.php:19
+msgid "Phone"
+msgstr "Telefon"
+
+#: resources/views/forms/contactform.blade.php:26
+msgid "Company"
+msgstr "Företag"
+
+#: resources/views/forms/contactform.blade.php:33
+msgid "Message"
+msgstr "Meddelande"
+
+#: resources/views/forms/contactform.blade.php:44
+msgid "Submit Form"
+msgstr "Skicka formulär"
+
+#: resources/views/layouts/header.blade.php:61
+#: resources/views/styleguide.blade.php:2413
+msgid "Profile"
+msgstr "Profil"
+
+#: resources/views/layouts/header.blade.php:75
+msgid "Sign in"
+msgstr "Logga in"
+
+#: resources/views/layouts/header.blade.php:101
+msgid "Search"
+msgstr "Sök"
+
+#: resources/views/layouts/header.blade.php:115
+msgid "No favorites yet"
+msgstr "Inga favoriter ännu"
+
+#: resources/views/partials/pagination.blade.php:43
+#: resources/views/partials/pagination.blade.php:48
+msgid "Page"
+msgstr "Sida"
+
+#: resources/views/partials/pagination.blade.php:69
+msgid "Next page"
+msgstr "Nästa sida"
+
+#: resources/views/partials/post-types/content-search.blade.php:22
+msgid "Read More"
+msgstr "Läs mer"
+
+#: resources/views/styleguide.blade.php:2389
+msgid "Main"
+msgstr "Huvud"
+
+#: resources/views/styleguide.blade.php:2391
+msgid "Dashboard"
+msgstr "Instrumentpanel"
+
+#: resources/views/styleguide.blade.php:2392
+msgid "Projects"
+msgstr "Projekt"
+
+#: resources/views/styleguide.blade.php:2393
+msgid "Calendar"
+msgstr "Kalender"
+
+#: resources/views/styleguide.blade.php:2397
+msgid "Teams"
+msgstr "Team"
+
+#: resources/views/styleguide.blade.php:2399
+msgid "Design"
+msgstr "Design"
+
+#: resources/views/styleguide.blade.php:2400
+msgid "Sales"
+msgstr "Försäljning"
+
+#: resources/views/styleguide.blade.php:2405
+msgid "Help Center"
+msgstr "Hjälpcenter"
+
+#: resources/views/styleguide.blade.php:2415
+msgid "Sign out"
+msgstr "Logga ut"
+
+#: resources/views/styleguide.blade.php:2429
+msgid "Actions Menu"
+msgstr "Åtgärdsmeny"
+
+#: resources/views/styleguide.blade.php:2436
+msgid "Aligned Center"
+msgstr "Centrerad"
+
+#: resources/views/styleguide.blade.php:2443
+msgid "Aligned End"
+msgstr "Justerad till slut"
+
+#: resources/views/styleguide.blade.php:2451
+msgid "Account Menu"
+msgstr "Kontomeny"
+
+#: resources/views/styleguide.blade.php:2467
+msgid "Use the slot to add additional sections, toggles, or descriptive content."
+msgstr "Använd platshållaren för att lägga till ytterligare sektioner, växlar eller beskrivande innehåll."
+
+#: resources/views/template-document.blade.php:15
+msgid "Menu"
+msgstr "Meny"
+
+#: resources/views/template-document.blade.php:29
+msgid "No content was found"
+msgstr "Inget innehåll hittades"
+
+#: resources/js/blocks/section/editor.jsx:425
+msgid "Anchor ID"
+msgstr "Ankar-ID"
+
+#: resources/js/blocks/section/editor.jsx:428
+msgid "Add an ID for anchor links (e.g., #section-1)"
+msgstr "Lägg till ett ID för ankarlänkar (t.ex. #section-1)"
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Red (700)"
+msgstr "Röd (700)"
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Amber (500)"
+msgstr "Bärnsten (500)"
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Amber (600)"
+msgstr "Bärnsten (600)"
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Amber (700)"
+msgstr "Bärnsten (700)"
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (100)"
+msgstr "Grön (100)"
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (700)"
+msgstr "Grön (700)"
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (900)"
+msgstr "Grön (900)"
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (950)"
+msgstr "Grön (950)"
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Zinc (500)"
+msgstr "Zink (500)"
