@@ -144,7 +144,7 @@ export function getIconAttributes(attributes, config, commonConfig) {
     }
 
     // Determine element type
-    const TagName = isLink ? 'a' : element || 'div';
+    const TagName = 'div'; // isLink ? 'a' : element || 
 
     // Determine inner div classes
     let innerDivClasses = '';

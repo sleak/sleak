@@ -75,7 +75,7 @@ html .post-type-page .wp-block-post-title {
 }
 
 .editor-sidebar .acf-block-panel {
-        display: none;
+    display: none;
 }
 
 /* Space nested-y utilities for Gutenberg editor using Tailwind spacing scale */
