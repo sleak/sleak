@@ -44,7 +44,7 @@
                     @isset($header)
                         {!! $header !!}
                     @elseif($title)
-                        <h3 :id="$titleId" class="text-lg font-semibold {{ $confirmation ? 'text-center' : '' }}">{{ $title }}</h3>
+                        <h3 id="{!! $titleId !!}" class="text-lg font-semibold {{ $confirmation ? 'text-center' : '' }}">{{ $title }}</h3>
                     @endif
 
                     @if(!$confirmation)

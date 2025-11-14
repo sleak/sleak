@@ -9,7 +9,6 @@ import { accordion } from './components/accordion.js'
 import { initCarousels } from './components/carousel.js'
 import { initSmoothScroll } from './core/smoothScroll.js'
 import { initScrollSpy } from './core/scrollSpy.js'
-import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
 import mask from '@alpinejs/mask';
 import collapse from '@alpinejs/collapse';
@@ -22,33 +21,54 @@ import.meta.glob([
 // Initialize theme manager
 window.themeManager = new ThemeManager();
 
-// Register layouts
-Alpine.data('header', header);
-
-// Register components
-Alpine.data('themeSwitcher', themeSwitcher);
-Alpine.data('offcanvas', offcanvas);
-Alpine.data('modal', modal);
-Alpine.data('combobox', combobox);
-Alpine.data('dropdown', dropdown);
-Alpine.data('accordion', accordion);
-
-// Initialize carousels
-initCarousels();
-initSmoothScroll();
-initScrollSpy();
-
-// Register Alpine plugins
-Alpine.plugin(focus);
-Alpine.plugin(mask);
-Alpine.plugin(collapse);
-
 // Make helper functions available globally for Alpine templates
 window.openOffcanvas = openOffcanvas;
 window.closeAllOffcanvases = closeAllOffcanvases;
 window.openModal = openModal;
 window.confirmModal = confirmModal;
 
-// Start Alpine
-window.Alpine = Alpine;
-Alpine.start();
+// Initialize carousels (non-Alpine dependent)
+initCarousels();
+initSmoothScroll();
+initScrollSpy();
+
+// Function to register Alpine components and plugins
+function registerAlpineComponents() {
+    // Get Alpine instance (Livewire exposes it globally)
+    const Alpine = window.Alpine;
+    
+    if (!Alpine) {
+        console.warn('Alpine.js not available. Make sure Livewire is loaded.');
+        return false;
+    }
+
+    // Register layouts
+    Alpine.data('header', header);
+
+    // Register components
+    Alpine.data('themeSwitcher', themeSwitcher);
+    Alpine.data('offcanvas', offcanvas);
+    Alpine.data('modal', modal);
+    Alpine.data('combobox', combobox);
+    Alpine.data('dropdown', dropdown);
+    Alpine.data('accordion', accordion);
+
+    // Register Alpine plugins
+    Alpine.plugin(focus);
+    Alpine.plugin(mask);
+    Alpine.plugin(collapse);
+    
+    return true;
+}
+
+// Register Alpine components when Livewire initializes
+// The 'livewire:init' event fires before Alpine starts processing the DOM
+document.addEventListener('livewire:init', () => {
+    registerAlpineComponents();
+});
+
+// Also register if Livewire is already initialized (for cases where script loads after Livewire)
+// This handles the case where app.js loads after @livewireScripts
+if (window.Livewire && window.Alpine) {
+    registerAlpineComponents();
+}

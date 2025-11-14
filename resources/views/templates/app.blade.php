@@ -7,6 +7,7 @@
         @php(wp_head())
 
         @vite(['resources/css/app.css'])
+        @livewireStyles
     </head>
 
     <body {!! apply_filters('body_attributes', [])->get() !!}>
@@ -20,5 +21,7 @@
 
         @php(do_action('get_footer'))
         @php(wp_footer())
+        
+        @livewireScripts
     </body>
 </html>

@@ -100,6 +100,7 @@ class Modal extends Component
         $this->attr = $this->buildAttributes();
         $this->acceptLabel = $this->acceptLabel ?? __('Accept', 'sleak');
         $this->rejectLabel = $this->rejectLabel ?? __('Cancel', 'sleak');
+        $this->titleId = $this->titleId();
     }
 
     public function buildAttributes()

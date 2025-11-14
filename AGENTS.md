@@ -1,0 +1,519 @@
+# AI Agent Documentation - Sleak WordPress Theme
+
+This document provides comprehensive guidance for AI agents working with the Sleak WordPress theme, a Roots Sage theme powered by Laravel Acorn.
+
+## Table of Contents
+
+- [Project Architecture](#project-architecture)
+- [Command Usage](#command-usage)
+- [Project Structure](#project-structure)
+- [Service Providers](#service-providers)
+- [Components](#components)
+- [ACF Composer](#acf-composer)
+- [Native Blocks](#native-blocks)
+- [Asset Building](#asset-building)
+- [Localization](#localization)
+- [Testing](#testing)
+- [Best Practices](#best-practices)
+
+## Project Architecture
+
+### Framework Stack
+
+- **WordPress Theme**: Roots Sage
+- **Laravel Integration**: Acorn (Laravel for WordPress)
+- **PHP Standard**: PSR12
+- **Autoloading**: PSR4
+- **Namespace Root**: `App\`
+
+### Key Concepts
+
+This theme uses Laravel's service container and service providers pattern, but all Laravel commands must be run through WordPress CLI using `wp acorn` instead of `php artisan`. The theme follows a structured, namespace-based organization where different types of functionality are separated into logical folders and namespaces.
+
+## Command Usage
+
+### ⚠️ CRITICAL: Always Use `wp acorn`
+
+**NEVER use `php artisan`** - This is a WordPress theme, not a standalone Laravel application. All Laravel commands must be prefixed with `wp acorn`.
+
+**Correct:**
+```bash
+wp acorn make:livewire ExampleComponent
+wp acorn tinker
+wp acorn make:posttype Example
+```
+
+**Incorrect:**
+```bash
+php artisan make:livewire ExampleComponent  # ❌ WRONG
+php artisan tinker  # ❌ WRONG
+```
+
+## Project Structure
+
+### App Folder (`app/`)
+
+The `app/` folder contains all autoloading classes organized by namespace:
+
+#### `App\Admin`
+- **Location**: `app/Admin/`
+- **Purpose**: Admin-specific implementations
+- **Registration**: Registered in `AdminServiceProvider`
+- **Usage**: Code that only runs in the WordPress admin area
+
+#### `App\Core`
+- **Location**: `app/Core/`
+- **Purpose**: WordPress core setup and configuration
+- **Classes**:
+  - `Blocks.php` - Block registration
+  - `Theme.php` - Theme setup
+  - `Widgets.php` - Widget registration
+
+#### `App\View`
+- **Location**: `app/View/`
+- **Purpose**: Roots Sage default namespace for view-related classes
+
+##### `App\View\Components`
+- **Location**: `app/View/Components/`
+- **Purpose**: Laravel Blade component controllers
+- **Organization**: Organized into sub-namespaces:
+  - `UI/` - UI components (Button, Modal, Alert, etc.)
+  - `Forms/` - Form components (Input, Select, Textarea, etc.)
+  - `Navigation/` - Navigation components (Menu, VerticalMenu)
+  - `Content/` - Content components (Card, Media)
+  - `Organizers/` - Layout components (Grid, Section, Accordion, Carousel)
+- **Connection**: Blade components connect to Alpine.js components in `resources/js/components/`
+
+##### `App\View\Composers`
+- **Location**: `app/View/Composers/`
+- **Purpose**: Provides data to views
+- **Usage**: Each composer specifies which templates should receive the data
+- **Best Practice**: Use for passing data to post type archive and single pages
+
+#### `App\Livewire`
+- **Location**: `app/Livewire/`
+- **Purpose**: Livewire component controllers
+- **Creation**: Use `wp acorn make:livewire {ComponentName}`
+- **Example**: `wp acorn make:livewire Search`
+
+#### `App\Utilities`
+- **Location**: `app/Utilities/`
+- **Purpose**: Global theme utilities usable throughout the theme
+- **Examples**:
+  - `AttributeFactory.php` - Attribute building utilities
+  - `ClassFactory.php` - Class name building utilities
+  - `InlineStyleFactory.php` - Inline style utilities
+  - `General.php` - General utility functions
+
+#### `App\Support`
+- **Location**: `app/Support/`
+- **Purpose**: Laravel and package extensions
+- **Example**: `PostCollection.php` - Extends Laravel Collections for posts
+
+#### `App\Integrations`
+- **Location**: `app/Integrations/`
+- **Purpose**: Third-party integrations (WordPress plugins, business systems, etc.)
+- **Registration**: Auto-loaded via `IntegrationsServiceProvider`
+- **Structure**: Each integration has its own folder with an `Init.php` service provider
+- **Creation**: Use `wp acorn make:integration {Name}`
+- **Example**: `app/Integrations/AdvancedCustomFields/`
+
+#### `App\PostTypes`
+- **Location**: `app/PostTypes/`
+- **Purpose**: Custom post types
+- **Base Class**: Extends `App\Abstracts\BasePostType`
+- **Registration**: Auto-loaded via `PostTypeServiceProvider`
+- **Creation**: Use `wp acorn make:posttype {Name}`
+- **Never**: Manually create post type files - always use the command
+
+#### `App\Taxonomies`
+- **Location**: `app/Taxonomies/`
+- **Purpose**: Custom taxonomies
+- **Base Class**: Extends `App\Abstracts\BaseTaxonomy`
+- **Registration**: Auto-loaded via `TaxonomyServiceProvider`
+- **Creation**: Use `wp acorn make:taxonomy {Name}`
+- **Never**: Manually create taxonomy files - always use the command
+
+### Resources Folder (`resources/`)
+
+#### `resources/css/`
+- **Structure**:
+  - `app.css` - Main theme styles (built with Tailwind)
+  - `editor.css` - Gutenberg editor styles
+  - `admin.scss` - Admin area styles
+  - `_admin/` - Admin SCSS partials
+  - `_editor/` - Editor CSS partials
+  - `_theme/` - Theme CSS partials
+
+#### `resources/js/`
+- **Structure**:
+  - `app.js` - Main frontend JavaScript (Alpine.js components)
+  - `admin.js` - Admin area JavaScript
+  - `editor.js` - Gutenberg editor JavaScript (loads blocks)
+  - `blocks/` - Native Gutenberg blocks
+  - `components/` - Alpine.js components (connected to Blade components)
+  - `core/` - General core implementations
+  - `utilities/` - General utilities across all JS files
+
+#### `resources/views/`
+- **Purpose**: Blade templates
+- **Structure**:
+  - `components/` - Blade component views
+  - `layouts/` - Layout templates
+  - `blocks/` - Block templates
+  - `partials/` - Reusable partials
+  - `templates/` - Page templates
+  - Standard WordPress templates (index.blade.php, single.blade.php, etc.)
+
+#### `resources/lang/`
+- **Purpose**: Localization files
+- **Files**:
+  - `sleak.pot` - Translation template
+  - `sv_SE.po` - Swedish translations
+  - `sv_SE.mo` - Compiled translations
+  - `sleak-sv_SE-app-js.json` - JavaScript translations (app)
+  - `sleak-sv_SE-editor-js.json` - JavaScript translations (editor)
+
+#### `resources/svg/`
+- **Purpose**: Custom SVG icons and graphics
+- **Structure**:
+  - `icons/` - Custom icon set (configured in `config/blade-icons.php`)
+  - `logotypes/` - Logo files
+  - `general/` - General SVG graphics
+- **Usage**: Icons are available via Blade Icons component: `<x-icon name="icon-name" />`
+
+## Service Providers
+
+Service providers handle registration and booting of classes. They follow Laravel's service provider pattern.
+
+### Main Service Provider
+
+**`App\Providers\ThemeServiceProvider`**
+- Registered in `functions.php`
+- Registers and boots core services (Theme, Blocks, Widgets, DocumentSidebar)
+- Registers other service providers:
+  - `AdminServiceProvider`
+  - `PostTypeServiceProvider`
+  - `TaxonomyServiceProvider`
+  - `IntegrationsServiceProvider`
+
+### Other Service Providers
+
+- **`AdminServiceProvider`**: Registers classes in `App\Admin` namespace
+- **`PostTypeServiceProvider`**: Auto-loads post types from `app/PostTypes/`
+- **`TaxonomyServiceProvider`**: Auto-loads taxonomies from `app/Taxonomies/`
+- **`IntegrationsServiceProvider`**: Auto-loads integration `Init.php` service providers
+
+## Components
+
+### Blade Components
+
+Blade components are Laravel components located in `app/View/Components/` with corresponding views in `resources/views/components/`.
+
+**Organization**: Components are organized by namespace/category:
+- `UI/` - User interface components
+- `Forms/` - Form elements
+- `Navigation/` - Navigation components
+- `Content/` - Content display components
+- `Organizers/` - Layout and organization components
+
+**Usage**: Components are used in Blade templates:
+```blade
+<x-ui.button>Click me</x-ui.button>
+<x-forms.input name="email" />
+```
+
+### Livewire Components
+
+Livewire components provide reactive functionality without writing custom JavaScript.
+
+**Creation**: Always use the command:
+```bash
+wp acorn make:livewire ExampleComponent
+```
+
+**Location**: `app/Livewire/` (controller) and `resources/views/livewire/` (view)
+
+**Usage**: Use in Blade templates:
+```blade
+<livewire:search />
+```
+
+## ACF Composer
+
+This theme uses the `log1x/acf-composer` package to register ACF fields, options, blocks, and widgets using PHP classes.
+
+### Available Commands
+
+```bash
+# Create a field group
+wp acorn acf:field ExampleField
+
+# Create an options page
+wp acorn acf:options ExampleOptions
+wp acorn acf:options Options --full
+
+# Create a partial (reusable field group)
+wp acorn acf:partial ListItems
+
+# Create a block
+wp acorn acf:block ExampleBlock
+wp acorn acf:block Example --localize
+
+# Create a widget
+wp acorn acf:widget ExampleWidget
+
+# Cache ACF fields and blocks for performance
+wp acorn acf:cache [--status]
+
+# Clear ACF cache
+wp acorn acf:clear
+```
+
+### Location
+
+ACF Composer classes are located in `app/Integrations/AdvancedCustomFields/`.
+
+**Never manually create ACF Composer files** - always use the commands above.
+
+## Native Blocks
+
+Native Gutenberg blocks are created using the `imagewize/sage-native-block` package.
+
+### Creation Command
+
+```bash
+wp acorn sage-native-block:create sleak/example
+```
+
+### Location
+
+Native blocks are located in `resources/js/blocks/` and include:
+- Block registration JavaScript
+- Block editor JavaScript/JSX
+- Block styles (CSS)
+- Block template (PHP/Blade)
+
+## Asset Building
+
+### Build Tool: Vite
+
+Assets are built using Vite, configured in `vite.config.js`.
+
+### Entry Points
+
+- `resources/css/app.css` - Main theme styles
+- `resources/js/app.js` - Main frontend JavaScript
+- `resources/css/editor.css` - Editor styles
+- `resources/js/editor.js` - Editor JavaScript
+- `resources/css/admin.scss` - Admin styles
+- `resources/js/admin.js` - Admin JavaScript
+
+### Build Commands
+
+```bash
+npm run dev      # Development build with hot reload
+npm run build    # Production build
+```
+
+### Output
+
+Built assets are output to `public/build/` directory.
+
+## Localization
+
+### Translation Files
+
+Translation files are located in `resources/lang/`:
+- `sleak.pot` - Translation template (source)
+- `sv_SE.po` - Swedish translations
+- `sv_SE.mo` - Compiled translations
+- `sleak-sv_SE-app-js.json` - JavaScript translations (app)
+- `sleak-sv_SE-editor-js.json` - JavaScript translations (editor)
+
+### Translation Commands
+
+```bash
+# Generate translation template
+npm run translate:pot
+
+# Update translation files
+npm run translate:update
+
+# Generate JavaScript translations
+npm run translate:js
+
+# Compile all translations
+npm run translate:compile
+```
+
+### Usage in Code
+
+**PHP/Blade:**
+```php
+__('Text to translate', 'sleak')
+_e('Text to translate', 'sleak')
+```
+
+**JavaScript:**
+```javascript
+// Translations are available via wp.i18n
+wp.i18n.__('Text to translate', 'sleak')
+```
+
+## Testing
+
+### Use Tinker for Testing
+
+**Always use `wp acorn tinker`** for testing implementations and verifying code works.
+
+**Never create random test files** - Tinker is the preferred method for interactive testing.
+
+### Example Usage
+
+```bash
+wp acorn tinker
+```
+
+Then in Tinker:
+```php
+>>> $post = App\PostTypes\Example::first();
+>>> $post->title
+>>> // Test your code here
+```
+
+## Best Practices
+
+### 1. Always Use Commands for Scaffolding
+
+**DO:**
+```bash
+wp acorn make:posttype Example
+wp acorn make:livewire Search
+wp acorn acf:field ExampleField
+```
+
+**DON'T:**
+- Manually create boilerplate files
+- Copy-paste existing files and modify them
+- Create files without using the appropriate command
+
+### 2. Respect Namespace Organization
+
+- Admin code → `App\Admin`
+- Core WordPress setup → `App\Core`
+- View components → `App\View\Components\{Category}`
+- Utilities → `App\Utilities`
+- Integrations → `App\Integrations\{Name}`
+
+### 3. Use Service Providers for Registration
+
+- Register services in the appropriate service provider
+- Use dependency injection via service container
+- Follow Laravel service provider patterns
+
+### 4. Component Organization
+
+- Organize Blade components by category/namespace
+- Connect Blade components to Alpine.js components
+- Keep component logic in component classes, not views
+
+### 5. Indentation
+
+**Always use 4 spaces** for indentation across all file types:
+- PHP
+- Blade templates
+- JavaScript/JSX
+- SCSS/CSS
+
+### 6. Code Style
+
+- **PHP**: PSR12 standard
+- **JavaScript**: Single quotes, 4 spaces, semicolons
+- **SCSS**: 4 spaces, single quotes
+
+### 7. Dark Mode
+
+**Never add `dark:` classes** - Dark mode is handled by an automatic color swapping system. The theme will automatically handle dark mode without explicit dark mode classes.
+
+### 8. Testing Workflow
+
+1. Write code
+2. Test in `wp acorn tinker`
+3. Verify functionality
+4. Commit changes
+
+### 9. Asset Management
+
+- Use Vite for all asset building
+- Keep entry points organized
+- Use npm scripts for build commands
+
+### 10. Localization
+
+- Always use translation functions for user-facing text
+- Run translation commands after adding new translatable strings
+- Keep translation keys consistent
+
+## Quick Reference
+
+### Common Commands
+
+```bash
+# Livewire
+wp acorn make:livewire {ComponentName}
+
+# Post Types
+wp acorn make:posttype {Name}
+
+# Taxonomies
+wp acorn make:taxonomy {Name}
+
+# Integrations
+wp acorn make:integration {Name}
+
+# ACF
+wp acorn acf:field {Name}
+wp acorn acf:block {Name}
+wp acorn acf:options {Name}
+
+# Native Blocks
+wp acorn sage-native-block:create sleak/{name}
+
+# Testing
+wp acorn tinker
+
+# Translations
+npm run translate:pot
+npm run translate:update
+npm run translate:js
+
+# Assets
+npm run dev
+npm run build
+```
+
+### File Locations
+
+- **PHP Classes**: `app/{Namespace}/`
+- **Blade Views**: `resources/views/`
+- **JavaScript**: `resources/js/`
+- **Styles**: `resources/css/`
+- **Translations**: `resources/lang/`
+- **SVG Icons**: `resources/svg/`
+- **Built Assets**: `public/build/`
+
+## Summary
+
+This theme follows a structured, Laravel-inspired architecture within WordPress. Key principles:
+
+1. **Always use `wp acorn`** instead of `php artisan`
+2. **Use commands for scaffolding** - never manually create boilerplate
+3. **Respect namespace organization** - keep code in appropriate folders
+4. **Use service providers** for registration
+5. **Test with Tinker** - don't create test files
+6. **4 spaces indentation** everywhere
+7. **Follow PSR12** for PHP code style
+
+When in doubt, check this document or use the appropriate `wp acorn` command to scaffold what you need.
+

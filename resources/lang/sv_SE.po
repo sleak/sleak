@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Sleak 11.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sleak\n"
 "POT-Creation-Date: 2025-11-03T00:11:15+00:00\n"
-"PO-Revision-Date: 2025-11-14 02:38+0100\n"
+"PO-Revision-Date: 2025-11-14 13:17+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: sv_SE\n"
@@ -1181,11 +1181,13 @@ msgstr "Meddelande"
 msgid "Submit Form"
 msgstr "Skicka formulär"
 
-#: resources/views/layouts/header.blade.php:88
+#: resources/views/livewire/search.blade.php:3
+#: resources/views/livewire/search.blade.php:5
+#: resources/views/livewire/search.blade.php:12
 msgid "Search"
 msgstr "Sök"
 
-#: resources/views/layouts/header.blade.php:112
+#: resources/views/layouts/header.blade.php:109
 msgid "No favorites yet"
 msgstr "Inga favoriter ännu"
 
@@ -1198,6 +1200,7 @@ msgstr "Sida"
 msgid "Next page"
 msgstr "Nästa sida"
 
+#: resources/views/livewire/search.blade.php:80
 #: resources/views/partials/post-types/content-search.blade.php:22
 msgid "Read More"
 msgstr "Läs mer"
@@ -1326,7 +1329,7 @@ msgstr "Växla till automatiskt tema"
 msgid "Switch to light theme"
 msgstr "Växla till ljust tema"
 
-#: resources/views/layouts/header.blade.php:106
+#: resources/views/layouts/header.blade.php:103
 msgid "Favorites"
 msgstr "Favoriter"
 
@@ -1449,3 +1452,8 @@ msgstr "En ikonkomponent."
 msgctxt "block title"
 msgid "Icon"
 msgstr "Ikon"
+
+#: resources/views/livewire/search.blade.php:94
+#, php-format
+msgid "Nothing found for \"%s\""
+msgstr "Inget hittades för \"%s\""

@@ -83,10 +83,7 @@
     </x-ui.offcanvas>
 
     <x-ui.offcanvas position="end" size="md" :title="__('Search', 'sleak')" data-ref="offcanvas-search">
-        <form role="search" method="get" id="searchform" action="{!! home_url('/') !!}" >
-            <x-forms.label class="sr-only" for="s">{!! __('Search', 'sleak') !!}: </x-forms.label>
-            <x-forms.input id="s" input-name="s" type="search" :value="get_search_query()" placeholder="Search" leading-icon="magnifying-glass" />
-        </form>
+        <livewire:search />
     </x-ui.offcanvas>
 
     <x-ui.offcanvas position="end" data-ref="offcanvas-favorites">

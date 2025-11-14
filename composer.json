@@ -27,6 +27,8 @@
     "php": ">=8.2",
     "blade-ui-kit/blade-heroicons": "^2.6",
     "blade-ui-kit/blade-icons": "^1.8",
+    "laravel/tinker": "^2.10",
+    "livewire/livewire": "^3.6",
     "log1x/acf-composer": "^3.0",
     "log1x/acorn-disable-media-pages": "^1.0",
     "log1x/navi": "^3.0",

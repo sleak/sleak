@@ -1,0 +1,251 @@
+# .cursor/rules
+
+rules:
+    - description: "Project Architecture - Roots Sage with Laravel Acorn"
+        applies_to: "*.php"
+        config:
+            architecture:
+                framework: "Roots Sage WordPress Theme"
+                laravel_integration: "Acorn (Laravel for WordPress)"
+                autoloading: "PSR4"
+                namespace_root: "App\\"
+                service_providers: true
+                notes: |
+                    This is a Roots Sage theme that uses Laravel via Acorn.
+                    All Laravel commands must be run via "wp acorn" instead of "php artisan".
+                    Service providers are used for registration and booting of classes.
+                    The app folder contains autoloading classes in different namespaces.
+
+    - description: "General PHP code style"
+        applies_to: "*.php"
+        config:
+            php:
+                standard: "PSR12"
+                autoloading: "PSR4"
+                namespaces: true
+                short_open_tag: false
+                closing_tag: false
+                indent: 4
+                require_phpdoc:
+                    classes: true
+                    methods: true
+                    properties: false
+
+    - description: "WordPress compatibility"
+        applies_to: "*.php"
+        config:
+            wordpress:
+                use_core_functions: true
+                prefer_wp_functions: true
+                allow_global_functions: true
+                skip_namespace_escaping_errors: true
+                ignore_functions:
+                    - "esc_url"
+                    - "esc_attr"
+                    - "esc_html"
+                    - "wp_nonce_field"
+                    - "wp_kses"
+                    - "wp_nav_menu"
+                    - "get_template_part"
+
+    - description: "Command Usage - Always use wp acorn"
+        applies_to: "*.php"
+        config:
+            commands:
+                laravel_commands: "wp acorn"
+                never_use: "php artisan"
+                notes: |
+                    ALWAYS use "wp acorn" instead of "php artisan" for all Laravel commands.
+                    Examples:
+                    - wp acorn make:livewire ExampleComponent
+                    - wp acorn make:posttype Example
+                    - wp acorn make:taxonomy Example
+                    - wp acorn make:integration Example
+                    - wp acorn tinker
+                    - wp acorn acf:field ExampleField
+                    - wp acorn acf:block ExampleBlock
+                    - wp acorn sage-native-block:create sleak/example
+
+    - description: "File Organization - App Folder Structure"
+        applies_to: "*.php"
+        config:
+            structure:
+                app_folder: "app/"
+                namespaces:
+                    admin: "App\\Admin - Admin-specific implementations, registered in AdminServiceProvider"
+                    core: "App\\Core - WordPress core setup (Blocks, Theme, Widgets)"
+                    view: "App\\View - Roots Sage default (Components, Composers)"
+                    livewire: "App\\Livewire - Livewire component controllers"
+                    components: "App\\View\\Components - Laravel Blade component controllers, organized by namespace"
+                    composers: "App\\View\\Composers - Provides data to views for post types and archives"
+                    utilities: "App\\Utilities - Global theme utilities (AttributeFactory, ClassFactory, etc.)"
+                    support: "App\\Support - Laravel extensions (e.g., PostCollection)"
+                    integrations: "App\\Integrations - Third-party integrations, registered in IntegrationsServiceProvider"
+                    posttypes: "App\\PostTypes - Custom post types extending BasePostType"
+                    taxonomies: "App\\Taxonomies - Custom taxonomies extending BaseTaxonomy"
+                notes: |
+                    Always respect the folder structure and namespaces.
+                    Use service providers for registration.
+                    Admin code goes in Admin namespace.
+                    Core WordPress setup goes in Core namespace.
+                    View components are organized by category (UI, Forms, Navigation, etc.).
+
+    - description: "Scaffolding Commands - Use Console Commands"
+        applies_to: "*.php"
+        config:
+            scaffolding:
+                always_use_commands: true
+                never_manual: true
+                commands:
+                    livewire: "wp acorn make:livewire {ComponentName}"
+                    posttype: "wp acorn make:posttype {Name}"
+                    taxonomy: "wp acorn make:taxonomy {Name}"
+                    integration: "wp acorn make:integration {Name}"
+                    acf_field: "wp acorn acf:field {Name}"
+                    acf_options: "wp acorn acf:options {Name} [--full]"
+                    acf_partial: "wp acorn acf:partial {Name}"
+                    acf_block: "wp acorn acf:block {Name} [--localize]"
+                    acf_widget: "wp acorn acf:widget {Name}"
+                    native_block: "wp acorn sage-native-block:create sleak/{name}"
+                notes: |
+                    NEVER manually create boilerplate files.
+                    ALWAYS use the appropriate wp acorn command for scaffolding.
+                    This ensures proper structure and registration.
+
+    - description: "Testing - Use Tinker"
+        applies_to: "*.php"
+        config:
+            testing:
+                method: "wp acorn tinker"
+                never_create_test_files: true
+                notes: |
+                    Use "wp acorn tinker" to test implementations and verify code works.
+                    Tinker is a robust way to test code interactively.
+                    Do NOT create random test files for testing.
+
+    - description: "Blade templates"
+        applies_to: "*.blade.php"
+        config:
+            templates:
+                root: "resources/views"
+                enforce_views_directory: true
+                extension: ".blade.php"
+                indent: 4
+            components:
+                location: "resources/views/components"
+                organization: "Organized by namespace folders (UI, Forms, Navigation, etc.)"
+                connection: "Blade components connect to Alpine.js components in resources/js/components"
+
+    - description: "JavaScript / SCSS"
+        applies_to:
+            - "*.js"
+            - "*.jsx"
+            - "*.scss"
+            - "*.css"
+        config:
+            style:
+                indent: 4
+                semicolons: true
+                quotes: "single"
+                trailing_commas: "es5"
+            structure:
+                app_js: "resources/js/app.js - Main frontend components (Alpine.js)"
+                admin_js: "resources/js/admin.js - Admin area JavaScript"
+                editor_js: "resources/js/editor.js - Gutenberg editor, loads blocks"
+                blocks: "resources/js/blocks - Native Gutenberg blocks"
+                components: "resources/js/components - Alpine.js components connected to Blade"
+                core: "resources/js/core - General core implementations"
+                utilities: "resources/js/utilities - General utilities across JS files"
+
+    - description: "Tailwind CSS styling"
+        applies_to: "*.blade.php"
+        config:
+            style:
+                indent: 4
+            tailwind:
+                avoid_dark_mode_classes: true
+                dark_mode_handling: "automatic_color_swapping"
+                notes: "Do not add dark: classes for text and elements. Dark mode is handled by automatic color swapping system."
+
+    - description: "Asset Building - Vite"
+        applies_to:
+            - "*.js"
+            - "*.jsx"
+            - "*.scss"
+            - "*.css"
+            - "vite.config.js"
+        config:
+            build_tool: "Vite"
+            config_file: "vite.config.js"
+            entry_points:
+                - "resources/css/app.css"
+                - "resources/js/app.js"
+                - "resources/css/editor.css"
+                - "resources/js/editor.js"
+                - "resources/css/admin.scss"
+                - "resources/js/admin.js"
+            output: "public/build"
+            notes: "Assets are built with Vite. Use npm run dev for development, npm run build for production."
+
+    - description: "Localization"
+        applies_to:
+            - "*.php"
+            - "*.js"
+            - "*.jsx"
+        config:
+            location: "resources/lang"
+            commands:
+                pot: "npm run translate:pot"
+                update: "npm run translate:update"
+                js: "npm run translate:js"
+                compile: "npm run translate:compile"
+            notes: |
+                Translation files are in resources/lang.
+                Use npm commands for generating and updating translations.
+                JS translations are generated separately.
+
+    - description: "ACF Composer Integration"
+        applies_to: "*.php"
+        config:
+            package: "log1x/acf-composer"
+            location: "app/Integrations/AdvancedCustomFields"
+            commands:
+                field: "wp acorn acf:field {Name}"
+                options: "wp acorn acf:options {Name} [--full]"
+                partial: "wp acorn acf:partial {Name}"
+                block: "wp acorn acf:block {Name} [--localize]"
+                widget: "wp acorn acf:widget {Name}"
+                cache: "wp acorn acf:cache [--status]"
+                clear: "wp acorn acf:clear"
+            notes: |
+                ACF Composer allows registering Fields, Options, Widgets, and Blocks using PHP classes.
+                Use the wp acorn commands for creating ACF components.
+                Fields are registered using a functional approach with PHP classes.
+
+    - description: "Service Providers"
+        applies_to: "*.php"
+        config:
+            main_provider: "App\\Providers\\ThemeServiceProvider"
+            providers:
+                theme: "App\\Providers\\ThemeServiceProvider - Main theme provider"
+                admin: "App\\Providers\\AdminServiceProvider - Registers Admin namespace classes"
+                posttype: "App\\Providers\\PostTypeServiceProvider - Auto-loads post types"
+                taxonomy: "App\\Providers\\TaxonomyServiceProvider - Auto-loads taxonomies"
+                integrations: "App\\Providers\\IntegrationsServiceProvider - Auto-loads integrations"
+            registration: |
+                Service providers are registered in functions.php.
+                Each provider handles registration and booting of its namespace classes.
+                Integrations auto-load their Init.php service providers.
+
+    - description: "Indentation - 4 Spaces Everywhere"
+        applies_to:
+            - "*.php"
+            - "*.blade.php"
+            - "*.js"
+            - "*.jsx"
+            - "*.scss"
+            - "*.css"
+        config:
+            indent: 4
+            type: "spaces"
+            notes: "Always use 4 spaces for indentation across all file types."

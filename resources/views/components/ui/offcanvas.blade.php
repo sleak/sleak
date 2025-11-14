@@ -43,7 +43,7 @@
                 @isset($header)
                     {!! $header !!}
                 @elseif($title)
-                    <x-ui.heading :level="3" size="xl" :id="$titleId">{{ $title }}</x-ui.heading>
+                    <x-ui.heading :level="3" size="xl" id="{!! $titleId !!}">{{ $title }}</x-ui.heading>
                 @endif
                 
                 <x-ui.icon size="sm" type="boxed" element="button" x-on:click="open = false" aria-label="Close offcanvas" pill>

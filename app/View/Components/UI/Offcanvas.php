@@ -85,6 +85,7 @@ class Offcanvas extends Component
         public $atts = false,
     ) {
         $this->attr = $this->buildAttributes();
+        $this->titleId = $this->titleId();
     }
 
     public function buildAttributes()
