@@ -9,12 +9,16 @@ import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
 import mask from '@alpinejs/mask';
 import { initCarousels } from './components/carousel.js';
+import { initializeIcons } from './utilities/icons.jsx';
 
 domReady(() => {
     Alpine.plugin(focus);
     Alpine.plugin(mask);
     window.Alpine = Alpine;
     Alpine.start();
+
+    // Initialize icons from componentConfig
+    initializeIcons();
 
     setTimeout(() => {
         initCarousels();

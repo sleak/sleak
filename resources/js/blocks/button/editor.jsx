@@ -6,24 +6,7 @@ import { useBlockProps, RichText, InspectorControls, useSetting } from '@wordpre
 import { PanelBody, SelectControl, ToggleControl, ColorPalette } from '@wordpress/components';
 import { getButtonAttributes } from './attributes';
 import ButtonToolbar from './toolbar';
-
-/**
- * Chevron SVG component
- */
-const ChevronIcon = ({ direction = 'right' }) => {
-    if (direction === 'left') {
-        return (
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"></path>
-            </svg>
-        );
-    }
-    return (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
-        </svg>
-    );
-};
+import { Icon } from '../../utilities/icons.jsx';
 
 /**
  * Edit function that defines the editor interface
@@ -177,14 +160,14 @@ export default function Edit({ attributes, setAttributes }) {
 
             <div {...blockProps}>
                 <TagName className={buttonAttributes.className}>
-                    {chevron && chevronDir === 'left' && <ChevronIcon direction="left" />}
+                    {chevron && chevronDir === 'left' && <Icon name="heroicon-o-chevron-left" className="w-4 h-4" />}
                     <RichText
                         value={label}
                         onChange={(value) => setAttributes({ label: value })}
                         placeholder={__('Button text...', 'sleak')}
                         allowedFormats={[]}
                     />
-                    {chevron && chevronDir === 'right' && <ChevronIcon direction="right" />}
+                    {chevron && chevronDir === 'right' && <Icon name="heroicon-o-chevron-right" className="w-4 h-4" />}
                 </TagName>
             </div>
         </>

@@ -29,12 +29,17 @@ html .post-type-page .is-root-container > .wp-block > .wp-block {
 :where(.editor-styles-wrapper) h3, 
 :where(.editor-styles-wrapper) h4, 
 :where(.editor-styles-wrapper) h5, 
-:where(.editor-styles-wrapper) h6 {
+:where(.editor-styles-wrapper) h6,
+:where(.editor-styles-wrapper) p {
     color: revert-layer;
     font-size: revert-layer;
     font-weight: revert-layer;
     line-height: revert-layer;
     margin: revert-layer;
+}
+
+:where(.editor-styles-wrapper) p {
+    line-height: 1.5;
 }
 
 html .post-type-page .is-root-container a {

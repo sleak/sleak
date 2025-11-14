@@ -6,6 +6,7 @@ use App\Core\Theme;
 use App\Core\Blocks;
 use App\Core\Widgets;
 use App\Core\DocumentSidebar;
+use App\Services\IconService;
 use Roots\Acorn\Sage\SageServiceProvider;
 
 class ThemeServiceProvider extends SageServiceProvider
@@ -30,6 +31,9 @@ class ThemeServiceProvider extends SageServiceProvider
 
         // Register document sidebar service
         $this->app->singleton(DocumentSidebar::class);
+
+        // Register icon service
+        $this->app->singleton(IconService::class);
 
         // Register other service providers
         $this->app->register(AdminServiceProvider::class);

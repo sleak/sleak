@@ -31,6 +31,13 @@ class Icon extends Component
     public $innerDivClasses = '';
 
     /**
+     * The icon config.
+     *
+     * @var array
+     */
+    protected $config;
+
+    /**
      * Create the component instance.
      */
     public function __construct(
@@ -103,6 +110,7 @@ class Icon extends Component
          */
         public $class = false,
     ) {
+        $this->config = config('components.icon', []);
         $this->attr = $this->buildAttributes();
     }
 
@@ -111,95 +119,56 @@ class Icon extends Component
         $classes = new ClassFactory();
 
         // Base icon classes
-        $classes->apply('inline-flex items-center justify-center relative');
+        if (isset($this->config['base'])) {
+            $classes->apply($this->config['base']);
+        }
 
         // Size classes
         $sizeClasses = '';
-        switch ($this->size) {
-            case 'xs':
-                $sizeClasses = 'size-5';
-                break;
-            case 'sm':
-                $sizeClasses = 'size-6';
-                break;
-            case 'md':
-                $sizeClasses = 'size-8';
-                break;
-            case 'lg':
-                $sizeClasses = 'size-10';
-                break;
-            case 'xl':
-                $sizeClasses = 'size-14';
-                break;
+        if ($this->size && isset($this->config['size'][$this->size])) {
+            $sizeClasses = $this->config['size'][$this->size];
         }
 
         // Boxed styling
         if ($this->type === 'boxed') {
             // Padding based on size
-            switch ($this->size) {
-                case 'xs':
-                    $classes->apply('p-1.5');
-                    break;
-                case 'sm':
-                    $classes->apply('p-2');
-                    break;
-                case 'md':
-                    $classes->apply('p-2.5');
-                    break;
-                case 'lg':
-                    $classes->apply('p-3');
-                    break;
-                case 'xl':
-                    $classes->apply('p-4');
-                    break;
+            if ($this->size && isset($this->config['type']['boxed'][$this->size])) {
+                $classes->apply($this->config['type']['boxed'][$this->size]);
             }
 
             // Inner div gets the size classes when boxed
-            $this->innerDivClasses = "{$sizeClasses} flex items-center justify-center [&>svg]:w-full [&>svg]:h-full";
+            $innerDivBoxed = $this->config['innerDiv']['boxed'] ?? 'flex items-center justify-center [&>svg]:w-full [&>svg]:h-full';
+            $this->innerDivClasses = "{$sizeClasses} {$innerDivBoxed}";
 
             // Pill styling (only applies when boxed)
-            if ($this->pill) {
-                $classes->apply('rounded-full');
-            } else {
-                $classes->apply('rounded-lg');
+            $pillKey = $this->pill ? 'true' : 'false';
+            if (isset($this->config['pill'][$pillKey])) {
+                $classes->apply($this->config['pill'][$pillKey]);
             }
 
             // Theme colors (only applies when boxed)
-            // Use light backgrounds with 500 text colors
-            switch ($this->theme) {
-                case 'primary':
-                    $classes->apply('bg-primary-50 text-primary-500 fill-primary-500 contrast-more:ring-1 contrast-more:ring-black');
-                    break;
-                case 'secondary':
-                    $classes->apply('bg-secondary-50 text-secondary-500 fill-secondary-500 contrast-more:ring-1 contrast-more:ring-black');
-                    break;
-                case 'success':
-                    $classes->apply('bg-green-50 text-green-500 fill-green-500 contrast-more:ring-1 contrast-more:ring-black');
-                    break;
-                case 'warning':
-                    $classes->apply('bg-orange-50 text-orange-500 fill-orange-500 contrast-more:ring-1 contrast-more:ring-black');
-                    break;
-                case 'danger':
-                    $classes->apply('bg-red-50 text-red-500 fill-red-500 contrast-more:ring-1 contrast-more:ring-black');
-                    break;
-                default:
-                    $classes->apply('bg-gray-100 text-gray-700 fill-gray-700 contrast-more:ring-1 contrast-more:ring-black');
-                    break;
+            $themeKey = $this->theme ?: 'default';
+            if (isset($this->config['theme'][$themeKey])) {
+                $classes->apply($this->config['theme'][$themeKey]);
             }
         } else {
             // Wrapper gets the size classes when not boxed
-            $classes->apply($sizeClasses);
+            if ($sizeClasses) {
+                $classes->apply($sizeClasses);
+            }
             
-            // Default black color for regular icons
-            $classes->apply('text-current fill-current');
+            // Default color for regular icons
+            if (isset($this->config['defaultColor'])) {
+                $classes->apply($this->config['defaultColor']);
+            }
             
             // Inner div fills the wrapper when not boxed
-            $this->innerDivClasses = 'w-full h-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-full';
+            $this->innerDivClasses = $this->config['innerDiv']['default'] ?? 'w-full h-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-full';
         }
 
         // Cursor style
-        if ($this->cursor) {
-            $classes->apply("cursor-{$this->cursor}");
+        if ($this->cursor && isset($this->config['cursor'][$this->cursor])) {
+            $classes->apply($this->config['cursor'][$this->cursor]);
         }
 
         // Handle link conversion (needed to check if element becomes 'a')
@@ -215,65 +184,29 @@ class Icon extends Component
         // Interactive styles for buttons and links
         if ($this->element === 'button' || $isLink) {
             // Add cursor pointer if not already set
-            if (!$this->cursor) {
-                $classes->apply('cursor-pointer');
+            if (!$this->cursor && isset($this->config['interactive']['cursor'])) {
+                $classes->apply($this->config['interactive']['cursor']);
             }
 
-            // Add hover zoom effect
-            $classes->apply('transition-transform duration-200 hover:scale-110');
-            
-            // Add focus ring for keyboard accessibility
-            $classes->apply('focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2');
+            // Add interactive base classes
+            if (isset($this->config['interactive']['base'])) {
+                $classes->apply($this->config['interactive']['base']);
+            }
             
             // Theme-specific focus ring colors
-            if ($this->type === 'boxed' && $this->theme) {
-                switch ($this->theme) {
-                    case 'primary':
-                        $classes->apply('focus-visible:ring-primary-500');
-                        break;
-                    case 'secondary':
-                        $classes->apply('focus-visible:ring-secondary-500');
-                        break;
-                    case 'success':
-                        $classes->apply('focus-visible:ring-green-500');
-                        break;
-                    case 'warning':
-                        $classes->apply('focus-visible:ring-yellow-500');
-                        break;
-                    case 'danger':
-                        $classes->apply('focus-visible:ring-red-500');
-                        break;
-                    default:
-                        $classes->apply('focus-visible:ring-gray-500');
-                        break;
-                }
-            } else {
-                $classes->apply('focus-visible:ring-gray-500');
+            $focusRingKey = ($this->type === 'boxed' && $this->theme) ? $this->theme : 'default';
+            if (isset($this->config['focusRing'][$focusRingKey])) {
+                $classes->apply($this->config['focusRing'][$focusRingKey]);
             }
         }
 
         // Rotation
         if ($this->rotate) {
-            switch ($this->rotate) {
-                case '0':
-                    $classes->apply('rotate-0');
-                    break;
-                case '90':
-                    $classes->apply('rotate-90');
-                    break;
-                case '180':
-                    $classes->apply('rotate-180');
-                    break;
-                case '270':
-                    $classes->apply('rotate-[270deg]');
-                    break;
-                case '360':
-                    $classes->apply('rotate-360');
-                    break;
-                default:
-                    // For custom rotation values, use inline style
-                    $classes->apply('transform');
-                    break;
+            if (isset($this->config['rotate'][$this->rotate])) {
+                $classes->apply($this->config['rotate'][$this->rotate]);
+            } else {
+                // For custom rotation values, use inline style
+                $classes->apply('transform');
             }
         }
 

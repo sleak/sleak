@@ -2,12 +2,27 @@
 
 namespace App\Core;
 
+use App\Services\IconService;
 use Illuminate\Support\Facades\Vite;
 
 class Blocks
 {
-    public function __construct()
+    /**
+     * The icon service instance.
+     *
+     * @var IconService
+     */
+    protected IconService $iconService;
+
+    /**
+     * Create a new Blocks instance.
+     *
+     * @param IconService $iconService
+     */
+    public function __construct(IconService $iconService)
     {
+        $this->iconService = $iconService;
+
         if (! function_exists('add_action')) {
             return;
         }
@@ -80,6 +95,9 @@ class Blocks
                 wp_enqueue_script($dependency);
             }
         }
+
+        // Output icon sprite container for Gutenberg editor
+        echo '<svg hidden class="hidden" id="blade-icons-sprite"></svg>';
     }
 
     /**
@@ -92,6 +110,8 @@ class Blocks
         wp_enqueue_script('editor-js', Vite::asset('resources/js/editor.js'), ['wp-i18n'], null, true);
         wp_set_script_translations('editor-js', 'sleak', get_stylesheet_directory() . '/resources/lang/');
 
+        $icons = $this->iconService->getAllIcons();
+
         wp_localize_script('editor-js', 'componentConfig', [
             'grid' => config('components.grid', []),
             'gridColumn' => config('components.grid-column', []),
@@ -100,7 +120,9 @@ class Blocks
             'alert' => config('components.alert', []),
             'button' => config('components.button', []),
             'buttons' => config('components.buttons', []),
+            'icon' => config('components.icon', []),
             'common' => config('components.common', []),
+            'icons' => $icons,
         ]);
     }
 
@@ -141,6 +163,7 @@ class Blocks
             'sleak/alert',
             'sleak/button',
             'sleak/buttons',
+            'sleak/icon',
             'sleak/section',
             'sleak/grid',
             'sleak/grid-column',

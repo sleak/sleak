@@ -250,12 +250,16 @@ class GridColumn extends Component
 
         // Align
         if ($this->align && isset($this->commonConfig['align'][$this->align])) {
-            $classes->apply($this->commonConfig['align'][$this->align]);
+            $classes->apply($this->commonConfig['justify'][$this->align]);
         }
 
         // Justify
         if ($this->justify && isset($this->commonConfig['justify'][$this->justify])) {
-            $classes->apply($this->commonConfig['justify'][$this->justify]);
+            $classes->apply($this->commonConfig['verticalAlign'][$this->justify]);
+        }
+
+        if ($this->align || $this->justify) {
+            $classes->apply('flex flex-col');
         }
 
         // Text align

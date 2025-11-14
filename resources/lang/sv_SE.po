@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Sleak 11.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sleak\n"
 "POT-Creation-Date: 2025-11-03T00:11:15+00:00\n"
-"PO-Revision-Date: 2025-11-13 20:58+0100\n"
+"PO-Revision-Date: 2025-11-14 02:38+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: sv_SE\n"
@@ -340,15 +340,15 @@ msgctxt "Color name"
 msgid "Secondary (950)"
 msgstr "Sekundär (950)"
 
-#: app/View/Components/UI/Modal.php:87
+#: app/View/Components/UI/Modal.php:101
 msgid "Accept"
 msgstr "Acceptera"
 
-#: app/View/Components/UI/Modal.php:88
+#: app/View/Components/UI/Modal.php:102
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: app/Core/Blocks.php:119
+#: app/Core/Blocks.php:136
 msgid "sleak"
 msgstr "sleak"
 
@@ -372,19 +372,19 @@ msgstr "Sidfot - Kolumn 4"
 msgid "Content Width"
 msgstr "Innehållsbred"
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:26
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:32
 msgid "Icon Picker"
 msgstr "Ikonväljare"
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:35
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:41
 msgid "Error!"
 msgstr "Fel!"
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:221
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:161
 msgid "Remove"
 msgstr "Ta bort"
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:243
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:183
 #, php-format
 msgid "To add icons, add your svg files in the /%s folder in your theme."
 msgstr "För att lägga till ikoner, lägg till dina svg-filer i mappen /%s i ditt tema."
@@ -417,105 +417,113 @@ msgstr "Växla lösenordssynlighet"
 msgid "Optional"
 msgstr "Valfritt"
 
-#: resources/js/blocks/alert/editor.jsx:28
+#: resources/js/blocks/alert/editor.jsx:75
 msgid "Alert Settings"
 msgstr "Varningsinställningar"
 
-#: resources/js/blocks/alert/editor.jsx:30
+#: resources/js/blocks/alert/editor.jsx:77
+#: resources/js/blocks/icon/editor.jsx:133
 msgid "Theme"
 msgstr "Tema"
 
-#: resources/js/blocks/alert/editor.jsx:33
+#: resources/js/blocks/alert/editor.jsx:80
 msgid "Info"
 msgstr "Info"
 
-#: resources/js/blocks/alert/editor.jsx:34
+#: resources/js/blocks/alert/editor.jsx:81
 msgid "Success"
 msgstr "Framgång"
 
-#: resources/js/blocks/alert/editor.jsx:35
+#: resources/js/blocks/alert/editor.jsx:82
 msgid "Warning"
 msgstr "Varning"
 
-#: resources/js/blocks/alert/editor.jsx:36
+#: resources/js/blocks/alert/editor.jsx:83
 msgid "Error"
 msgstr "Fel"
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:183
+#: resources/js/blocks/icon/editor.jsx:120
 msgid "Type"
 msgstr "Typ"
 
-#: resources/js/blocks/button/editor.jsx:107
+#: resources/js/blocks/button/editor.jsx:90
 #: resources/js/blocks/buttons/editor.jsx:56
 msgid "Button Settings"
 msgstr "Knappinställningar"
 
-#: resources/js/blocks/button/editor.jsx:109
+#: resources/js/blocks/button/editor.jsx:92
 msgid "Theme Type"
 msgstr "Tematyp"
 
-#: resources/js/blocks/button/editor.jsx:112
+#: resources/js/blocks/button/editor.jsx:95
 msgid "Solid"
 msgstr "Solid"
 
-#: resources/js/blocks/button/editor.jsx:113
+#: resources/js/blocks/button/editor.jsx:96
 msgid "Outline"
 msgstr "Kontur"
 
-#: resources/js/blocks/button/editor.jsx:120
+#: resources/js/blocks/button/editor.jsx:103
 #: resources/js/blocks/section/editor.jsx:327
 msgid "Theme Color"
 msgstr "Temafärg"
 
-#: resources/js/blocks/button/editor.jsx:140
+#: resources/js/blocks/button/editor.jsx:123
 #: resources/js/blocks/grid-column/editor.jsx:80
+#: resources/js/blocks/icon/editor.jsx:107
 #: resources/js/blocks/section/editor.jsx:169
 msgid "Size"
 msgstr "Storlek"
 
-#: resources/js/blocks/button/editor.jsx:143
+#: resources/js/blocks/button/editor.jsx:126
+#: resources/js/blocks/icon/editor.jsx:110
 msgid "Extra Small"
 msgstr "Extra liten"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:29
-#: resources/js/blocks/button/editor.jsx:144
+#: resources/js/blocks/button/editor.jsx:127
+#: resources/js/blocks/icon/editor.jsx:111
 msgid "Small"
 msgstr "Liten"
 
-#: resources/js/blocks/button/editor.jsx:145
+#: resources/js/blocks/button/editor.jsx:128
 msgid "Standard"
 msgstr "Standard"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:31
-#: resources/js/blocks/button/editor.jsx:146
+#: resources/js/blocks/button/editor.jsx:129
+#: resources/js/blocks/icon/editor.jsx:113
 msgid "Large"
 msgstr "Stor"
 
-#: resources/js/blocks/button/editor.jsx:147
+#: resources/js/blocks/button/editor.jsx:130
+#: resources/js/blocks/icon/editor.jsx:114
 msgid "Extra Large"
 msgstr "Extra stor"
 
-#: resources/js/blocks/button/editor.jsx:153
+#: resources/js/blocks/button/editor.jsx:136
+#: resources/js/blocks/icon/editor.jsx:153
 msgid "Pill"
 msgstr "Pill"
 
-#: resources/js/blocks/button/editor.jsx:159
+#: resources/js/blocks/button/editor.jsx:142
 msgid "Chevron"
 msgstr "Chevron"
 
-#: resources/js/blocks/button/editor.jsx:166
+#: resources/js/blocks/button/editor.jsx:149
 msgid "Chevron Direction"
 msgstr "Chevronriktning"
 
-#: resources/js/blocks/button/editor.jsx:169
+#: resources/js/blocks/button/editor.jsx:152
 msgid "Right"
 msgstr "Höger"
 
-#: resources/js/blocks/button/editor.jsx:170
+#: resources/js/blocks/button/editor.jsx:153
 msgid "Left"
 msgstr "Vänster"
 
-#: resources/js/blocks/button/editor.jsx:184
+#: resources/js/blocks/button/editor.jsx:167
 msgid "Button text..."
 msgstr "Knapptext..."
 
@@ -1008,6 +1016,7 @@ msgid "Extra small"
 msgstr "Extra liten"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:30
+#: resources/js/blocks/icon/editor.jsx:112
 msgid "Medium"
 msgstr "Medium"
 
@@ -1116,15 +1125,15 @@ msgstr "7XL stor"
 msgid "8XL large"
 msgstr "8XL stor"
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:134
+#: app/Services/IconService.php:212
 msgid "Custom Icons"
 msgstr "Anpassade ikoner"
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:138
+#: app/Services/IconService.php:216
 msgid "Hero icons"
 msgstr "Hero-ikoner"
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:242
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:182
 msgid "All Icons"
 msgstr "Alla ikoner"
 
@@ -1176,7 +1185,7 @@ msgstr "Skicka formulär"
 msgid "Search"
 msgstr "Sök"
 
-#: resources/views/layouts/header.blade.php:95
+#: resources/views/layouts/header.blade.php:112
 msgid "No favorites yet"
 msgstr "Inga favoriter ännu"
 
@@ -1268,6 +1277,7 @@ msgstr "Stilguide"
 msgid "Min Height"
 msgstr "Minsta höjd"
 
+#: resources/js/blocks/icon/editor.jsx:178
 #: resources/js/blocks/section/editor.jsx:248
 #: resources/js/blocks/section/editor.jsx:262
 #: resources/js/blocks/section/editor.jsx:276
@@ -1315,3 +1325,127 @@ msgstr "Växla till automatiskt tema"
 #: resources/js/components/themeSwitcher.js:80
 msgid "Switch to light theme"
 msgstr "Växla till ljust tema"
+
+#: resources/views/layouts/header.blade.php:106
+msgid "Favorites"
+msgstr "Favoriter"
+
+#: resources/js/blocks/icon/editor.jsx:105
+msgid "Icon Settings"
+msgstr "Ikoninställningar"
+
+#: resources/js/blocks/icon/editor.jsx:123
+#: resources/js/blocks/icon/editor.jsx:164
+msgid "Default"
+msgstr "Standard"
+
+#: resources/js/blocks/icon/editor.jsx:124
+msgid "Boxed"
+msgstr "Boxad"
+
+#: resources/js/blocks/icon/editor.jsx:161
+msgid "Cursor"
+msgstr "Markör"
+
+#: resources/js/blocks/icon/editor.jsx:165
+msgid "Pointer"
+msgstr "Pekare"
+
+#: resources/js/blocks/icon/editor.jsx:166
+msgid "Not Allowed"
+msgstr "Inte tillåtet"
+
+#: resources/js/blocks/icon/editor.jsx:167
+msgid "Wait"
+msgstr "Vänta"
+
+#: resources/js/blocks/icon/editor.jsx:168
+msgid "Grab"
+msgstr "Hugg"
+
+#: resources/js/blocks/icon/editor.jsx:169
+msgid "Grabbing"
+msgstr "Gripande"
+
+#: resources/js/blocks/icon/editor.jsx:175
+msgid "Rotate"
+msgstr "Rotera"
+
+#: resources/js/blocks/icon/editor.jsx:179
+msgid "0°"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:180
+msgid "90°"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:181
+msgid "180°"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:182
+msgid "270°"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:183
+msgid "360°"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:189
+msgid "Element"
+msgstr "Element"
+
+#: resources/js/blocks/icon/editor.jsx:192
+msgid "Div"
+msgstr "Div"
+
+#: resources/js/blocks/icon/editor.jsx:193
+msgid "Link"
+msgstr "Länk"
+
+#: resources/js/blocks/icon/editor.jsx:209
+msgid "Custom Class"
+msgstr "Anpassad klass"
+
+#: resources/js/blocks/icon/editor.jsx:212
+msgid "Add custom CSS classes"
+msgstr "Lägg till anpassade CSS-klasser"
+
+#: resources/js/blocks/icon/toolbar.jsx:26
+#: resources/js/blocks/icon/toolbar.jsx:158
+msgid "Select Icon"
+msgstr "Välj ikon"
+
+#: resources/js/blocks/icon/toolbar.jsx:86
+msgid "Edit Link"
+msgstr "Redigera länk"
+
+#: resources/js/blocks/icon/toolbar.jsx:86
+msgid "Insert Link"
+msgstr "Infoga länk"
+
+#: resources/js/blocks/icon/toolbar.jsx:93
+msgid "Remove Link"
+msgstr "Ta bort länk"
+
+#: resources/js/blocks/icon/toolbar.jsx:109
+msgid "Search or type URL"
+msgstr "Sök eller skriv URL"
+
+#: resources/js/blocks/icon/toolbar.jsx:123
+msgid "Open in new tab"
+msgstr "Öppna i ny flik"
+
+#: resources/js/blocks/icon/toolbar.jsx:248
+msgid "No icons available"
+msgstr "Inga ikoner tillgängliga"
+
+#: resources/js/blocks/icon/block.json
+msgctxt "block description"
+msgid "An icon component."
+msgstr "En ikonkomponent."
+
+#: resources/js/blocks/icon/block.json
+msgctxt "block title"
+msgid "Icon"
+msgstr "Ikon"

@@ -43,6 +43,27 @@
       "Error": [
         "Fel"
       ],
+      "Select Icon": [
+        "Välj ikon"
+      ],
+      "Edit Link": [
+        "Redigera länk"
+      ],
+      "Insert Link": [
+        "Infoga länk"
+      ],
+      "Remove Link": [
+        "Ta bort länk"
+      ],
+      "Search or type URL": [
+        "Sök eller skriv URL"
+      ],
+      "Open in new tab": [
+        "Öppna i ny flik"
+      ],
+      "No icons available": [
+        "Inga ikoner tillgängliga"
+      ],
       "Theme Color": [
         "Temafärg"
       ],
@@ -117,6 +138,87 @@
       ],
       "Min Height (Extra Large)": [
         "Minsta höjd (Extra Stor)"
+      ],
+      "Type": [
+        "Typ"
+      ],
+      "Extra Small": [
+        "Extra liten"
+      ],
+      "Small": [
+        "Liten"
+      ],
+      "Large": [
+        "Stor"
+      ],
+      "Extra Large": [
+        "Extra stor"
+      ],
+      "Pill": [
+        "Pill"
+      ],
+      "Medium": [
+        "Medium"
+      ],
+      "Icon Settings": [
+        "Ikoninställningar"
+      ],
+      "Default": [
+        "Standard"
+      ],
+      "Boxed": [
+        "Boxad"
+      ],
+      "Cursor": [
+        "Markör"
+      ],
+      "Pointer": [
+        "Pekare"
+      ],
+      "Not Allowed": [
+        "Inte tillåtet"
+      ],
+      "Wait": [
+        "Vänta"
+      ],
+      "Grab": [
+        "Hugg"
+      ],
+      "Grabbing": [
+        "Gripande"
+      ],
+      "Rotate": [
+        "Rotera"
+      ],
+      "0°": [
+        ""
+      ],
+      "90°": [
+        ""
+      ],
+      "180°": [
+        ""
+      ],
+      "270°": [
+        ""
+      ],
+      "360°": [
+        ""
+      ],
+      "Element": [
+        "Element"
+      ],
+      "Div": [
+        "Div"
+      ],
+      "Link": [
+        "Länk"
+      ],
+      "Custom Class": [
+        "Anpassad klass"
+      ],
+      "Add custom CSS classes": [
+        "Lägg till anpassade CSS-klasser"
       ],
       "1 Column": [
         "1 kolumn"
@@ -211,23 +313,8 @@
       "Outline": [
         "Kontur"
       ],
-      "Extra Small": [
-        "Extra liten"
-      ],
-      "Small": [
-        "Liten"
-      ],
       "Standard": [
         "Standard"
-      ],
-      "Large": [
-        "Stor"
-      ],
-      "Extra Large": [
-        "Extra stor"
-      ],
-      "Pill": [
-        "Pill"
       ],
       "Chevron": [
         "Chevron"

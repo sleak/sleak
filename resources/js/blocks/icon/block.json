@@ -1,0 +1,70 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "sleak/icon",
+    "version": "0.1.0",
+    "title": "Icon",
+    "category": "sleak",
+    "icon": "star-filled",
+    "description": "An icon component.",
+    "example": [],
+    "supports": {
+        "html": false
+    },
+    "textdomain": "sleak",
+    "editorStyle": "file:./editor.css",
+    "render": "file:./render.php",
+    "attributes": {
+        "className": {
+            "type": "string",
+            "default": "wp-block-sleak-icon"
+        },
+        "iconName": {
+            "type": "string",
+            "default": ""
+        },
+        "size": {
+            "type": "string",
+            "default": "md"
+        },
+        "cursor": {
+            "type": "string",
+            "default": false
+        },
+        "rotate": {
+            "type": "string",
+            "default": false
+        },
+        "element": {
+            "type": "string",
+            "default": "div"
+        },
+        "type": {
+            "type": "string",
+            "default": false
+        },
+        "theme": {
+            "type": "string",
+            "default": false
+        },
+        "pill": {
+            "type": "boolean",
+            "default": false
+        },
+        "link": {
+            "type": "object",
+            "default": {
+                "href": "",
+                "title": "",
+                "target": "",
+                "rel": "",
+                "download": ""
+            }
+        },
+        "class": {
+            "type": "string",
+            "default": ""
+        }
+    }
+}
+

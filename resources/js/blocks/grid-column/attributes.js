@@ -100,12 +100,16 @@ export function getGridColumnAttributes(attributes, config, commonConfig, blockP
 
     // Align
     if (verticalAlign && commonConfig.align && commonConfig.align[verticalAlign]) {
-        classes.apply(commonConfig.align[verticalAlign]);
+        classes.apply(commonConfig.justify[verticalAlign]);
     }
 
     // Justify
     if (justify && commonConfig.justify && commonConfig.justify[justify]) {
-        classes.apply(commonConfig.justify[justify]);
+        classes.apply(commonConfig.verticalAlign[justify]);
+    }
+
+    if (verticalAlign || justify) {
+        classes.apply('flex flex-col');
     }
 
     // Text align

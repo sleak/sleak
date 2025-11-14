@@ -27,17 +27,5 @@ return [
         'warning' => 'bg-orange-50 border-orange-200',
         'error' => 'bg-red-50 border-red-200',
     ],
-
-    /*
-    |--------------------------------------------------------------------------
-    | Alert Vertical Spacing Nested (for blocks)
-    |--------------------------------------------------------------------------
-    |
-    | Vertical spacing for nested content in block editor.
-    | Default is space-nested-y-3.
-    |
-    */
-
-    'verticalSpacingNested' => 'space-nested-y-3',
 ];
 

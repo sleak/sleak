@@ -2,8 +2,7 @@
 
 namespace App\Integrations\AdvancedCustomFields\FieldTypes\SvgPicker\Fields;
 
-use BladeUI\Icons\Factory as IconFactory;
-use BladeUI\Icons\IconsManifest;
+use App\Services\IconService;
 
 // exit if accessed directly
 // phpcs:disable
@@ -17,6 +16,13 @@ class FieldSvgPicker extends \acf_field
     protected array $svgs = [];
 
     protected array $svgGroups = [];
+
+    /**
+     * The icon service instance.
+     *
+     * @var IconService|null
+     */
+    protected ?IconService $iconService = null;
 
     public function __construct($settings)
     {
@@ -44,140 +50,71 @@ class FieldSvgPicker extends \acf_field
         parent::__construct();
     }
 
+    /**
+     * Get the icon service instance.
+     *
+     * @return IconService|null
+     */
+    protected function getIconService(): ?IconService
+    {
+        if ($this->iconService === null && function_exists('app')) {
+            try {
+                $this->iconService = app(IconService::class);
+            } catch (\Throwable $exception) {
+                return null;
+            }
+        }
+
+        return $this->iconService;
+    }
+
     public function loadSvgs()
     {
         $this->svgs = array();
-        $groups = array();
+        $this->svgGroups = array();
 
-        if (! function_exists('app')) {
+        $iconService = $this->getIconService();
+
+        if (! $iconService) {
             return;
         }
 
-        try {
-            /** @var IconFactory $factory */
-            $factory = app(IconFactory::class);
-            /** @var IconsManifest $manifest */
-            $manifest = app(IconsManifest::class);
-        } catch (\Throwable $exception) {
-            return;
+        // Get icons from IconService
+        $icons = $iconService->getAllIcons();
+        $groups = $iconService->getIconsByGroup();
+
+        // Transform icons to ACF format (add data URI)
+        foreach ($icons as $icon) {
+            $iconData = array(
+                'name' => $icon['name'],
+                'label' => $icon['label'],
+                'icon' => $this->svgToDataUri($icon['svg']),
+                'svg' => $icon['svg'],
+                'set' => $icon['set'],
+            );
+
+            $this->svgs[] = $iconData;
         }
 
-        $sets = $factory->all();
-
-        if (empty($sets)) {
-            return;
-        }
-
-        $icons = $manifest->getManifest($sets);
-
-        foreach ($icons as $set => $paths) {
-            $prefix = $sets[$set]['prefix'] ?? null;
-
-            foreach ($paths as $iconsInPath) {
-                foreach ($iconsInPath as $icon) {
-                    $identifier = $this->formatIconIdentifier($icon, $prefix, $set);
-
-                    [$groupId, $groupLabel] = $this->determineGroup($set, $icon);
-
-                    if (! $groupId) {
-                        continue;
-                    }
-
-                    $group = $groups[$groupId] ?? array(
-                        'id' => $groupId,
-                        'label' => $groupLabel,
-                        'prefix' => $prefix,
-                        'icons' => array(),
+        // Transform groups to ACF format
+        $this->svgGroups = array_map(function ($group) {
+            return array(
+                'id' => $group['id'],
+                'label' => $group['label'],
+                'prefix' => $group['prefix'] ?? null,
+                'icons' => array_map(function ($icon) {
+                    return array(
+                        'name' => $icon['name'],
+                        'label' => $icon['label'],
+                        'icon' => $this->svgToDataUri($icon['svg']),
+                        'svg' => $icon['svg'],
+                        'set' => $icon['set'],
                     );
-
-                    $markup = $this->getIconMarkup($factory, $identifier);
-
-                    if (! $markup) {
-                        continue;
-                    }
-
-                    $iconData = array(
-                        'name' => $identifier,
-                        'label' => $this->formatIconLabel($identifier),
-                        'icon' => $this->svgToDataUri($markup),
-                        'svg' => $markup,
-                        'set' => $set,
-                    );
-
-                    $this->svgs[] = $iconData;
-                    $group['icons'][] = $iconData;
-
-                    $groups[$groupId] = $group;
-                }
-            }
-        }
-
-        $this->svgGroups = array_values(array_map(function ($group) {
-            $group['icons'] = array_values($group['icons']);
-
-            return $group;
-        }, array_values($groups)));
+                }, $group['icons']),
+            );
+        }, $groups);
     }
 
-    private function formatIconIdentifier(string $icon, ?string $prefix, string $set): string
-    {
-        if ($set !== 'default' && $prefix) {
-            return sprintf('%s-%s', $prefix, $icon);
-        }
-
-        return $icon;
-    }
-
-    private function formatSetLabel(string $set): string
-    {
-        if ($set === 'default' || $set === 'icons') {
-            return __('Custom Icons', 'sleak');
-        }
-
-        if ($set === 'heroicons') {
-            return __('Hero icons', 'sleak');
-        }
-
-        $label = str_replace(array('-', '_'), ' ', $set);
-
-        return ucwords($label);
-    }
-
-    private function formatIconLabel(string $identifier): string
-    {
-        $label = $identifier;
-
-        if (strpos($label, '.') !== false) {
-            $label = substr($label, strpos($label, '.') + 1);
-        }
-
-        $label = preg_replace('/^heroicon-[a-z]-/i', '', $label);
-        $label = str_replace(array('.', '-', '_'), ' ', $label);
-
-        return ucwords($label);
-    }
-
-    private function determineGroup(string $set, string $icon): array
-    {
-        if ($set === 'default') {
-            if (str_starts_with($icon, 'icons.')) {
-                return array('icons', $this->formatSetLabel('icons'));
-            }
-
-            return array(null, null);
-        }
-
-        return array($set, $this->formatSetLabel($set));
-    }
-
-    private function getIconMarkup(IconFactory $factory, string $identifier): ?string
-    {
-        try {
-            return $factory->svg($identifier)->toHtml();
-        } catch (\Throwable $exception) {
-            return null;
-        }
-    }
 
     private function svgToDataUri(string $markup): string
     {
@@ -192,12 +129,15 @@ class FieldSvgPicker extends \acf_field
 
         $svg = '';
 
-        if ($input_icon && function_exists('app')) {
-            try {
-                $factory = app(IconFactory::class);
-                $svg = $this->getIconMarkup($factory, $input_icon);
-            } catch (\Throwable $exception) {
-                $svg = '';
+        if ($input_icon) {
+            $iconService = $this->getIconService();
+
+            if ($iconService) {
+                $icon = $iconService->getIcon($input_icon);
+
+                if ($icon) {
+                    $svg = $icon['svg'];
+                }
             }
         }
 
@@ -205,13 +145,13 @@ class FieldSvgPicker extends \acf_field
             <div class="acf-icon-picker">
                 <div class="acf-icon-picker__img">
                     <?php
-                    echo '<div class="acf-icon-picker__svg">';
-                    if ($svg) {
-                        echo $svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                    } else {
-                        echo '<span class="acf-icon-picker__svg--span">&plus;</span>';
-                    }
-                    echo '</div>';
+                        echo '<div class="acf-icon-picker__svg">';
+                            if ($svg) {
+                                echo $svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                            } else {
+                                echo '<span class="acf-icon-picker__svg--span">&plus;</span>';
+                            }
+                        echo '</div>';
                     ?>
                     <input type="hidden" readonly name="<?php echo esc_attr($field['name']) ?>" value="<?php echo esc_attr($input_icon) ?>"/>
                 </div>

@@ -89,8 +89,10 @@ return [
     'verticalAlign' => [
         'start' => 'items-start',
         'top' => 'items-start',
+        'left' => 'items-start',
         'center' => 'items-center',
         'end' => 'items-end',
+        'right' => 'items-end',
         'bottom' => 'items-end',
         'stretch' => 'items-stretch',
         'baseline' => 'items-baseline',

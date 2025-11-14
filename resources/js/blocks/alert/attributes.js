@@ -21,11 +21,6 @@ export function getAlertAttributes(attributes, config, commonConfig) {
         classes.apply(config.base);
     }
 
-    // Vertical spacing for nested content (blocks)
-    if (config.verticalSpacingNested) {
-        classes.apply(config.verticalSpacingNested);
-    }
-
     // Type-based styling (themeColor maps to type in Laravel component)
     if (themeColor && config.themeColor && config.themeColor[themeColor]) {
         classes.apply(config.themeColor[themeColor]);

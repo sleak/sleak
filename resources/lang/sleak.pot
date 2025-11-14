@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-11-13T19:57:34+00:00\n"
+"POT-Creation-Date: 2025-11-14T01:37:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sleak\n"
@@ -34,7 +34,7 @@ msgstr ""
 msgid "https://consid.se"
 msgstr ""
 
-#: app/Core/Blocks.php:119
+#: app/Core/Blocks.php:136
 msgid "sleak"
 msgstr ""
 
@@ -76,6 +76,7 @@ msgid "A block that displays posts in a grid or carousel"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:183
+#: resources/js/blocks/icon/editor.jsx:120
 msgid "Type"
 msgstr ""
 
@@ -157,16 +158,19 @@ msgid "Extra small"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:29
-#: resources/js/blocks/button/editor.jsx:144
+#: resources/js/blocks/button/editor.jsx:127
+#: resources/js/blocks/icon/editor.jsx:111
 msgid "Small"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:30
+#: resources/js/blocks/icon/editor.jsx:112
 msgid "Medium"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:31
-#: resources/js/blocks/button/editor.jsx:146
+#: resources/js/blocks/button/editor.jsx:129
+#: resources/js/blocks/icon/editor.jsx:113
 msgid "Large"
 msgstr ""
 
@@ -210,33 +214,33 @@ msgstr ""
 msgid "Check to hide page header with title and breadcrumbs"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:26
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:32
 msgid "Icon Picker"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:35
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:41
 msgid "Error!"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:134
-msgid "Custom Icons"
-msgstr ""
-
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:138
-msgid "Hero icons"
-msgstr ""
-
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:221
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:161
 msgid "Remove"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:242
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:182
 msgid "All Icons"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:243
+#: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:183
 #, php-format
 msgid "To add icons, add your svg files in the /%s folder in your theme."
+msgstr ""
+
+#: app/Services/IconService.php:212
+msgid "Custom Icons"
+msgstr ""
+
+#: app/Services/IconService.php:216
+msgid "Hero icons"
 msgstr ""
 
 #: app/View/Components/UI/Dropdown.php:90
@@ -247,11 +251,11 @@ msgstr ""
 msgid "Dropdown menu"
 msgstr ""
 
-#: app/View/Components/UI/Modal.php:87
+#: app/View/Components/UI/Modal.php:101
 msgid "Accept"
 msgstr ""
 
-#: app/View/Components/UI/Modal.php:88
+#: app/View/Components/UI/Modal.php:102
 msgid "Cancel"
 msgstr ""
 
@@ -357,7 +361,11 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: resources/views/layouts/header.blade.php:95
+#: resources/views/layouts/header.blade.php:106
+msgid "Favorites"
+msgstr ""
+
+#: resources/views/layouts/header.blade.php:112
 msgid "No favorites yet"
 msgstr ""
 
@@ -382,91 +390,96 @@ msgstr ""
 msgid "No content was found"
 msgstr ""
 
-#: resources/js/blocks/alert/editor.jsx:28
+#: resources/js/blocks/alert/editor.jsx:75
 msgid "Alert Settings"
 msgstr ""
 
-#: resources/js/blocks/alert/editor.jsx:30
+#: resources/js/blocks/alert/editor.jsx:77
+#: resources/js/blocks/icon/editor.jsx:133
 msgid "Theme"
 msgstr ""
 
-#: resources/js/blocks/alert/editor.jsx:33
+#: resources/js/blocks/alert/editor.jsx:80
 msgid "Info"
 msgstr ""
 
-#: resources/js/blocks/alert/editor.jsx:34
+#: resources/js/blocks/alert/editor.jsx:81
 msgid "Success"
 msgstr ""
 
-#: resources/js/blocks/alert/editor.jsx:35
+#: resources/js/blocks/alert/editor.jsx:82
 msgid "Warning"
 msgstr ""
 
-#: resources/js/blocks/alert/editor.jsx:36
+#: resources/js/blocks/alert/editor.jsx:83
 msgid "Error"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:107
+#: resources/js/blocks/button/editor.jsx:90
 #: resources/js/blocks/buttons/editor.jsx:56
 msgid "Button Settings"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:109
+#: resources/js/blocks/button/editor.jsx:92
 msgid "Theme Type"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:112
+#: resources/js/blocks/button/editor.jsx:95
 msgid "Solid"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:113
+#: resources/js/blocks/button/editor.jsx:96
 msgid "Outline"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:120
+#: resources/js/blocks/button/editor.jsx:103
 #: resources/js/blocks/section/editor.jsx:327
 msgid "Theme Color"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:140
+#: resources/js/blocks/button/editor.jsx:123
 #: resources/js/blocks/grid-column/editor.jsx:80
+#: resources/js/blocks/icon/editor.jsx:107
 #: resources/js/blocks/section/editor.jsx:169
 msgid "Size"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:143
+#: resources/js/blocks/button/editor.jsx:126
+#: resources/js/blocks/icon/editor.jsx:110
 msgid "Extra Small"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:145
+#: resources/js/blocks/button/editor.jsx:128
 msgid "Standard"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:147
+#: resources/js/blocks/button/editor.jsx:130
+#: resources/js/blocks/icon/editor.jsx:114
 msgid "Extra Large"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:153
+#: resources/js/blocks/button/editor.jsx:136
+#: resources/js/blocks/icon/editor.jsx:153
 msgid "Pill"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:159
+#: resources/js/blocks/button/editor.jsx:142
 msgid "Chevron"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:166
+#: resources/js/blocks/button/editor.jsx:149
 msgid "Chevron Direction"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:169
+#: resources/js/blocks/button/editor.jsx:152
 msgid "Right"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:170
+#: resources/js/blocks/button/editor.jsx:153
 msgid "Left"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:184
+#: resources/js/blocks/button/editor.jsx:167
 msgid "Button text..."
 msgstr ""
 
@@ -681,6 +694,125 @@ msgstr ""
 msgid "This is a custom grid layout. You can add as many columns as you need and customize their sizes and positioning to create the perfect layout for your content."
 msgstr ""
 
+#: resources/js/blocks/icon/editor.jsx:105
+msgid "Icon Settings"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:123
+#: resources/js/blocks/icon/editor.jsx:164
+msgid "Default"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:124
+msgid "Boxed"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:161
+msgid "Cursor"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:165
+msgid "Pointer"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:166
+msgid "Not Allowed"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:167
+msgid "Wait"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:168
+msgid "Grab"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:169
+msgid "Grabbing"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:175
+msgid "Rotate"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:178
+#: resources/js/blocks/section/editor.jsx:248
+#: resources/js/blocks/section/editor.jsx:262
+#: resources/js/blocks/section/editor.jsx:276
+#: resources/js/blocks/section/editor.jsx:290
+#: resources/js/blocks/section/editor.jsx:304
+msgid "None"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:179
+msgid "0°"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:180
+msgid "90°"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:181
+msgid "180°"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:182
+msgid "270°"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:183
+msgid "360°"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:189
+msgid "Element"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:192
+msgid "Div"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:193
+msgid "Link"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:209
+msgid "Custom Class"
+msgstr ""
+
+#: resources/js/blocks/icon/editor.jsx:212
+msgid "Add custom CSS classes"
+msgstr ""
+
+#: resources/js/blocks/icon/toolbar.jsx:26
+#: resources/js/blocks/icon/toolbar.jsx:158
+msgid "Select Icon"
+msgstr ""
+
+#: resources/js/blocks/icon/toolbar.jsx:86
+msgid "Edit Link"
+msgstr ""
+
+#: resources/js/blocks/icon/toolbar.jsx:86
+msgid "Insert Link"
+msgstr ""
+
+#: resources/js/blocks/icon/toolbar.jsx:93
+msgid "Remove Link"
+msgstr ""
+
+#: resources/js/blocks/icon/toolbar.jsx:109
+msgid "Search or type URL"
+msgstr ""
+
+#: resources/js/blocks/icon/toolbar.jsx:123
+msgid "Open in new tab"
+msgstr ""
+
+#: resources/js/blocks/icon/toolbar.jsx:248
+msgid "No icons available"
+msgstr ""
+
 #: resources/js/blocks/section/editor.jsx:157
 msgid "General Settings"
 msgstr ""
@@ -708,14 +840,6 @@ msgstr ""
 #: resources/js/blocks/section/editor.jsx:242
 #: resources/js/blocks/section/editor.jsx:245
 msgid "Min Height"
-msgstr ""
-
-#: resources/js/blocks/section/editor.jsx:248
-#: resources/js/blocks/section/editor.jsx:262
-#: resources/js/blocks/section/editor.jsx:276
-#: resources/js/blocks/section/editor.jsx:290
-#: resources/js/blocks/section/editor.jsx:304
-msgid "None"
 msgstr ""
 
 #: resources/js/blocks/section/editor.jsx:259
@@ -842,6 +966,16 @@ msgstr ""
 #: resources/js/blocks/grid/block.json
 msgctxt "block description"
 msgid "A grid block"
+msgstr ""
+
+#: resources/js/blocks/icon/block.json
+msgctxt "block title"
+msgid "Icon"
+msgstr ""
+
+#: resources/js/blocks/icon/block.json
+msgctxt "block description"
+msgid "An icon component."
 msgstr ""
 
 #: resources/js/blocks/section/block.json
