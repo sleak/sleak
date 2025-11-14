@@ -15,7 +15,7 @@
                 @include('partials.entry-meta')
             </header>
 
-            <div class="e-content space-y-4">
+            <div class="e-content space-y-5">
                 @php(the_content())
             </div>
         </article>

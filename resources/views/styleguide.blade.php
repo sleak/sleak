@@ -401,7 +401,6 @@
                     <x-ui.link :link="['href' => '#']">Primary Link</x-ui.link>
                     <x-ui.link :link="['href' => '#']">Secondary Link</x-ui.link>
                     <x-ui.link :link="['href' => '#']">Success Link</x-ui.link>
-                    <x-ui.link :link="['href' => '#']">Learn More</x-ui.link>
                 </div>
             </div>
 
@@ -409,7 +408,7 @@
                 <x-ui.heading :level="3" size="xl">Theme Colors</x-ui.heading>
                 <div class="flex flex-wrap items-center gap-4">
                     <x-ui.link theme-color="primary" :link="['href' => '#']">Primary Link</x-ui.link>
-                    <x-ui.link theme-color="secondary" :link="['href' => '#']">Secondary Link</x-ui.link>
+                    <x-ui.link theme-color="secondary" :link="['href' => '#', 'target' => '_blank']">Secondary Link</x-ui.link>
                     <x-ui.link theme-color="success" :link="['href' => '#']">Success Link</x-ui.link>
                     <x-ui.link theme-color="warning" :link="['href' => '#']">Warning Link</x-ui.link>
                     <x-ui.link theme-color="danger" :link="['href' => '#']">Danger Link</x-ui.link>

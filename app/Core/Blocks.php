@@ -154,6 +154,7 @@ class Blocks
             'core/image',
             'core/paragraph',
             'core/heading',
+            'core/quote',
             'core/list',
             'core/list-item',
             'core/embed',

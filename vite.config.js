@@ -36,7 +36,7 @@ export default defineConfig({
             '@styles': '/resources/css',
             '@fonts': '/resources/fonts',
             '@images': '/resources/images',
-            '@svg': '/resources/images/svg',
+            '@svg': '/resources/svg',
             '@utilities': '/resources/js/utilities',
         },
     }
