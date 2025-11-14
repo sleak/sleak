@@ -23,7 +23,7 @@
                             </x-ui.icon>   
                         @endif
 
-                        {{ $item->label }}
+                        <span>{!! $item->label !!}</span>
                         
                         <svg 
                             class="{{ $item->toggleIconClasses }}"
@@ -88,7 +88,7 @@
                         </x-ui.icon>   
                     @endif
 
-                    {{ $item->label }}
+                    <span>{!! $item->label !!}</span>
                 </a>
             @endif
         @endforeach

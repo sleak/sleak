@@ -42,4 +42,3 @@
     --text-9xl: clamp(4rem, 1.4rem + 5vw, 5rem);
     --text-9xl--line-height: clamp(0.85, 0.78 + 0.134vw, 1);
 }
-

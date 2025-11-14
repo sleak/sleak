@@ -241,8 +241,8 @@ class Link extends Component
             default => [
                 'text' => 'text-gray-800',
                 'hoverText' => 'hover:text-black',
-                'decoration' => '!decoration-gray-400',
-                'hoverDecoration' => 'hover:decoration-gray-500',
+                'decoration' => '!decoration-primary-500',
+                'hoverDecoration' => 'hover:decoration-primary-600',
             ],
         };
 

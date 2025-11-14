@@ -12,6 +12,7 @@
 /* Theme */
 @import "./_theme/_colors.css";
 @import "./_theme/_typography.css";
+@import "./_theme/_content.css";
 @import "./_theme/_container.css";
 @import "./_theme/_rounded.css";
 @import "./_theme/_shadows.css";
