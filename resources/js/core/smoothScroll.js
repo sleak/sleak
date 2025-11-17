@@ -1,6 +1,7 @@
 /**
  * Smooth Scroll Component
  * Handles smooth scrolling for all hash links with offset support and shake animation
+ * Works on both click events and page load (for URLs with hash anchors)
  */
 import { closeAllOffcanvases } from '../components/offcanvas.js';
 
@@ -152,6 +153,62 @@ export function initSmoothScroll() {
     }
 
     /**
+     * Scrolls to hash target element with smooth animation and focus management
+     * @param {string} hashOrHref - Hash string (e.g., "#section") or full href
+     * @param {boolean} updateUrl - Whether to update the URL hash (default: true)
+     * @returns {boolean} - Returns true if scroll was successful, false otherwise
+     */
+    function scrollToHash(hashOrHref, updateUrl = true) {
+        if (!hashOrHref) {
+            return false;
+        }
+
+        // Extract hash value from href or use hash directly
+        // Handles: "#section", "https://example.com/page#section", or "section"
+        const hashIndex = hashOrHref.lastIndexOf('#');
+        const hashValue = hashIndex >= 0 
+            ? hashOrHref.substring(hashIndex + 1)
+            : hashOrHref;
+
+        if (!hashValue) {
+            return false;
+        }
+
+        const hash = '#' + hashValue;
+
+        // Find target element
+        const targetId = decodeURIComponent(hashValue);
+        const target = document.getElementById(targetId) || document.querySelector(`[name="${targetId}"]`);
+
+        if (!target) {
+            return false;
+        }
+
+        // Update URL hash without triggering scroll
+        if (updateUrl) {
+            if (history.pushState) {
+                history.pushState(null, null, hash);
+            } else {
+                window.location.hash = hash;
+            }
+        }
+
+        // Smooth scroll to target
+        smoothScrollTo(target, offset);
+
+        // Focus management for accessibility
+        target.setAttribute('tabindex', '-1');
+        target.focus();
+        
+        // Remove tabindex after focus to avoid tab navigation issues
+        setTimeout(() => {
+            target.removeAttribute('tabindex');
+        }, 1000);
+
+        return true;
+    }
+
+    /**
      * Handles click events on hash links
      */
     function handleHashLinkClick(e) {
@@ -168,18 +225,6 @@ export function initSmoothScroll() {
             return;
         }
 
-        const hash = href.split('#')[1];
-        if (!hash) {
-            return;
-        }
-
-        const targetId = decodeURIComponent(hash);
-        const target = document.getElementById(targetId) || document.querySelector(`[name="${targetId}"]`);
-
-        if (!target) {
-            return;
-        }
-
         // Prevent default behavior
         e.preventDefault();
 
@@ -189,24 +234,8 @@ export function initSmoothScroll() {
             closeAllOffcanvases();
         }
 
-        // Smooth scroll to target
-        smoothScrollTo(target, offset);
-
-        // Update URL hash without triggering scroll
-        if (history.pushState) {
-            history.pushState(null, null, href);
-        } else {
-            window.location.hash = href;
-        }
-
-        // Focus management for accessibility
-        target.setAttribute('tabindex', '-1');
-        target.focus();
-        
-        // Remove tabindex after focus to avoid tab navigation issues
-        setTimeout(() => {
-            target.removeAttribute('tabindex');
-        }, 1000);
+        // Use shared scrollToHash function
+        scrollToHash(href, true);
     }
 
     // Attach click listeners to all hash links
@@ -220,11 +249,55 @@ export function initSmoothScroll() {
         });
     }
 
+    /**
+     * Handles hash anchor on page load
+     */
+    function handleInitialHash() {
+        const hash = window.location.hash;
+        
+        if (!hash || hash.length <= 1) {
+            return;
+        }
+        
+        // Check if browser has already jumped to the hash
+        // If we're not at the top, the browser likely already jumped
+        const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+        if (currentScroll > 0) {
+            // Browser already jumped, scroll back to top first
+            window.scrollTo(0, 0);
+        }
+
+        // Function to perform smooth scroll after page is ready
+        function performScroll() {
+            // Small delay to ensure layout is stable, then use shared scrollToHash function
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    scrollToHash(hash, false);
+                }, 100);
+            });
+        }
+
+        // Wait for DOM to be ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                // Wait a bit more for any dynamic content to load
+                setTimeout(performScroll, 200);
+            });
+        } else {
+            // DOM is already ready, but wait a bit for any dynamic content
+            setTimeout(performScroll, 200);
+        }
+    }
+
     // Initialize on DOM ready
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', attachListeners);
+        document.addEventListener('DOMContentLoaded', () => {
+            attachListeners();
+            handleInitialHash();
+        });
     } else {
         attachListeners();
+        handleInitialHash();
     }
 
     // Re-attach listeners when new content is added (e.g., Alpine.js components)
@@ -238,4 +311,3 @@ export function initSmoothScroll() {
         subtree: true
     });
 }
-

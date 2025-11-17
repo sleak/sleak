@@ -35,13 +35,16 @@ export function initScrollSpy() {
             return null;
         }
         
-        const hash = href.split('#')[1];
-        if (!hash) {
+        // Extract hash value (improved logic similar to smoothScroll)
+        const hashIndex = href.lastIndexOf('#');
+        const hashValue = hashIndex >= 0 ? href.substring(hashIndex + 1) : null;
+        
+        if (!hashValue) {
             return null;
         }
 
-        const targetId = decodeURIComponent(hash);
-        const target = document.getElementById(targetId);
+        const targetId = decodeURIComponent(hashValue);
+        const target = document.getElementById(targetId) || document.querySelector(`[name="${targetId}"]`);
         
         return target ? { link, target, id: targetId } : null;
     }).filter(Boolean);
@@ -88,24 +91,35 @@ export function initScrollSpy() {
      * Finds the active section based on scroll position
      */
     function findActiveSection() {
-        const scrollPosition = window.scrollY + offset + 10; // Add small buffer
+        const scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
+        const viewportHeight = window.innerHeight;
+        const scrollPosition = scrollY + offset + 30;
 
-        // Find the last target that is above or at the scroll position
+        // Find the last section that has passed the scroll position (accounting for offset)
+        // This ensures the active section is the one currently in view
         let currentActive = null;
-        
+
+        // Iterate from bottom to top to find the last section that has scrolled past
         for (let i = targets.length - 1; i >= 0; i--) {
             const { target, link } = targets[i];
-            const targetTop = target.getBoundingClientRect().top + window.pageYOffset;
+            const rect = target.getBoundingClientRect();
+            const targetTop = rect.top + scrollY;
             
+            // Check if this section has passed the scroll position (with offset)
             if (targetTop <= scrollPosition) {
                 currentActive = link;
                 break;
             }
         }
 
-        // If no section is found, use the first one if we're at the top
-        if (!currentActive && window.scrollY < 100) {
+        // If we're near the top and no section is active, use the first one
+        if (!currentActive && scrollY < offset) {
             currentActive = targets[0]?.link || null;
+        }
+
+        // If we're at the bottom and no section is active, use the last one
+        if (!currentActive && scrollY + viewportHeight >= document.documentElement.scrollHeight - 50) {
+            currentActive = targets[targets.length - 1]?.link || null;
         }
 
         // Only update if the active link has changed
@@ -114,64 +128,39 @@ export function initScrollSpy() {
         }
     }
 
-    /**
-     * Intersection Observer callback
-     */
-    function handleIntersection(entries) {
-        // Find the entry that is most visible
-        let mostVisible = null;
-        let maxRatio = 0;
-
-        entries.forEach(entry => {
-            if (entry.isIntersecting && entry.intersectionRatio > maxRatio) {
-                maxRatio = entry.intersectionRatio;
-                mostVisible = entry.target;
-            }
-        });
-
-        if (mostVisible) {
-            const target = targets.find(t => t.target === mostVisible);
-            if (target && target.link !== activeLink) {
-                setActiveLink(target.link);
-            }
-        } else {
-            // Fallback to scroll position if no intersection
-            findActiveSection();
-        }
-    }
-
-    // Create Intersection Observer
-    const observerOptions = {
-        root: null,
-        rootMargin: `-${offset}px 0px -50% 0px`, // Account for offset
-        threshold: [0, 0.1, 0.5, 1]
-    };
-
-    const observer = new IntersectionObserver(handleIntersection, observerOptions);
-
-    // Observe all target elements
-    targets.forEach(({ target }) => {
-        observer.observe(target);
-    });
-
-    // Also listen to scroll events as fallback
+    // Use scroll-based detection as primary method (more reliable)
     let scrollTimeout;
+    let isScrolling = false;
+    
     function handleScroll() {
+        if (!isScrolling) {
+            isScrolling = true;
+            requestAnimationFrame(() => {
+                findActiveSection();
+                isScrolling = false;
+            });
+        }
+        
+        // Also use throttled version for smoother updates during fast scrolling
         clearTimeout(scrollTimeout);
         scrollTimeout = setTimeout(() => {
             findActiveSection();
-        }, 100);
+        }, 150);
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true });
 
-    // Initial check
-    findActiveSection();
+    // Initial check after a short delay to ensure DOM is ready
+    setTimeout(() => {
+        findActiveSection();
+    }, 100);
 
     // Cleanup function (returned for potential cleanup needs)
     return () => {
-        observer.disconnect();
         window.removeEventListener('scroll', handleScroll);
+        if (scrollTimeout) {
+            clearTimeout(scrollTimeout);
+        }
     };
 }
 
