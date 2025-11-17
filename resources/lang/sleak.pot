@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Sleak theme.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sleak 11.0.1\n"
+"Project-Id-Version: Sleak 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sleak\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-11-14T12:17:22+00:00\n"
+"POT-Creation-Date: 2025-11-17T13:52:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sleak\n"
@@ -158,7 +158,7 @@ msgid "Extra small"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:29
-#: resources/js/blocks/button/editor.jsx:127
+#: resources/js/blocks/button/editor.jsx:126
 #: resources/js/blocks/icon/editor.jsx:111
 msgid "Small"
 msgstr ""
@@ -169,7 +169,7 @@ msgid "Medium"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:31
-#: resources/js/blocks/button/editor.jsx:129
+#: resources/js/blocks/button/editor.jsx:128
 #: resources/js/blocks/icon/editor.jsx:113
 msgid "Large"
 msgstr ""
@@ -423,71 +423,59 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:90
+#: resources/js/blocks/button/editor.jsx:89
 #: resources/js/blocks/buttons/editor.jsx:56
 msgid "Button Settings"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:92
+#: resources/js/blocks/button/editor.jsx:91
 msgid "Theme Type"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:95
+#: resources/js/blocks/button/editor.jsx:94
 msgid "Solid"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:96
+#: resources/js/blocks/button/editor.jsx:95
 msgid "Outline"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:103
+#: resources/js/blocks/button/editor.jsx:102
 #: resources/js/blocks/section/editor.jsx:327
 msgid "Theme Color"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:123
+#: resources/js/blocks/button/editor.jsx:122
 #: resources/js/blocks/grid-column/editor.jsx:80
 #: resources/js/blocks/icon/editor.jsx:107
 #: resources/js/blocks/section/editor.jsx:169
 msgid "Size"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:126
+#: resources/js/blocks/button/editor.jsx:125
 #: resources/js/blocks/icon/editor.jsx:110
 msgid "Extra Small"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:128
+#: resources/js/blocks/button/editor.jsx:127
 msgid "Standard"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:130
+#: resources/js/blocks/button/editor.jsx:129
 #: resources/js/blocks/icon/editor.jsx:114
 msgid "Extra Large"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:136
+#: resources/js/blocks/button/editor.jsx:135
 #: resources/js/blocks/icon/editor.jsx:153
 msgid "Pill"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:142
+#: resources/js/blocks/button/editor.jsx:141
 msgid "Chevron"
 msgstr ""
 
-#: resources/js/blocks/button/editor.jsx:149
-msgid "Chevron Direction"
-msgstr ""
-
-#: resources/js/blocks/button/editor.jsx:152
-msgid "Right"
-msgstr ""
-
 #: resources/js/blocks/button/editor.jsx:153
-msgid "Left"
-msgstr ""
-
-#: resources/js/blocks/button/editor.jsx:167
 msgid "Button text..."
 msgstr ""
 
@@ -1404,6 +1392,11 @@ msgstr ""
 #: public/build/assets/theme.json
 msgctxt "Font family name"
 msgid "sans"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Font family name"
+msgid "serif"
 msgstr ""
 
 #: public/build/assets/theme.json
