@@ -38,20 +38,6 @@ class Button extends Component
     protected $commonConfig;
 
     /**
-     * Display chevron on the left side.
-     *
-     * @var bool
-     */
-    public bool $chevronLeft = false;
-
-    /**
-     * Display chevron on the right side.
-     *
-     * @var bool
-     */
-    public bool $chevronRight = false;
-
-    /**
      * Create the component instance.
      */
     public function __construct(
@@ -133,7 +119,6 @@ class Button extends Component
     ) {
         $this->config = config('components.button', []);
         $this->commonConfig = config('components.common', []);
-        $this->normaliseChevron();
         $this->attr = $this->buildAttributes();
     }
 
@@ -164,7 +149,7 @@ class Button extends Component
         }
 
         // Chevron styling
-        if (($this->chevronLeft || $this->chevronRight) && isset($this->config['chevron'])) {
+        if ($this->chevron && isset($this->config['chevron'])) {
             $classes->apply($this->config['chevron']);
         }
 
@@ -225,19 +210,11 @@ class Button extends Component
             $attr->add('data-component', $this->name);
         }
 
-        return $attr->toArray();
-    }
-
-    protected function normaliseChevron($direction = null): void
-    {
-        $value = $this->chevron;
-
-        if (is_string($value)) {
-            $value = strtolower($value);
+        if ($this->chevron) {
+            $attr->add('data-chevron', true);
         }
 
-        $this->chevronLeft = in_array($value, ['left'], true);
-        $this->chevronRight = in_array($value, ['right', true], true);
+        return $attr->toArray();
     }
 
     /**

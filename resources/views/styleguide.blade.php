@@ -358,12 +358,40 @@
                         Get Started
                     </x-ui.button>
 
-                    <x-ui.button theme-color="primary" theme-type="outline" chevron="right">
+                    <x-ui.button theme-color="primary" theme-type="outline" chevron>
                         Learn More
                     </x-ui.button>
+                </div>
+            </div>
 
-                    <x-ui.button theme-color="primary" chevron="left">
-                        Back
+            <!-- With Icon Slot -->
+            <div class="space-y-4">
+                <x-ui.heading :level="3" size="xl">With Icon Slot</x-ui.heading>
+                <div class="flex gap-3">
+                    <x-ui.button theme-color="primary">
+                        <x-slot name="icon">
+                            <x-heroicon-o-heart class="size-4" />
+                        </x-slot>
+
+                        <span>Like</span>
+                    </x-ui.button>
+
+                    <x-ui.button theme-color="primary" theme-type="outline">
+                        <x-slot name="icon">
+                            <x-heroicon-o-star class="size-4" />
+                        </x-slot>
+
+                        <span>Favorite</span>
+                    </x-ui.button>
+
+                    <x-ui.button theme-color="primary" class="gap-x-2" chevron>
+                        <x-slot name="icon">
+                            <x-ui.icon size="sm">
+                                <x-icon-icons.home/>
+                            </x-ui.icon>
+                        </x-slot>
+
+                        <span>Like</span>
                     </x-ui.button>
                 </div>
             </div>

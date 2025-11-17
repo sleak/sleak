@@ -44,8 +44,9 @@ html .post-type-page .is-root-container > .wp-block > .wp-block {
     line-height: 1.5;
 }
 
-html .post-type-page .is-root-container a {
-    color: inherit;
+html .post-type-page .is-root-container a,
+html .post-type-post .is-root-container a  {
+    color: revert-layer;
 }
 
 .edit-post-visual-editor__post-title-wrapper .wp-block-post-title {

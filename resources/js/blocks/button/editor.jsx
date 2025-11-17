@@ -18,7 +18,6 @@ export default function Edit({ attributes, setAttributes }) {
         themeColor,
         size,
         chevron,
-        chevronDir = 'right',
         pill,
     } = attributes;
 
@@ -143,31 +142,17 @@ export default function Edit({ attributes, setAttributes }) {
                         checked={chevron}
                         onChange={(value) => setAttributes({ chevron: value })}
                     />
-                    
-                    {chevron && (
-                        <SelectControl
-                            label={__('Chevron Direction', 'sleak')}
-                            value={chevronDir || 'right'}
-                            options={[
-                                { label: __('Right', 'sleak'), value: 'right' },
-                                { label: __('Left', 'sleak'), value: 'left' }
-                            ]}
-                            onChange={(value) => setAttributes({ chevronDir: value })}
-                        />
-                    )}
                 </PanelBody>
             </InspectorControls>
 
             <div {...blockProps}>
-                <TagName className={buttonAttributes.className}>
-                    {chevron && chevronDir === 'left' && <Icon name="heroicon-o-chevron-left" className="w-4 h-4" />}
+                <TagName {...buttonAttributes}>
                     <RichText
                         value={label}
                         onChange={(value) => setAttributes({ label: value })}
                         placeholder={__('Button text...', 'sleak')}
                         allowedFormats={[]}
                     />
-                    {chevron && chevronDir === 'right' && <Icon name="heroicon-o-chevron-right" className="w-4 h-4" />}
                 </TagName>
             </div>
         </>

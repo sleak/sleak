@@ -74,17 +74,19 @@ export function getButtonAttributes(attributes, config, commonConfig) {
         className: classes.get()
     };
 
+    buttonAttributes['data-component'] = 'button';
+
     // Add type attribute
     if (type) {
         buttonAttributes.type = type;
     }
 
     // Handle link attributes
-    if (link?.href) {
-        buttonAttributes.href = link.href;
-        buttonAttributes.role = 'button';
-        delete buttonAttributes.type;
-    }
+    // if (link?.href) {
+    //     buttonAttributes.href = link.href;
+    //     buttonAttributes.role = 'button';
+    //     delete buttonAttributes.type;
+    // }
 
     if (link?.title) {
         buttonAttributes.title = link.title;
@@ -99,10 +101,13 @@ export function getButtonAttributes(attributes, config, commonConfig) {
         buttonAttributes.download = link.download;
     }
 
-
     // Add display attribute
     if (display) {
         buttonAttributes['data-display'] = display;
+    }
+
+    if (chevron) {
+        buttonAttributes['data-chevron'] = true;
     }
 
     return {

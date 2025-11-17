@@ -10,17 +10,6 @@ $buttonLabel = !empty($content) ? $content : (!empty($attributes['label']) ? $at
 
 $chevron = $attributes['chevron'] ?? false;
 
-$hasChevronDir = array_key_exists('chevronDir', $attributes);
-$chevronDir = $hasChevronDir ? strtolower((string) $attributes['chevronDir']) : null;
-
-if ($hasChevronDir && $chevronDir !== '') {
-    if ($chevron === false) {
-        $chevron = $chevronDir === 'right' ? false : $chevronDir;
-    } else {
-        $chevron = $chevronDir;
-    }
-}
-
 echo Blade::render('
     <x-ui.button
         :element="$attributes->element ?? \'button\'"
