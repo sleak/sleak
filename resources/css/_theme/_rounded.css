@@ -7,7 +7,7 @@
     --radius-xl: calc(var(--enable-rounded) * 0.75rem);
     --radius-2xl: calc(var(--enable-rounded) * 1rem);
     --radius-3xl: calc(var(--enable-rounded) * 1.5rem);
-    --radius-full: calc(var(--enable-rounded) * 50rem);
+    --radius-full: calc(50rem);
 }
 
 /* Increase border radius when corner-shape is supported */

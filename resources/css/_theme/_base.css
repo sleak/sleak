@@ -6,6 +6,7 @@ body {
     @apply h-full bg-white dark:bg-gray-50 text-gray-900;
 }
 
-a:where(:not(.wp-element-button)) {
-    text-decoration: initial;
+/* Alpine.js compatibility */
+[x-cloak] {
+    display: none !important;
 }
