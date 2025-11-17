@@ -1,6 +1,5 @@
 /* Default content links */
-a[data-type="link"],
-a[data-component="link"] {
+a[data-type="link"] {
     @apply inline-flex;
     @apply items-center;
     @apply font-medium;

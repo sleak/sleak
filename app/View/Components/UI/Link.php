@@ -195,6 +195,14 @@ class Link extends Component
 
         $attr->add('data-component', $this->name);
 
+        if ($this->arrowLeft) {
+            $attr->add('data-arrow-left', true);
+        }
+
+        if ($this->arrowRight) {
+            $attr->add('data-arrow-right', true);
+        }
+
         return $attr->toArray();
     }
 

@@ -1,0 +1,55 @@
+a[data-component="link"] {
+    &[data-arrow-left] {
+        &::before {
+            content: "";
+
+            display: inline-block;
+            vertical-align: middle;
+            background-color: currentColor;
+            mask-size: 100%;
+            mask-repeat: no-repeat;
+            mask-position: center center;
+            width: 1.1em;
+            height: 1.1em;
+        }
+    }
+
+    &::after {
+        content: "";
+
+        display: inline-block;
+        vertical-align: middle;
+        background-color: currentColor;
+        mask-size: 100%;
+        mask-repeat: no-repeat;
+        mask-position: center center;
+        width: 1.1em;
+        height: 1.1em;
+        display: none;
+    }
+
+    &[data-arrow-left] {
+        &::before {
+            mask-image: url("@svg/icons/arrow-left.svg");
+        }
+    }
+
+    &[data-arrow-right] {
+        &::after {
+            mask-image: url("@svg/icons/arrow-right.svg");
+            display: inline-block;
+        }
+    }
+
+    &[target="_blank"] {
+        &:not([href^="mailto:"]):not([href^="tel:"]) {
+            @apply gap-x-1;
+
+            &::after {
+                mask-image: url("@svg/icons/external-link.svg");
+                display: inline-block;
+            }
+        }
+    }
+}
+
