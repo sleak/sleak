@@ -44,7 +44,7 @@ return [
             'outline' => 'border border-yellow-500 text-yellow-600 hover:bg-yellow-50 focus-visible:outline-yellow-600',
         ],
         'default' => [
-            'solid' => 'bg-gray-900 text-white dark:text-black hover:bg-gray-700 focus-visible:outline-gray-600',
+            'solid' => 'bg-gray-900 text-white hover:bg-gray-700 focus-visible:outline-gray-600',
             'outline' => 'border border-gray-800 text-gray-800 hover:bg-gray-100/50 dark:hover:bg-gray-900/20 focus-visible:outline-gray-600',
         ],
     ],
