@@ -1,22 +1,22 @@
 <?php
 
-namespace App\View\Components\UI;
+namespace App\View\Components\Ui;
 
 use Roots\Acorn\View\Component;
 use App\Utilities\ClassFactory;
 use App\Utilities\AttributeFactory;
 
-class Modal extends Component
+class Offcanvas extends Component
 {
     /**
      * Name.
      *
      * @var string
      */
-    public $name = 'modal';
+    public $name = 'offcanvas';
 
     /**
-     * The modal computed html attributes.
+     * The offcanvas computed html attributes.
      *
      * @var array
      */
@@ -34,14 +34,22 @@ class Modal extends Component
      */
     public function __construct(
         /**
-         * The modal data ref
+         * The offcanvas data ref
          *
          * @var string
          */
         public $dataRef = '',
 
         /**
-         * The modal size
+         * The offcanvas position/align
+         * 'start', 'end', 'top', 'bottom'
+         *
+         * @var string
+         */
+        public $position = 'end',
+
+        /**
+         * The offcanvas size
          * 'xs', 'sm', 'md', 'lg', 'xl'
          *
          * @var string
@@ -49,57 +57,34 @@ class Modal extends Component
         public $size = 'md',
 
         /**
-         * The modal title
+         * The offcanvas title
          *
          * @var string
          */
         public $title = '',
 
         /**
-         * Disable page scrolling when modal is open
+         * Disable page scrolling when offcanvas is open
          *
          * @var bool
          */
         public $noscroll = true,
 
         /**
-         * Automatically focus first element when modal opens
+         * Automatically focus first element when offcanvas opens
          *
          * @var bool
          */
         public $autofocus = true,
 
         /**
-         * Enable confirmation mode with accept/reject buttons
-         *
-         * @var bool
-         */
-        public $confirmation = false,
-
-        /**
-         * Accept button label
-         *
-         * @var string
-         */
-        public $acceptLabel = null,
-
-        /**
-         * Reject button label
-         *
-         * @var string
-         */
-        public $rejectLabel = null,
-
-        /**
-         * The modal custom attributes.
+         * The offcanvas custom attributes.
          *
          * @var array
          */
         public $atts = false,
     ) {
         $this->attr = $this->buildAttributes();
-        $this->acceptLabel = $this->acceptLabel ?? __('Accept', 'sleak');
-        $this->rejectLabel = $this->rejectLabel ?? __('Cancel', 'sleak');
         $this->titleId = $this->titleId();
     }
 
@@ -107,8 +92,8 @@ class Modal extends Component
     {
         $classes = new ClassFactory();
 
-        // Base modal wrapper classes
-        $classes->apply('modal-wrapper');
+        // Base offcanvas wrapper classes
+        $classes->apply('offcanvas-wrapper');
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
@@ -141,7 +126,7 @@ class Modal extends Component
      */
     public function render()
     {
-        return $this->view('components.ui.modal');
+        return $this->view('components.ui.offcanvas');
     }
 }
 

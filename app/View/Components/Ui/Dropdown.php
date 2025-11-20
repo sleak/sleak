@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\Components\UI;
+namespace App\View\Components\Ui;
 
 use App\Utilities\AttributeFactory;
 use App\Utilities\ClassFactory;
