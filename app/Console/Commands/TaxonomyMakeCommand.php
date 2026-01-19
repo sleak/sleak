@@ -51,8 +51,21 @@ class TaxonomyMakeCommand extends GeneratorCommand
         $public = $this->confirm('Should this taxonomy be public?', true);
         $showUi = $this->confirm('Show in admin UI?', true);
         $showInRest = $this->confirm('Show in REST API?', true);
-        $rewrite = $this->confirm('Enable rewrite rules?', true);
-        $queryVar = $this->confirm('Enable query var?', true);
+        $rewrite = $this->askForRewrite($taxonomySlug);
+        
+        // Ask for query var
+        $queryVar = $this->ask('Query var (true/false/slug string)', 'true');
+        
+        // Convert string "true" or "false" to boolean
+        if (is_string($queryVar)) {
+            $lowerValue = strtolower(trim($queryVar));
+            if ($lowerValue === 'true') {
+                $queryVar = true;
+            } elseif ($lowerValue === 'false' || $lowerValue === '') {
+                $queryVar = false;
+            }
+            // Otherwise keep as string (custom query var name)
+        }
         
         // Namespace should be plural (e.g., App\Taxonomies\Categories)
         $namespace = $this->rootNamespace() . 'Taxonomies\\' . $pluralName;
@@ -73,8 +86,17 @@ class TaxonomyMakeCommand extends GeneratorCommand
             $queryVar
         );
 
+        // Create Model class
+        $modelQualifiedName = $namespace . '\\' . $singularName;
+        $this->createModelClass(
+            $modelQualifiedName,
+            $singularName,
+            $pluralName
+        );
+
         $this->info("Taxonomy '{$singularName}' created successfully!");
         $this->line("  Taxonomy: app/Taxonomies/{$pluralName}/Taxonomy.php");
+        $this->line("  Model: app/Taxonomies/{$pluralName}/{$singularName}.php");
     }
 
     /**
@@ -97,6 +119,40 @@ class TaxonomyMakeCommand extends GeneratorCommand
     }
 
     /**
+     * Ask for rewrite configuration
+     *
+     * @param string $taxonomySlug The taxonomy slug (singular)
+     * @return bool|array
+     */
+    protected function askForRewrite($taxonomySlug)
+    {
+        $this->info('Rewrite configuration:');
+        $this->line('  false = no permalink rewrite');
+        $this->line('  true = use taxonomy slug as permalink base (with translation support)');
+        
+        $input = $this->ask('Rewrite (true/false)', 'true');
+        
+        if ($input === 'false' || $input === false) {
+            return false;
+        }
+        
+        if ($input === 'true' || $input === true) {
+            // Return array with slug and with_front for translation support
+            $pluralSlug = Str::plural($taxonomySlug);
+            $withFront = $this->confirm('With front? (adds permalink structure base)', true);
+            $hierarchical = $this->confirm('Hierarchical? (allows parent/child URLs)', false);
+            
+            return [
+                'slug' => $pluralSlug,
+                'with_front' => $withFront,
+                'hierarchical' => $hierarchical,
+            ];
+        }
+        
+        return false;
+    }
+
+    /**
      * Create the Taxonomy class
      *
      * @param string $qualifiedName
@@ -108,7 +164,7 @@ class TaxonomyMakeCommand extends GeneratorCommand
      * @param bool $public
      * @param bool $showUi
      * @param bool $showInRest
-     * @param bool $rewrite
+     * @param bool|array $rewrite
      * @param bool $queryVar
      * @return void
      */
@@ -167,7 +223,7 @@ class TaxonomyMakeCommand extends GeneratorCommand
      * @param bool $public
      * @param bool $showUi
      * @param bool $showInRest
-     * @param bool $rewrite
+     * @param bool|array $rewrite
      * @param bool $queryVar
      * @return string
      */
@@ -191,6 +247,23 @@ class TaxonomyMakeCommand extends GeneratorCommand
         // Format object types as PHP array
         $objectTypesString = "['" . implode("', '", $objectTypes) . "']";
 
+        // Format rewrite
+        if (is_bool($rewrite)) {
+            $rewriteString = $rewrite ? 'true' : 'false';
+        } elseif (is_array($rewrite)) {
+            // Generate proper array format (slug will be translated in getRewriteSlug() method)
+            $slug = $rewrite['slug'] ?? Str::plural($taxonomySlug);
+            $withFront = isset($rewrite['with_front']) ? ($rewrite['with_front'] ? 'true' : 'false') : 'true';
+            $hierarchicalRewrite = isset($rewrite['hierarchical']) ? ($rewrite['hierarchical'] ? 'true' : 'false') : 'false';
+            
+            $rewriteString = "[\n        'slug' => '" . addslashes($slug) . "',\n        'with_front' => {$withFront},\n        'hierarchical' => {$hierarchicalRewrite},\n    ]";
+        } else {
+            $rewriteString = var_export($rewrite, true);
+        }
+
+        // Format query var
+        $queryVarString = is_bool($queryVar) ? ($queryVar ? 'true' : 'false') : "'" . addslashes($queryVar) . "'";
+
         // Replace in order: longest placeholders first to avoid partial replacements
         $replacements = [
             'DummyTaxonomyPluralTitle' => $pluralTitle,
@@ -204,8 +277,8 @@ class TaxonomyMakeCommand extends GeneratorCommand
             'DummyPublic' => $public ? 'true' : 'false',
             'DummyShowUi' => $showUi ? 'true' : 'false',
             'DummyShowInRest' => $showInRest ? 'true' : 'false',
-            'DummyRewrite' => $rewrite ? 'true' : 'false',
-            'DummyQueryVar' => $queryVar ? 'true' : 'false',
+            'DummyRewrite' => $rewriteString,
+            'DummyQueryVar' => $queryVarString,
         ];
 
         foreach ($replacements as $search => $replace) {
@@ -213,6 +286,36 @@ class TaxonomyMakeCommand extends GeneratorCommand
         }
 
         return $stub;
+    }
+
+    /**
+     * Create the Model class
+     *
+     * @param string $qualifiedName
+     * @param string $singularName
+     * @param string $pluralName
+     * @return void
+     */
+    protected function createModelClass(
+        $qualifiedName,
+        $singularName,
+        $pluralName
+    ) {
+        $path = $this->getModelPath($pluralName, $singularName);
+
+        if (!$this->option('force') && $this->files->exists($path)) {
+            $this->error("Model already exists at {$path}");
+            return;
+        }
+
+        $this->makeDirectory($path);
+
+        $stub = $this->files->get($this->getModelStub());
+        $this->replaceNamespace($stub, $qualifiedName);
+        // Replace the class name (DummyTaxonomyName -> actual name)
+        $stub = str_replace('DummyTaxonomyName', $singularName, $stub);
+
+        $this->files->put($path, $this->sortImports($stub));
     }
 
     /**
@@ -227,6 +330,18 @@ class TaxonomyMakeCommand extends GeneratorCommand
     }
 
     /**
+     * Get the Model class path
+     *
+     * @param string $pluralName
+     * @param string $singularName
+     * @return string
+     */
+    protected function getModelPath($pluralName, $singularName)
+    {
+        return app_path('Taxonomies/' . $pluralName . '/' . $singularName . '.php');
+    }
+
+    /**
      * Get the stub file for Taxonomy
      *
      * @return string
@@ -234,6 +349,16 @@ class TaxonomyMakeCommand extends GeneratorCommand
     protected function getTaxonomyStub()
     {
         return $this->resolveStub('taxonomy/taxonomy');
+    }
+
+    /**
+     * Get the stub file for Model
+     *
+     * @return string
+     */
+    protected function getModelStub()
+    {
+        return $this->resolveStub('taxonomy/model');
     }
 
     /**

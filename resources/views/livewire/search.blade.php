@@ -1,5 +1,6 @@
 <div class="relative" x-data="{ showResults: true }" x-on:click.outside="showResults = false" x-on:keydown.escape.window="showResults = false">
     <form wire:submit="search" class="flex gap-x-4 relative md:static">
+        <input type="hidden" wire:model="language" />
         <label for="search" class="sr-only">{{ __('Search', 'sleak') }}</label>
         <div class="flex-auto static md:relative">
             <x-forms.label class="sr-only" for="s">{!! __('Search', 'sleak') !!}: </x-forms.label>
@@ -18,15 +19,7 @@
         </div>
     </form>
 
-    <div x-show="showResults && $wire.query" 
-        x-transition:enter="transition ease-out duration-100" 
-        x-transition:enter-start="opacity-0 scale-95" 
-        x-transition:enter-end="opacity-100 scale-100" 
-        x-transition:leave="transition ease-in duration-75" 
-        x-transition:leave-start="opacity-100 scale-100" 
-        x-transition:leave-end="opacity-0 scale-95"
-        class="flex flex-col"
-    >
+    <div x-show="showResults && $wire.query" class="flex flex-col">
         <div wire:loading>
             <div class="py-4 space-y-4">
                 @for ($i = 0; $i < 3; $i++)
@@ -73,7 +66,7 @@
                                     <p class="text-gray-700 line-clamp-1">{!! $result['excerpt'] !!}</p>
                                 @endif
 
-                                <x-ui.link :link="['href' => $result['url']]" arrow="right" theme-color="primary">
+                                <x-ui.link :link="['href' => $result['url']]" arrow="right" theme-color="viola">
                                     {!! __('Read More', 'sleak') !!}
                                 </x-ui.link>
                             </div>

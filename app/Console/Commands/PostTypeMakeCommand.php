@@ -20,7 +20,7 @@ class PostTypeMakeCommand extends GeneratorCommand
      *
      * @var string
      */
-    protected $description = 'Create a new post type with registration and repository classes.';
+    protected $description = 'Create a new post type with registration and model classes.';
 
     /**
      * The type of class being generated.
@@ -70,13 +70,23 @@ class PostTypeMakeCommand extends GeneratorCommand
         $capabilityType = $this->ask('Capability type', 'post');
         
         // Ask for query var
-        $queryVar = $this->ask('Query var (slug string, or false)', 'false');
-        $queryVar = $queryVar === 'false' || $queryVar === false ? false : $queryVar;
+        $queryVar = $this->ask('Query var (true/false/slug string)', 'false');
+        
+        // Convert string "true" or "false" to boolean
+        if (is_string($queryVar)) {
+            $lowerValue = strtolower(trim($queryVar));
+            if ($lowerValue === 'true') {
+                $queryVar = true;
+            } elseif ($lowerValue === 'false' || $lowerValue === '') {
+                $queryVar = false;
+            }
+            // Otherwise keep as string (custom query var name)
+        }
         
         // Namespace should be plural (e.g., App\PostTypes\Cars)
         $namespace = $this->rootNamespace() . 'PostTypes\\' . $pluralName;
         $postTypeQualifiedName = $namespace . '\\PostType';
-        $repositoryQualifiedName = $namespace . '\\' . $singularName;
+        $modelQualifiedName = $namespace . '\\' . $singularName;
 
         // Create PostType class
         $this->createPostTypeClass(
@@ -99,12 +109,12 @@ class PostTypeMakeCommand extends GeneratorCommand
             $queryVar
         );
 
-        // Create Repository class
-        $this->createRepositoryClass($repositoryQualifiedName, $singularName, $pluralName);
+        // Create Model class
+        $this->createModelClass($modelQualifiedName, $singularName, $pluralName);
 
         $this->info("Post type '{$singularName}' created successfully!");
         $this->line("  PostType: app/PostTypes/{$pluralName}/PostType.php");
-        $this->line("  Repository: app/PostTypes/{$pluralName}/{$singularName}.php");
+        $this->line("  Model: app/PostTypes/{$pluralName}/{$singularName}.php");
     }
 
     /**
@@ -137,7 +147,7 @@ class PostTypeMakeCommand extends GeneratorCommand
     {
         $this->info('Rewrite configuration:');
         $this->line('  false = no permalink rewrite');
-        $this->line('  true = use post type slug as permalink base');
+        $this->line('  true = use post type slug as permalink base (with translation support)');
         $this->line('  array = custom rewrite rules');
         
         $input = $this->ask('Rewrite (true/false/array)', 'false');
@@ -147,7 +157,17 @@ class PostTypeMakeCommand extends GeneratorCommand
         }
         
         if ($input === 'true' || $input === true) {
-            return true;
+            // Return array with slug and with_front for translation support
+            $withFront = $this->confirm('With front? (adds permalink structure base)', true);
+            $pages = $this->confirm('Pages? (enables pagination)', true);
+            $feeds = $this->confirm('Feeds? (enables feed endpoints)', true);
+            
+            return [
+                'slug' => $pluralSlug,
+                'with_front' => $withFront,
+                'pages' => $pages,
+                'feeds' => $feeds,
+            ];
         }
         
         // If array is selected, ask for rewrite details
@@ -222,6 +242,8 @@ class PostTypeMakeCommand extends GeneratorCommand
         $this->replaceNamespace($stub, $qualifiedName);
         // Replace the class name first (DummyPostTypeNamePostType -> PostType) before other replacements
         $stub = str_replace('DummyPostTypeNamePostType', 'PostType', $stub);
+        // Replace the model class placeholder with the short class name (same namespace, so no import needed)
+        $stub = str_replace('DummyPostTypeName::class', $singularName . '::class', $stub);
         $stub = $this->replacePostTypeDetails(
             $stub,
             $singularName,
@@ -245,28 +267,28 @@ class PostTypeMakeCommand extends GeneratorCommand
     }
 
     /**
-     * Create the Repository class
+     * Create the Model class
      *
      * @param string $qualifiedName
      * @param string $singularName
      * @param string $pluralName
      * @return void
      */
-    protected function createRepositoryClass($qualifiedName, $singularName, $pluralName)
+    protected function createModelClass($qualifiedName, $singularName, $pluralName)
     {
-        $path = $this->getRepositoryPath($pluralName, $singularName);
+        $path = $this->getModelPath($pluralName, $singularName);
 
         if (!$this->option('force') && $this->files->exists($path)) {
-            $this->error("Repository already exists at {$path}");
+            $this->error("Model already exists at {$path}");
             return;
         }
 
         $this->makeDirectory($path);
 
-        $stub = $this->files->get($this->getRepositoryStub());
+        $stub = $this->files->get($this->getModelStub());
         $this->replaceNamespace($stub, $qualifiedName);
         $this->replaceClass($stub, $singularName);
-        // For repository stub, we only need basic replacements
+        // For model stub, we only need basic replacements
         $stub = str_replace('DummyPostTypeSlug', Str::kebab($singularName), $stub);
         $stub = str_replace('DummyPostTypeName', $singularName, $stub);
 
@@ -389,13 +411,13 @@ class PostTypeMakeCommand extends GeneratorCommand
     }
 
     /**
-     * Get the Repository class path
+     * Get the Model class path
      *
      * @param string $pluralName
      * @param string $singularName
      * @return string
      */
-    protected function getRepositoryPath($pluralName, $singularName)
+    protected function getModelPath($pluralName, $singularName)
     {
         return app_path('PostTypes/' . $pluralName . '/' . $singularName . '.php');
     }
@@ -411,13 +433,13 @@ class PostTypeMakeCommand extends GeneratorCommand
     }
 
     /**
-     * Get the stub file for Repository
+     * Get the stub file for Model
      *
      * @return string
      */
-    protected function getRepositoryStub()
+    protected function getModelStub()
     {
-        return $this->resolveStub('post-type/repository');
+        return $this->resolveStub('post-type/model');
     }
 
     /**

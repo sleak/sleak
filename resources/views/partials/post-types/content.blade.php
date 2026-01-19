@@ -1,21 +1,25 @@
 <x-content.card clickable>
     <x-slot name="image">
-        @if(has_post_thumbnail())
-            {!! the_post_thumbnail('large', ['class' => 'w-full aspect-2/1 object-cover']) !!}
+        @if($entity->hasImage())
+            {!! $entity->image('large', ['class' => 'w-full aspect-2/1 object-cover']) !!}
         @else
-            <div class="w-full aspect-2/1 bg-gray-200"></div>
+            <div class="w-full aspect-2/1 bg-gray-200 flex items-center justify-center">
+                <x-ui.icon size="xl">
+                    <x-heroicon-o-photo/>
+                </x-ui.icon>
+            </div>
         @endif
     </x-slot>
 
-    <div class="space-y-2">
+    <div class="space-y-3">
         <x-ui.heading :level="4" class="entry-title">
-            <a href="{{ get_permalink() }}" class="after:absolute after:inset-0 after:z-30">
-                @title
+            <a href="{{ $entity->permalink() }}" class="after:absolute after:inset-0 after:z-30">
+                {!! $entity->title !!}
             </a>
         </x-ui.heading>
 
-        @include('partials.entry-meta')
+        @include('partials.entry-meta', ['entity' => $entity])
 
-        <p class="text-gray-700 line-clamp-3">{!! get_the_excerpt() !!}</p>
+        <p class="line-clamp-3">{!! $entity->excerpt !!}</p>
     </div>
 </x-content.card>

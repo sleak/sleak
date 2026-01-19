@@ -99,5 +99,69 @@ class General
             wp_die();
         }
     }
+
+    /**
+     * Determine if a meta key is ACF-related.
+     * 
+     * @param string $key Meta key to check
+     * @param array $allMeta All post meta (to check for reference keys and values)
+     * @param array|null $acfFields ACF fields array (to check top-level field names)
+     * @return bool True if the key is ACF-related, false otherwise
+     */
+    public static function isAcfMetaKey(string $key, array $allMeta, ?array $acfFields = null): bool
+    {
+        // Check 1: Is the key itself a field reference (starts with 'field_')
+        if (strpos($key, 'field_') === 0) {
+            return true;
+        }
+
+        // Check 2: Does the value of this key start with 'field_'?
+        // ACF stores reference keys like: '_contacts_0_type' => 'field_general_details_contacts_type'
+        if (isset($allMeta[$key])) {
+            $value = $allMeta[$key];
+            // Handle array values (WordPress meta can be arrays)
+            $value = is_array($value) ? ($value[0] ?? '') : $value;
+            
+            // If the value starts with 'field_', this is an ACF field reference
+            if (is_string($value) && strpos($value, 'field_') === 0) {
+                return true;
+            }
+        }
+
+        // Check 3: Does this key have a corresponding underscore-prefixed reference key?
+        // ACF stores: contacts_0_type (value) and _contacts_0_type (field reference)
+        $referenceKey = '_' . $key;
+        if (isset($allMeta[$referenceKey])) {
+            $referenceValue = $allMeta[$referenceKey];
+            // Handle array values (WordPress meta can be arrays)
+            $referenceValue = is_array($referenceValue) ? ($referenceValue[0] ?? '') : $referenceValue;
+            
+            // If the reference value starts with 'field_', this is an ACF field value
+            if (is_string($referenceValue) && strpos($referenceValue, 'field_') === 0) {
+                return true;
+            }
+        }
+
+        // Check 4: Is this key a top-level ACF field name?
+        if ($acfFields && is_array($acfFields)) {
+            $acfFieldKeys = array_keys($acfFields);
+            
+            // Direct match
+            if (in_array($key, $acfFieldKeys)) {
+                return true;
+            }
+            
+            // Underscore-prefixed match (e.g., _address for address field)
+            if (strpos($key, '_') === 0) {
+                $keyWithoutUnderscore = substr($key, 1);
+                
+                if (in_array($keyWithoutUnderscore, $acfFieldKeys)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
 }
 

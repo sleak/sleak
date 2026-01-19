@@ -11,6 +11,7 @@ abstract class BasePostType
     protected static $show_in_menu = '';
     protected static $show_in_rest = true;
     protected static $supports = ['title', 'revisions'];
+    protected static $taxonomies = [];
     protected static $menu_icon = '';
     protected static $has_archive = false;
     protected static $hierarchical = false;
@@ -47,33 +48,17 @@ abstract class BasePostType
             'show_in_menu'       => static::$show_in_menu,
             'show_in_rest'       => static::$show_in_rest,
             'query_var'          => static::$query_var,
-            'rewrite'            => $this->getRewrite(),
+            'rewrite'            => static::$rewrite,
             'capability_type'    => static::$capability_type,
             'has_archive'        => static::$has_archive,
             'hierarchical'       => static::$hierarchical,
             'menu_position'      => static::$menu_position,
             'supports'           => static::$supports,
+            'taxonomies'         => static::$taxonomies,
             'menu_icon'          => static::$menu_icon,
         ];
 
         register_post_type(static::$post_type_slug, $args);
-    }
-
-    /**
-     * Get rewrite configuration with translation applied
-     *
-     * @return bool|array
-     */
-    protected function getRewrite()
-    {
-        $rewrite = static::$rewrite;
-
-        // If rewrite is an array, apply translation to the slug
-        if (is_array($rewrite) && isset($rewrite['slug'])) {
-            $rewrite['slug'] = __($rewrite['slug'], 'sleak');
-        }
-
-        return $rewrite;
     }
 
     /**

@@ -84,3 +84,9 @@ add_filter('script_loader_tag', function ($tag, $handle) {
     
     return $tag;
 }, 10, 2);
+
+
+/**
+ * Disable loading attribute on images.
+ */
+add_filter('wp_img_tag_add_auto_sizes', '__return_false');

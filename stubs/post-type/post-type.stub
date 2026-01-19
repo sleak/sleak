@@ -3,8 +3,10 @@
 namespace DummyNamespace;
 
 use App\Abstracts\BasePostType;
+use App\Attributes\Model;
 use App\Integrations\AdvancedCustomFields\Acf;
 
+#[Model(DummyPostTypeName::class)]
 class DummyPostTypeNamePostType extends BasePostType
 {
     protected static $post_type_slug = 'DummyPostTypeSlug';
@@ -62,7 +64,7 @@ class DummyPostTypeNamePostType extends BasePostType
     {
         return __('DummyPostTypePluralTitle', 'sleak');
     }
-
+    
     /**
      * Get custom columns configuration
      *
@@ -93,4 +95,3 @@ class DummyPostTypeNamePostType extends BasePostType
     //     echo esc_html(Acf::getField('custom_field', $post_id));
     // }
 }
-

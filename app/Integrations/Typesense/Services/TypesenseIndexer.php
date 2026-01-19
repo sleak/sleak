@@ -1,0 +1,404 @@
+<?php
+
+namespace App\Integrations\Typesense\Services;
+
+use App\Abstracts\BasePostModel;
+use App\Integrations\PolylangPro\Polylang;
+use App\Integrations\Typesense\Clients\TypesenseClient;
+use App\Taxonomies\Category;
+use App\Utilities\PostFactory;
+use App\Utilities\PostQuery;
+
+class TypesenseIndexer
+{
+    protected TypesenseClient $client;
+
+    public function __construct(TypesenseClient $client)
+    {
+        $this->client = $client;
+    }
+
+    /**
+     * Get collection schema for a language
+     *
+     * @param string $language
+     * @return array
+     */
+    protected function getCollectionSchema(string $language): array
+    {
+        return [
+            'name' => $this->getCollectionName($language),
+            'fields' => [
+                ['name' => 'id', 'type' => 'string', 'facet' => false], // Typesense requires id to be string
+                ['name' => 'document_type', 'type' => 'string', 'facet' => true], // 'post' or 'category'
+                ['name' => 'title', 'type' => 'string'],
+                ['name' => 'content', 'type' => 'string'],
+                ['name' => 'excerpt', 'type' => 'string'],
+                ['name' => 'url', 'type' => 'string'],
+                ['name' => 'post_type', 'type' => 'string', 'facet' => true],
+                ['name' => 'tags', 'type' => 'string[]', 'facet' => true],
+                ['name' => 'tag_names', 'type' => 'string[]', 'facet' => true],
+                ['name' => 'thumbnail_id', 'type' => 'int32'],
+                ['name' => 'date', 'type' => 'int64'],
+            ],
+            'default_sorting_field' => 'date',
+        ];
+    }
+
+    /**
+     * Get collection name for a language
+     *
+     * @param string $language
+     * @return string
+     */
+    public function getCollectionName(string $language): string
+    {
+        return "sleak_posts_{$language}";
+    }
+
+    /**
+     * Index a single post
+     *
+     * @param BasePostModel $post
+     * @param string|null $language
+     * @return bool
+     */
+    public function indexPost(BasePostModel $post, ?string $language = null): bool
+    {
+        // Skip posts from non-publicly_queryable post types
+        if (!$this->isPostTypePubliclyQueryable($post->type)) {
+            return false;
+        }
+
+        if (!$language) {
+            $language = Polylang::getPostLanguage($post->id);
+        }
+
+        if (!$language) {
+            return false;
+        }
+
+        $document = $this->formatPostDocument($post);
+        $collectionName = $this->getCollectionName($language);
+
+        $result = $this->client->indexDocument($collectionName, $document);
+
+        return $result !== null;
+    }
+
+    /**
+     * Index all posts
+     *
+     * @param bool $clearFirst
+     * @param string|null $postType
+     * @return array Statistics about indexing
+     */
+    public function indexAllPosts(bool $clearFirst = false, ?string $postType = null): array
+    {
+        $stats = [
+            'sv' => ['indexed' => 0, 'errors' => 0],
+            'en' => ['indexed' => 0, 'errors' => 0],
+        ];
+
+        // Get all posts
+        $query = PostQuery::create()->types($postType ?: 'any');
+        $posts = $query->get();
+
+        // Group posts by language and filter by publicly_queryable
+        $postsByLanguage = [
+            'sv' => [],
+            'en' => [],
+        ];
+
+        foreach ($posts as $post) {
+            if (!$this->isPostTypePubliclyQueryable($post->type)) {
+                continue;
+            }
+
+            $language = Polylang::getPostLanguage($post->id);
+
+            if ($language && isset($postsByLanguage[$language])) {
+                $postsByLanguage[$language][] = $post;
+            }
+        }
+
+        // Get all categories
+        $categories = Category::query()->all();
+
+        // Group categories by language
+        $categoriesByLanguage = [
+            'sv' => [],
+            'en' => [],
+        ];
+
+        foreach ($categories as $category) {
+            $language = Polylang::getTermLanguage($category->id);
+            if ($language && isset($categoriesByLanguage[$language])) {
+                $categoriesByLanguage[$language][] = $category;
+            }
+        }
+
+        // Process each language
+        foreach ($postsByLanguage as $language => $languagePosts) {
+            $collectionName = $this->getCollectionName($language);
+
+            // Clear collection if requested
+            if ($clearFirst) {
+                $this->client->deleteCollection($collectionName);
+            }
+
+            // Create collection if it doesn't exist
+            $schema = $this->getCollectionSchema($language);
+            $this->client->createCollection($collectionName, $schema);
+
+            $allDocuments = [];
+
+            // Add posts
+            foreach ($languagePosts as $post) {
+                $allDocuments[] = $this->formatPostDocument($post);
+            }
+
+            // Add categories
+            $languageCategories = $categoriesByLanguage[$language] ?? [];
+            foreach ($languageCategories as $category) {
+                $allDocuments[] = $this->formatCategoryDocument($category);
+            }
+
+            // Batch index all documents (100 per batch)
+            $batchSize = 100;
+            $batches = array_chunk($allDocuments, $batchSize);
+
+            foreach ($batches as $batch) {
+                $result = $this->client->batchIndexDocuments($collectionName, $batch);
+
+                if ($result !== null && isset($result['success']) && $result['success']) {
+                    $stats[$language]['indexed'] += $result['imported'] ?? count($batch);
+                    $stats[$language]['errors'] += $result['errors'] ?? 0;
+                } else {
+                    $stats[$language]['errors'] += count($batch);
+                }
+            }
+        }
+
+        return $stats;
+    }
+
+    /**
+     * Delete a post from index
+     *
+     * @param int $postId
+     * @return bool
+     */
+    public function deletePost(int $postId): bool
+    {
+        $language = Polylang::getPostLanguage($postId);
+
+        if (!$language) {
+            return false;
+        }
+
+        $collectionName = $this->getCollectionName($language);
+        // Convert to string since Typesense stores IDs as strings
+        $result = $this->client->deleteDocument($collectionName, (string) $postId);
+
+        return $result !== null;
+    }
+
+    /**
+     * Update a post in index
+     *
+     * @param int $postId
+     * @return bool
+     */
+    public function updatePost(int $postId): bool
+    {
+        $post = PostFactory::make($postId);
+
+        if (!$post instanceof BasePostModel) {
+            return false;
+        }
+
+        // Check if post is published
+        if ($post->status !== 'publish') {
+            // If not published, delete from index instead
+            return $this->deletePost($postId);
+        }
+
+        return $this->indexPost($post);
+    }
+
+    /**
+     * Index a single category
+     *
+     * @param Category $category
+     * @param string|null $language
+     * @return bool
+     */
+    public function indexCategory(Category $category, ?string $language = null): bool
+    {
+        if (!$language) {
+            $language = Polylang::getTermLanguage($category->id);
+        }
+
+        if (!$language) {
+            return false;
+        }
+
+        $document = $this->formatCategoryDocument($category);
+        $collectionName = $this->getCollectionName($language);
+
+        $result = $this->client->indexDocument($collectionName, $document);
+
+        return $result !== null;
+    }
+
+    /**
+     * Delete a category from index
+     *
+     * @param int $categoryId
+     * @return bool
+     */
+    public function deleteCategory(int $categoryId): bool
+    {
+        $language = Polylang::getTermLanguage($categoryId);
+
+        if (!$language) {
+            return false;
+        }
+
+        $collectionName = $this->getCollectionName($language);
+        // Categories use 'category_' prefix in Typesense
+        $result = $this->client->deleteDocument($collectionName, 'category_' . (string) $categoryId);
+
+        return $result !== null;
+    }
+
+    /**
+     * Update a category in index
+     *
+     * @param int $categoryId
+     * @return bool
+     */
+    public function updateCategory(int $categoryId): bool
+    {
+        $category = Category::find($categoryId);
+
+        if (!$category) {
+            // Category doesn't exist, delete from index
+            return $this->deleteCategory($categoryId);
+        }
+
+        return $this->indexCategory($category);
+    }
+
+    /**
+     * Format a post as a Typesense document
+     *
+     * @param BasePostModel $post
+     * @return array
+     */
+    protected function formatPostDocument(BasePostModel $post): array
+    {
+        // Extract categories
+        $categories = [];
+        $categoryNames = [];
+
+        if (method_exists($post, 'getCategories')) {
+            /** @phpstan-ignore-next-line */
+            $categoryModels = $post->getCategories();
+            foreach ($categoryModels as $category) {
+                $categories[] = $category->slug ?? '';
+                $categoryNames[] = $category->name ?? '';
+            }
+        }
+
+        // Extract and flatten tags
+        $tags = [];
+        $tagNames = [];
+
+        if (method_exists($post, 'getTags')) {
+            /** @phpstan-ignore-next-line */
+            $groupedTags = $post->getTags();
+            foreach ($groupedTags as $group) {
+                if (isset($group['parentTag']) && $group['parentTag']) {
+                    $tags[] = $group['parentTag']->slug ?? '';
+                    $tagNames[] = $group['parentTag']->name ?? '';
+                }
+                if (isset($group['tags']) && is_array($group['tags'])) {
+                    foreach ($group['tags'] as $tag) {
+                        $tags[] = $tag->slug ?? '';
+                        $tagNames[] = $tag->name ?? '';
+                    }
+                }
+            }
+        }
+
+        // Get date as Unix timestamp
+        $date = 0;
+        if (!empty($post->date_gmt)) {
+            $date = strtotime($post->date_gmt);
+        } elseif (!empty($post->date)) {
+            $date = strtotime($post->date);
+        }
+
+        return [
+            'id' => (string) $post->id, // Typesense requires id to be a string
+            'document_type' => 'post',
+            'title' => $post->title ?? '',
+            'content' => strip_tags($post->content ?? ''),
+            'excerpt' => strip_tags($post->excerpt ?? ''),
+            'url' => $post->permalink(),
+            'post_type' => $post->type ?? '',
+            'tags' => array_filter($tags),
+            'tag_names' => array_filter($tagNames),
+            'thumbnail_id' => $post->thumbnail_id ?? 0,
+            'date' => $date,
+        ];
+    }
+
+    /**
+     * Format a category as a Typesense document
+     *
+     * @param Category $category
+     * @return array
+     */
+    protected function formatCategoryDocument(Category $category): array
+    {
+        $excerpt = strip_tags($category->description ?? '');
+
+        return [
+            'id' => 'category_' . (string) $category->id, // Prefix to avoid conflicts with post IDs
+            'document_type' => 'category',
+            'title' => $category->name ?? '',
+            'content' => $category->description ?? '',
+            'excerpt' => $excerpt,
+            'url' => $category->permalink(),
+            'post_type' => '', // Not applicable for categories
+            'tags' => [],
+            'tag_names' => [],
+            'date' => time(),
+        ];
+    }
+
+    /**
+     * Check if a post type is publicly queryable
+     *
+     * @param string $postType
+     * @return bool
+     */
+    protected function isPostTypePubliclyQueryable(string $postType): bool
+    {
+        if ($postType === 'page') {
+            return true;
+        }
+
+        $postTypeObject = get_post_type_object($postType);
+
+        if (!$postTypeObject) {
+            return false;
+        }
+
+        return (bool) $postTypeObject->publicly_queryable;
+    }
+}
+

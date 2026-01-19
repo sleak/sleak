@@ -2,20 +2,26 @@
 
 namespace App\Livewire;
 
-use Livewire\Attributes\Url;
+use App\Abstracts\BasePostModel;
+use App\Integrations\PolylangPro\Polylang;
+use App\Integrations\Typesense\Services\TypesenseSearchService;
+use App\Utilities\PostQuery;
+use App\Utilities\Slug;
 use Livewire\Component;
-use WP_Query;
-use WP_Post;
-
-use function App\getImageElement;
+use Illuminate\Support\Facades\Log;
 
 class Search extends Component
 {
+
     /**
      * The search query.
      */
-    #[Url]
     public string $query = '';
+
+    /**
+     * The current language code.
+     */
+    public string $language = 'sv';
 
     /**
      * Search results.
@@ -29,6 +35,9 @@ class Search extends Component
     {
         $this->results = collect();
         
+        // Initialize language from Polylang
+        $this->language = $this->getCurrentLanguage();
+        
         // Perform search if query exists on mount
         if (!empty($this->query)) {
             $this->performSearch();
@@ -36,7 +45,7 @@ class Search extends Component
     }
 
     /**
-     * Handle form submission - redirect to WordPress search page.
+     * Handle form submission - redirect to custom search route.
      */
     public function search()
     {
@@ -70,54 +79,98 @@ class Search extends Component
             return;
         }
 
-        $args = [
-            's' => $this->query,
-            'post_type' => 'any',
-            'post_status' => 'publish',
-            'posts_per_page' => 5,
-            'orderby' => 'relevance',
-        ];
+        // Check if Typesense is enabled before trying to use it
+        if (!config('typesense.enabled', true)) {
+            $this->performDatabaseSearch();
 
-        $query = new WP_Query($args);
-        $results = [];
-
-        if ($query->have_posts()) {
-            foreach ($query->get_posts() as $post) {
-                $results[] = $this->formatResult($post);
-            }
+            return;
         }
 
-        wp_reset_postdata();
+        try {
+            $searchService = app(TypesenseSearchService::class);
+            $typesenseResults = $searchService->search($this->query, [
+                'per_page' => 10,
+                'language' => $this->language,
+            ]);
+
+            // If Typesense search succeeded (even if empty), use those results
+            if ($typesenseResults !== null) {
+                $results = [];
+
+                // Results are already hydrated (BasePostModel or Category instances)
+                foreach ($typesenseResults as $item) {
+                    try {
+                        if ($item instanceof BasePostModel) {
+                            $results[] = $this->formatResult($item);
+                        }
+                    } catch (\Exception $e) {
+                        Log::error('Typesense: Error formatting result: ' . $e->getMessage());
+                    }
+                }
+
+                $this->results = collect($results);
+                return;
+            }
+
+            // Typesense returned null (connection failed or error) - fall through to fallback
+        } catch (\Exception $e) {
+            // Typesense threw an exception - fall through to fallback
+            Log::error('Typesense search failed: ' . $e->getMessage());
+        }
+
+        // Fallback to database search when Typesense is unavailable or returns null
+        $this->performDatabaseSearch();
+    }
+
+    /**
+     * Perform database search using PostQuery
+     *
+     * @return void
+     */
+    protected function performDatabaseSearch(): void
+    {
+        $posts = PostQuery::create()
+            ->types('any')
+            ->set('s', $this->query)
+            ->set('orderby', 'relevance')
+            ->whereTax('language', [$this->language], 'slug', 'IN')
+            ->limit(5)
+            ->get();
+
+        $results = [];
+        
+        foreach ($posts as $post) {
+            $results[] = $this->formatResult($post);
+        }
 
         $this->results = collect($results);
     }
 
     /**
-     * Format a WP_Post into a result array.
+     * Format a BasePostModel or Category into a result array.
      *
-     * @param WP_Post $post
+     * @param BasePostModel|Category $item
      * @return array
      */
-    protected function formatResult(WP_Post $post): array
+    protected function formatResult($item): array
     {
-        $thumbnailId = get_post_thumbnail_id($post->ID);
-        $imageElement = $thumbnailId 
-            ? getImageElement($thumbnailId, 'medium', 'w-full h-full aspect-1/1 object-cover')
-            : null;
-
-        $excerpt = $post->post_excerpt;
-        
-        if (empty($excerpt)) {
-            $excerpt = wp_trim_words(strip_shortcodes($post->post_content), 20);
-        }
-
         return [
-            'id' => $post->ID,
-            'url' => get_permalink($post->ID),
-            'title' => get_the_title($post->ID),
-            'excerpt' => $excerpt,
-            'image' => $imageElement,
+            'id' => $item->id,
+            'url' => $item->permalink(),
+            'title' => is_array($item->title) ? '' : ($item->title ?? ''),
+            'excerpt' => $item->excerpt ?? '',
+            'image' => $item->image('medium', ['class' => 'w-full h-full aspect-1/1 object-cover']),
         ];
+    }
+
+    /**
+     * Get current language code and normalize it
+     *
+     * @return string
+     */
+    protected function getCurrentLanguage(): string
+    {
+        return Polylang::currentLanguage();
     }
 
     /**

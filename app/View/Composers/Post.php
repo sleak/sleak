@@ -2,6 +2,7 @@
 
 namespace App\View\Composers;
 
+use App\Utilities\PostFactory;
 use Roots\Acorn\View\Composer;
 
 class Post extends Composer
@@ -16,6 +17,19 @@ class Post extends Composer
         'partials.post-types.content',
         'partials.post-types.content-*',
     ];
+
+    /**
+     * Data to be passed to the view before rendering.
+     *
+     * @return array
+     */
+    public function with()
+    {
+        return [
+            'title' => $this->title(),
+            'entity' => $this->entityModel(),
+        ];
+    }
 
     /**
      * Retrieve the post title.
@@ -51,5 +65,15 @@ class Post extends Composer
         }
 
         return get_the_title();
+    }
+
+    /**
+     * Retrieve the hydrated Place Model for the current post.
+     *
+     * @return mixed
+     */
+    public function entityModel(): mixed
+    {
+        return PostFactory::make(get_post());
     }
 }
