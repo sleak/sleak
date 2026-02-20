@@ -11,7 +11,6 @@ class Cleanup
         }
 
         $this->cleanupMenu();
-        $this->disableHeartbeat();
         $this->disableComments();
     }
 
@@ -22,16 +21,6 @@ class Cleanup
     {
         add_action('admin_menu', function () {
             remove_menu_page('index.php');  // Remove Dashboard
-        });
-    }
-
-    /**
-     * Disable WordPress heartbeat in admin
-     */
-    private function disableHeartbeat()
-    {
-        add_action('init', function () {
-            wp_deregister_script('heartbeat');
         });
     }
 
