@@ -9,40 +9,49 @@
         </x-forms.label>
     @endif
 
-    <div {!! $buttonWrapperAttrHtml !!}>
-        <button 
-            {!! $buttonAttrHtml !!}
-            x-on:click="isOpen = !isOpen" 
-            x-on:keydown.down.prevent="openedWithKeyboard = true" 
-            x-on:keydown.enter.prevent="openedWithKeyboard = true" 
-            x-on:keydown.space.prevent="openedWithKeyboard = true" 
-            x-bind:aria-label="getDisplayText()" 
-            x-bind:aria-expanded="isOpen || openedWithKeyboard">
-            
-            <span class="text-sm w-full font-normal text-start overflow-hidden text-ellipsis whitespace-nowrap" x-text="getDisplayText()"></span>
-            
-            <x-heroicon-o-chevron-down class="size-5 text-gray-600 flex-shrink-0" aria-hidden="true" />
-        </button>
+    <div class="relative w-full" x-trap.noautofocus="openedWithKeyboard">
+        <div {!! $buttonWrapperAttrHtml !!}>
+            <button
+                {!! $buttonAttrHtml !!}
+                x-on:click="isOpen = !isOpen; if (!isOpen) openedWithKeyboard = false"
+                x-on:keydown.enter.prevent="toggle()"
+                x-on:keydown.space.prevent="toggle()"
+                x-on:keydown.down.prevent="openWithKeyboard()"
+                x-bind:aria-label="getDisplayText()"
+                x-bind:aria-expanded="isOpen || openedWithKeyboard"
+            >
+                <span class="text-sm w-full font-normal text-start overflow-hidden text-ellipsis whitespace-nowrap" x-text="getDisplayText()"></span>
 
-        <input 
-            id="{{ $inputId }}" 
-            name="{{ $inputName ?: $uniqueId }}" 
-            type="text" 
-            x-ref="hiddenTextField" 
-            hidden 
-            @if($value && !$multiple) value="{{ $value }}" @endif
-        />
+                <x-far-chevron-down class="size-4 text-gray-600 flex-shrink-0" aria-hidden="true" />
+            </button>
 
-        <div 
-            x-cloak
-            x-show="isOpen || openedWithKeyboard" 
-            {!! $listAttrHtml !!}
-            x-on:click.outside="isOpen = false, openedWithKeyboard = false" 
-            x-on:keydown.down.prevent="$focus.wrap().next()" 
-            x-on:keydown.up.prevent="$focus.wrap().previous()" 
-            @if($searchable) x-on:keydown="handleKeydownOnOptions($event)" @endif
-            x-transition 
-            x-trap="openedWithKeyboard">
+            <input
+                id="{{ $inputId }}"
+                name="{{ $inputName ?: $uniqueId }}"
+                type="text"
+                x-ref="hiddenTextField"
+                hidden
+                @if($value && !$multiple) value="{{ $value }}" @endif
+                @if($wireModel) wire:model.live="{{ $wireModel }}" @endif
+            />
+        </div>
+
+        <div
+            x-ref="optionsList"
+                x-cloak
+                x-show="isOpen || openedWithKeyboard"
+                {!! $listAttrHtml !!}
+                x-on:click.outside="isOpen = false, openedWithKeyboard = false"
+                x-on:keydown.down.prevent="$focus.wrap().next()"
+                x-on:keydown.up.prevent="$focus.wrap().previous()"
+                @if($searchable) x-on:keydown="handleKeydownOnOptions($event)" @endif
+                x-transition:enter="transition ease-out duration-150 motion-reduce:transition-none"
+                x-transition:enter-start="opacity-0"
+                x-transition:enter-end="opacity-100"
+                x-transition:leave="transition ease-in duration-150 motion-reduce:transition-none"
+                x-transition:leave-start="opacity-100"
+                x-transition:leave-end="opacity-0"
+            >
 
             @if($searchable)
                 <div class="mb-2" x-ref="searchField" x-on:input="const input = $el.querySelector('input'); if (input) getFilteredOptions(input.value)">
@@ -79,11 +88,11 @@
                             x-bind:id="'option-' + index" 
                             tabindex="0"
                         >
-                            <span x-bind:class="selectedOption && selectedOption.value === item.value ? 'font-bold' : null" x-text="item.label"></span>
+                            <span x-bind:class="selectedOption && selectedOption.value === item.value ? 'font-semibold' : null" x-text="item.label"></span>
                             
                             <span class="sr-only" x-text="selectedOption && selectedOption.value === item.value ? 'selected' : null"></span>
                             
-                            <x-heroicon-o-check x-cloak x-show="selectedOption && selectedOption.value === item.value" class="size-4 text-primary-500" aria-hidden="true" />
+                            <x-far-check x-cloak x-show="selectedOption && selectedOption.value === item.value" class="size-4 text-current-500" aria-hidden="true" />
                         </li>
                     @endif
                 </template>
@@ -93,7 +102,7 @@
 </div>
 
 @if($message && ($state === 'error' || $state === 'success'))
-    <p class="mt-1 text-sm {{ $state === 'error' ? 'text-red-600' : 'text-green-600' }}">
+    <p class="mt-1 text-sm {{ $state === 'error' ? 'text-red-600' : 'text-pine-needles-600' }}">
         {!! $message !!}
     </p>
 @endif

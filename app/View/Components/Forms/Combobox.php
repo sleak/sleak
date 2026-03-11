@@ -172,6 +172,13 @@ class Combobox extends Component
          * @var string|false
          */
         public $class = false,
+
+        /**
+         * Optional Livewire wire:model for two-way binding.
+         *
+         * @var string
+         */
+        public $wireModel = '',
     ) {
         // Ensure options is an array
         if (!is_array($this->options)) {
@@ -197,13 +204,19 @@ class Combobox extends Component
         $this->optionsJson = json_encode($this->options);
 
         // Prepare Alpine.js data as JSON
-        $this->alpineDataJson = json_encode([
+        $alpineData = [
             'multiple' => $this->multiple,
             'searchable' => $this->searchable,
             'options' => $this->options,
             'initialSelected' => $this->initialSelected,
             'placeholder' => $this->placeholder,
-        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        ];
+
+        if (!empty($this->wireModel)) {
+            $alpineData['wireModel'] = $this->wireModel;
+        }
+
+        $this->alpineDataJson = json_encode($alpineData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
         $this->wrapperAttr = $this->buildWrapperAttributes();
         $this->buttonWrapperAttrHtml = $this->buildButtonWrapperAttributes();
@@ -264,13 +277,13 @@ class Combobox extends Component
                 $classes->apply('border border-red-500 focus-within:ring-black');
                 break;
             case 'success':
-                $classes->apply('border border-green-500 focus-within:ring-black');
+                $classes->apply('border border-pine-needles-500 focus-within:ring-black');
                 break;
             case 'disabled':
                 $classes->apply('border opacity-50 bg-gray-100 cursor-not-allowed');
                 break;
             default:
-                $classes->apply('border border-gray-300 contrast-more:border-black focus-within:ring-primary-500');
+                $classes->apply('border border-gray-300 contrast-more:border-black focus-within:ring-current-500');
                 break;
         }
 
@@ -323,7 +336,7 @@ class Combobox extends Component
                 $classes->apply('text-red-600 contrast-more:placeholder-red-400');
                 break;
             case 'success':
-                $classes->apply('text-green-600 contrast-more:placeholder-green-400');
+                $classes->apply('text-pine-needles-600 contrast-more:placeholder-pine-needles-400');
                 break;
             case 'disabled':
                 $classes->apply('text-muted-foreground contrast-more:placeholder-gray-500');
@@ -353,7 +366,7 @@ class Combobox extends Component
         $classes = new ClassFactory();
 
         // Base list classes
-        $classes->apply('absolute z-10 left-0 top-full mt-1 w-full flex max-h-44 flex-col overflow-hidden overflow-y-auto border bg-white rounded-lg shadow-lg p-2');
+        $classes->apply('absolute z-30 left-0 top-full mt-1 w-full flex max-h-44 flex-col overflow-hidden overflow-y-auto border bg-white rounded-lg shadow-lg p-2');
 
         // State variants
         switch ($this->state) {
@@ -361,7 +374,7 @@ class Combobox extends Component
                 $classes->apply('border-red-500');
                 break;
             case 'success':
-                $classes->apply('border-green-500');
+                $classes->apply('border-pine-needles-500');
                 break;
             default:
                 $classes->apply('border-gray-300 contrast-more:border-black');

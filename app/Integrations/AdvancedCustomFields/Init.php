@@ -9,6 +9,8 @@ use App\Integrations\AdvancedCustomFields\Console\Commands\PartialMakeCommand;
 use App\Integrations\AdvancedCustomFields\Console\Commands\WidgetMakeCommand;
 use App\Integrations\AdvancedCustomFields\FieldTypes\SvgPicker\SvgPicker;
 use App\Integrations\AdvancedCustomFields\FieldTypes\SvgPicker\Fields\FieldSvgPicker;
+use App\Integrations\AdvancedCustomFields\FieldTypes\ThemeColorPicker\ThemeColorPicker;
+use App\Integrations\AdvancedCustomFields\FieldTypes\ThemeColorPicker\Fields\FieldThemeColorPicker;
 use Illuminate\Support\ServiceProvider as BaseServiceProvider;
 use Illuminate\Support\Str;
 
@@ -81,6 +83,9 @@ class Init extends BaseServiceProvider
         add_action('acf/include_field_types', function () {
             $svgPicker = $this->app->make(SvgPicker::class);
             $this->app->make(FieldSvgPicker::class, ['settings' => $svgPicker->settings]);
+
+            $themeColorPicker = $this->app->make(ThemeColorPicker::class);
+            $this->app->make(FieldThemeColorPicker::class, ['settings' => $themeColorPicker->settings]);
         }, 15);
     }
 

@@ -30,7 +30,14 @@ class BaseQueryBuilder
      *
      * @var bool
      */
-    protected $withMeta = true;
+    protected $withMeta = false;
+
+    /**
+     * Whether to process content (apply filters, format dates, etc.)
+     *
+     * @var bool
+     */
+    protected $withContent = false;
 
     /**
      * Create a new query builder instance
@@ -114,6 +121,19 @@ class BaseQueryBuilder
     }
 
     /**
+     * Enable or disable content processing
+     *
+     * @param bool $withContent
+     * @return $this
+     */
+    public function withContent($withContent = true)
+    {
+        $this->withContent = $withContent;
+
+        return $this;
+    }
+
+    /**
      * Get all posts matching the query
      *
      * @param array $args Query arguments
@@ -133,6 +153,7 @@ class BaseQueryBuilder
 
     /**
      * Get the first post matching the query
+     * Uses full hydration for single post operations.
      *
      * @return BasePostModel|null Model instance or null if not found
      */
@@ -145,7 +166,13 @@ class BaseQueryBuilder
             return null;
         }
 
-        return $this->hydrate($posts[0]);
+        // Temporarily enable full hydration for single post
+        $originalWithContent = $this->withContent;
+        $this->withContent = true;
+        $result = $this->hydrate($posts[0]);
+        $this->withContent = $originalWithContent;
+
+        return $result;
     }
 
     /**
@@ -181,13 +208,48 @@ class BaseQueryBuilder
     }
 
     /**
+     * Get paginated post IDs only (without hydration)
+     * Useful for Livewire components that need to store serializable IDs
+     *
+     * @param int $perPage Posts per page
+     * @param int $page Current page number
+     * @return array Array with 'ids' and 'pagination' keys
+     */
+    public function paginateIds($perPage = 10, $page = 1): array
+    {
+        $query = $this->buildQuery([
+            'posts_per_page' => $perPage,
+            'paged' => $page,
+            'fields' => 'ids', // WordPress returns only IDs
+        ]);
+
+        $ids = $query->get_posts();
+        $total = $query->found_posts;
+        $totalPages = $query->max_num_pages;
+
+        return [
+            'ids' => $ids,
+            'pagination' => [
+                'current_page' => $page,
+                'per_page' => $perPage,
+                'total' => $total,
+                'total_pages' => $totalPages,
+                'has_more' => $page < $totalPages,
+            ],
+        ];
+    }
+
+    /**
      * Get the count of posts matching the query
      *
      * @return int
      */
     public function count(): int
     {
-        $query = $this->buildQuery(['posts_per_page' => -1]);
+        $query = $this->buildQuery([
+            'posts_per_page' => 1,
+            'fields' => 'ids',
+        ]);
         return $query->found_posts;
     }
 
@@ -228,7 +290,7 @@ class BaseQueryBuilder
     protected function hydrate(WP_Post $post): BasePostModel
     {
         $modelClass = $this->modelClass;
-        return $modelClass::hydrate($post, $this->withFields, $this->withMeta);
+        return $modelClass::hydrate($post, $this->withFields, $this->withMeta, $this->withContent);
     }
 
     /**

@@ -30,7 +30,7 @@
                     @endnoposts
 
                     @posts                
-                        @includeFirst(['partials.post-types.content-page', 'partials.post-types.content'])
+                        @includeFirst(['partials.post-types.content-single-page', 'partials.post-types.content-single'])
                     @endposts
                 </x-organizers.grid-column>
 

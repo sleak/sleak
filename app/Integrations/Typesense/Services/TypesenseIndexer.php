@@ -36,8 +36,10 @@ class TypesenseIndexer
                 ['name' => 'excerpt', 'type' => 'string'],
                 ['name' => 'url', 'type' => 'string'],
                 ['name' => 'post_type', 'type' => 'string', 'facet' => true],
+                ['name' => 'categories', 'type' => 'string[]', 'facet' => true],
+                ['name' => 'category_names', 'type' => 'string[]'],
                 ['name' => 'tags', 'type' => 'string[]', 'facet' => true],
-                ['name' => 'tag_names', 'type' => 'string[]', 'facet' => true],
+                ['name' => 'tag_names', 'type' => 'string[]'],
                 ['name' => 'thumbnail_id', 'type' => 'int32'],
                 ['name' => 'date', 'type' => 'int64'],
             ],
@@ -91,13 +93,14 @@ class TypesenseIndexer
      *
      * @param bool $clearFirst
      * @param string|null $postType
+     * @param bool $showErrors Include error details for debugging
      * @return array Statistics about indexing
      */
-    public function indexAllPosts(bool $clearFirst = false, ?string $postType = null): array
+    public function indexAllPosts(bool $clearFirst = false, ?string $postType = null, bool $showErrors = false): array
     {
         $stats = [
-            'sv' => ['indexed' => 0, 'errors' => 0],
-            'en' => ['indexed' => 0, 'errors' => 0],
+            'sv' => ['indexed' => 0, 'errors' => 0, 'error_details' => []],
+            'en' => ['indexed' => 0, 'errors' => 0, 'error_details' => []],
         ];
 
         // Get all posts
@@ -169,11 +172,17 @@ class TypesenseIndexer
             $batches = array_chunk($allDocuments, $batchSize);
 
             foreach ($batches as $batch) {
-                $result = $this->client->batchIndexDocuments($collectionName, $batch);
+                $result = $this->client->batchIndexDocuments($collectionName, $batch, $showErrors);
 
                 if ($result !== null && isset($result['success']) && $result['success']) {
                     $stats[$language]['indexed'] += $result['imported'] ?? count($batch);
                     $stats[$language]['errors'] += $result['errors'] ?? 0;
+                    if (!empty($result['error_details'])) {
+                        $stats[$language]['error_details'] = array_merge(
+                            $stats[$language]['error_details'],
+                            $result['error_details']
+                        );
+                    }
                 } else {
                     $stats[$language]['errors'] += count($batch);
                 }
@@ -349,6 +358,8 @@ class TypesenseIndexer
             'excerpt' => strip_tags($post->excerpt ?? ''),
             'url' => $post->permalink(),
             'post_type' => $post->type ?? '',
+            'categories' => array_filter($categories),
+            'category_names' => array_filter($categoryNames),
             'tags' => array_filter($tags),
             'tag_names' => array_filter($tagNames),
             'thumbnail_id' => $post->thumbnail_id ?? 0,
@@ -374,8 +385,11 @@ class TypesenseIndexer
             'excerpt' => $excerpt,
             'url' => $category->permalink(),
             'post_type' => '', // Not applicable for categories
+            'categories' => [$category->slug ?? ''],
+            'category_names' => [$category->name ?? ''],
             'tags' => [],
             'tag_names' => [],
+            'thumbnail_id' => (int) $category->imageId(),
             'date' => time(),
         ];
     }

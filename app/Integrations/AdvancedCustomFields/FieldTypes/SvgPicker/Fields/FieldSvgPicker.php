@@ -24,6 +24,20 @@ class FieldSvgPicker extends \acf_field
      */
     protected ?IconService $iconService = null;
 
+    /**
+     * ACF field settings.
+     *
+     * @var array
+     */
+    protected array $settings = [];
+
+    /**
+     * Path suffix for SVG resources.
+     *
+     * @var string
+     */
+    protected string $path_suffix = '';
+
     public function __construct($settings)
     {
 
@@ -79,18 +93,17 @@ class FieldSvgPicker extends \acf_field
             return;
         }
 
-        // Get icons from IconService
+        // Get icons from IconService (metadata only, no SVG markup to avoid memory issues)
         $icons = $iconService->getAllIcons();
         $groups = $iconService->getIconsByGroup();
 
-        // Transform icons to ACF format (add data URI)
+        // Transform icons to ACF format (without SVG markup - will be loaded lazily via AJAX)
         foreach ($icons as $icon) {
             $iconData = array(
                 'name' => $icon['name'],
                 'label' => $icon['label'],
-                'icon' => $this->svgToDataUri($icon['svg']),
-                'svg' => $icon['svg'],
                 'set' => $icon['set'],
+                // SVG markup will be loaded on-demand via AJAX
             );
 
             $this->svgs[] = $iconData;
@@ -106,9 +119,8 @@ class FieldSvgPicker extends \acf_field
                     return array(
                         'name' => $icon['name'],
                         'label' => $icon['label'],
-                        'icon' => $this->svgToDataUri($icon['svg']),
-                        'svg' => $icon['svg'],
                         'set' => $icon['set'],
+                        // SVG markup will be loaded on-demand via AJAX
                     );
                 }, $group['icons']),
             );
@@ -133,9 +145,10 @@ class FieldSvgPicker extends \acf_field
             $iconService = $this->getIconService();
 
             if ($iconService) {
-                $icon = $iconService->getIcon($input_icon);
+                // Load SVG markup on-demand for the selected icon only
+                $icon = $iconService->getIcon($input_icon, true);
 
-                if ($icon) {
+                if ($icon && isset($icon['svg'])) {
                     $svg = $icon['svg'];
                 }
             }
@@ -180,7 +193,9 @@ class FieldSvgPicker extends \acf_field
             'groups' => $this->svgGroups,
             'default_group' => $this->svgGroups[0]['id'] ?? null,
             'all_icons_label' => __('All Icons', 'sleak'),
-            'no_icons_msg' => sprintf(esc_html__('To add icons, add your svg files in the /%s folder in your theme.', 'sleak'), $this->path_suffix)
+            'no_icons_msg' => sprintf(esc_html__('To add icons, add your svg files in the /%s folder in your theme.', 'sleak'), $this->path_suffix),
+            'ajaxUrl' => admin_url('admin-ajax.php'),
+            'nonce' => wp_create_nonce('icon_ajax'),
         ));
 
         wp_register_style('acf-input-icon-picker', "{$url}assets/css/input.css", array('acf-input'), $version);

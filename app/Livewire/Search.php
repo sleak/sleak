@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Abstracts\BasePostModel;
 use App\Integrations\PolylangPro\Polylang;
 use App\Integrations\Typesense\Services\TypesenseSearchService;
+use App\Taxonomies\Category;
 use App\Utilities\PostQuery;
 use App\Utilities\Slug;
 use Livewire\Component;
@@ -33,6 +34,10 @@ class Search extends Component
      */
     public function mount()
     {
+        if (is_admin()) {
+            return;
+        }
+
         $this->results = collect();
         
         // Initialize language from Polylang
@@ -53,7 +58,9 @@ class Search extends Component
             return;
         }
 
-        return redirect(home_url('/?s=' . urlencode($this->query)));
+        $routeName = route_name('search', $this->language);
+
+        return redirect()->route($routeName, ['query' => Slug::normalize($this->query)]);
     }
 
     /**
@@ -154,12 +161,22 @@ class Search extends Component
      */
     protected function formatResult($item): array
     {
+        if ($item instanceof Category) {
+            return [
+                'id' => $item->id,
+                'url' => $item->permalink(),
+                'title' => is_array($item->name) ? '' : ($item->name ?? ''),
+                'excerpt' => $item->description ?? '',
+                'image' => $item->imageElement('medium', ['class' => 'w-full h-full aspect-1/1 object-cover']),
+            ];
+        }
+
         return [
             'id' => $item->id,
             'url' => $item->permalink(),
             'title' => is_array($item->title) ? '' : ($item->title ?? ''),
             'excerpt' => $item->excerpt ?? '',
-            'image' => $item->image('medium', ['class' => 'w-full h-full aspect-1/1 object-cover']),
+            'image' => $item->image('medium', ['class' => 'w-full h-full aspect-1/1 object-cover rounded']),
         ];
     }
 
@@ -170,7 +187,7 @@ class Search extends Component
      */
     protected function getCurrentLanguage(): string
     {
-        return Polylang::currentLanguage();
+        return Polylang::currentLanguage() ?? 'sv';
     }
 
     /**

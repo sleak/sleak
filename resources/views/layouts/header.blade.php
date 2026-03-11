@@ -1,15 +1,11 @@
-<div x-data="header" x-cloak class="relative">
-    <div x-show="scrolled" class="h-18 transition-all motion-reduce:transition-none duration-300" style="display: none;"></div>
+<div {!! $headerWrapperAttributes !!}>
+    @if (!$isTransparent)
+        <div x-cloak x-show="scrolled" class="h-18"></div>
+    @endif
 
-    <header class="relative transition-all motion-reduce:transition-none duration-300" :class="{'fixed top-0 left-0 right-0 z-50 pt-2': scrolled, 'relative': !scrolled}" aria-label="Global">
-        <x-organizers.container size="7xl">
-            <div 
-                class="bg-transparent transition-all motion-reduce:transition-none duration-300 py-3"
-                :class="{
-                    'px-6 bg-white/80 contrast-more:bg-white dark:bg-gray-100/80 backdrop-blur-xl backdrop-saturate-200 contrast-more:backdrop-transparent rounded-xl shadow-xl shadow-gray-200/20 border border-gray-300/30 contrast-more:ring-1 contrast-more:ring-black': scrolled,
-                    'bg-transparent rounded-xl border-gray-300/30': !scrolled
-                }"
-            >
+   <header class="{{ $headerElementClasses }}" :class="headerElementDynamicClasses">
+        <div class="{{ $headerInnerClasses }}" :class="headerInnerDynamicClasses">
+            <x-organizers.container size="8xl">
                 <div class="flex items-center justify-between">
                     <div class="flex lg:flex-1 gap-x-4">
                         <a href="{{ home_url('/') }}">
@@ -24,13 +20,13 @@
 
                     <div class="flex items-center gap-6">
                         <div class="hidden lg:block">
-                            <x-navigation.menu :items="$primaryNavigation" />
+                            <x-modules.primary-navigation />
                         </div>
 
-                        <div class="h-4 w-px bg-gray-400 hidden lg:block"></div>
+                        <div class="h-4 w-px bg-gray-400 dark:bg-gray-600 alternate:bg-gray-800 hidden lg:block"></div>
 
                         <div class="items-center gap-2 hidden sm:flex">
-                            <x-ui.icon @click="openOffcanvas('offcanvas-search')" cursor="pointer">
+                            <x-ui.icon element="button" :aria-label="__('Search', 'sleak')" @click="openOffcanvas('offcanvas-search')" cursor="pointer">
                                 @svg('icons.search')
                             </x-ui.icon>
 
@@ -53,23 +49,23 @@
                             </x-ui.button>
                         </div>
 
-                        <div class="h-4 w-px bg-gray-400 hidden sm:block"></div>
+                        <div class="h-4 w-px bg-gray-400 dark:bg-gray-600 alternate:bg-gray-800 hidden sm:block"></div>
 
                         <x-ui.theme-switcher />
 
                         <div class="flex lg:hidden">
-                            <x-ui.button theme-type="outline" size="xs" :aria-label="__('Open main menu', 'sleak')" @click="openOffcanvas('mobile-menu')">
+                            <x-ui.button theme-type="outline" size="xs" element="button" :aria-label="__('Open main menu', 'sleak')" @click="openOffcanvas('mobile-menu')">
                                 <x-heroicon-o-bars-3 class="size-6" />
                             </x-ui.button>
                         </div>
                     </div>
                 </div>
-            </div>
-        </x-organizers.container>
+            </x-organizers.container>
+        </div>
     </header>
 
     <x-ui.offcanvas position="end" size="sm" :title="__('Menu', 'sleak')" class="lg:hidden" data-ref="mobile-menu">
-        <x-navigation.vertical-menu :items="$mobileNavigation" />
+        <x-modules.mobile-navigation class="-mx-2 !w-auto" />
 
         <x-slot name="footer">
             <x-ui.button theme-type="outline" class="w-full" :link="['href' => route('styleguide')]">

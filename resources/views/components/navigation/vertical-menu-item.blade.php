@@ -8,58 +8,56 @@
     class="{{ $item->wrapperClasses }}" 
     @if ($item->hasChildren)
         x-data="{ open: {{ $item->defaultOpen ? 'true' : 'false' }}, isActive: {{ $item->active ? 'true' : 'false' }} }"
+    @elseif ($item->size !== 'sm')
+        x-data="{ isActive: {{ $item->active ? 'true' : 'false' }} }"
     @endif
 >
-    <div
-        class="{{ $item->contentClasses }}"
-        @if (! empty($item->contentStyle))
-            style="{{ $item->contentStyle }}"
-        @endif
-        @if ($item->depth === 0)
-            x-bind:class="open && !isActive ? '{{ $item->openClasses }}' : ''"
+    <div 
+        class="{{ $item->contentWrapperClasses }}"
+        @if ($item->size !== 'sm' && $item->hasChildren)
+            x-bind:class="open && !isActive ? '{{ $item->openClasses ?? '' }}' : ''"
         @endif
     >
-        <a
-            href="{{ esc_url($item->href) }}"
-            class="{{ $item->linkClasses }}"
-            @if (! empty($item->target))
-                target="{{ esc_attr($item->target) }}"
+        @if (isset($item->icon) && $item->icon)
+            @if ($item->size !== 'sm')
+                <x-ui.icon size="sm" type="boxed" theme="gray" class="flex-none">
+                    @svg($item->icon)
+                </x-ui.icon>
+            @else
+                <x-ui.icon size="xs" class="flex-none">
+                    @svg($item->icon)
+                </x-ui.icon>
             @endif
-            @if (! empty($item->titleAttribute))
-                title="{{ esc_attr($item->titleAttribute) }}"
-            @endif
-        >
-            @if (isset($item->acf) && $item->acf->icon)
-                @if ($item->depth === 0)
-                    <x-ui.icon size="sm" type="boxed" theme="primary" class="flex-none">
-                        @svg($item->acf->icon)
-                    </x-ui.icon>
-                @else
-                    <x-ui.icon size="xs" class="flex-none">
-                        @svg($item->acf->icon)
-                    </x-ui.icon>
-                @endif
-            @endif
+        @endif
 
-            <span>{{ $item->label ?? $item->title ?? '' }}</span>
+        <span>{!! $item->label ?? $item->title ?? '' !!}</span>
+
+        @if (! $item->hasChildren)
+            <x-ui.icon :size="$item->size !== 'sm' ? 'sm' : 'xs'" :class="$item->arrowIconClasses">
+                <x-icon-icons.arrow-right />
+            </x-ui.icon>
+        @endif
+
+        <a {!! $item->linkAttributesHtml ?? '' !!}>
+            <span class="sr-only">{!! $item->label ?? $item->title ?? '' !!}</span>
         </a>
 
         @if ($item->hasChildren)
             <x-ui.icon
-                cursor="pointer"
-                size="sm"
+                element="button"
                 class="{{ $item->toggleIconClasses }}"
-                role="button"
-                tabindex="0"
                 x-bind:aria-expanded="open ? 'true' : 'false'"
                 aria-controls="{{ $controlId }}"
                 @click.stop="open = !open"
                 x-on:keydown.enter.prevent="open = !open"
                 x-on:keydown.space.prevent="open = !open"
                 x-bind:class="isActive ? '{{ $item->toggleActiveClasses }}' : '{{ $item->toggleInactiveClasses }}'"
+                :type="$item->size === 'sm' ? 'boxed' : 'default'"
+                :pill="true"
+                :size="$item->size === 'sm' ? '2xs' : 'sm'"
             >
-                <x-heroicon-o-chevron-down x-show="! open" class="size-5" />
-                <x-heroicon-o-chevron-up x-show="open" class="size-5" />
+                <x-heroicon-o-chevron-down x-show="! open" />
+                <x-heroicon-o-chevron-up x-show="open" />
             </x-ui.icon>
         @endif
     </div>
@@ -85,4 +83,3 @@
         </div>
     @endif
 </li>
-

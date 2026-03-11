@@ -8,8 +8,8 @@ import domReady from '@wordpress/dom-ready';
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
 import mask from '@alpinejs/mask';
-import { initCarousels } from './components/carousel.js';
-import { initializeIcons } from './utilities/icons.jsx';
+import { initCarousels } from '@components/organizers/carousel.js';
+import { initializeIcons } from '@utilities/icons.jsx';
 
 domReady(() => {
     Alpine.plugin(focus);

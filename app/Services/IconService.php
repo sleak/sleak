@@ -60,7 +60,7 @@ class IconService
     }
 
     /**
-     * Load all icons from the factory.
+     * Load all icons from the factory (metadata only, no SVG markup).
      *
      * @return void
      */
@@ -89,6 +89,7 @@ class IconService
             return;
         }
 
+        // Use cached manifest - this is lightweight and uses the cache from wp acorn icons:cache
         $manifestIcons = $this->manifest->getManifest($sets);
 
         foreach ($manifestIcons as $set => $paths) {
@@ -111,16 +112,10 @@ class IconService
                         'icons' => [],
                     ];
 
-                    $markup = $this->getIconMarkup($identifier);
-
-                    if (! $markup) {
-                        continue;
-                    }
-
+                    // Store only metadata, not SVG markup (loads on-demand)
                     $iconData = [
                         'name' => $identifier,
                         'label' => $this->formatIconLabel($identifier),
-                        'svg' => $markup,
                         'set' => $set,
                     ];
 
@@ -141,7 +136,7 @@ class IconService
     }
 
     /**
-     * Get all icons as a flat array.
+     * Get all icons as a flat array (metadata only, no SVG markup).
      *
      * @return array
      */
@@ -153,7 +148,7 @@ class IconService
     }
 
     /**
-     * Get icons grouped by set.
+     * Get icons grouped by set (metadata only, no SVG markup).
      *
      * @return array
      */
@@ -168,19 +163,67 @@ class IconService
      * Get a single icon by identifier.
      *
      * @param string $identifier
+     * @param bool $withSvg Whether to include SVG markup (loads on-demand)
      * @return array|null
      */
-    public function getIcon(string $identifier): ?array
+    public function getIcon(string $identifier, bool $withSvg = false): ?array
     {
         $icons = $this->getAllIcons();
 
         foreach ($icons as $icon) {
             if ($icon['name'] === $identifier) {
-                return $icon;
+                $iconData = $icon;
+
+                if ($withSvg) {
+                    $iconData['svg'] = $this->getIconMarkup($identifier);
+                }
+
+                return $iconData;
             }
         }
 
         return null;
+    }
+
+    /**
+     * Get SVG markup for multiple icons at once (batch loading).
+     *
+     * @param array $identifiers Array of icon identifiers
+     * @return array Associative array of identifier => SVG markup
+     */
+    public function getIconsSvg(array $identifiers): array
+    {
+        $this->initialize();
+
+        if (! $this->factory) {
+            return [];
+        }
+
+        $result = [];
+
+        foreach ($identifiers as $identifier) {
+            $markup = $this->getIconMarkup($identifier);
+            if ($markup) {
+                $result[$identifier] = $markup;
+            }
+        }
+
+        return $result;
+    }
+
+    /**
+     * Get all icons with SVG markup (use sparingly, loads all SVGs into memory).
+     *
+     * @return array
+     */
+    public function getAllIconsWithSvg(): array
+    {
+        $icons = $this->getAllIcons();
+
+        return array_map(function ($icon) {
+            $icon['svg'] = $this->getIconMarkup($icon['name']);
+            return $icon;
+        }, $icons);
     }
 
     /**
@@ -212,10 +255,6 @@ class IconService
             return __('Custom Icons', 'sleak');
         }
 
-        if ($set === 'heroicons') {
-            return __('Hero icons', 'sleak');
-        }
-
         $label = str_replace(['-', '_'], ' ', $set);
 
         return ucwords($label);
@@ -235,7 +274,6 @@ class IconService
             $label = substr($label, strpos($label, '.') + 1);
         }
 
-        $label = preg_replace('/^heroicon-[a-z]-/i', '', $label);
         $label = str_replace(['.', '-', '_'], ' ', $label);
 
         return ucwords($label);
@@ -284,4 +322,3 @@ class IconService
         }
     }
 }
-

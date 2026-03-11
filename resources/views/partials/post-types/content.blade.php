@@ -13,13 +13,17 @@
 
     <div class="space-y-3">
         <x-ui.heading :level="4" class="entry-title">
-            <a href="{{ $entity->permalink() }}" class="after:absolute after:inset-0 after:z-30">
-                {!! $entity->title !!}
+            <a href="{{ $entity->permalink() }}" class="after:absolute after:inset-0 after:z-20">
+                {!! ($customTitle ?? $custom_title ?? null) ?: e($entity->title) !!}
             </a>
         </x-ui.heading>
 
-        @include('partials.entry-meta', ['entity' => $entity])
+        @if($entity->type === 'post')
+            @include('partials.entry-meta', ['entity' => $entity])
+        @endif
 
-        <p class="line-clamp-3">{!! $entity->excerpt !!}</p>
+        @if(($customExcerpt ?? $custom_excerpt ?? null) || $entity->excerpt)
+            <p class="line-clamp-3">{!! ($customExcerpt ?? $custom_excerpt ?? null) ?: $entity->excerpt !!}</p>
+        @endif
     </div>
 </x-content.card>

@@ -38,6 +38,11 @@ export default defineConfig({
             '@images': '/resources/images',
             '@svg': '/resources/svg',
             '@utilities': '/resources/js/utilities',
+            '@dsl': '/resources/js/dsl',
+            '@components': '/resources/js/components',
+            '@layouts': '/resources/js/layouts',
+            '@features': '/resources/js/features',
+            '@core': '/resources/js/core',
         },
     }
 })

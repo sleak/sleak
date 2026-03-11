@@ -206,7 +206,6 @@ class DocumentSidebar
     */
     public function title()
     {
-        $ancestorIds = get_ancestors(get_the_ID(), 'page');
         $title = __("On this page:", 'sleak');
 
         return $title;

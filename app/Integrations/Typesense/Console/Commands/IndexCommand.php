@@ -14,7 +14,8 @@ class IndexCommand extends Command
      */
     protected $signature = 'typesense:index 
                             {--clear : Clear existing indexes before indexing}
-                            {--post-type= : Index specific post type only}';
+                            {--post-type= : Index specific post type only}
+                            {--show-errors : Show detailed error messages for failed documents}';
 
     /**
      * The console command description.
@@ -40,6 +41,7 @@ class IndexCommand extends Command
     {
         $clearFirst = $this->option('clear');
         $postType = $this->option('post-type');
+        $showErrors = $this->option('show-errors');
 
         if ($clearFirst) {
             $this->info('Clearing existing indexes...');
@@ -53,7 +55,7 @@ class IndexCommand extends Command
 
         $startTime = microtime(true);
 
-        $stats = $this->indexer->indexAllPosts($clearFirst, $postType);
+        $stats = $this->indexer->indexAllPosts($clearFirst, $postType, $showErrors);
 
         $endTime = microtime(true);
         $duration = round($endTime - $startTime, 2);
@@ -68,6 +70,16 @@ class IndexCommand extends Command
             $this->line("  Indexed: {$stat['indexed']}");
             if ($stat['errors'] > 0) {
                 $this->error("  Errors: {$stat['errors']}");
+                if (!empty($stat['error_details'])) {
+                    $this->newLine();
+                    $this->warn('  Error details:');
+
+                    foreach ($stat['error_details'] as $detail) {
+                        $this->line("    {$detail}");
+                    }
+                    
+                    $this->newLine();
+                }
             }
             $this->newLine();
         }

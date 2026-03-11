@@ -3,7 +3,7 @@
  * Handles smooth scrolling for all hash links with offset support and shake animation
  * Works on both click events and page load (for URLs with hash anchors)
  */
-import { closeAllOffcanvases } from '../components/offcanvas.js';
+import { closeAllOffcanvases } from '@components/ui/offcanvas.js';
 
 export function initSmoothScroll() {
     const body = document.body;
@@ -228,11 +228,8 @@ export function initSmoothScroll() {
         // Prevent default behavior
         e.preventDefault();
 
-        // Check if the link is inside an offcanvas and close all offcanvases if so
-        const offcanvasElement = link.closest('[data-component="offcanvas"]');
-        if (offcanvasElement) {
-            closeAllOffcanvases();
-        }
+        // Close all offcanvases
+        closeAllOffcanvases();
 
         // Use shared scrollToHash function
         scrollToHash(href, true);

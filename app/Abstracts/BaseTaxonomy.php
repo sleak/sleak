@@ -45,6 +45,11 @@ abstract class BaseTaxonomy
             'show_in_quick_edit'   => true,
         ];
 
+        $restBase = $this->getRestBase();
+        if ($restBase !== null) {
+            $args['rest_base'] = $restBase;
+        }
+
         register_taxonomy(static::$taxonomy_slug, static::$object_type, $args);
     }
 
@@ -122,6 +127,17 @@ abstract class BaseTaxonomy
      * @return string
      */
     abstract protected function getDescription();
+
+    /**
+     * Get REST API base slug. Override to avoid conflicts with built-in taxonomies
+     * (e.g. 'category' uses 'categories', 'post_tag' uses 'tags').
+     *
+     * @return string|null Custom rest_base or null to use taxonomy slug
+     */
+    protected function getRestBase(): ?string
+    {
+        return null;
+    }
 
     /**
      * Get custom columns configuration

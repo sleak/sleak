@@ -124,8 +124,8 @@ class Menu extends Component
             $item->linkClasses = $item->triggerClasses;
 
             $defaultToggleIconClasses = $depth === 0
-                ? 'size-5 flex-none text-gray-600 transition-transform duration-200'
-                : 'size-4 flex-none text-gray-600 transition-transform duration-200';
+                ? 'size-5 flex-none text-current transition-transform duration-200'
+                : 'size-4 flex-none text-current transition-transform duration-200';
 
             $item->toggleIconClasses = $hasChildren
                 ? $this->mergeClasses(

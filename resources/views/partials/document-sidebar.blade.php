@@ -8,7 +8,7 @@
 
         <div class="p-4 rounded-xl border border-gray-200 contrast-more:border-black">
             @if($navigation)
-                <x-navigation.vertical-menu :items="$navigation" id="on-page-navigation" type="table-of-contents"></x-navigation.vertical-menu>
+                <x-navigation.table-of-contents :items="$navigation"></x-navigation.table-of-contents>
             @else
                 <x-ui.alert>
                     {{ __("This page does not currently have a table of contents", 'sane') }}
@@ -20,7 +20,7 @@
 
 <x-ui.offcanvas position="end" size="md" :title="__('Table of contents', 'sleak')" data-ref="offcanvas-document-template">
     @if($navigation)
-        <x-navigation.vertical-menu :items="$navigation" id="on-page-navigation" type="table-of-contents"></x-navigation.vertical-menu>
+        <x-navigation.table-of-contents :items="$navigation"></x-navigation.table-of-contents>
     @else
         <x-ui.alert>
             {{ __("This page does not currently have a table of contents", 'sane') }}

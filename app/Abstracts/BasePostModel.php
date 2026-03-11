@@ -5,10 +5,19 @@ namespace App\Abstracts;
 use App\Integrations\AdvancedCustomFields\Acf;
 use App\Abstracts\BaseQueryBuilder;
 use App\Utilities\General;
+use App\Taxonomies\Category;
+use App\Taxonomies\Tag;
 use WP_Post;
 
 abstract class BasePostModel
 {
+    /**
+     * Cache for post type slugs by model class
+     *
+     * @var array<string, string>
+     */
+    protected static array $postTypeCache = [];
+
     /**
      * The model's attributes
      *
@@ -57,27 +66,42 @@ abstract class BasePostModel
      */
     public static function getPostType(): string
     {
-        // Get the current model's namespace (e.g., App\PostTypes\Places)
         $modelClass = static::class;
+        
+        // Check cache first
+        if (isset(self::$postTypeCache[$modelClass])) {
+            return self::$postTypeCache[$modelClass];
+        }
+        
+        // Get the current model's namespace (e.g., App\PostTypes\Places)
         $namespace = substr($modelClass, 0, strrpos($modelClass, '\\'));
         
         // Construct the PostType class name (e.g., App\PostTypes\Places\PostType)
         $postTypeClass = $namespace . '\\PostType';
+        
+        $postType = null;
         
         // Use reflection to get the post_type_slug property
         if (class_exists($postTypeClass)) {
             try {
                 $reflection = new \ReflectionClass($postTypeClass);
                 
-                return $reflection->getStaticPropertyValue('post_type_slug');
+                $postType = $reflection->getStaticPropertyValue('post_type_slug');
             } catch (\ReflectionException $e) {
                 // Fall through to fallback
             }
         }
         
         // Fallback: derive from class name if PostType class doesn't exist
-        $className = substr($modelClass, strrpos($modelClass, '\\') + 1);
-        return strtolower($className);
+        if (!$postType) {
+            $className = substr($modelClass, strrpos($modelClass, '\\') + 1);
+            $postType = strtolower($className);
+        }
+        
+        // Cache the result
+        self::$postTypeCache[$modelClass] = $postType;
+        
+        return $postType;
     }
 
     /**
@@ -96,9 +120,12 @@ abstract class BasePostModel
      * Find a post by ID
      *
      * @param int $id Post ID
+     * @param bool $withFields Whether to include ACF fields
+     * @param bool $withMeta Whether to include meta fields
+     * @param bool $withContent Whether to process content (skip to avoid infinite loops)
      * @return static|null Post model or null if not found
      */
-    public static function find($id): ?static
+    public static function find($id, bool $withFields = true, bool $withMeta = true, bool $withContent = true): ?static
     {
         $post = get_post($id);
         $postType = static::getPostType();
@@ -107,7 +134,7 @@ abstract class BasePostModel
             return null;
         }
 
-        return static::hydrate($post);
+        return static::hydrate($post, $withFields, $withMeta, $withContent);
     }
 
     /**
@@ -134,17 +161,13 @@ abstract class BasePostModel
      * @param WP_Post $post WordPress post object
      * @param bool $withFields Whether to include ACF fields
      * @param bool $withMeta Whether to include meta fields
+     * @param bool $withContent Whether to process content (skip to avoid infinite loops)
      * @return static Model instance
      */
-    public static function hydrate(WP_Post $post, bool $withFields = true, bool $withMeta = true): static
+    public static function hydrate(WP_Post $post, bool $withFields = true, bool $withMeta = true, bool $withContent = true): static
     {
-        // Store original global post to restore later
-        $originalPost = $GLOBALS['post'] ?? null;
-        $GLOBALS['post'] = $post;
-        setup_postdata($post);
-
-        // Get formatted content and excerpt using WordPress functions
-        $content = apply_filters('the_content', $post->post_content);
+        // Skip content processing if $withContent is false to avoid infinite loops
+        $content = $withContent ? apply_filters('the_content', $post->post_content) : $post->post_content;
         $excerpt = get_the_excerpt($post);
 
         // Get formatted dates using WordPress functions
@@ -152,14 +175,6 @@ abstract class BasePostModel
         $date_gmt = get_post_time('c', true, $post); // GMT date in ISO 8601 format
         $modified = get_the_modified_date('', $post);
         $modified_gmt = get_post_modified_time('c', true, $post); // GMT modified date in ISO 8601 format
-
-        // Restore original global post
-        if ($originalPost) {
-            $GLOBALS['post'] = $originalPost;
-            setup_postdata($originalPost);
-        } else {
-            unset($GLOBALS['post']);
-        }
 
         $data = [
             'id' => $post->ID,
@@ -170,9 +185,11 @@ abstract class BasePostModel
             'status' => $post->post_status,
             'type' => $post->post_type,
             'author' => $post->post_author,
-            'date' => $date,
+            'date' => $post->post_date,
+            'date_formatted' => $date,
             'date_gmt' => $date_gmt,
-            'modified' => $modified,
+            'modified' => $post->post_modified,
+            'modified_formatted' => $modified,
             'modified_gmt' => $modified_gmt,
             'parent' => $post->post_parent,
             'menu_order' => $post->menu_order,
@@ -458,6 +475,40 @@ abstract class BasePostModel
     public function imageUrl(): string
     {
         return $this->image('full', [], true) ?? '';
+    }
+
+    /**
+     * Get the categories assigned to this post (WordPress category taxonomy).
+     *
+     * @return array<Category>
+     */
+    public function getCategories(): array
+    {
+        $terms = wp_get_post_terms($this->id, 'category');
+
+        if (is_wp_error($terms) || empty($terms)) {
+            return [];
+        }
+
+        return array_map(fn ($term) => Category::hydrate($term), $terms);
+    }
+
+    /**
+     * Get the tags assigned to this post (WordPress post_tag taxonomy).
+     *
+     * @return array<array{parentTag?: \App\Taxonomies\Tag|null, tags?: array<\App\Taxonomies\Tag>}>
+     */
+    public function getTags(): array
+    {
+        $terms = wp_get_post_terms($this->id, 'post_tag');
+
+        if (is_wp_error($terms) || empty($terms)) {
+            return [];
+        }
+
+        $tags = array_map(fn ($term) => Tag::hydrate($term), $terms);
+
+        return [['parentTag' => null, 'tags' => $tags]];
     }
 
     /**

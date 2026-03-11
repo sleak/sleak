@@ -13,3 +13,10 @@ use Illuminate\Support\Facades\Route;
 
 // Style guide route
 Route::view('styleguide', 'styleguide')->name('styleguide');
+
+// Search route
+Route::get('sok/{query?}', function ($query = null) {
+    return view('search', ['query' => $query]);
+})
+    ->where('query', '[^/]+')
+    ->name('search.sv');

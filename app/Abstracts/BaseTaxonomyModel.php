@@ -3,10 +3,18 @@
 namespace App\Abstracts;
 
 use App\Abstracts\TaxonomyQueryBuilder;
+use App\Utilities\TaxonomyFactory;
 use WP_Term;
 
 abstract class BaseTaxonomyModel
 {
+    /**
+     * Cache for taxonomy slugs by model class
+     *
+     * @var array<string, string>
+     */
+    protected static array $taxonomyCache = [];
+
     /**
      * The model's attributes
      *
@@ -42,27 +50,50 @@ abstract class BaseTaxonomyModel
      */
     public static function getTaxonomy(): string
     {
-        // Get the current model's namespace (e.g., App\Taxonomies\Categories)
         $modelClass = static::class;
+        
+        // Check cache first
+        if (isset(self::$taxonomyCache[$modelClass])) {
+            return self::$taxonomyCache[$modelClass];
+        }
+
+        // Check TaxonomyFactory map (like PostFactory for post types)
+        $factorySlug = TaxonomyFactory::getTaxonomyForModel($modelClass);
+        if ($factorySlug !== null) {
+            self::$taxonomyCache[$modelClass] = $factorySlug;
+            
+            return $factorySlug;
+        }
+
+        // Get the current model's namespace (e.g., App\Taxonomies\Categories)
         $namespace = substr($modelClass, 0, strrpos($modelClass, '\\'));
         
         // Construct the Taxonomy class name (e.g., App\Taxonomies\Categories\Taxonomy)
         $taxonomyClass = $namespace . '\\Taxonomy';
+        
+        $taxonomy = null;
         
         // Use reflection to get the taxonomy_slug property
         if (class_exists($taxonomyClass)) {
             try {
                 $reflection = new \ReflectionClass($taxonomyClass);
                 
-                return $reflection->getStaticPropertyValue('taxonomy_slug');
+                $taxonomy = $reflection->getStaticPropertyValue('taxonomy_slug');
             } catch (\ReflectionException $e) {
                 // Fall through to fallback
             }
         }
         
         // Fallback: derive from class name if Taxonomy class doesn't exist
-        $className = substr($modelClass, strrpos($modelClass, '\\') + 1);
-        return strtolower($className);
+        if (!$taxonomy) {
+            $className = substr($modelClass, strrpos($modelClass, '\\') + 1);
+            $taxonomy = strtolower($className);
+        }
+        
+        // Cache the result
+        self::$taxonomyCache[$modelClass] = $taxonomy;
+        
+        return $taxonomy;
     }
 
     /**
@@ -158,6 +189,57 @@ abstract class BaseTaxonomyModel
         return $data;
     }
 
+    /**
+     * Walk up the taxonomy hierarchy until a non-empty value is found.
+     *
+     * @param callable $resolver Callable receiving Taxonomy and returning mixed
+     * @return mixed
+     */
+    public function resolveFromHierarchy(callable $resolver)
+    {
+        $term = $this;
+
+        while ($term) {
+            $value = $resolver($term);
+
+            if ($value !== null && $value !== false && $value !== '' && $value !== []) {
+                return $value;
+            }
+
+            $next = $term->parent();
+
+            if (!$next || $next->id === $term->id) {
+                break;
+            }
+
+            $term = $next;
+        }
+
+        return null;
+    }
+
+    /**
+     * Get the parent taxonomy term.
+     * Returns the current term if it's a parent, or the parent term if it's a sub term.
+     *
+     * @return static|null
+     */
+    public function parent(): ?static
+    {
+        // If current term is a parent, return it
+        if ($this->parent === 0) {
+            return $this;
+        }
+
+        // Otherwise, get the parent term
+        $parent = get_term($this->parent, $this->taxonomy);
+        
+        if (!$parent || is_wp_error($parent)) {
+            return null;
+        }
+
+        return static::hydrate($parent);
+    }
 
     /**
      * Get an attribute from the model
@@ -262,6 +344,16 @@ abstract class BaseTaxonomyModel
     public function getOriginalTerm(): ?WP_Term
     {
         return $this->originalTerm;
+    }
+
+    /**
+     * Check if this term is a top-level (parent) term.
+     *
+     * @return bool
+     */
+    public function isParent(): bool
+    {
+        return (int) ($this->parent ?? 0) === 0;
     }
 
     /**

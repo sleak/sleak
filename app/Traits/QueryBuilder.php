@@ -171,4 +171,3 @@ trait QueryBuilder
         return $this;
     }
 }
-

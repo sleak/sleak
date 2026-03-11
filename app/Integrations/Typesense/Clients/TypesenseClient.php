@@ -153,9 +153,10 @@ class TypesenseClient
      *
      * @param string $collectionName
      * @param array $documents
+     * @param bool $includeErrorDetails Return error lines in result for debugging
      * @return array|null
      */
-    public function batchIndexDocuments(string $collectionName, array $documents): ?array
+    public function batchIndexDocuments(string $collectionName, array $documents, bool $includeErrorDetails = false): ?array
     {
         try {
             // Typesense import endpoint expects newline-delimited JSON (NDJSON)
@@ -186,6 +187,8 @@ class TypesenseClient
                 $successCount = 0;
                 $errorCount = 0;
                 
+                $errorLines = [];
+
                 foreach ($lines as $line) {
                     if (empty(trim($line))) {
                         continue;
@@ -199,18 +202,26 @@ class TypesenseClient
                         $successCount++;
                     } else {
                         $errorCount++;
-                        if ($errorCount <= 5) { // Log first 5 errors
+                        $errorLines[] = $line;
+
+                        if (!$includeErrorDetails && $errorCount <= 5) { // Log first 5 errors
                             Log::warning("Typesense: Document import error: {$line}");
                         }
                     }
                 }
                 
-                return [
+                $result = [
                     'success' => true,
                     'imported' => $successCount,
                     'errors' => $errorCount,
                     'total' => count($documents),
                 ];
+
+                if ($includeErrorDetails && !empty($errorLines)) {
+                    $result['error_details'] = $errorLines;
+                }
+
+                return $result;
             }
 
             Log::error("Typesense: Batch import returned HTTP status {$statusCode}");

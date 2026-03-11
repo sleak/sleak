@@ -6,8 +6,14 @@ use App\Core\Theme;
 use App\Core\Blocks;
 use App\Core\Widgets;
 use App\Core\DocumentSidebar;
+use App\Core\Header;
+use App\Core\Breadcrumbs;
+use App\Core\RouteSeo;
 use App\Services\IconService;
+use App\Services\RouteService;
+use App\Exceptions\Handler;
 use Roots\Acorn\Sage\SageServiceProvider;
+use Illuminate\Contracts\Debug\ExceptionHandler;
 
 class ThemeServiceProvider extends SageServiceProvider
 {
@@ -35,13 +41,32 @@ class ThemeServiceProvider extends SageServiceProvider
         // Register icon service
         $this->app->singleton(IconService::class);
 
+        // Register route service
+        $this->app->singleton(RouteService::class);
+
+        // Register header service
+        $this->app->singleton(Header::class);
+
+        // Register breadcrumbs service
+        $this->app->singleton(Breadcrumbs::class);
+
+        // Register route SEO service
+        $this->app->singleton(RouteSeo::class);
+
         // Register other service providers
+        // Taxonomies must be registered before post types (post types declare taxonomy support)
         $this->app->register(AdminServiceProvider::class);
-        $this->app->register(PostTypeServiceProvider::class);
         $this->app->register(TaxonomyServiceProvider::class);
+        $this->app->register(PostTypeServiceProvider::class);
         
         // Register integrations service provider (auto-loads all integration service providers)
         $this->app->register(IntegrationsServiceProvider::class);
+        
+        // Register features service provider (auto-loads all feature service providers)
+        $this->app->register(FeaturesServiceProvider::class);
+
+        // Register custom exception handler
+        $this->app->singleton(ExceptionHandler::class, Handler::class);
     }
 
     /**
@@ -64,5 +89,14 @@ class ThemeServiceProvider extends SageServiceProvider
 
         // Initialize document sidebar
         $this->app->make(DocumentSidebar::class);
+
+        // Initialize header settings resolver
+        $this->app->make(Header::class);
+
+        // Initialize breadcrumbs (shares variable automatically)
+        $this->app->make(Breadcrumbs::class);
+
+        // Initialize route SEO (registers WordPress filters)
+        $this->app->make(RouteSeo::class);
     }
 }

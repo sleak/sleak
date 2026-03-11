@@ -5,7 +5,7 @@ namespace App\Integrations\Typesense\Services;
 use App\Abstracts\BasePostModel;
 use App\Integrations\PolylangPro\Polylang;
 use App\Integrations\Typesense\Clients\TypesenseClient;
-use App\Taxonomies\Categories\Category;
+use App\Taxonomies\Category;
 use App\Utilities\PostFactory;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -80,16 +80,30 @@ class TypesenseSearchService
      */
     protected function buildSearchParams(string $query, array $options): array
     {
+        $sort = $options['sort'] ?? 'relevance';
+
+        $sortByMap = [
+            'relevance' => '_text_match:desc,date:desc',
+            'newest' => 'date:desc',
+            'oldest' => 'date:asc',
+        ];
+        $sortBy = $sortByMap[$sort] ?? '_text_match:desc,date:desc';
+
         $params = [
             'q' => $query,
-            'query_by' => 'title,content,excerpt,tag_names',
+            'query_by' => 'title,content,excerpt,category_names,tag_names',
             'per_page' => $options['per_page'] ?? 10,
             'page' => $options['page'] ?? 1,
-            'sort_by' => '_text_match:desc,date:desc',
+            'sort_by' => $sortBy,
         ];
 
         // Add facet_by for categories
         $params['facet_by'] = 'categories';
+        $params['max_facet_values'] = $options['max_facet_values'] ?? 100;
+
+        // Request highlights for title (full) and excerpt (snippet)
+        $params['highlight_fields'] = 'title,excerpt';
+        $params['highlight_full_fields'] = 'title';
 
         // Build filter_by from facets
         $filters = [];
@@ -120,10 +134,50 @@ class TypesenseSearchService
     }
 
     /**
+     * Extract highlight data from Typesense hit (supports both array and object format)
+     *
+     * @param array $hit Single hit from Typesense response
+     * @return array ['title' => string|null, 'excerpt' => string|null]
+     */
+    protected function extractHighlights(array $hit): array
+    {
+        $title = null;
+        $excerpt = null;
+
+        // Object format: highlight.title.snippet, highlight.title.value
+        $highlightObj = $hit['highlight'] ?? [];
+        if (!empty($highlightObj)) {
+            $title = $highlightObj['title']['value'] ?? $highlightObj['title']['snippet'] ?? null;
+            $excerpt = $highlightObj['excerpt']['value'] ?? $highlightObj['excerpt']['snippet'] ?? null;
+        }
+
+        // Array format: highlights[{field, snippet, value}]
+        if ($title === null && $excerpt === null) {
+            $highlights = $hit['highlights'] ?? [];
+
+            foreach ($highlights as $h) {
+                $field = $h['field'] ?? '';
+                $value = $h['value'] ?? $h['snippet'] ?? null;
+                
+                if ($field === 'title') {
+                    $title = $value;
+                } elseif ($field === 'excerpt') {
+                    $excerpt = $value;
+                }
+            }
+        }
+
+        return [
+            'title' => $title,
+            'excerpt' => $excerpt,
+        ];
+    }
+
+    /**
      * Extract and normalize hit data from Typesense response
      *
      * @param array $hit Single hit from Typesense response
-     * @return array|null Normalized data with 'id', 'type', and 'document', or null if invalid
+     * @return array|null Normalized data with 'id', 'type', 'document', and 'highlight', or null if invalid
      */
     protected function normalizeHit(array $hit): ?array
     {
@@ -132,16 +186,18 @@ class TypesenseSearchService
             return null;
         }
 
+        $highlight = $this->extractHighlights($hit);
         $documentType = $document['document_type'] ?? 'post';
         $id = $document['id'];
 
         if ($documentType === 'category') {
             $categoryId = str_replace('category_', '', $id);
-            
+
             return [
                 'id' => (int) $categoryId,
                 'type' => 'category',
                 'document' => $document,
+                'highlight' => $highlight,
             ];
         }
 
@@ -149,6 +205,7 @@ class TypesenseSearchService
             'id' => (int) $id,
             'type' => 'post',
             'document' => $document,
+            'highlight' => $highlight,
         ];
     }
 
@@ -251,4 +308,3 @@ class TypesenseSearchService
         return [];
     }
 }
-

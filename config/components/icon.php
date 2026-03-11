@@ -22,6 +22,7 @@ return [
     */
 
     'size' => [
+        '2xs' => 'size-4',
         'xs' => 'size-5',
         'sm' => 'size-6',
         'md' => 'size-8',

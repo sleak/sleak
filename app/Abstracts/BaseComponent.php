@@ -6,7 +6,7 @@ use Roots\Acorn\View\Component;
 use App\Utilities\ClassFactory;
 use App\Utilities\AttributeFactory;
 use App\Utilities\InlineStyleFactory;
-use App\Utilities\ComponentStructureBuilder;
+use App\Dsl\ComponentStructureBuilder;
 use App\Utilities\General;
 
 use function App\getImageSrcFromId;
@@ -154,16 +154,16 @@ abstract class BaseComponent extends Component
         
         $this->commonConfig = config('components.common', []);
 
-        // Set default element from config ONLY if element is null (not explicitly set by user)
+        // Call child constructor logic first (may set element based on level, link, etc.)
+        $this->initialize(...$args);
+
+        // Set default element from config ONLY if element is still null
         if (property_exists($this, 'element') && isset($this->config['meta']['element'])) {
             if ($this->element === null) {
                 /** @phpstan-ignore-next-line */
                 $this->element = $this->config['meta']['element'];
             }
         }
-        
-        // Call child constructor logic
-        $this->initialize(...$args);
         
         // Build structure from config (if structure exists and not already built by child)
         if (empty($this->structure) && !empty($this->config['structure'])) {
@@ -753,12 +753,31 @@ abstract class BaseComponent extends Component
         // If we have a structure, render it and pass as $content
         if (!empty($this->structure)) {
             return function (array $data) use ($viewPath) {
+                // Extract named slots (Blade slots like icon, badge, after) for propSlot rendering.
+                // Use __laravel_slots when available (Laravel stores named slots there), otherwise
+                // fall back to filtering $data for Htmlable values. ComponentSlot implements
+                // Htmlable but NOT HtmlString, so we must check Htmlable.
+                $namedSlots = [];
+                if (isset($data['__laravel_slots']) && is_array($data['__laravel_slots'])) {
+                    $namedSlots = collect($data['__laravel_slots'])
+                        ->except(['__default'])
+                        ->filter(fn ($v) => $v instanceof \Illuminate\Contracts\Support\Htmlable)
+                        ->all();
+                }
+                if (empty($namedSlots)) {
+                    $namedSlots = collect($data)
+                        ->except(['slot', 'attributes', '__laravel_slots'])
+                        ->filter(fn ($v) => $v instanceof \Illuminate\Contracts\Support\Htmlable)
+                        ->all();
+                }
+
                 // Render the structure with slot content
-                $content = view('utilities.component-structure', [
+                $content = view('dsl.component-structure', [
                     'structure' => $this->structure,
                     'slotElement' => $this->slotElement,
                     'slot' => $data['slot'] ?? null,
-                    'icon' => $data['icon'] ?? null,
+                    'namedSlots' => $namedSlots,
+                    'structureAttributes' => $this->getStructureAttributes(),
                     'shouldRenderElement' => fn($key, $struct = null) => $this->shouldRenderElement($key, $struct),
                 ])->render();
                 

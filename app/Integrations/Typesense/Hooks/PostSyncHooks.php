@@ -132,8 +132,8 @@ class PostSyncHooks
      */
     public function onTermSave(int $termId, int $termTaxonomyId, string $taxonomy): void
     {
-        // Only handle categories taxonomy
-        if ($taxonomy !== 'categories') {
+        // Only handle WordPress category taxonomy
+        if ($taxonomy !== 'category') {
             return;
         }
 
@@ -156,8 +156,8 @@ class PostSyncHooks
      */
     public function onTermDelete(int $termId, int $termTaxonomyId, string $taxonomy): void
     {
-        // Only handle categories taxonomy
-        if ($taxonomy !== 'categories') {
+        // Only handle WordPress category taxonomy
+        if ($taxonomy !== 'category') {
             return;
         }
 

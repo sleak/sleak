@@ -1,3 +1,20 @@
 .document-navigation-active {
-    @apply bg-primary-100 hover:bg-primary-100 focus-visible:outline-white contrast-more:ring-1 contrast-more:ring-black;
+    @apply font-semibold;
+}
+
+/* Table of Contents Progress Bar */
+[data-component="table-of-contents"] {
+    --toc-progress-top: 0;
+    --toc-progress-height: 0;
+}
+
+[data-component="table-of-contents"] .progress-track {
+    @apply absolute left-0 top-2 bottom-2 w-1 bg-gray-100 dark:bg-gray-200 rounded-full;
+}
+
+[data-component="table-of-contents"] .progress-handle {
+    @apply absolute left-0 w-1 bg-primary-500 rounded-full transition-all duration-200 ease-out;
+    
+    top: var(--toc-progress-top, 0);
+    height: var(--toc-progress-height, 0);
 }

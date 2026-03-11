@@ -2,8 +2,10 @@
 
 namespace App\Core;
 
+use App\Abstracts\BaseComponent;
 use App\Services\IconService;
 use Illuminate\Support\Facades\Vite;
+use Symfony\Component\Finder\Finder;
 
 class Blocks
 {
@@ -107,23 +109,30 @@ class Blocks
      */
     public function enqueueScripts()
     {
+        $this->preRegisterComponentConfigs();
+
         wp_enqueue_script('editor-js', Vite::asset('resources/js/editor.js'), ['wp-i18n'], null, true);
         wp_set_script_translations('editor-js', 'sleak', get_stylesheet_directory() . '/resources/lang/');
 
+        // Get icons metadata only (no SVG markup to avoid memory issues with thousands of Font Awesome icons)
         $icons = $this->iconService->getAllIcons();
 
-        wp_localize_script('editor-js', 'componentConfig', [
-            'grid' => config('components.grid', []),
-            'gridColumn' => config('components.grid-column', []),
-            'heading' => config('components.heading', []),
-            'section' => config('components.section', []),
-            'alert' => config('components.alert', []),
-            'button' => config('components.button', []),
+        // Collect component configs via filter
+        $componentConfigs = apply_filters('sleak/component_configs', []);
+        
+        // Legacy config files (for non-DSL components)
+        $legacyConfigs = [
             'buttons' => config('components.buttons', []),
-            'icon' => config('components.icon', []),
+            'accordion' => config('components.accordion', []),
+            'accordion-item' => config('components.accordion-item', []),
+        ];
+
+        wp_localize_script('editor-js', 'componentConfig', array_merge([
             'common' => config('components.common', []),
             'icons' => $icons,
-        ]);
+            'iconAjaxUrl' => admin_url('admin-ajax.php'),
+            'iconAjaxNonce' => wp_create_nonce('icon_ajax'),
+        ], $legacyConfigs, $componentConfigs));
     }
 
     /**
@@ -161,6 +170,10 @@ class Blocks
             'core/video',
             'core/gallery',
             'core/table',
+            'core/group',
+            'core/html',
+            'core/separator',
+            'core/spacer',
             'sleak/alert',
             'sleak/button',
             'sleak/buttons',
@@ -168,10 +181,67 @@ class Blocks
             'sleak/section',
             'sleak/grid',
             'sleak/grid-column',
+            'sleak/container',
+            'sleak/half-container',
+            'sleak/accordion',
+            'sleak/accordion-item',
+            'sleak/plain-card',
+            'acf/video',
             'acf/posts',
-            'contact-form-7/contact-form-selector',
+            'acf/image-gallery',
         );
 
         return $allowed;
+    }
+
+    /**
+     * Pre-register component configs.
+     *
+     * @return void
+     */
+    protected function preRegisterComponentConfigs()
+    {
+        $componentsPath = app_path('View/Components');
+        if (!is_dir($componentsPath)) {
+            return;
+        }
+
+        $namespace = app()->getNamespace();
+        $finder = (new Finder())->files()->in($componentsPath)->name('*.php');
+
+        foreach ($finder as $file) {
+            $className = $namespace . trim(str_replace(
+                [app_path(), DIRECTORY_SEPARATOR, '.php'],
+                ['', '\\', ''],
+                $file->getPathname()
+            ), '\\');
+
+            if (!class_exists($className)) {
+                continue;
+            }
+
+            $reflection = new \ReflectionClass($className);
+            if (!$reflection->isSubclassOf(BaseComponent::class) || $reflection->isAbstract()) {
+                continue;
+            }
+
+            try {
+                $constructor = $reflection->getConstructor();
+                
+                if ($constructor === null) {
+                    new $className();
+                } else {
+                    $args = [];
+
+                    foreach ($constructor->getParameters() as $param) {
+                        $args[] = $param->isDefaultValueAvailable() ? $param->getDefaultValue() : null;
+                    }
+
+                    new $className(...$args);
+                }
+            } catch (\Throwable $e) {
+                continue;
+            }
+        }
     }
 }

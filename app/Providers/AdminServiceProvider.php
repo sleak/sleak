@@ -5,6 +5,7 @@ namespace App\Providers;
 use Roots\Acorn\Sage\SageServiceProvider;
 use App\Admin\Cleanup;
 use App\Admin\Assets;
+use App\Admin\IconAjax;
 
 class AdminServiceProvider extends SageServiceProvider
 {
@@ -16,6 +17,7 @@ class AdminServiceProvider extends SageServiceProvider
         // Register admin services
         $this->app->singleton(Cleanup::class);
         $this->app->singleton(Assets::class);
+        $this->app->singleton(IconAjax::class);
     }
 
     /**
@@ -23,6 +25,7 @@ class AdminServiceProvider extends SageServiceProvider
      */
     public function boot(): void
     {
+        
         // Only boot admin services in admin context (including login, password reset, etc.)
         if (!is_admin() && !$this->isLoginPage()) {
             return;
@@ -30,6 +33,7 @@ class AdminServiceProvider extends SageServiceProvider
 
         $this->app->make(Assets::class);
         $this->app->make(Cleanup::class);
+        $this->app->make(IconAjax::class)->register();
     }
 
     /**

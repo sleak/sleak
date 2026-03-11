@@ -14,7 +14,7 @@
             <x-navigation.breadcrumb :breadcrumbs="$breadcrumbs" />
 
             @posts                
-                @includeFirst(['partials.post-types.content-page', 'partials.post-types.content'])
+                @includeFirst(['partials.post-types.content-single-page', 'partials.post-types.content-single'])
             @endposts
         </x-organizers.container>
     </x-organizers.section>

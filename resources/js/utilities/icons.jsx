@@ -2,6 +2,8 @@
  * Icon utility for Gutenberg blocks
  */
 
+import { useState, useEffect } from '@wordpress/element';
+
 /**
  * Generate a unique hash for an icon identifier
  *
@@ -43,7 +45,7 @@ function ensureSpriteContainer() {
  *
  * @param {string} identifier Icon identifier
  * @param {string} svgMarkup SVG markup string
- * @param {string} iconSet Icon set name (e.g., 'heroicons', 'icons', 'default')
+ * @param {string} iconSet Icon set name (e.g., 'icons', 'default')
  * @returns {string|null} Hash ID of the icon symbol, or null if failed
  */
 function addIconToSprite(identifier, svgMarkup, iconSet = null) {
@@ -86,44 +88,6 @@ function addIconToSprite(identifier, svgMarkup, iconSet = null) {
     // Copy all children and preserve their attributes
     Array.from(svgElement.children).forEach(child => {
         const clonedChild = child.cloneNode(true);
-        
-        // For heroicons and other packages (not custom icons), add stroke attributes if missing
-        // Custom icons are in 'icons' or 'default' set
-        const isCustomIcon = iconSet === 'icons' || iconSet === 'default' || !iconSet;
-        
-        if (!isCustomIcon) {
-            // Check if this is a heroicon outline variant (-o-)
-            // Only add stroke attributes for outline variants, not mini (-m-) or solid (-c-)
-            const isOutlineVariant = identifier.includes('-o-') || identifier.startsWith('heroicon-o-');
-            
-            if (isOutlineVariant) {
-                // For heroicons outline variants, ensure stroke attributes are present
-                // Check all child elements (path, circle, rect, etc.)
-                const childElements = clonedChild.tagName === 'g' 
-                    ? clonedChild.querySelectorAll('path, circle, rect, line, polyline, polygon, ellipse')
-                    : [clonedChild];
-                
-                childElements.forEach(element => {
-                    if (element.tagName === 'path' || element.tagName === 'circle' || 
-                        element.tagName === 'rect' || element.tagName === 'line' ||
-                        element.tagName === 'polyline' || element.tagName === 'polygon' ||
-                        element.tagName === 'ellipse') {
-                        // Only add stroke attributes if they don't already exist
-                        if (!element.hasAttribute('stroke')) {
-                            element.setAttribute('stroke-width', '1.5');
-                            element.setAttribute('stroke', 'currentColor');
-                        }
-                        // Set fill to transparent if not already set
-                        if (!element.hasAttribute('fill')) {
-                            element.setAttribute('fill', 'transparent');
-                        }
-                    }
-                });
-            }
-            // For non-outline heroicons (mini, solid) and other packages, preserve original attributes
-        }
-        // For custom icons, preserve all original attributes as-is
-        
         symbol.appendChild(clonedChild);
     });
 
@@ -134,6 +98,7 @@ function addIconToSprite(identifier, svgMarkup, iconSet = null) {
 /**
  * Initialize icons from componentConfig
  * Populates the sprite container with all available icons
+ * Only initializes icons that have SVG markup available
  *
  * @returns {void}
  */
@@ -143,7 +108,10 @@ export function initializeIcons() {
     }
 
     window.componentConfig.icons.forEach(icon => {
-        addIconToSprite(icon.name, icon.svg, icon.set);
+        // Only add to sprite if SVG markup is available
+        if (icon.svg) {
+            addIconToSprite(icon.name, icon.svg, icon.set);
+        }
     });
 }
 
@@ -209,13 +177,47 @@ function formatSetLabel(set) {
     if (set === 'default' || set === 'icons') {
         return 'Custom Icons';
     }
-    if (set === 'heroicons') {
-        return 'Hero icons';
-    }
     // Convert kebab-case to Title Case
     return set
         .replace(/[-_]/g, ' ')
         .replace(/\b\w/g, l => l.toUpperCase());
+}
+
+/**
+ * Load SVG markup for an icon via AJAX if not available
+ *
+ * @param {string} name Icon identifier
+ * @returns {Promise<string|null>} Promise that resolves to SVG markup or null
+ */
+function loadIconSvg(name) {
+    if (!window.componentConfig?.iconAjaxUrl || !window.componentConfig?.iconAjaxNonce) {
+        return Promise.resolve(null);
+    }
+
+    const formData = new FormData();
+    formData.append('action', 'get_icon_svg');
+    formData.append('nonce', window.componentConfig.iconAjaxNonce);
+    formData.append('identifier', name);
+
+    return fetch(window.componentConfig.iconAjaxUrl, {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success && data.data?.svg) {
+            // Update icon in componentConfig
+            if (window.componentConfig?.icons) {
+                const icon = window.componentConfig.icons.find(i => i.name === name);
+                if (icon) {
+                    icon.svg = data.data.svg;
+                }
+            }
+            return data.data.svg;
+        }
+        return null;
+    })
+    .catch(() => null);
 }
 
 /**
@@ -228,6 +230,8 @@ function formatSetLabel(set) {
  * @returns {JSX.Element|null} Icon SVG element or null if icon not found
  */
 export function Icon({ name, className = '', ...props }) {
+    const [loadState, setLoadState] = useState({ name: null, svg: null, loading: false });
+
     if (!window.componentConfig?.icons) {
         return null;
     }
@@ -237,32 +241,56 @@ export function Icon({ name, className = '', ...props }) {
         return null;
     }
 
-    const hash = addIconToSprite(name, iconData.svg, iconData.set);
+    // Use SVG from iconData if available, or from loadState only if it matches the current name
+    const currentSvg = iconData.svg || (loadState.name === name ? loadState.svg : null);
+
+    // Load SVG if not available
+    useEffect(() => {
+        // Skip if we already have SVG from iconData or loadState
+        if (iconData?.svg || (loadState.name === name && loadState.svg)) {
+            return;
+        }
+
+        // Skip if already loading this icon
+        if (loadState.loading && loadState.name === name) {
+            return;
+        }
+
+        // Skip if no AJAX endpoint
+        if (!window.componentConfig?.iconAjaxUrl) {
+            return;
+        }
+
+        // Start loading
+        setLoadState({ name, svg: null, loading: true });
+        
+        loadIconSvg(name).then(svg => {
+            setLoadState({ name, svg: svg || null, loading: false });
+        });
+    }, [name, iconData?.svg, loadState]);
+
+    // If no SVG available yet, return null (will be updated when SVG loads)
+    if (!currentSvg) {
+        return null;
+    }
+
+    const hash = addIconToSprite(name, currentSvg, iconData.set);
     if (!hash) {
         return null;
     }
 
     // Get viewBox and other attributes from SVG
     const parser = new DOMParser();
-    const svgDoc = parser.parseFromString(iconData.svg, 'image/svg+xml');
+    const svgDoc = parser.parseFromString(currentSvg, 'image/svg+xml');
     const svgElement = svgDoc.querySelector('svg');
     const viewBox = svgElement?.getAttribute('viewBox') || '0 0 24 24';
     
-    // Determine if this is a custom icon (should preserve original fill behavior)
-    const isCustomIcon = iconData.set === 'icons' || iconData.set === 'default' || !iconData.set;
-    
-    // Build SVG attributes - preserve original fill for custom icons, use currentColor for others
+    // Build SVG attributes
     const svgProps = {
         className,
         viewBox,
         ...props
     };
-    
-    // For non-custom icons (heroicons, etc), add fill="currentColor" if not already set
-    // Custom icons will use their original fill attribute from the symbol
-    if (!isCustomIcon && !props.fill) {
-        svgProps.fill = 'currentColor';
-    }
 
     return (
         <svg {...svgProps}>

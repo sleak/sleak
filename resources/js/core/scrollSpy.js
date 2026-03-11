@@ -60,31 +60,52 @@ export function initScrollSpy() {
      * Updates active state on navigation links
      */
     function setActiveLink(link) {
-        // Remove active state from all links and their parents
+        // Remove active state from all links
         navLinks.forEach(navLink => {
-            const listItem = navLink.closest('li');
-            if (listItem) {
-                const contentDiv = listItem.querySelector('div');
-                if (contentDiv) {
-                    // Remove active class
-                    contentDiv.classList.remove(activeClass);
-                }
-            }
+            navLink.classList.remove(activeClass);
         });
 
         // Set active state on current link
         if (link) {
-            const listItem = link.closest('li');
-            if (listItem) {
-                const contentDiv = listItem.querySelector('div');
-                if (contentDiv) {
-                    // Add active class
-                    contentDiv.classList.add(activeClass);
-                }
-            }
+            link.classList.add(activeClass);
         }
 
+        // Update progress bar position for table of contents
+        updateProgressBar(link);
+
         activeLink = link;
+    }
+
+    /**
+     * Updates the progress bar handle position for table of contents
+     */
+    function updateProgressBar(activeLink) {
+        // Only update if this is a table-of-contents component
+        if (!navigation.hasAttribute('data-component') || 
+            navigation.getAttribute('data-component') !== 'table-of-contents') {
+            return;
+        }
+
+        if (!activeLink) {
+            // Reset progress bar if no active link
+            navigation.style.setProperty('--toc-progress-top', '0px');
+            navigation.style.setProperty('--toc-progress-height', '0px');
+            return;
+        }
+
+        // Get the navigation container's position
+        const navRect = navigation.getBoundingClientRect();
+        const linkRect = activeLink.getBoundingClientRect();
+
+        // Calculate position relative to navigation container
+        // The track starts at top-2 (0.5rem = 8px), so we need to account for that offset
+        const trackTopOffset = 8; // 0.5rem = 8px (top-2)
+        const topOffset = linkRect.top - navRect.top - trackTopOffset;
+        const linkHeight = linkRect.height;
+
+        // Set CSS variables (position is relative to the track, not the nav container)
+        navigation.style.setProperty('--toc-progress-top', `${topOffset}px`);
+        navigation.style.setProperty('--toc-progress-height', `${linkHeight}px`);
     }
 
     /**

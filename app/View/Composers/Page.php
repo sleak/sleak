@@ -3,7 +3,7 @@
 namespace App\View\Composers;
 
 use Roots\Acorn\View\Composer;
-
+use App\Utilities\PostFactory;
 use App\Integrations\AdvancedCustomFields\Acf;
 
 class Page extends Composer
@@ -16,6 +16,7 @@ class Page extends Composer
     protected static $views = [
         'page',
         'template-document',
+        'template-full-width',
     ];
 
     /**
@@ -27,6 +28,7 @@ class Page extends Composer
     {
         return [
             'pageSettings' => $this->pageSettings(),
+            'page' => $this->pageModel(),
         ];
     }
 
@@ -43,5 +45,15 @@ class Page extends Composer
         ];
 
         return (object) $pageSettings;
+    }
+
+    /**
+     * Returns the page model.
+     *
+     * @return \App\Abstracts\BasePostModel
+     */
+    public function pageModel()
+    {
+        return PostFactory::make(get_post());
     }
 }

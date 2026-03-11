@@ -25,6 +25,20 @@ class VerticalMenu extends Component
     public $attr = [];
 
     /**
+     * The computed list element html attributes.
+     *
+     * @var string
+     */
+    public $listAttr = '';
+
+    /**
+     * The vertical menu config.
+     *
+     * @var array
+     */
+    protected array $config = [];
+
+    /**
      * Create the component instance.
      */
     public function __construct(
@@ -43,25 +57,28 @@ class VerticalMenu extends Component
         public $class = null,
 
         /**
-         * The menu type (e.g., 'table-of-contents').
+         * Menu size variant ('sm' for small, null for default).
+         * When 'sm' is set, all items use small sizing regardless of depth.
          *
          * @var string|null
          */
-        public $type = null,
+        public ?string $size = null,
     ) {
+        // Load config once
+        $this->config = config('components.vertical-menu', []);
+
         $this->attr = $this->buildAttributes();
+        $this->listAttr = $this->buildListAttributes();
         $this->items = $this->normaliseItems($this->items);
     }
 
     protected function buildAttributes(): array
     {
         $classes = new ClassFactory();
-        
-        // Adjust spacing based on type
-        if ($this->type === 'table-of-contents') {
-            $classes->apply('flex flex-col space-y-1 w-full');
-        } else {
-            $classes->apply('flex flex-col space-y-2 w-full');
+
+        // Base classes from config
+        if (isset($this->config['base'])) {
+            $classes->apply($this->config['base']);
         }
 
         if ($this->class) {
@@ -75,11 +92,20 @@ class VerticalMenu extends Component
             $attr->add('data-component', $this->name);
         }
 
-        if ($this->type) {
-            $attr->add('data-type', $this->type);
-        }
-
         return $attr->toArray();
+    }
+
+    protected function buildListAttributes(): string
+    {
+        $classes = new ClassFactory();
+        $classes->apply('flex flex-col w-auto');
+        $classes->apply($this->size === 'sm' ? 'space-y-2' : 'space-y-3');
+
+        $attr = new AttributeFactory();
+        $attr->add('role', 'list');
+        $attr->add('class', $classes->get());
+
+        return $attr->get();
     }
 
     protected function normaliseItems(&$array, int $depth = 0)
@@ -93,7 +119,6 @@ class VerticalMenu extends Component
         foreach ($array as &$item) {
             if (is_array($item)) {
                 $this->normaliseItems($item, $depth);
-
                 continue;
             }
 
@@ -101,113 +126,210 @@ class VerticalMenu extends Component
                 continue;
             }
 
-            $hasChildren = $this->itemHasChildren($item);
-            $item->hasChildren = $hasChildren;
-            $item->depth = $depth;
+            // Setup basic item properties
+            $this->setupItemProperties($item, $depth);
 
-            $item->href = $item->link['href'] ?? $item->url ?? '#';
-            $item->target = $item->link['target'] ?? ($item->target ?? null);
-            $item->titleAttribute = $item->link['title'] ?? ($item->title ?? null);
+            // Build all classes using dedicated methods
+            $item->wrapperClasses = $this->buildWrapperClasses($item);
+            $item->contentWrapperClasses = $this->buildContentWrapperClasses($item, $depth);
+            $item->linkClasses = $this->buildLinkClasses($item);
+            $item->linkAttributesHtml = $this->buildLinkAttributes($item);
+            $item->arrowIconClasses = $this->buildArrowIconClasses($item);
+            $item->toggleIconClasses = $this->buildToggleClasses($item);
+            $item->childrenWrapperClasses = $this->buildChildrenWrapperClasses($item);
+            $item->childrenListClasses = $this->buildChildrenListClasses($item);
+            $item->toggleInactiveClasses = $this->getToggleInactiveClasses();
+            $item->toggleActiveClasses = $this->getToggleActiveClasses($item);
 
-            $item->isCurrent = (bool) ($item->current ?? false);
-            $item->isAncestor = (bool) ($item->current_item_ancestor ?? false);
-            $item->active = (bool) ($item->active ?? $item->isCurrent);
-
-            $item->wrapperClasses = $this->mergeClasses(
-                'flex flex-col',
-                $item->wrapperClasses ?? ''
-            );
-
-            // Adjust classes based on type and depth
-            if ($depth === 0) {
-                $contentBaseClasses = 'flex w-full items-center gap-x-4 rounded-xl px-3 py-2 text-lg font-semibold text-gray-900 transition-colors duration-150 hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500';
-            } else {
-                $contentBaseClasses = 'flex w-full items-center gap-x-3 rounded-xl px-3 py-2 text-base font-medium text-gray-900 transition-colors duration-150 hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500';
-            }
-
-            if ($item->active) {
-                $contentBaseClasses = $this->mergeClasses(
-                    $contentBaseClasses,
-                    'bg-primary-600 text-white hover:bg-primary-600 focus-visible:outline-white'
-                );
-            }
-
-            $item->contentClasses = $this->mergeClasses(
-                $contentBaseClasses,
-                $item->contentClasses ?? ''
-            );
-
-            // Adjust link classes based on type and depth
-            if ($this->type === 'table-of-contents' && $depth === 0) {
-                $linkBaseClasses = 'flex-1 min-w-0 text-left text-base inline-flex items-center gap-x-2';
-            } elseif ($depth === 0) {
-                $linkBaseClasses = 'flex-1 min-w-0 text-left inline-flex items-center gap-x-3';
-            } else {
-                $linkBaseClasses = 'flex-1 min-w-0 text-left text-base inline-flex items-center gap-x-2';
-            }
-
-            if ($item->active) {
-                $linkBaseClasses = $this->mergeClasses(
-                    $linkBaseClasses,
-                    'text-white'
-                );
-            }
-
-            $item->linkClasses = $this->mergeClasses(
-                $linkBaseClasses,
-                $item->linkClasses ?? ''
-            );
-
-            $toggleBaseClasses = $depth === 0
-                ? 'ml-3 size-6 flex-none transition-transform duration-200'
-                : 'ml-2 size-5 flex-none transition-transform duration-200';
-
-            $item->toggleIconClasses = $this->mergeClasses(
-                $toggleBaseClasses,
-                $item->toggleIconClasses ?? ''
-            );
-
-            // Adjust children wrapper spacing based on type and depth
-            if ($this->type === 'table-of-contents' && $depth === 0) {
-                $childrenWrapperDefault = 'mt-2 mb-1 flex flex-col space-y-1';
-            } elseif ($depth === 0) {
-                $childrenWrapperDefault = 'mt-3 mb-2 flex flex-col space-y-2';
-            } else {
-                $childrenWrapperDefault = 'mt-2 mb-1 flex flex-col space-y-2';
-            }
-
-            $item->childrenWrapperClasses = $this->mergeClasses(
-                $childrenWrapperDefault,
-                $item->childrenWrapperClasses ?? ''
-            );
-
-            $item->childrenListClasses = $this->mergeClasses(
-                'flex flex-col space-y-2 ml-3 pl-3 border-l-2 border-gray-100',
-                $item->childrenListClasses ?? ''
-            );
-
-            $item->openClasses = $this->mergeClasses(
-                'bg-gray-50 shadow-sm',
-                $item->openClasses ?? ''
-            );
-
-            $item->contentStyle = '';
-
-            $item->toggleInactiveClasses = 'text-gray-500';
-            $item->toggleActiveClasses = 'text-white';
-
-            if ($hasChildren) {
+            // Process children recursively
+            if ($item->hasChildren) {
                 $item->children = $this->normaliseItems($item->children, $depth + 1);
+                $item->hasActiveDescendant = $this->hasActiveDescendant($item->children) || $item->isAncestor;
+                $item->defaultOpen = $item->hasActiveDescendant;
             }
-
-            $item->hasActiveDescendant = $hasChildren
-                ? ($this->hasActiveDescendant($item->children) || $item->isAncestor)
-                : false;
-
-            $item->defaultOpen = $hasChildren && $item->hasActiveDescendant;
         }
 
         return $array;
+    }
+
+    /**
+     * Setup basic item properties.
+     */
+    protected function setupItemProperties($item, int $depth): void
+    {
+        $item->hasChildren = $this->itemHasChildren($item);
+        $item->depth = $depth;
+        $item->size = $this->determineItemSize($depth);
+        
+        $item->href = $item->link['href'] ?? $item->url ?? '#';
+        $item->target = $item->link['target'] ?? ($item->target ?? null);
+        $item->titleAttribute = $item->link['title'] ?? ($item->title ?? null);
+        
+        $item->isCurrent = (bool) ($item->current ?? false);
+        $item->isAncestor = (bool) ($item->current_item_ancestor ?? false);
+        $item->active = (bool) ($item->active ?? $item->isCurrent);
+    }
+
+    /**
+     * Determine item size based on component size prop or depth.
+     */
+    protected function determineItemSize(int $depth): string
+    {
+        if ($this->size === 'sm') {
+            return 'sm';
+        }
+        
+        return $depth === 0 ? 'default' : 'sm';
+    }
+
+    /**
+     * Build wrapper classes for menu item.
+     */
+    protected function buildWrapperClasses($item): string
+    {
+        $classes = new ClassFactory();
+        $classes->apply($this->config['item']['wrapper'] ?? 'flex flex-col');
+        $classes->apply($item->wrapperClasses ?? '');
+        
+        return $classes->get();
+    }
+
+    /**
+     * Build content wrapper classes (icon, text, arrow container).
+     */
+    protected function buildContentWrapperClasses($item, int $depth): string
+    {
+        $classes = new ClassFactory();
+
+        // Base classes from config based on size
+        $baseClasses = $this->config['contentWrapper'][$item->size] ?? '';
+        $classes->apply($baseClasses);
+
+        // Sm size: no background, use underline and activeSm color for active
+        if ($item->size === 'sm') {
+            if ($item->active) {
+                $classes->apply('underline');
+                $classes->apply($this->config['toggle']['activeSm'] ?? 'text-gray-900');
+            } else {
+                $classes->apply('text-gray-600');
+            }
+
+            return $classes->get();
+        }
+
+        // Default: apply background colors
+        $colorClasses = $this->getColorClasses($depth === 0 ? $item->color ?? null : null);
+        $classes->apply($colorClasses['base']);
+        $classes->apply($colorClasses['hover']);
+
+        if ($item->active) {
+            $classes->apply($colorClasses['active']);
+            $classes->apply('text-white');
+        }
+
+        return $classes->get();
+    }
+
+    /**
+     * Build link classes (stretched overlay).
+     */
+    protected function buildLinkClasses($item): string
+    {
+        $classes = new ClassFactory();
+        
+        // Base link classes from config
+        $classes->apply($this->config['link']['base'] ?? '');
+        
+        // Get color classes for focus outline
+        $colorClasses = $this->getColorClasses($item->color ?? null);
+        $classes->apply($colorClasses['focus']);
+        
+        // Active state focus outline
+        if ($item->active) {
+            $classes->apply($this->config['link']['activeFocus'] ?? '');
+        }
+        
+        // Apply any custom link classes
+        $classes->apply($item->linkClasses ?? '');
+        
+        return $classes->get();
+    }
+
+    /**
+     * Build arrow icon classes.
+     */
+    protected function buildArrowIconClasses($item): string
+    {
+        $classes = new ClassFactory();
+        $classes->apply('flex-none ml-auto');
+
+        if ($item->size === 'sm') {
+            $classes->apply($item->active
+                ? ($this->config['toggle']['activeSm'] ?? 'text-gray-900')
+                : ($this->config['link']['arrowSm'] ?? 'text-gray-400'));
+        }
+
+        if (!empty($item->target)) {
+            $classes->apply('-rotate-45');
+        }
+
+        return $classes->get();
+    }
+
+    /**
+     * Build toggle button classes.
+     */
+    protected function buildToggleClasses($item): string
+    {
+        $classes = new ClassFactory();
+        $classes->apply($this->config['toggle'][$item->size] ?? '');
+        $classes->apply($item->toggleIconClasses ?? '');
+        
+        return $classes->get();
+    }
+
+    /**
+     * Build children wrapper classes.
+     */
+    protected function buildChildrenWrapperClasses($item): string
+    {
+        $classes = new ClassFactory();
+        $classes->apply($this->config['children']['wrapper'][$item->size] ?? '');
+        $classes->apply($item->childrenWrapperClasses ?? '');
+        
+        return $classes->get();
+    }
+
+    /**
+     * Build children list classes.
+     */
+    protected function buildChildrenListClasses($item): string
+    {
+        $classes = new ClassFactory();
+        $classes->apply($this->config['children']['list'] ?? '');
+        $classes->apply($item->childrenListClasses ?? '');
+        
+        return $classes->get();
+    }
+
+    /**
+     * Get toggle inactive classes.
+     */
+    protected function getToggleInactiveClasses(): string
+    {
+        return $this->config['toggle']['inactive'] ?? 'text-gray-900';
+    }
+
+    /**
+     * Get toggle active classes.
+     */
+    protected function getToggleActiveClasses($item): string
+    {
+        if ($item->size === 'sm') {
+            return $this->config['toggle']['activeSm'] ?? 'text-gray-900';
+        }
+
+        return $this->config['toggle']['active'] ?? 'text-white';
     }
 
     public function render()
@@ -255,14 +377,51 @@ class VerticalMenu extends Component
         return false;
     }
 
-    protected function mergeClasses($default = '', $additional = '')
+    /**
+     * Get Tailwind color classes for menu items based on color name.
+     *
+     * @param string|null $color Color name (viola, blueberry, etc.) or null for default gray
+     * @return array Array with keys: base, hover, active, focus
+     */
+    protected function getColorClasses(?string $color): array
     {
-        $classes = new ClassFactory();
+        $color = $color ?: 'gray'; // Default to gray
 
-        $classes->apply($default);
-        $classes->apply($additional);
+        // Get color classes from config
+        $colors = $this->config['colors'] ?? [];
+        
+        return $colors[$color] ?? $colors['gray'];
+    }
 
-        return $classes->get();
+    /**
+     * Build link attributes using AttributeFactory.
+     *
+     * @param object $item
+     * @return string
+     */
+    protected function buildLinkAttributes($item): string
+    {
+        $attr = new AttributeFactory();
+        
+        // Add class
+        $attr->add('class', $item->linkClasses ?? '');
+
+        // Add href
+        if (!empty($item->href)) {
+            $attr->add('href', esc_url($item->href));
+        }
+
+        // Add target if present
+        if (!empty($item->target)) {
+            $attr->add('target', esc_attr($item->target));
+        }
+
+        // Add title if present
+        if (!empty($item->titleAttribute)) {
+            $attr->add('title', esc_attr($item->titleAttribute));
+        }
+
+        return $attr->get();
     }
 }
 
