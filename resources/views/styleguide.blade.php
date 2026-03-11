@@ -348,15 +348,15 @@
                 </div>
             </div>
 
-            <!-- With Chevron -->
+            <!-- With Arrow -->
             <div class="space-y-4">
-                <x-ui.heading :level="3" size="xl">With Chevron</x-ui.heading>
+                <x-ui.heading :level="3" size="xl">With Arrow</x-ui.heading>
                 <div class="flex gap-3">
-                    <x-ui.button theme-color="primary" chevron>
+                    <x-ui.button theme-color="primary" arrow>
                         Get Started
                     </x-ui.button>
 
-                    <x-ui.button theme-color="primary" theme-type="outline" chevron>
+                    <x-ui.button theme-color="primary" theme-type="outline" arrow>
                         Learn More
                     </x-ui.button>
                 </div>
@@ -382,7 +382,7 @@
                         <span>Favorite</span>
                     </x-ui.button>
 
-                    <x-ui.button theme-color="primary" class="gap-x-2" chevron>
+                    <x-ui.button theme-color="primary" class="gap-x-2" arrow>
                         <x-slot name="icon">
                             <x-ui.icon size="sm">
                                 <x-icon-icons.home/>
@@ -2689,8 +2689,8 @@
                     </div>
 
                     <div class="space-y-2">
-                        <x-ui.heading :level="4" size="sm">Light</x-ui.heading>
-                        <x-organizers.section theme-color="light" size="md">
+                        <x-ui.heading :level="4" size="sm">Gray</x-ui.heading>
+                        <x-organizers.section theme-color="gray" size="md">
                             <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-8 text-center">
                                     <p class="text-gray-700">Section with light theme color</p>
@@ -2707,7 +2707,7 @@
                 <div class="space-y-6">
                     <div class="space-y-2">
                         <x-ui.heading :level="4" size="sm">XS (Extra Small)</x-ui.heading>
-                        <x-organizers.section size="xs" theme-color="light">
+                        <x-organizers.section size="xs" theme-color="gray">
                             <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
                                     <p class="text-sm text-gray-700">Extra small padding (py-4)</p>
@@ -2718,7 +2718,7 @@
 
                     <div class="space-y-2">
                         <x-ui.heading :level="4" size="sm">SM (Small)</x-ui.heading>
-                        <x-organizers.section size="sm" theme-color="light">
+                        <x-organizers.section size="sm" theme-color="gray">
                             <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
                                     <p class="text-sm text-gray-700">Small padding (py-6)</p>
@@ -2729,7 +2729,7 @@
 
                     <div class="space-y-2">
                         <x-ui.heading :level="4" size="sm">MD (Medium) - Default</x-ui.heading>
-                        <x-organizers.section size="md" theme-color="light">
+                        <x-organizers.section size="md" theme-color="gray">
                             <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
                                     <p class="text-sm text-gray-700">Medium padding (py-8)</p>
@@ -2740,7 +2740,7 @@
 
                     <div class="space-y-2">
                         <x-ui.heading :level="4" size="sm">LG (Large)</x-ui.heading>
-                        <x-organizers.section size="lg" theme-color="light">
+                        <x-organizers.section size="lg" theme-color="gray">
                             <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
                                     <p class="text-sm text-gray-700">Large padding (py-12)</p>
@@ -2751,7 +2751,7 @@
 
                     <div class="space-y-2">
                         <x-ui.heading :level="4" size="sm">XL (Extra Large)</x-ui.heading>
-                        <x-organizers.section size="xl" theme-color="light">
+                        <x-organizers.section size="xl" theme-color="gray">
                             <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
                                     <p class="text-sm text-gray-700">Extra large padding (py-16)</p>
@@ -2762,7 +2762,7 @@
 
                     <div class="space-y-2">
                         <x-ui.heading :level="4" size="sm">2XL</x-ui.heading>
-                        <x-organizers.section size="2xl" theme-color="light">
+                        <x-organizers.section size="2xl" theme-color="gray">
                             <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-4 text-center">
                                     <p class="text-sm text-gray-700">2XL padding (py-20)</p>

@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/grid",
     "version": "0.1.0",
-    "title": "Grid",
+    "title": "Rutnät",
     "category": "sleak",
     "icon": "layout",
-    "description": "A grid block",
+    "description": "Ett rutnätsblock.",
     "example": [],
     "supports": {
         "html": false
@@ -18,25 +18,45 @@
             "type": "string",
             "default": "wp-block-sleak-grid"
         },
+        "cols": {
+            "type": "number",
+            "default": 12
+        },
+        "colsSm": {
+            "type": "number",
+            "default": null
+        },
+        "colsMd": {
+            "type": "number",
+            "default": null
+        },
+        "colsLg": {
+            "type": "number",
+            "default": null
+        },
+        "colsXl": {
+            "type": "number",
+            "default": null
+        },
         "gap": {
             "type": "number",
             "default": 6
         },
         "gapSm": {
             "type": "number",
-            "default": false
+            "default": null
         },
         "gapMd": {
             "type": "number",
-            "default": false
+            "default": null
         },
         "gapLg": {
             "type": "number",
-            "default": false
+            "default": null
         },
         "gapXl": {
             "type": "number",
-            "default": false
+            "default": null
         },
         "verticalAlign": {
             "type": "string",

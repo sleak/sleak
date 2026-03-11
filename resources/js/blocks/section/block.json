@@ -6,7 +6,7 @@
     "title": "Sektion",
     "category": "sleak",
     "icon": "align-wide",
-    "description": "A section block",
+    "description": "Ett sektionsblock.",
     "example": [],
     "supports": {
         "html": false,
@@ -26,13 +26,16 @@
         "themeColor": {
             "type": "string"
         },
+        "theme": {
+            "type": "string"
+        },
         "size": {
             "type": "string",
-            "default": "md"
+            "default": "lg"
         },
         "containerSize": {
             "type": "string",
-            "default": "6xl"
+            "default": "7xl"
         },
         "fullHeight": {
             "type": "boolean",
@@ -70,7 +73,7 @@
         },
         "verticalSpacing": {
             "type": "number",
-            "default": 4
+            "default": 5
         },
         "noVerticalSpacing": {
             "type": "boolean",
@@ -78,7 +81,7 @@
         },
         "align": {
             "type": "string",
-            "default": ""
+            "default": "full"
         },
         "textAlign": {
             "type": "string",
@@ -90,6 +93,10 @@
         },
         "id": {
             "type": "string"
+        },
+        "noHorizontalPadding": {
+            "type": "boolean",
+            "default": false
         },
         "minHeight": {
             "type": "string"

@@ -10,6 +10,9 @@ import { RichText } from '@wordpress/block-editor';
  */
 export default function Save({ attributes }) {
     const { label } = attributes;
+    const safeLabel = typeof label === 'string'
+        ? label.replace(/<a\b[^>]*>/gi, '').replace(/<\/a>/gi, '')
+        : label;
     
-    return <RichText.Content value={label} tagName="span" />;
+    return <RichText.Content value={safeLabel} tagName="span" />;
 }

@@ -1,0 +1,53 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "sleak/container",
+    "version": "0.1.0",
+    "title": "Behållare",
+    "category": "sleak",
+    "icon": "align-center",
+    "description": "Ett behållarblock.",
+    "example": [],
+    "supports": {
+        "html": false
+    },
+    "textdomain": "sleak",
+    "editorStyle": "file:./editor.css",
+    "attributes": {
+        "className": {
+            "type": "string",
+            "default": "wp-block-sleak-container"
+        },
+        "size": {
+            "type": "string",
+            "default": "7xl"
+        },
+        "verticalSpacing": {
+            "type": "number",
+            "default": 6
+        },
+        "noVerticalSpacing": {
+            "type": "boolean",
+            "default": false
+        },
+        "noHorizontalPadding": {
+            "type": "boolean",
+            "default": false
+        },
+        "fluid": {
+            "type": "boolean",
+            "default": false
+        },
+        "textAlign": {
+            "type": "string"
+        },
+        "justify": {
+            "type": "string"
+        },
+        "align": {
+            "type": "string"
+    }
+    },
+    "usesContext": ["postId", "postType"],
+    "render": "file:./render.php"
+}

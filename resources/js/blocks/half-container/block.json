@@ -1,0 +1,44 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "sleak/half-container",
+    "version": "0.1.0",
+    "title": "Halvt behållarblock",
+    "category": "sleak",
+    "icon": "align-center",
+    "description": "Ett halvt behållarblock.",
+    "parent": ["sleak/grid-column"],
+    "example": [],
+    "supports": {
+        "html": false
+    },
+    "textdomain": "sleak",
+    "editorStyle": "file:./editor.css",
+    "attributes": {
+        "className": {
+            "type": "string",
+            "default": "wp-block-sleak-half-container"
+        },
+        "size": {
+            "type": "string",
+            "default": "7xl"
+        },
+        "align": {
+            "type": "string",
+            "default": "left"
+        },
+        "textAlign": {
+            "type": "string"
+        },
+        "verticalSpacing": {
+            "type": "number",
+            "default": 6
+        },
+        "noVerticalSpacing": {
+            "type": "boolean",
+            "default": false
+    }
+    },
+    "usesContext": ["postId", "postType"],
+    "render": "file:./render.php"
+}

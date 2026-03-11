@@ -1,0 +1,29 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "sleak/accordion",
+    "version": "0.1.0",
+    "title": "Dragspel",
+    "category": "sleak",
+    "icon": "editor-ul",
+    "description": "Ett block för att visa dragspelsobjekt.",
+    "example": [],
+    "supports": {
+        "html": false
+    },
+    "textdomain": "sleak",
+    "editorStyle": "file:./editor.css",
+    "render": "file:./render.php",
+    "attributes": {
+        "className": {
+            "type": "string",
+            "default": "wp-block-sleak-accordion"
+        },
+        "single": {
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "allowedBlocks": ["sleak/accordion-item"]
+}
+

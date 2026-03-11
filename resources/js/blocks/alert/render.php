@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Blade;
 
 echo Blade::render('
     <x-ui.alert
-        :type="$attributes->themeColor ?? \'\'"
+        :type="$attributes->type ?? \'\'"
         :class="$attributes->className ?? \'\'"
     >
         {!! $content !!}

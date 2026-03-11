@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Blade;
 
 // Map verticalAlign to align for component compatibility
 $align = $attributes['verticalAlign'] ?? false;
+
 // Handle empty string for order (block.json default is empty string)
 $order = !empty($attributes['order']) ? $attributes['order'] : null;
 $orderSm = !empty($attributes['orderSm']) ? $attributes['orderSm'] : null;
@@ -33,6 +34,7 @@ echo Blade::render('
         :align="$align ?? false"
         :justify="$attributes->justify ?? false"
         :text-align="$attributes->textAlign ?? false"
+        :relative="$attributes->relative ?? false"
         :class="$attributes->className ?? false"
     >
         {!! $content !!}

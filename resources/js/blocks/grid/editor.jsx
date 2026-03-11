@@ -3,7 +3,6 @@
  */
 import { 
     useBlockProps, 
-    InnerBlocks, 
     InspectorControls,
     BlockControls,
     BlockVerticalAlignmentToolbar,
@@ -17,7 +16,7 @@ import {
 } from '@wordpress/components';
 
 import { useDispatch } from '@wordpress/data';
-import { getGridAttributes } from './attributes';
+import { Grid } from '@dsl/components';
 import { __ } from '@wordpress/i18n';
 import { TEMPLATES, getColumnsTemplate, getColumnsTemplateLock } from './templates';
 
@@ -27,7 +26,7 @@ const ALLOWED_BLOCKS = ['sleak/grid-column'];
  * Edit function that renders in the admin
  */
 export default function Edit({ attributes, setAttributes, clientId }) {
-    const { replaceInnerBlocks } = useDispatch(blockEditorStore);
+    const { removeBlocks } = useDispatch(blockEditorStore);
     const blockProps = useBlockProps();
     
     const {
@@ -40,20 +39,16 @@ export default function Edit({ attributes, setAttributes, clientId }) {
         template: selectedTemplateName = '1'
     } = attributes;
 
-    const config = window.componentConfig?.grid || {};
-    const commonConfig = window.componentConfig?.common || {};
-    
-    // Get grid attributes
-    const updatedBlockProps = {
-        ...blockProps,
-        ...getGridAttributes(attributes, config, commonConfig, blockProps)
-    };
-
     const onTemplateChange = (newSelectedTemplateName) => {
-        const selectedTemplate = TEMPLATES.find(t => t.name === newSelectedTemplateName);
-        
-        if (selectedTemplate) {
-            setAttributes({ template: newSelectedTemplateName });
+        if (newSelectedTemplateName === 'none') {
+            // Remove the entire grid block when "none" is selected
+            removeBlocks([clientId]);
+        } else {
+            const selectedTemplate = TEMPLATES.find(t => t.name === newSelectedTemplateName);
+            
+            if (selectedTemplate) {
+                setAttributes({ template: newSelectedTemplateName });
+            }
         }
     };
 
@@ -71,43 +66,48 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                     <RangeControl
                         label={__('Gap', 'sleak')}
                         value={gap}
-                        onChange={(value) => setAttributes({ gap: value })}
+                        onChange={(value) => setAttributes({ gap: value === undefined ? null : value })}
                         min={0}
                         max={12}
+                        allowReset={true}
                     />
                     <RangeControl
                         label={__('Gap (Small)', 'sleak')}
                         value={gapSm}
-                        onChange={(value) => setAttributes({ gapSm: value })}
+                        onChange={(value) => setAttributes({ gapSm: value === undefined ? null : value })}
                         min={0}
                         max={12}
+                        allowReset={true}
                     />
                     <RangeControl
                         label={__('Gap (Medium)', 'sleak')}
                         value={gapMd}
-                        onChange={(value) => setAttributes({ gapMd: value })}
+                        onChange={(value) => setAttributes({ gapMd: value === undefined ? null : value })}
                         min={0}
                         max={12}
+                        allowReset={true}
                     />
                     <RangeControl
                         label={__('Gap (Large)', 'sleak')}
                         value={gapLg}
-                        onChange={(value) => setAttributes({ gapLg: value })}
+                        onChange={(value) => setAttributes({ gapLg: value === undefined ? null : value })}
                         min={0}
                         max={12}
+                        allowReset={true}
                     />
                     <RangeControl
                         label={__('Gap (Extra Large)', 'sleak')}
                         value={gapXl}
-                        onChange={(value) => setAttributes({ gapXl: value })}
+                        onChange={(value) => setAttributes({ gapXl: value === undefined ? null : value })}
                         min={0}
                         max={12}
+                        allowReset={true}
                     />
                 </PanelBody>
             </InspectorControls>
 
-            {!selectedTemplateName ? (
-                <div {...updatedBlockProps}>
+            {!selectedTemplateName || selectedTemplateName === false ? (
+                <div {...blockProps}>
                     <div style={{ 
                         padding: '40px', 
                         textAlign: 'center',
@@ -123,6 +123,33 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             maxWidth: '600px',
                             margin: '0 auto',
                         }}>
+                            <Button
+                                key="none"
+                                onClick={() => onTemplateChange('none')}
+                                style={{
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    alignItems: 'center',
+                                    gap: '8px',
+                                    padding: '16px',
+                                    height: 'auto',
+                                    background: '#fff',
+                                    border: '1px solid #ddd',
+                                    borderRadius: '4px'
+                                }}
+                            >
+                                <div style={{ 
+                                    width: '48px', 
+                                    height: '48px',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    fontSize: '24px'
+                                }}>
+                                    ×
+                                </div>
+                                <span style={{ fontSize: '12px' }}>{__('None', 'sleak')}</span>
+                            </Button>
                             {TEMPLATES.map((template) => (
                                 <Button
                                     key={template.name}
@@ -155,13 +182,16 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                     </div>
                 </div>
             ) : (
-                <div {...updatedBlockProps}>
-                    <InnerBlocks
-                        allowedBlocks={ALLOWED_BLOCKS}
-                        template={getColumnsTemplate(selectedTemplateName)}
-                        templateLock={getColumnsTemplateLock(selectedTemplateName)}
-                    />
-                </div>
+                <Grid
+                    {...attributes}
+                    align={verticalAlign}
+                    blockProps={blockProps}
+                    slotConfig={{
+                        template: getColumnsTemplate(selectedTemplateName),
+                        templateLock: getColumnsTemplateLock(selectedTemplateName),
+                        allowedBlocks: ALLOWED_BLOCKS,
+                    }}
+                />
             )}
         </>
     );

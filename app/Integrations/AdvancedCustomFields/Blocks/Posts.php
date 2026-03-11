@@ -20,7 +20,7 @@ class Posts extends Block
      *
      * @var string
      */
-    public $category = 'theme';
+    public $category = 'sleak';
 
     /**
      * The block icon.
@@ -86,6 +86,13 @@ class Posts extends Block
     public $align_content = '';
 
     /**
+     * The block version.
+     *
+     * @var int
+     */
+    public $blockVersion = 3;
+
+    /**
      * The supported block features.
      *
      * @var array
@@ -98,7 +105,7 @@ class Posts extends Block
         'anchor' => false,
         'mode' => true,
         'multiple' => true,
-        'jsx' => false,
+        'jsx' => true,
         'color' => [
             'background' => false,
             'text' => false,
@@ -122,7 +129,10 @@ class Posts extends Block
      *
      * @var array
      */
-    public $template = [];
+    public $template = [
+        'core/heading' => ['placeholder' => 'Posts heading', 'level' => 2, 'fontSize' => '4xl'],
+        'core/paragraph' => ['placeholder' => 'Posts paragraph'],
+    ];
 
     /**
      * The block name.

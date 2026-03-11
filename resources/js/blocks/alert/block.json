@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/alert",
     "version": "0.1.0",
-    "title": "Notification",
+    "title": "Notifikation",
     "category": "sleak",
     "icon": "megaphone",
-    "description": "Notification block",
+    "description": "Ett block för att visa en notifikation.",
     "example": [],
     "supports": {
         "html": false
@@ -18,7 +18,7 @@
             "type": "string",
             "default": "wp-block-sleak-alert"
         },
-        "themeColor": {
+        "type": {
             "type": "string",
             "default": "info"
         }

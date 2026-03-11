@@ -1,11 +1,10 @@
 /**
  * WordPress dependencies
  */
-import { 
-    useBlockProps, 
-    InnerBlocks, 
-    InspectorControls, 
-    BlockControls, 
+import {
+    useBlockProps,
+    InspectorControls,
+    BlockControls,
     JustifyContentControl,
     BlockVerticalAlignmentToolbar,
     AlignmentToolbar,
@@ -16,20 +15,21 @@ import {
 
 import { __ } from '@wordpress/i18n';
 
-import { 
-    PanelBody, 
-    SelectControl, 
-    ToggleControl, 
-    RangeControl, 
+import {
+    PanelBody,
+    SelectControl,
+    ToggleControl,
+    RangeControl,
     Button,
     ResponsiveWrapper,
-    ColorPalette,
     TextControl
 } from '@wordpress/components';
 
 import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
-import { getSectionAttributes, getSectionContainerAttributes } from './attributes';
+import { InnerBlocks } from '@wordpress/block-editor';
+import { getSectionContainerAttributes } from './attributes';
+import { Section } from '@dsl/components';
 
 // Define the template for the section block
 const TEMPLATE = [
@@ -41,31 +41,32 @@ const TEMPLATE = [
  */
 export default function Edit({ attributes, setAttributes }) {
     const blockProps = useBlockProps();
-    
+
     const {
-        themeColor,
-        size,
-        containerSize,
-        fullHeight,
-        fullHeightRespectHeader,
+        backgroundImage,
         verticalAlign,
         justify,
-        backgroundImage,
-        backgroundPosition,
-        backgroundSize,
-        backgroundRepeat,
-        overlay,
-        verticalSpacing,
-        noVerticalSpacing,
-        align,
         textAlign,
-        dark = false,
         id,
+        size,
+        containerSize,
+        noHorizontalPadding,
+        noVerticalSpacing,
+        verticalSpacing,
+        fullHeight,
+        fullHeightRespectHeader,
         minHeight,
         minHeightSm,
         minHeightMd,
         minHeightLg,
-        minHeightXl
+        minHeightXl,
+        dark,
+        theme,
+        themeColor,
+        backgroundPosition,
+        backgroundSize,
+        backgroundRepeat,
+        overlay,
     } = attributes;
 
     const imageObject = useSelect((select) => {
@@ -73,39 +74,67 @@ export default function Edit({ attributes, setAttributes }) {
         return select(coreStore).getMedia(parseInt(backgroundImage));
     }, [backgroundImage]);
 
-    const config = window.componentConfig?.section || {};
     const commonConfig = window.componentConfig?.common || {};
+    const config = window.componentConfig?.section || {};
 
-    // Generate a unique ID for this block instance
-    const blockId = `section-${Math.random().toString(36).substr(2, 9)}`;
+    // Normalize attributes: replace backgroundImage ID with URL for style resolution
+    const normalizedAttributes = { ...attributes };
+    if (normalizedAttributes.backgroundImage && imageObject) {
+        normalizedAttributes.backgroundImage = imageObject.source_url;
+    }
 
-    // Get section attributes
-    const updatedBlockProps = {
-        ...blockProps,
-        ...getSectionAttributes(attributes, config, commonConfig, blockProps, imageObject, blockId)
-    };
-
-    // Get container attributes
+    // Get container attributes for inner container div
     const containerAttributes = getSectionContainerAttributes(attributes, config, commonConfig);
 
     // Get Gutenberg's theme color palette
     const wpColorPalette = useSetting('color.palette') || [];
-    
-    // Map WordPress color slugs to section theme color values
-    // Sections support: primary, secondary, dark, light
-    const colorSlugMapping = {
+
+    // Theme picker mapping (visual aid): use *-500 palette colors, store semantic theme key (sync with Section container)
+    const themeSlugMapping = {
         'primary-500': 'primary',
         'secondary-500': 'secondary',
-        'gray-900': 'dark', // Use gray-900 for dark theme
-        'gray-100': 'light', // Use gray-100 for light theme
+        'green-500': 'success',
+        'orange-500': 'warning',
+        'red-500': 'danger',
     };
-    
+    // Filter and map WordPress palette to theme colors (500 variant only)
+    const themePalette = Object.keys(themeSlugMapping)
+        .map((wpSlug) => {
+            const wpColor = wpColorPalette.find(c => c.slug === wpSlug);
+            if (!wpColor) return null;
+
+            return {
+                name: wpColor.name,
+                slug: themeSlugMapping[wpSlug], // Map to theme key
+                color: wpColor.color,
+                wpSlug: wpSlug
+            };
+        })
+        .filter(Boolean);
+
+    // Map WordPress color slugs to section themeColor values (sync with Laravel Section component)
+    // One WP slug per section value to avoid duplicate React keys
+    const colorSlugMapping = {
+        'primary-100': 'primary',
+        'primary-700': 'primary-dark',
+        'secondary-100': 'secondary',
+        'secondary-700': 'secondary-dark',
+        'green-100': 'success',
+        'green-700': 'success-dark',
+        'orange-100': 'warning',
+        'orange-700': 'warning-dark',
+        'red-100': 'danger',
+        'red-700': 'danger-dark',
+        'gray-900': 'dark-gray',
+        'gray-100': 'gray',
+    };
+
     // Filter and map WordPress palette to section colors
     const sectionColorPalette = Object.keys(colorSlugMapping)
         .map((wpSlug) => {
             const wpColor = wpColorPalette.find(c => c.slug === wpSlug);
             if (!wpColor) return null;
-            
+
             return {
                 name: wpColor.name,
                 slug: colorSlugMapping[wpSlug], // Map to section color value
@@ -114,27 +143,6 @@ export default function Edit({ attributes, setAttributes }) {
             };
         })
         .filter(Boolean); // Remove null entries
-
-    // Helper function to get section color value from selected color hex
-    const getColorValue = (selectedColor) => {
-        if (!selectedColor) return null;
-        
-        // Find color match in our mapped palette
-        const colorObj = sectionColorPalette.find(c => c.color === selectedColor);
-
-        return colorObj ? colorObj.slug : null; // Returns section color value or null
-    };
-
-    // Helper function to get color hex from section theme color value
-    const getColorFromValue = (value) => {
-        if (!value) {
-            return null;
-        }
-        
-        // Find by mapped slug (section color value)
-        const colorObj = sectionColorPalette.find(c => c.slug === value);
-        return colorObj ? colorObj.color : null;
-    };
 
     return (
         <>
@@ -198,8 +206,15 @@ export default function Edit({ attributes, setAttributes }) {
                                 { label: '6XL', value: '6xl' },
                                 { label: '7XL', value: '7xl' },
                                 { label: '8XL', value: '8xl' },
+                                { label: '9XL', value: '9xl' },
                             ]}
                             onChange={(value) => setAttributes({ containerSize: value })}
+                        />
+
+                        <ToggleControl
+                            label={__('No horizontal padding', 'sleak')}
+                            checked={noHorizontalPadding}
+                            onChange={(value) => setAttributes({ noHorizontalPadding: value })}
                         />
                     </div>
 
@@ -216,7 +231,7 @@ export default function Edit({ attributes, setAttributes }) {
                                 value={verticalSpacing}
                                 onChange={(value) => setAttributes({ verticalSpacing: value })}
                                 min={0}
-                                max={6}
+                                max={12}
                             />
                         )}
                     </div>
@@ -246,7 +261,7 @@ export default function Edit({ attributes, setAttributes }) {
                                 value={minHeight || ''}
                                 options={[
                                     { label: __('None', 'sleak'), value: '' },
-                                    ...Object.keys(config.minHeight?.base || {}).map((key) => ({
+                                    ...Object.keys(commonConfig.minHeight?.base || {}).map((key) => ({
                                         label: key,
                                         value: key
                                     }))
@@ -260,7 +275,7 @@ export default function Edit({ attributes, setAttributes }) {
                                 value={minHeightSm || ''}
                                 options={[
                                     { label: __('None', 'sleak'), value: '' },
-                                    ...Object.keys(config.minHeight?.base || {}).map((key) => ({
+                                    ...Object.keys(commonConfig.minHeight?.base || {}).map((key) => ({
                                         label: key,
                                         value: key
                                     }))
@@ -274,7 +289,7 @@ export default function Edit({ attributes, setAttributes }) {
                                 value={minHeightMd || ''}
                                 options={[
                                     { label: __('None', 'sleak'), value: '' },
-                                    ...Object.keys(config.minHeight?.base || {}).map((key) => ({
+                                    ...Object.keys(commonConfig.minHeight?.base || {}).map((key) => ({
                                         label: key,
                                         value: key
                                     }))
@@ -288,7 +303,7 @@ export default function Edit({ attributes, setAttributes }) {
                                 value={minHeightLg || ''}
                                 options={[
                                     { label: __('None', 'sleak'), value: '' },
-                                    ...Object.keys(config.minHeight?.base || {}).map((key) => ({
+                                    ...Object.keys(commonConfig.minHeight?.base || {}).map((key) => ({
                                         label: key,
                                         value: key
                                     }))
@@ -302,7 +317,7 @@ export default function Edit({ attributes, setAttributes }) {
                                 value={minHeightXl || ''}
                                 options={[
                                     { label: __('None', 'sleak'), value: '' },
-                                    ...Object.keys(config.minHeight?.base || {}).map((key) => ({
+                                    ...Object.keys(commonConfig.minHeight?.base || {}).map((key) => ({
                                         label: key,
                                         value: key
                                     }))
@@ -324,21 +339,23 @@ export default function Edit({ attributes, setAttributes }) {
 
                     <div style={{ marginBottom: '1rem' }}>
                         <label className="components-base-control__label" style={{ display: 'block', marginBottom: '0.5rem' }}>
-                            {__('Theme Color', 'sleak')}
+                            {__('Theme', 'sleak')}
                         </label>
-                        <ColorPalette
-                            colors={sectionColorPalette.map(({ name, color }) => ({ name, color }))}
-                            value={getColorFromValue(themeColor)}
-                            onChange={(color) => {
-                                if (!color) {
-                                    // Explicitly set to null when cleared
-                                    setAttributes({ themeColor: null });
-                                } else {
-                                    const value = getColorValue(color);
-                                    setAttributes({ themeColor: value || null });
-                                }
-                            }}
-                            clearable={true}
+                        <CircleSwatchPicker
+                            options={themePalette}
+                            value={theme}
+                            onChange={(newValue) => setAttributes({ theme: newValue })}
+                        />
+                    </div>
+
+                    <div style={{ marginBottom: '1rem' }}>
+                        <label className="components-base-control__label" style={{ display: 'block', marginBottom: '0.5rem' }}>
+                            {__('Background Color', 'sleak')}
+                        </label>
+                        <CircleSwatchPicker
+                            options={sectionColorPalette}
+                            value={themeColor}
+                            onChange={(newValue) => setAttributes({ themeColor: newValue })}
                         />
                     </div>
 
@@ -353,16 +370,16 @@ export default function Edit({ attributes, setAttributes }) {
                                         <Button
                                             onClick={open}
                                             className="editor-post-featured-image__toggle"
-                                            variant="secondary"
+                                            variant="primary"
                                         >
                                             {__('Set background image', 'sleak')}
                                         </Button>
                                     )}
                                     {imageObject && (
                                         <div className="editor-post-featured-image__preview" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', padding: '1rem' }}>
-                                            <div style={{ 
-                                                border: '1px solid #ddd', 
-                                                borderRadius: '2px', 
+                                            <div style={{
+                                                border: '1px solid #ddd',
+                                                borderRadius: '2px',
                                                 overflow: 'hidden',
                                                 marginBottom: '0.5rem'
                                             }}>
@@ -370,14 +387,14 @@ export default function Edit({ attributes, setAttributes }) {
                                                     naturalWidth={imageObject.media_details.width}
                                                     naturalHeight={imageObject.media_details.height}
                                                 >
-                                                    <img 
-                                                        src={imageObject.source_url} 
-                                                        alt="" 
-                                                        style={{ 
+                                                    <img
+                                                        src={imageObject.source_url}
+                                                        alt=""
+                                                        style={{
                                                             display: 'block',
                                                             maxWidth: '100%',
                                                             height: 'auto'
-                                                        }} 
+                                                        }}
                                                     />
                                                 </ResponsiveWrapper>
                                             </div>
@@ -385,7 +402,7 @@ export default function Edit({ attributes, setAttributes }) {
                                                 <Button
                                                     onClick={open}
                                                     className="editor-post-featured-image__toggle"
-                                                    variant="secondary"
+                                                    variant="primary"
                                                     style={{ flex: 1 }}
                                                 >
                                                     {__('Replace image', 'sleak')}
@@ -465,14 +482,59 @@ export default function Edit({ attributes, setAttributes }) {
                 </PanelBody>
             </InspectorControls>
 
-            <div {...updatedBlockProps}>
+            <Section {...normalizedAttributes} blockProps={blockProps}>
                 <div {...containerAttributes}>
-                    <InnerBlocks
-                        template={TEMPLATE}
-                        templateLock={false}
-                    />
+                    <InnerBlocks template={TEMPLATE} templateLock={false} />
                 </div>
-            </div>
+            </Section>
         </>
+    );
+}
+
+
+function CircleSwatchPicker({ options, value, onChange }) {
+    return (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            {options.map((opt) => {
+                const isSelected = value === opt.slug;
+                return (
+                    <button
+                        key={opt.slug}
+                        type="button"
+                        title={opt.name}
+                        onClick={() => onChange(isSelected ? null : opt.slug)}
+                        style={{
+                            width: '30px',
+                            height: '30px',
+                            borderRadius: '9999px',
+                            backgroundColor: opt.color,
+                            border: isSelected ? '2px solid #000' : '1px solid rgba(0,0,0,0.2)',
+                            boxSizing: 'border-box',
+                            cursor: 'pointer',
+                            position: 'relative',
+                        }}
+                    >
+                        {isSelected && (
+                            <span
+                                style={{
+                                    position: 'absolute',
+                                    inset: 0,
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    fontSize: '16px',
+                                    lineHeight: 1,
+                                    filter: 'contrast(2)',
+                                    color: '#fff',
+                                    textShadow: 'none',
+                                }}
+                            >
+                                ✓
+                            </span>
+                        )}
+                    </button>
+                );
+            })}
+        </div>
     );
 }

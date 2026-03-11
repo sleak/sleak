@@ -13,9 +13,9 @@
         display: none;
     }
 
-    &[data-chevron] {
+    &[data-arrow] {
         &::after {
-            mask-image: url("@svg/icons/chevron-right.svg");
+            mask-image: url("@svg/icons/arrow-right.svg") !important;
             display: inline-block;
         }
     }

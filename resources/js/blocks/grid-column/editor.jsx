@@ -3,7 +3,6 @@
  */
 import { 
     useBlockProps, 
-    InnerBlocks,
     InspectorControls,
     BlockControls,
     JustifyContentControl,
@@ -12,12 +11,12 @@ import {
 } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
 import { 
-    PanelBody, 
+    PanelBody,
     RangeControl,
-    ToggleControl,
-    SelectControl
+    SelectControl,
+    ToggleControl
 } from '@wordpress/components';
-import { getGridColumnAttributes } from './attributes';
+import { GridColumn } from '@dsl/components';
 
 /**
  * Edit function that renders in the admin
@@ -45,18 +44,9 @@ export default function Edit({ attributes, setAttributes }) {
         noVerticalSpacing,
         verticalAlign,
         justify,
-        textAlign
+        textAlign,
+        relative
     } = attributes;
-    
-    const config = window.componentConfig?.gridColumn || {};
-    const commonConfig = window.componentConfig?.common || {};
-    
-    // Get grid column attributes
-    const updatedBlockProps = {
-        ...blockProps,
-        ...getGridColumnAttributes(attributes, config, commonConfig, blockProps)
-    };
-
     return (
         <>
             <BlockControls>
@@ -79,37 +69,42 @@ export default function Edit({ attributes, setAttributes }) {
                     <RangeControl
                         label={__('Size', 'sleak')}
                         value={size}
-                        onChange={(value) => setAttributes({ size: value })}
+                        onChange={(value) => setAttributes({ size: value === undefined ? null : value })}
                         min={0}
                         max={12}
+                        allowReset={true}
                     />
                     <RangeControl
                         label={__('Size (Small)', 'sleak')}
                         value={sizeSm}
-                        onChange={(value) => setAttributes({ sizeSm: value })}
+                        onChange={(value) => setAttributes({ sizeSm: value === undefined ? null : value })}
                         min={0}
                         max={12}
+                        allowReset={true}
                     />
                     <RangeControl
                         label={__('Size (Medium)', 'sleak')}
                         value={sizeMd}
-                        onChange={(value) => setAttributes({ sizeMd: value })}
+                        onChange={(value) => setAttributes({ sizeMd: value === undefined ? null : value })}
                         min={0}
                         max={12}
+                        allowReset={true}
                     />
                     <RangeControl
                         label={__('Size (Large)', 'sleak')}
                         value={sizeLg}
-                        onChange={(value) => setAttributes({ sizeLg: value })}
+                        onChange={(value) => setAttributes({ sizeLg: value === undefined ? null : value })}
                         min={0}
                         max={12}
+                        allowReset={true}
                     />
                     <RangeControl
                         label={__('Size (Extra Large)', 'sleak')}
                         value={sizeXl}
-                        onChange={(value) => setAttributes({ sizeXl: value })}
+                        onChange={(value) => setAttributes({ sizeXl: value === undefined ? null : value })}
                         min={0}
                         max={12}
+                        allowReset={true}
                     />
                 </PanelBody>
 
@@ -117,37 +112,42 @@ export default function Edit({ attributes, setAttributes }) {
                     <RangeControl
                         label={__('Start', 'sleak')}
                         value={start}
-                        onChange={(value) => setAttributes({ start: value })}
-                        min={0}
+                        onChange={(value) => setAttributes({ start: value === undefined ? null : value })}
+                        min={1}
                         max={12}
+                        allowReset={true}
                     />
                     <RangeControl
                         label={__('Start (Small)', 'sleak')}
                         value={startSm}
-                        onChange={(value) => setAttributes({ startSm: value })}
-                        min={0}
+                        onChange={(value) => setAttributes({ startSm: value === undefined ? null : value })}
+                        min={1}
                         max={12}
+                        allowReset={true}
                     />
                     <RangeControl
                         label={__('Start (Medium)', 'sleak')}
                         value={startMd}
-                        onChange={(value) => setAttributes({ startMd: value })}
-                        min={0}
+                        onChange={(value) => setAttributes({ startMd: value === undefined ? null : value })}
+                        min={1}
                         max={12}
+                        allowReset={true}
                     />
                     <RangeControl
                         label={__('Start (Large)', 'sleak')}
                         value={startLg}
-                        onChange={(value) => setAttributes({ startLg: value })}
-                        min={0}
+                        onChange={(value) => setAttributes({ startLg: value === undefined ? null : value })}
+                        min={1}
                         max={12}
+                        allowReset={true}
                     />
                     <RangeControl
                         label={__('Start (Extra Large)', 'sleak')}
                         value={startXl}
-                        onChange={(value) => setAttributes({ startXl: value })}
-                        min={0}
+                        onChange={(value) => setAttributes({ startXl: value === undefined ? null : value })}
+                        min={1}
                         max={12}
+                        allowReset={true}
                     />
                 </PanelBody>
 
@@ -224,6 +224,14 @@ export default function Edit({ attributes, setAttributes }) {
                     />
                 </PanelBody>
 
+                <PanelBody title={__('Layout', 'sleak')} initialOpen={false}>
+                    <ToggleControl
+                        label={__('Position relative', 'sleak')}
+                        checked={relative}
+                        onChange={(value) => setAttributes({ relative: value })}
+                    />
+                </PanelBody>
+
                 <PanelBody title={__('Spacing', 'sleak')} initialOpen={false}>
                     <ToggleControl
                         label={__('No Vertical Spacing', 'sleak')}
@@ -242,9 +250,12 @@ export default function Edit({ attributes, setAttributes }) {
                 </PanelBody>
             </InspectorControls>
 
-            <div {...updatedBlockProps}>
-                <InnerBlocks />
-            </div>
+            <GridColumn
+                {...attributes}
+                align={verticalAlign}
+                blockProps={blockProps}
+                slotConfig={{ template: [], templateLock: false }}
+            />
         </>
     );
 }

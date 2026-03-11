@@ -2,43 +2,43 @@
  * WordPress dependencies
  */
 import { __ } from '@wordpress/i18n';
-import { useBlockProps, RichText, InspectorControls, useSetting } from '@wordpress/block-editor';
+import { useBlockProps, InspectorControls, useSetting } from '@wordpress/block-editor';
 import { PanelBody, SelectControl, ToggleControl, ColorPalette } from '@wordpress/components';
-import { getButtonAttributes } from './attributes';
 import ButtonToolbar from './toolbar';
-import { Icon } from '../../utilities/icons.jsx';
+import { Button, Icon } from '@dsl/components';
+import { Icon as SvgIcon } from '@utilities/icons.jsx';
+
 
 /**
  * Edit function that defines the editor interface
  */
 export default function Edit({ attributes, setAttributes }) {
     const {
-        label,
         themeType,
         themeColor,
         size,
-        chevron,
+        arrow,
         pill,
+        iconName,
     } = attributes;
 
+    // Map button size to icon size (icons smaller than direct 1:1 mapping)
+    const iconSizeByButtonSize = { xs: '3xs', sm: '2xs', md: 'xs', lg: 'xs', xl: 'sm' };
+    const iconSize = iconSizeByButtonSize[size] || 'xs';
+
     const blockProps = useBlockProps();
-    
-    const config = window.componentConfig?.button || {};
-    const commonConfig = window.componentConfig?.common || {};
-    
-    const { TagName, buttonAttributes } = getButtonAttributes(attributes, config, commonConfig);
 
     // Get Gutenberg's theme color palette
     const wpColorPalette = useSetting('color.palette') || [];
     
-    // Map WordPress color slugs to button color values
-    // Only show primary-500, secondary-500, green-500, red-500, yellow-500, gray-900
+    // Map WordPress color slugs to button color values (sync with Laravel Button component)
+    // primary, secondary, success, danger, warning, default
     const colorSlugMapping = {
         'primary-500': 'primary',
         'secondary-500': 'secondary',
         'green-500': 'success',
+        'orange-500': 'warning',
         'red-500': 'danger',
-        'yellow-500': 'warning',
         'gray-900': null, // null means default/empty
     };
     
@@ -92,6 +92,7 @@ export default function Edit({ attributes, setAttributes }) {
                         value={themeType}
                         options={[
                             { label: __('Solid', 'sleak'), value: 'solid' },
+                            { label: __('Light', 'sleak'), value: 'light' },
                             { label: __('Outline', 'sleak'), value: 'outline' }
                         ]}
                         onChange={(value) => setAttributes({ themeType: value })}
@@ -132,29 +133,26 @@ export default function Edit({ attributes, setAttributes }) {
                     />
 
                     <ToggleControl
-                        label={__('Pill', 'sleak')}
-                        checked={pill}
-                        onChange={(value) => setAttributes({ pill: value })}
+                        label={__('Arrow', 'sleak')}
+                        checked={arrow}
+                        onChange={(value) => setAttributes({ arrow: value })}
                     />
 
                     <ToggleControl
-                        label={__('Chevron', 'sleak')}
-                        checked={chevron}
-                        onChange={(value) => setAttributes({ chevron: value })}
+                        label={__('Pill', 'sleak')}
+                        checked={pill || false}
+                        onChange={(value) => setAttributes({ pill: value })}
                     />
                 </PanelBody>
             </InspectorControls>
 
-            <div {...blockProps}>
-                <TagName {...buttonAttributes}>
-                    <RichText
-                        value={label}
-                        onChange={(value) => setAttributes({ label: value })}
-                        placeholder={__('Button text...', 'sleak')}
-                        allowedFormats={[]}
-                    />
-                </TagName>
-            </div>
+            <Button
+                {...attributes}
+                blockProps={blockProps}
+                editable
+                setAttributes={setAttributes}
+                icon={iconName ? <Icon size={iconSize}><SvgIcon name={iconName} /></Icon> : undefined}
+            />
         </>
     );
 }

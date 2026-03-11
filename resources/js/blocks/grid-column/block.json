@@ -1,104 +1,106 @@
 {
-    "$schema": "https://schemas.wp.org/trunk/block.json",
-    "apiVersion": 3,
-    "name": "sleak/grid-column",
-    "version": "0.1.0",
-    "title": "Grid Column",
-    "category": "sleak",
-    "icon": "columns",
-    "description": "A column block for the grid block",
-    "example": [],
-    "supports": {
-        "html": false
-    },
-    "textdomain": "sleak",
-    "editorStyle": "file:./editor.css",
-    "attributes": {
-        "className": {
-            "type": "string",
-            "default": "wp-block-sleak-grid-column"
+    "$schema":"https://schemas.wp.org/trunk/block.json",
+    "apiVersion":3,
+    "name":"sleak/grid-column",
+    "version":"0.1.0",
+    "title":"Rutnätskolumn",
+    "category":"sleak",
+    "icon":"columns",
+    "description":"Ett kolumnblock för rutnätsblocket.",
+    "example":[],
+    "supports":{"html":false},
+    "textdomain":"sleak",
+    "editorStyle":"file:./editor.css",
+    "attributes":{
+        "className":{
+            "type":"string",
+            "default":"wp-block-sleak-grid-column"
         },
-        "size": {
-            "type": "number",
-            "default": null
+        "size":{
+            "type":"number",
+            "default":null
         },
-        "sizeSm": {
-            "type": "number",
-            "default": null
+        "sizeSm":{
+            "type":"number",
+            "default":null
         },
-        "sizeMd": {
-            "type": "number",
-            "default": null
+        "sizeMd":{
+            "type":"number",
+            "default":null
         },
-        "sizeLg": {
-            "type": "number",
-            "default": null
+        "sizeLg":{
+            "type":"number",
+            "default":null
         },
-        "sizeXl": {
-            "type": "number",
-            "default": null
+        "sizeXl":{
+            "type":"number",
+            "default":null
         },
-        "start": {
-            "type": "number",
-            "default": null
+        "start":{
+            "type":"number",
+            "default":null
         },
-        "startSm": {
-            "type": "number",
-            "default": null
+        "startSm":{
+            "type":"number",
+            "default":null
         },
-        "startMd": {
-            "type": "number",
-            "default": null
+        "startMd":{
+            "type":"number",
+            "default":null
         },
-        "startLg": {
-            "type": "number",
-            "default": null
+        "startLg":{
+            "type":"number",
+            "default":null
         },
-        "startXl": {
-            "type": "number",
-            "default": null
+        "startXl":{
+            "type":"number",
+            "default":null
         },
-        "order": {
-            "type": "string",
-            "default": ""
+        "order":{
+            "type":"string",
+            "default":""
         },
-        "orderSm": {
-            "type": "string",
-            "default": ""
+        "orderSm":{
+            "type":"string",
+            "default":""
         },
-        "orderMd": {
-            "type": "string",
-            "default": ""
+        "orderMd":{
+            "type":"string",
+            "default":""
         },
-        "orderLg": {
-            "type": "string",
-            "default": ""
+        "orderLg":{
+            "type":"string",
+            "default":""
         },
-        "orderXl": {
-            "type": "string",
-            "default": ""
+        "orderXl":{
+            "type":"string",
+            "default":""
         },
-        "verticalSpacing": {
-            "type": "number",
-            "default": 4
+        "verticalSpacing":{
+            "type":"number",
+            "default":4
         },
-        "noVerticalSpacing": {
-            "type": "boolean",
-            "default": false
+        "noVerticalSpacing":{
+            "type":"boolean",
+            "default":false
         },
-        "verticalAlign": {
-            "type": "string",
-            "default": false
+        "verticalAlign":{
+            "type":"string",
+            "default":false
         },
-        "justify": {
-            "type": "string",
-            "default": false
+        "justify":{
+            "type":"string",
+            "default":false
         },
-        "textAlign": {
-            "type": "string",
-            "default": false
+        "textAlign":{
+            "type":"string",
+            "default":false
+        },
+        "relative":{
+            "type":"boolean",
+            "default":false
         }
     },
-    "usesContext": ["postId", "postType"],
-    "render": "file:./render.php"
+    "usesContext":["postId","postType"],
+    "render":"file:./render.php"
 }

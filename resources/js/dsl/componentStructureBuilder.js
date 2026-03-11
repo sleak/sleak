@@ -438,8 +438,8 @@ export class ComponentStructureBuilder {
                     mappingToUse = window.componentConfig.common.verticalSpacingNested;
                 }
                 
-                // Apply classes if value exists in mapping
-                if (value !== null && value !== undefined && value !== false && mappingToUse[lookupValue]) {
+                // Apply classes if value exists in mapping (allow false - e.g. pill=false maps to rounded-lg)
+                if (value !== null && value !== undefined && mappingToUse[lookupValue]) {
                     classes.apply(mappingToUse[lookupValue]);
                 }
             });

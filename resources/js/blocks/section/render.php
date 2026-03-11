@@ -2,13 +2,8 @@
 
 use Illuminate\Support\Facades\Blade;
 
-use function Ramsey\Uuid\v1;
-
-$darkClass = !empty($attributes['dark']) ? 'dark' : '';
-
-if (empty($attributes['align'])) {
-    $attributes['align'] = 'boxed';
-}
+$darkClass = !empty($attributes['dark']) ? 'alternate' : '';
+$themeClass = !empty($attributes['theme']) ? $attributes['theme'] : '';
 
 echo Blade::render('
     <x-organizers.section
@@ -22,22 +17,22 @@ echo Blade::render('
         :min-height-lg="$attributes->minHeightLg ?? null"
         :min-height-xl="$attributes->minHeightXl ?? null"
         :justify="$attributes->justify ?? null"
-        :align="$attributes->verticalAlign ?? null"
+        :vertical-align="$attributes->verticalAlign ?? null"
         :background-image="$attributes->backgroundImage ?? null"
         :background-position="$attributes->backgroundPosition ?? null"
         :background-size="$attributes->backgroundSize ?? \'cover\'"
         :background-repeat="$attributes->backgroundRepeat ?? \'no-repeat\'"
         :overlay="$attributes->overlay ?? false"
-        :content-width="$attributes->align ?? \'boxed\'"
+        :align="$attributes->align ?? \'boxed\'"
         :id="$attributes->id ?? null"
-        class="' . $darkClass . '"
     >
         <x-organizers.container
             :vertical-spacing="$attributes->verticalSpacing ?? 4"
             :no-vertical-spacing="$attributes->noVerticalSpacing ?? false"
             :size="$attributes->containerSize ?? null"
             :text-align="$attributes->textAlign ?? null"
-            class="relative z-10"
+            :no-horizontal-padding="$attributes->noHorizontalPadding ?? false"
+            class="relative z-10 ' . $darkClass . ' ' . $themeClass . '"
         >
             {!! $content !!}
         </x-organizers.container>

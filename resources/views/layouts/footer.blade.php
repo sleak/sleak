@@ -1,5 +1,5 @@
 <x-organizers.container size="7xl">
-    <x-organizers.section element="footer" size="lg" theme-color="light" class="rounded-xl my-6" content-width="">
+    <x-organizers.section element="footer" size="lg" theme-color="gray" class="rounded-xl my-6" content-width="">
         <x-organizers.container size="6xl">
             <x-organizers.grid gap="8">
                 <x-organizers.grid-column size="12" size-lg="3">

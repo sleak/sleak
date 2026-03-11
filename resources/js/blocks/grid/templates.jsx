@@ -64,7 +64,7 @@ export const TEMPLATES = [
                 {
                     size: 12,
                     sizeMd: 6,
-                    startLg: 4,
+                    sizeLg: 4,
                 },
                 [
                     ['core/heading', { level: 3, content: __('Column', 'sleak') }],
@@ -76,7 +76,7 @@ export const TEMPLATES = [
                 {
                     size: 12,
                     sizeMd: 6,
-                    startLg: 8,
+                    sizeLg: 8,
                 },
                 [
                     ['core/heading', { level: 2, content: __('Column', 'sleak') }],
@@ -96,7 +96,7 @@ export const TEMPLATES = [
                 {
                     size: 12,
                     sizeMd: 6,
-                    startLg: 8,
+                    sizeLg: 8,
                 },
                 [
                     ['core/heading', { level: 2, content: __('Column', 'sleak') }],
@@ -108,7 +108,7 @@ export const TEMPLATES = [
                 {
                     size: 12,
                     sizeMd: 6,
-                    startLg: 4,
+                    sizeLg: 4,
                 },
                 [
                     ['core/heading', { level: 3, content: __('Column', 'sleak') }],
@@ -154,22 +154,6 @@ export const TEMPLATES = [
                 [
                     ['core/heading', { level: 3, content: __('Column Three', 'sleak') }],
                     ['core/paragraph', { content: __('This is the third column. On mobile devices, all three columns will stack vertically for better readability and user experience.', 'sleak') }]
-                ]
-            ],
-        ],
-    },
-    {
-        name: 'custom',
-        title: __('Custom', 'sleak'),
-        icon: <SVG width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><Path fillRule="evenodd" clipRule="evenodd" d="M39 12C40.1046 12 41 12.8954 41 14V34C41 35.1046 40.1046 36 39 36H9C7.89543 36 7 35.1046 7 34V14C7 12.8954 7.89543 12 9 12H39ZM39 34V14H9V34H39Z" /></SVG>,
-        templateLock: false,
-        template: [
-            [
-                'sleak/grid-column',
-                {},
-                [
-                    ['core/heading', { level: 2, content: __('Custom Layout', 'sleak') }],
-                    ['core/paragraph', { content: __('This is a custom grid layout. You can add as many columns as you need and customize their sizes and positioning to create the perfect layout for your content.', 'sleak') }]
                 ]
             ],
         ],

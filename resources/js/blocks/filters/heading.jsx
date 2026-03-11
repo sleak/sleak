@@ -14,9 +14,11 @@ import ClassFactory from '@utilities/classFactory';
 const getHeadingClasses = (attributes, existingClassName = '') => {
     const { fontSize, level } = attributes;
     
-    // Get config from window.componentConfig
+    // Get config from window.componentConfig (DSL format)
     const config = window.componentConfig?.heading || {};
-    const { levels = {}, sizes = {} } = config;
+    const base = config.base || '';
+    const sizes = config.attributes?.size || {};
+    const levelMapping = config.attributes?.level || {}; // Read from attributes.level
     
     // Initialize ClassFactory with existing classes
     const classes = new ClassFactory();
@@ -38,7 +40,7 @@ const getHeadingClasses = (attributes, existingClassName = '') => {
             return true;
         }
         // Font weight classes that might conflict
-        if (cls === 'font-bold' || cls === 'font-semibold') {
+        if (cls === 'font-bold' || cls === 'font-bold') {
             return true;
         }
         return false;
@@ -48,15 +50,17 @@ const getHeadingClasses = (attributes, existingClassName = '') => {
     classesToRemove.forEach(cls => classes.remove(cls));
     
     // Determine size class from config
-    // Priority: fontSize > level-based default
+    // Priority: fontSize > level-based default (when fontSize is not set)
     if (fontSize && sizes[fontSize]) {
         classes.apply(sizes[fontSize]);
-    } else if (!fontSize && level && levels[level]) {
-        classes.apply(levels[level]);
+    } else if (!fontSize && level && levelMapping[level]) {
+        classes.apply(levelMapping[level]);
     }
     
     // Always add base heading utilities
-    classes.apply('tracking-tight text-balance');
+    if (base) {
+        classes.apply(base);
+    }
     
     return classes.get();
 };

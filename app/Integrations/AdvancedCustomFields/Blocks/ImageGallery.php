@@ -144,7 +144,7 @@ class ImageGallery extends Block
      */
     public function getDescription(): string
     {
-        return __('Image slider with lightbox, configurable aspect ratio, theme color, and navigation options', 'sleak');
+        return __('Image slider with lightbox, configurable aspect ratio, and navigation options', 'sleak');
     }
 
     /**
@@ -167,7 +167,6 @@ class ImageGallery extends Block
         $showArrows = Acf::getField('show_arrows');
         $showProgress = Acf::getField('show_progress');
         $lightbox = Acf::getField('lightbox');
-        $themeColor = Acf::getField('theme_color') ?: false;
 
         // True/False fields: use getField which returns 1/0, treat 1 as true
         if ($showArrows === null || $showArrows === '') {
@@ -186,10 +185,6 @@ class ImageGallery extends Block
             $lightbox = (bool) $lightbox;
         }
 
-        if (empty($themeColor)) {
-            $themeColor = false;
-        }
-
         return [
             'images' => $images,
             'aspectRatio' => $aspectRatio,
@@ -197,7 +192,6 @@ class ImageGallery extends Block
             'showArrows' => $showArrows,
             'showProgress' => $showProgress,
             'lightbox' => $lightbox,
-            'themeColor' => $themeColor,
         ];
     }
 
@@ -214,23 +208,6 @@ class ImageGallery extends Block
             ])
                 ->setLabel(__('Images', 'sleak'))
                 ->setInstructions(__('Select images for the gallery. Drag to reorder.', 'sleak'))
-
-            ->addField('theme_color', 'theme-color-picker')
-                ->setLabel(__('Theme Color', 'sleak'))
-                ->setInstructions(__('Choose the theme color for navigation and progress bar', 'sleak'))
-                ->setConfig('return_format', 'slug')
-                ->setConfig('allowed_variants', ['500'])
-                ->setConfig('allow_null', true)
-                ->setConfig('default_value', 'primary')
-                ->setConfig('color_mapping', [
-                    'primary' => 'primary-500',
-                    'secondary' => 'secondary-500',
-                    'green' => 'green-500',
-                    'red' => 'red-500',
-                    'orange' => 'orange-500',
-                    'blue' => 'blue-500',
-                    'default' => 'gray-500',
-                ])
 
             ->addSelect('aspect_ratio')
                 ->setLabel(__('Aspect Ratio', 'sleak'))

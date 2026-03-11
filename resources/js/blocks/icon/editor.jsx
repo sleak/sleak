@@ -10,9 +10,9 @@ import {
     TextControl,
     ColorPalette
 } from '@wordpress/components';
-import { getIconAttributes } from './attributes';
 import IconToolbar from './toolbar';
-import { Icon, getIcon } from '../../utilities/icons.jsx';
+import { Icon as SvgIcon, getIcon } from '@utilities/icons.jsx';
+import { Icon as DslIcon } from '@dsl/components';
 
 /**
  * Edit function that defines the editor interface
@@ -21,40 +21,41 @@ export default function Edit({ attributes, setAttributes }) {
     const {
         iconName,
         size = 'md',
-        type = false,
-        theme = false,
-        pill = false,
-        cursor = false,
-        rotate = false,
+        type = 'default',
+        theme = 'default',
+        pill = 'false',
+        cursor = '',
         element = 'div',
         link = {},
         class: customClass = ''
     } = attributes;
 
     const blockProps = useBlockProps();
-    
-    const config = window.componentConfig?.icon || {};
-    const commonConfig = window.componentConfig?.common || {};
-    
-    const { TagName, iconAttributes, innerDivClasses } = getIconAttributes(attributes, config, commonConfig);
-
     const selectedIcon = iconName ? getIcon(iconName) : null;
     const isLink = (link?.href || link?.url) ? true : false;
 
     // Check if element should be link
     const actualElement = isLink ? 'a' : element;
 
+    const normalizedAttributes = {
+        ...attributes,
+        type: type || 'default',
+        theme: theme || 'default',
+        pill: pill === true || pill === 'true' ? 'true' : 'false',
+        element: actualElement,
+    };
+
     // Get Gutenberg's theme color palette
     const wpColorPalette = useSetting('color.palette') || [];
     
-    // Map WordPress color slugs to icon theme values
-    // Only show primary-500, secondary-500, green-500, red-500, yellow-500, gray-900
+    // Map WordPress color slugs to icon theme values (sync with Laravel Icon component)
+    // primary, secondary, success, warning, danger, default
     const colorSlugMapping = {
         'primary-500': 'primary',
         'secondary-500': 'secondary',
         'green-500': 'success',
+        'orange-500': 'warning',
         'red-500': 'danger',
-        'yellow-500': 'warning',
         'gray-900': null, // null means default/empty
     };
     
@@ -85,7 +86,7 @@ export default function Edit({ attributes, setAttributes }) {
 
     // Helper function to get color hex from icon theme value
     const getColorFromValue = (value) => {
-        if (!value) {
+        if (!value || value === 'default') {
             // Return gray-900 color for default/empty
             const gray900 = iconColorPalette.find(c => c.wpSlug === 'gray-900');
 
@@ -118,12 +119,12 @@ export default function Edit({ attributes, setAttributes }) {
 
                     <SelectControl
                         label={__('Type', 'sleak')}
-                        value={type || ''}
+                        value={type}
                         options={[
-                            { label: __('Default', 'sleak'), value: '' },
+                            { label: __('Default', 'sleak'), value: 'default' },
                             { label: __('Boxed', 'sleak'), value: 'boxed' }
                         ]}
-                        onChange={(value) => setAttributes({ type: value || false })}
+                        onChange={(value) => setAttributes({ type: value })}
                     />
 
                     {type === 'boxed' && (
@@ -138,11 +139,10 @@ export default function Edit({ attributes, setAttributes }) {
                                     value={getColorFromValue(theme)}
                                     onChange={(color) => {
                                         if (!color) {
-                                            // Explicitly set to null when cleared
-                                            setAttributes({ theme: null });
+                                            setAttributes({ theme: 'default' });
                                         } else {
                                             const value = getColorValue(color);
-                                            setAttributes({ theme: value || null });
+                                            setAttributes({ theme: value || 'default' });
                                         }
                                     }}
                                     clearable={true}
@@ -151,15 +151,15 @@ export default function Edit({ attributes, setAttributes }) {
 
                             <ToggleControl
                                 label={__('Pill', 'sleak')}
-                                checked={pill}
-                                onChange={(value) => setAttributes({ pill: value })}
+                                checked={pill === 'true' || pill === true}
+                                onChange={(value) => setAttributes({ pill: value ? 'true' : 'false' })}
                             />
                         </>
                     )}
 
                     <SelectControl
                         label={__('Cursor', 'sleak')}
-                        value={cursor || ''}
+                        value={cursor}
                         options={[
                             { label: __('Default', 'sleak'), value: '' },
                             { label: __('Pointer', 'sleak'), value: 'pointer' },
@@ -168,21 +168,7 @@ export default function Edit({ attributes, setAttributes }) {
                             { label: __('Grab', 'sleak'), value: 'grab' },
                             { label: __('Grabbing', 'sleak'), value: 'grabbing' }
                         ]}
-                        onChange={(value) => setAttributes({ cursor: value || false })}
-                    />
-
-                    <SelectControl
-                        label={__('Rotate', 'sleak')}
-                        value={rotate || ''}
-                        options={[
-                            { label: __('None', 'sleak'), value: '' },
-                            { label: __('0°', 'sleak'), value: '0' },
-                            { label: __('90°', 'sleak'), value: '90' },
-                            { label: __('180°', 'sleak'), value: '180' },
-                            { label: __('270°', 'sleak'), value: '270' },
-                            { label: __('360°', 'sleak'), value: '360' }
-                        ]}
-                        onChange={(value) => setAttributes({ rotate: value || false })}
+                        onChange={(value) => setAttributes({ cursor: value })}
                     />
 
                     <SelectControl
@@ -214,28 +200,24 @@ export default function Edit({ attributes, setAttributes }) {
                 </PanelBody>
             </InspectorControls>
 
-            <div {...blockProps}>
-                <TagName {...iconAttributes}>
-                    <div className={innerDivClasses}>
-                        {selectedIcon ? (
-                            <Icon name={selectedIcon.name} className="w-full h-full" />
-                        ) : (
-                            <div style={{
-                                width: '100%',
-                                height: '100%',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                backgroundColor: '#f0f0f0',
-                                borderRadius: '4px',
-                                color: '#999'
-                            }}>
-                                <span style={{ fontSize: '1.2em' }}>?</span>
-                            </div>
-                        )}
+            <DslIcon {...normalizedAttributes} blockProps={blockProps} className={customClass || undefined}>
+                {selectedIcon ? (
+                    <SvgIcon name={selectedIcon.name} className="w-full h-full" />
+                ) : (
+                    <div style={{
+                        width: '100%',
+                        height: '100%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        backgroundColor: '#f0f0f0',
+                        borderRadius: '4px',
+                        color: '#999'
+                    }}>
+                        <span style={{ fontSize: '1.2em' }}>?</span>
                     </div>
-                </TagName>
-            </div>
+                )}
+            </DslIcon>
         </>
     );
 }

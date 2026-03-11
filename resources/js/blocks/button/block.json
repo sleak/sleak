@@ -6,7 +6,7 @@
     "title": "Knapp",
     "category": "sleak",
     "icon": "button",
-    "description": "A button component.",
+    "description": "Ett knappblock.",
     "example": [],
     "supports": {
         "html": false
@@ -38,13 +38,9 @@
             "type": "string",
             "default": "md"
         },
-        "chevron": {
+        "arrow": {
             "type": "boolean",
             "default": false
-        },
-        "chevronDir": {
-            "type": "string",
-            "default": "right"
         },
         "pill": {
             "type": "boolean",
@@ -67,6 +63,10 @@
                 "rel": "",
                 "download": ""
             }
+        },
+        "iconName": {
+            "type": "string",
+            "default": ""
         }
     }
 }

@@ -1,10 +1,8 @@
-/* Ensure fonts remain correct when ACF blocks are registered */
 .block-editor-block-list__layout {
     font-family: var(--font-sans) !important;
 }
 
-html .post-type-page .is-root-container > .wp-block:not([data-type="sleak/section"]),
-html .post-type-post .is-root-container > .wp-block:not([data-type="sleak/section"]) {
+html .is-root-container > .wp-block:not([data-type="sleak/section"]) {
     margin-bottom: 1rem !important;
     margin-top: 1rem !important;
 }
@@ -40,14 +38,22 @@ html .post-type-page .is-root-container > .wp-block > .wp-block {
     margin: revert-layer;
 }
 
+:not(.block-editor-block-list__layout) .hidden {
+    display: revert-layer;
+}
 :where(.editor-styles-wrapper) p {
     line-height: 1.5;
 }
 
-html .post-type-page .is-root-container a,
-html .post-type-post .is-root-container a  {
+html .is-root-container a,
+html .is-root-container a  {
     color: revert-layer;
 }
+
+input, select, textarea, button {
+    font-weight: revert-layer;
+}
+
 
 .edit-post-visual-editor__post-title-wrapper .wp-block-post-title {
     @apply font-sans;
@@ -60,6 +66,21 @@ html .post-type-post .is-root-container a  {
 .block-editor-inner-blocks,
 .block-editor-block-list__layout:not(.wp-block-list):not(.wp-block-list-item):not(.wp-block-group):not(.wp-block-quote) {
     display: contents;
+}
+
+.editor-styles-wrapper .acf-block-preview .block-editor-block-list:not([data-type="visitpitea/buttons"]) .block-editor-block-list__layout,
+.editor-styles-wrapper .acf-block-preview .block-editor-block-list__layout {
+    display: block !important;
+}
+
+.block-editor__container img:not([class^="h-"]),
+.block-editor__container img:not([class*=" h-"]) {
+    height: inherit;
+}
+
+.block-editor__container img[class^="h-"],
+.block-editor__container img[class*=" h-"] {
+    height: revert-layer;
 }
 
 .block-editor__container img {
@@ -78,8 +99,16 @@ html .post-type-post .editor-visual-editor__post-title-wrapper {
     max-width: 72rem;
 }
 
+.block-editor-block-list__layout.is-root-container > .acf-block-component {
+    max-width: 100%;
+}
+
 .editor-sidebar .acf-block-panel {
     display: none;
+}
+
+.alternate {
+    background-color: revert-layer;
 }
 
 /* Space nested-y utilities for Gutenberg editor using Tailwind spacing scale */

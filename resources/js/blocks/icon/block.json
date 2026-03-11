@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/icon",
     "version": "0.1.0",
-    "title": "Icon",
+    "title": "Ikon",
     "category": "sleak",
     "icon": "star-filled",
-    "description": "An icon component.",
+    "description": "Ett ikonblock.",
     "example": [],
     "supports": {
         "html": false
@@ -29,11 +29,7 @@
         },
         "cursor": {
             "type": "string",
-            "default": false
-        },
-        "rotate": {
-            "type": "string",
-            "default": false
+            "default": ""
         },
         "element": {
             "type": "string",
@@ -41,15 +37,15 @@
         },
         "type": {
             "type": "string",
-            "default": false
+            "default": "default"
         },
         "theme": {
             "type": "string",
-            "default": false
+            "default": "default"
         },
         "pill": {
-            "type": "boolean",
-            "default": false
+            "type": "string",
+            "default": "false"
         },
         "link": {
             "type": "object",

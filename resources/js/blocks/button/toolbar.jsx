@@ -1,70 +1,132 @@
 import { ToolbarGroup, ToolbarButton, Popover } from '@wordpress/components';
-import { BlockControls } from '@wordpress/block-editor';
+import {
+    BlockControls,
+    __experimentalLinkControl as LinkControl,
+} from '@wordpress/block-editor';
 import { useState, useRef } from '@wordpress/element';
-import { __experimentalLinkControl as LinkControl } from '@wordpress/block-editor';
+import { __ } from '@wordpress/i18n';
+import { IconPickerToolbarButton } from '../shared/IconPicker.jsx';
 
 const ButtonToolbar = ({ attributes, setAttributes }) => {
-  const [isLinkPickerVisible, setIsLinkPickerVisible] = useState(false);
-  const buttonRef = useRef(null);
+    const { link } = attributes;
+    const [isLinkPickerVisible, setIsLinkPickerVisible] = useState(false);
+    const linkButtonRef = useRef(null);
 
-  const onChangeLink = (newLink) => {
-    setAttributes({
-      link: {
-        ...attributes.link,
-        href: newLink.url,
-        target: newLink.opensInNewTab ? '_blank' : '',
-        rel: newLink.opensInNewTab ? 'noopener noreferrer' : ''
-      }
-    });
-    setIsLinkPickerVisible(false);
-  };
+    const isLink = (link?.href || link?.url) ? true : false;
 
-  return (
-    <>
-      <BlockControls>
-        <ToolbarGroup>
-          <ToolbarButton
-            ref={buttonRef}
-            icon="admin-links"
-            label="Insert Link"
-            onClick={() => setIsLinkPickerVisible((prev) => !prev)}
-            isPressed={isLinkPickerVisible}
-          />
-        </ToolbarGroup>
-      </BlockControls>
+    const onChangeLink = (newLink) => {
+        const url = newLink?.url;
+        if (!newLink || !url || url.trim() === '') {
+            removeLink();
+            setIsLinkPickerVisible(false);
+            return;
+        }
 
-      {isLinkPickerVisible && (
-        <Popover
-          anchorRef={buttonRef.current}
-          position="bottom center"
-          onClose={() => setIsLinkPickerVisible(false)}
-        >
-          <LinkControl
-            searchInputPlaceholder="Search or type URL"
-            value={{
-              url: attributes.link?.href || '',
-              opensInNewTab: attributes.link?.target === '_blank'
-            }}
-            onChange={onChangeLink}
-            settings={[
-              {
-                id: 'opensInNewTab',
-                title: 'Open in new tab',
-                onChange: (isChecked) => setAttributes({
-                  link: {
-                    ...attributes.link,
-                    target: isChecked ? '_blank' : '',
-                    rel: isChecked ? 'noopener noreferrer' : ''
-                  }
-                }),
-                checked: attributes.link?.target === '_blank'
-              }
-            ]}
-          />
-        </Popover>
-      )}
-    </>
-  );
+        setAttributes({
+            link: {
+                ...attributes.link,
+                href: url.trim(),
+                title: newLink.title || '',
+                target: newLink.opensInNewTab ? '_blank' : '',
+                rel: newLink.opensInNewTab ? 'noopener noreferrer' : '',
+                download: '',
+            },
+        });
+        setIsLinkPickerVisible(false);
+    };
+
+    const removeLink = () => {
+        setAttributes({
+            link: {
+                href: '',
+                title: '',
+                target: '',
+                rel: '',
+                download: '',
+            },
+        });
+    };
+
+    return (
+        <>
+            <BlockControls>
+                <ToolbarGroup>
+                    <IconPickerToolbarButton
+                        value={attributes.iconName}
+                        onChange={(name) =>
+                            setAttributes({ iconName: name || null })
+                        }
+                        allowClear={true}
+                    />
+
+                    <ToolbarButton
+                        ref={linkButtonRef}
+                        icon="admin-links"
+                        label={
+                            isLink
+                                ? __('Edit Link', 'sleak')
+                                : __('Insert Link', 'sleak')
+                        }
+                        onClick={() =>
+                            setIsLinkPickerVisible((prev) => !prev)
+                        }
+                        isPressed={isLinkPickerVisible}
+                    />
+                    {isLink && (
+                        <ToolbarButton
+                            icon="editor-unlink"
+                            label={__('Remove Link', 'sleak')}
+                            onClick={removeLink}
+                        />
+                    )}
+                </ToolbarGroup>
+            </BlockControls>
+
+            {isLinkPickerVisible && (
+                <Popover
+                    anchorRef={linkButtonRef.current}
+                    position="bottom center"
+                    onClose={() => setIsLinkPickerVisible(false)}
+                >
+                    <LinkControl
+                        searchInputPlaceholder={__(
+                            'Search or type URL',
+                            'sleak'
+                        )}
+                        value={
+                            link?.href || link?.url
+                                ? {
+                                      url: link?.href || link?.url || '',
+                                      opensInNewTab: link?.target === '_blank',
+                                  }
+                                : undefined
+                        }
+                        onChange={onChangeLink}
+                        onRemove={removeLink}
+                        hasRichPreviews={false}
+                        forceIsEditingLink={isLinkPickerVisible}
+                        settings={[
+                            {
+                                id: 'opensInNewTab',
+                                title: __('Open in new tab', 'sleak'),
+                                onChange: (isChecked) =>
+                                    setAttributes({
+                                        link: {
+                                            ...attributes.link,
+                                            target: isChecked ? '_blank' : '',
+                                            rel: isChecked
+                                                ? 'noopener noreferrer'
+                                                : '',
+                                        },
+                                    }),
+                                checked: link?.target === '_blank',
+                            },
+                        ]}
+                    />
+                </Popover>
+            )}
+        </>
+    );
 };
 
-export default ButtonToolbar; 
+export default ButtonToolbar;
