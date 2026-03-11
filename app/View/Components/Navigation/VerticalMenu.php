@@ -380,7 +380,7 @@ class VerticalMenu extends Component
     /**
      * Get Tailwind color classes for menu items based on color name.
      *
-     * @param string|null $color Color name (viola, blueberry, etc.) or null for default gray
+     * @param string|null $color Color name (primary, secondary, etc.) or null for default gray
      * @return array Array with keys: base, hover, active, focus
      */
     protected function getColorClasses(?string $color): array

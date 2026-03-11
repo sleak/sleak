@@ -2,40 +2,12 @@
 
 namespace App\View\Components\Ui;
 
-use Roots\Acorn\View\Component;
-use App\Utilities\ClassFactory;
-use App\Utilities\AttributeFactory;
+use App\Abstracts\BaseComponent;
+use App\Dsl\Component;
+use App\Dsl\Element;
 
-class Alert extends Component
+class Alert extends BaseComponent
 {
-    /**
-     * Name.
-     *
-     * @var string
-     */
-    public $name = 'alert';
-
-    /**
-     * The alert computed html attributes.
-     *
-     * @var array
-     */
-    public $attr = [];
-
-    /**
-     * The alert config.
-     *
-     * @var array
-     */
-    protected $config;
-
-    /**
-     * The common config.
-     *
-     * @var array
-     */
-    protected $commonConfig;
-
     /**
      * Create the component instance.
      */
@@ -55,140 +27,71 @@ class Alert extends Component
         public $type = 'info',
 
         /**
-         * The alert message.
-         *
-         * @var string
-         */
-        public $message = null,
-
-        /**
          * The alert class.
          *
          * @var string
          */
         public $class = false,
 
-        /**
-         * The icon name (heroicon name without heroicon-o- prefix).
-         *
-         * @var string|null
-         */
-        public $icon = null,
     ) {
-        $this->config = config('components.alert', []);
-        $this->commonConfig = config('components.common', []);
-        $this->textColorClass = $this->getTextColorClass();
-        $this->iconColorClass = $this->getIconColorClass();
-        $this->iconComponent = $this->getIconComponent();
-        $this->attr = $this->buildAttributes();
+        parent::__construct(...func_get_args());
     }
 
     /**
-     * The text color class.
-     *
-     * @var string
+     * Compose component config (DSL configuration).
+     * 
+     * @return array|null Component config array or null to use config file
      */
-    public $textColorClass;
-
-    /**
-     * The icon color class.
-     *
-     * @var string
-     */
-    public $iconColorClass;
-
-    /**
-     * The icon component name.
-     *
-     * @var string
-     */
-    public $iconComponent;
-
-    public function buildAttributes()
+    public static function compose(): ?array
     {
-        $classes = new ClassFactory();
-
-        // Base alert classes
-        if (isset($this->config['base'])) {
-            $classes->apply($this->config['base']);
-        }
-
-        // Type-based styling
-        if ($this->type && isset($this->config['themeColor'][$this->type])) {
-            $classes->apply($this->config['themeColor'][$this->type]);
-        }
-
-        if ($this->class) {
-            $classes->add($this->class);
-        }
-
-        $attr = new AttributeFactory();
-        $attr->add('class', $classes->get());
-
-        if ($this->name) {
-            $attr->add('data-component', $this->name);
-        }
-
-        return $attr->toArray();
-    }
-
-    /**
-     * Get the text color class based on type.
-     *
-     * @return string
-     */
-    public function getTextColorClass()
-    {
-        return match ($this->type) {
-            'success' => 'text-green-800',
-            'warning' => 'text-orange-800',
-            'error' => 'text-red-800',
-            default => 'text-blue-800'
-        };
-    }
-
-    /**
-     * Get the icon color class based on type.
-     *
-     * @return string
-     */
-    public function getIconColorClass()
-    {
-        return match ($this->type) {
-            'success' => 'text-green-600',
-            'warning' => 'text-orange-600',
-            'error' => 'text-red-600',
-            default => 'text-blue-600'
-        };
-    }
-
-    /**
-     * Get the icon component name based on icon prop or type.
-     *
-     * @return string
-     */
-    public function getIconComponent()
-    {
-        if ($this->icon) {
-            return "heroicon-o-{$this->icon}";
-        }
-
-        return match ($this->type) {
-            'success' => 'heroicon-o-check-circle',
-            'warning' => 'heroicon-o-exclamation-triangle',
-            'error' => 'heroicon-o-x-circle',
-            default => 'heroicon-o-information-circle'
-        };
-    }
-
-    /**
-     * Get the view / contents that represent the component.
-     *
-     * @return \Illuminate\View\View|string
-     */
-    public function render()
-    {
-        return $this->view('components.ui.alert');
+        return Component::make('alert')
+            ->meta(
+                element: 'div',
+                slot: 'wrapper.content'
+            )
+            ->baseClasses('rounded-lg border p-4 contrast-more:ring-1 contrast-more:ring-black')
+            ->attribute('type')
+                ->variant('info', 'bg-blue-50 border-blue-200')
+                ->variant('success', 'bg-green-50 border-green-200')
+                ->variant('warning', 'bg-orange-50 border-orange-200')
+                ->variant('error', 'bg-red-50 border-red-200')
+                ->variant('current', 'bg-current-50 border-current-200')
+                ->end()
+            ->structure(
+                Element::div('wrapper')
+                    ->classes('flex items-start gap-x-3')
+                    ->children(
+                        Element::div('icon')
+                            ->classes('leading-none')
+                            ->attribute('type')
+                                ->variant('info', 'text-blue-600')
+                                ->variant('success', 'text-green-600')
+                                ->variant('warning', 'text-orange-600')
+                                ->variant('error', 'text-red-600')
+                                ->variant('current', 'text-current-600')
+                                ->end()
+                            ->component('icon')
+                                ->map('type', [
+                                    'info' => 'heroicon-o-information-circle',
+                                    'success' => 'heroicon-o-check-circle',
+                                    'warning' => 'heroicon-o-exclamation-triangle',
+                                    'error' => 'heroicon-o-x-circle',
+                                    'current' => 'heroicon-o-information-circle',
+                                ])
+                                ->class('size-7')
+                                ->end(),
+                        Element::div('content')
+                            ->classes('flex-1 space-nested-y-1 space-y-1')
+                            ->attribute('type')
+                                ->variant('info', 'text-blue-800')
+                                ->variant('success', 'text-green-800')
+                                ->variant('warning', 'text-orange-800')
+                                ->variant('error', 'text-red-800')
+                                ->variant('current', 'text-current-800')
+                                ->end()
+                            ->slot()
+                    )
+            )
+            ->toConfigArray();
     }
 }
-

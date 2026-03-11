@@ -94,6 +94,7 @@ class Offcanvas extends Component
 
         // Base offcanvas wrapper classes
         $classes->apply('offcanvas-wrapper');
+        $classes->apply('leading-0');
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
@@ -104,6 +105,7 @@ class Offcanvas extends Component
 
         if ($this->dataRef) {
             $attr->add('data-ref', $this->dataRef);
+            $attr->add('id', $this->dataRef);
         }
 
         return $attr->toArray();
@@ -129,4 +131,3 @@ class Offcanvas extends Component
         return $this->view('components.ui.offcanvas');
     }
 }
-

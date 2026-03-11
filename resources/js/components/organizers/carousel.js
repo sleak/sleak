@@ -11,7 +11,8 @@ export function initCarousels() {
         const showArrows = carouselElement.dataset.showArrows === 'true';
         const showDots = carouselElement.dataset.showDots === 'true';
         const showProgress = carouselElement.dataset.showProgress === 'true';
-        
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
         // Parse options from data attribute
         // Note: dataset automatically converts kebab-case to camelCase and decodes HTML entities
         let options = {};
@@ -39,6 +40,10 @@ export function initCarousels() {
             }
         }
 
+        if (prefersReducedMotion) {
+            options = { ...options, duration: 0 };
+        }
+
         // Initialize Embla - pass the viewport (carouselElement) not the container
         // Embla expects the viewport element (overflow container) as first argument
         const embla = EmblaCarousel(carouselElement, options);
@@ -49,20 +54,34 @@ export function initCarousels() {
             const nextButton = carouselElement.querySelector(`[data-embla-next="${uniqueId}"]`);
 
             if (prevButton) {
-                prevButton.addEventListener('click', () => embla.scrollPrev());
+                prevButton.addEventListener('click', () => embla.scrollPrev(prefersReducedMotion));
             }
 
             if (nextButton) {
-                nextButton.addEventListener('click', () => embla.scrollNext());
+                nextButton.addEventListener('click', () => embla.scrollNext(prefersReducedMotion));
             }
 
             // Update button states
             const updateButtonStates = () => {
                 if (prevButton) {
-                    prevButton.disabled = !embla.canScrollPrev();
+                    const isDisabled = !embla.canScrollPrev();
+                    prevButton.disabled = isDisabled;
+                    
+                    // Hide wrapper for inline arrows when disabled
+                    const prevWrapper = carouselElement.querySelector('[data-embla-arrow-wrapper="prev"]');
+                    if (prevWrapper) {
+                        prevWrapper.classList.toggle('hidden', isDisabled);
+                    }
                 }
                 if (nextButton) {
-                    nextButton.disabled = !embla.canScrollNext();
+                    const isDisabled = !embla.canScrollNext();
+                    nextButton.disabled = isDisabled;
+                    
+                    // Hide wrapper for inline arrows when disabled
+                    const nextWrapper = carouselElement.querySelector('[data-embla-arrow-wrapper="next"]');
+                    if (nextWrapper) {
+                        nextWrapper.classList.toggle('hidden', isDisabled);
+                    }
                 }
             };
 
@@ -75,9 +94,11 @@ export function initCarousels() {
             const dotsContainer = carouselElement.querySelector(`[data-embla-dots="${uniqueId}"]`);
             if (dotsContainer) {
                 let dots = [];
-                const baseDotClass = 'w-3 h-3 rounded-full border-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900/30';
+                const baseDotClass = prefersReducedMotion
+                    ? 'w-3 h-3 rounded-full border-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900/30'
+                    : 'w-3 h-3 rounded-full border-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900/30';
                 const inactiveDotClass = 'border-gray-200 bg-white hover:border-gray-400';
-                const activeDotClass = 'border-primary-500 bg-primary-500';
+                const activeDotClass = 'border-current-500 bg-current-500';
 
                 const applyDotState = (dot, isActive) => {
                     dot.className = `${baseDotClass} ${isActive ? activeDotClass : inactiveDotClass}`;
@@ -98,7 +119,7 @@ export function initCarousels() {
                         const dot = document.createElement('button');
                         dot.type = 'button';
                         dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
-                        dot.addEventListener('click', () => embla.scrollTo(i));
+                        dot.addEventListener('click', () => embla.scrollTo(i, prefersReducedMotion));
                         applyDotState(dot, false);
                         dotsContainer.appendChild(dot);
                         dots.push(dot);
@@ -151,4 +172,3 @@ export function initCarousels() {
         }
     });
 }
-

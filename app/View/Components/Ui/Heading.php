@@ -2,37 +2,22 @@
 
 namespace App\View\Components\Ui;
 
-use Roots\Acorn\View\Component;
-use App\Utilities\ClassFactory;
-use App\Utilities\AttributeFactory;
+use App\Abstracts\BaseComponent;
+use App\Dsl\Component;
 
-class Heading extends Component
+class Heading extends BaseComponent
 {
-    /**
-     * Name.
-     *
-     * @var string
-     */
-    public $name = 'heading';
-
-    /**
-     * The heading computed html attributes.
-     *
-     * @var array
-     */
-    public $attr = [];
-
-    /**
-     * The heading config.
-     *
-     * @var array
-     */
-    protected $config;
-
     /**
      * Create the component instance.
      */
     public function __construct(
+        /**
+         * The heading element
+         *
+         * @var string
+         */
+        public $element = null,
+
         /**
          * The heading level (1-6)
          *
@@ -57,46 +42,65 @@ class Heading extends Component
         // Ensure level is between 1 and 6
         $this->level = max(1, min(6, (int) $this->level));
         
-        $this->config = config('components.heading', []);
-        $this->attr = $this->buildAttributes();
-    }
-
-    public function buildAttributes()
-    {
-        $classes = new ClassFactory();
-
-        $classes->apply('tracking-tight text-balance');
-
-        // Get size class - use size prop if provided, otherwise use level-based default
-        if ($this->size !== false && isset($this->config['sizes'][$this->size])) {
-            $classes->apply($this->config['sizes'][$this->size]);
-        } elseif (isset($this->config['levels'][$this->level])) {
-            $classes->apply($this->config['levels'][$this->level]);
-        }
-
-        // Add custom class if provided
-        if ($this->class) {
-            $classes->apply($this->class);
-        }
-
-        $attr = new AttributeFactory();
-        $attr->add('class', $classes->get());
-
-        if ($this->name) {
-            $attr->add('data-component', $this->name);
-        }
-
-        return $attr->toArray();
+        parent::__construct(...func_get_args());
     }
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return \Illuminate\View\View|string
+     * Compose component config (DSL configuration).
+     * 
+     * @return array|null Component config array or null to use config file
      */
-    public function render()
+    public static function compose(): ?array
+    {   
+        return Component::make('heading')
+            ->meta(
+                element: 'div',
+            )
+            ->baseClasses('font-semibold tracking-tight text-balance')
+
+            ->attribute('level')
+                ->conditional('size', '==', false)
+                ->variant(1, 'text-6xl')
+                ->variant(2, 'text-4xl')
+                ->variant(3, 'text-3xl')
+                ->variant(4, 'text-xl')
+                ->variant(5, 'text-lg')
+                ->variant(6, 'text-base')
+                ->end()
+            
+            ->attribute('size')
+                ->variant('xs', 'text-xs')
+                ->variant('sm', 'text-sm')
+                ->variant('md', 'text-base')
+                ->variant('lg', 'text-lg')
+                ->variant('xl', 'text-xl')
+                ->variant('2xl', 'text-2xl')
+                ->variant('3xl', 'text-3xl')
+                ->variant('4xl', 'text-4xl')
+                ->variant('5xl', 'text-5xl')
+                ->variant('6xl', 'text-6xl')
+                ->variant('7xl', 'text-7xl')
+                ->variant('8xl', 'text-8xl')
+                ->variant('9xl', 'text-9xl')
+                ->end()
+
+            ->toConfigArray();
+    }
+
+    /**
+     * Initialize the component (called after config loading).
+     * Set element dynamically based on level only if element is null.
+     * This allows passing div or span for SEO-neutral headings.
+     *
+     * @param mixed ...$args
+     * @return void
+     */
+    protected function initialize(...$args)
     {
-        return $this->view('components.ui.heading');
+        parent::initialize(...$args);
+        
+        if ($this->element === null) {
+            $this->element = "h{$this->level}";
+        }
     }
 }
-

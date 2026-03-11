@@ -2,41 +2,12 @@
 
 namespace App\View\Components\Ui;
 
-use Roots\Acorn\View\Component;
-use App\Utilities\ClassFactory;
-use App\Utilities\AttributeFactory;
-use App\Utilities\General;
+use App\Abstracts\BaseComponent;
+use App\Dsl\Component;
+use App\Dsl\Element;
 
-class Button extends Component
+class Button extends BaseComponent
 {
-    /**
-     * Name.
-     *
-     * @var string
-     */
-    public $name = 'button';
-
-    /**
-     * The button computed html attributes.
-     *
-     * @var array
-     */
-    public $attr = [];
-
-    /**
-     * The button config.
-     *
-     * @var array
-     */
-    protected $config;
-
-    /**
-     * The common config.
-     *
-     * @var array
-     */
-    protected $commonConfig;
-
     /**
      * Create the component instance.
      */
@@ -44,9 +15,9 @@ class Button extends Component
         /**
          * The button element.
          *
-         * @var string
+         * @var string|null
          */
-        public $element = 'button',
+        public $element = null,
 
         /**
          * The button theme type.
@@ -60,7 +31,7 @@ class Button extends Component
          *
          * @var string
          */
-        public $themeColor = false,
+        public $themeColor = 'default',
 
         /**
          * The button size
@@ -70,11 +41,11 @@ class Button extends Component
         public $size = 'md',
 
         /**
-         * The button chevron
+         * The button arrow
          *
          * @var string|bool
          */
-        public $chevron = false,
+        public $arrow = false,
 
         /**
          * The button pill
@@ -109,121 +80,93 @@ class Button extends Component
          * @var string
          */
         public $class = false,
+    ) {
+        parent::__construct(...func_get_args());
+    }
 
         /**
-         * The button custom attributes.
+     * Compose component config (DSL configuration).
          *
-         * @var array
+     * @return array|null Component config array or null to use config file
          */
-        public $atts = false,
-    ) {
-        $this->config = config('components.button', []);
-        $this->commonConfig = config('components.common', []);
-        $this->attr = $this->buildAttributes();
-    }
-
-    public function buildAttributes()
+    public static function compose(): ?array
     {
-        $classes = new ClassFactory();
+        return Component::make('button')
+            ->meta(
+                element: 'button',
+                slot: 'content',
+            )
+            
+            ->link()
+            
+            ->baseClasses(
+                'inline-flex items-center justify-center gap-x-1 cursor-pointer font-semibold leading-normal transition-colors duration-200 ' .
+                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:underline focus-visible:underline-offset-4 ' .
+                'no-underline hover:underline hover:underline-offset-4 contrast-more:ring-1 contrast-more:ring-black'
+            )
 
-        // Base button classes
-        if (isset($this->config['base'])) {
-            $classes->apply($this->config['base']);
-        }
+            ->attribute('size')
+                ->variant('xs', 'px-3 py-1.5 text-xs')
+                ->variant('sm', 'px-4 py-2.5 text-sm')
+                ->variant('md', 'px-6 py-3 text-sm')
+                ->variant('lg', 'px-7 py-3.5 text-base')
+                ->variant('xl', 'px-9 py-4 text-lg')
+                ->end()
 
-        // Theme type and color combinations
-        $colorKey = $this->themeColor ?: 'default';
-        if (isset($this->config['themeColor'][$colorKey][$this->themeType])) {
-            $classes->apply($this->config['themeColor'][$colorKey][$this->themeType]);
-        }
+            ->attribute('arrow')
+                ->variant('true', 'gap-x-1')
+                ->end()
 
-        // Pill styling
-        $pillKey = $this->pill ? 'true' : 'false';
-        if (isset($this->config['pill'][$pillKey])) {
-            $classes->apply($this->config['pill'][$pillKey]);
-        }
+            ->attribute('pill')
+                ->variant('true', 'rounded-full')
+                ->variant('false', 'rounded-lg')
+                ->end()
 
-        // Size mapping
-        if ($this->size && isset($this->config['size'][$this->size])) {
-            $classes->apply($this->config['size'][$this->size]);
-        }
+            ->matrix('themeColor', 'themeType')
+                ->when('primary')
+                    ->and('solid', 'bg-primary-500 text-white dark:text-black hover:bg-primary-600 focus-visible:outline-primary-600')
+                    ->and('outline', 'border border-primary-500 text-primary-600 hover:bg-primary-50 focus-visible:outline-primary-600')
+                ->when('secondary')
+                    ->and('solid', 'bg-secondary-500 text-white dark:text-black hover:bg-secondary-600 focus-visible:outline-secondary-600')
+                    ->and('outline', 'border border-secondary-300 text-secondary-700 hover:bg-secondary-50 focus-visible:outline-secondary-600')
+                ->when('success')
+                    ->and('solid', 'bg-green-500 text-white dark:text-black hover:bg-green-600 focus-visible:outline-green-600')
+                    ->and('outline', 'border border-green-500 text-green-600 hover:bg-green-50 focus-visible:outline-green-600')
+                ->when('danger')
+                    ->and('solid', 'bg-red-500 text-white dark:text-black hover:bg-red-500 focus-visible:outline-red-600')
+                    ->and('outline', 'border border-red-500 text-red-600 hover:bg-red-50 focus-visible:outline-red-600')
+                ->when('warning')
+                    ->and('solid', 'bg-orange-500 text-white dark:text-black hover:bg-orange-600 focus-visible:outline-orange-600')
+                    ->and('outline', 'border border-orange-500 text-orange-600 hover:bg-orange-50 focus-visible:outline-orange-600')
+                ->when('current')
+                    ->and('solid', 'bg-current-500 text-white dark:text-black hover:bg-current-600 focus-visible:outline-current-600')
+                    ->and('outline', 'border border-current-500 text-current-600 hover:bg-current-50 focus-visible:outline-current-600')
+                ->when('default')
+                    ->and('solid', 'bg-gray-900 text-white hover:bg-gray-700 focus-visible:outline-gray-600')
+                    ->and('outline', 'border border-gray-800 text-gray-800 hover:bg-gray-100/50 dark:hover:bg-gray-900/20 focus-visible:outline-gray-600')
+                ->end()
 
-        // Chevron styling
-        if ($this->chevron && isset($this->config['chevron'])) {
-            $classes->apply($this->config['chevron']);
-        }
+            ->dynamicAttribute('type', 'type', 'string')
+            ->dynamicAttribute('href', 'link.href', 'string')
+            ->dynamicAttribute('role', 'link.href', 'string', 'button')
+            ->dynamicAttribute('title', 'link.title', 'string')
+            ->dynamicAttribute('target', 'link.target', 'string')
+            ->dynamicAttribute('rel', 'link.rel', 'string')
+            ->dynamicAttribute('download', 'link.download', 'string')
+            ->dynamicAttribute('data-arrow', 'arrow', 'bool')
+            ->removeAttribute('type', 'link.href')
+            ->removeAttribute('type', 'link.url')
 
-        if ($this->class) {
-            $classes->add($this->class);
-        }
-
-        $attr = new AttributeFactory();
-        $attr->add('class', $classes->get());
-
-        if ($this->type) {
-            $attr->add('type', $this->type);
-        }
-
-        if (gettype($this->link) === 'string') {
-            $this->link = General::buildLink($this->link);
-        } else {
-            $this->link = (object) ($this->link ?: []);
-        }
-
-        /** @var object $link */
-        $link = $this->link;
-
-        if (isset($link->href) && $link->href) {
-            $attr->add('href', $link->href);
-            $attr->add('role', 'button');
-            $attr->remove('type');
-
-            $this->element = 'a';
-        }
-
-        if (isset($link->url) && $link->url) {
-            $attr->add('href', $link->url);
-
-            $attr->add('role', 'button');
-            $attr->remove('type');
-
-            $this->element = 'a';
-        }
-
-        if (isset($link->title) && $link->title) {
-            $attr->add('title', $link->title);
-        }
-
-        if (isset($link->target) && $link->target) {
-            $attr->add('target', $link->target);
-        }
-
-        if (isset($link->rel) && $link->rel) {
-            $attr->add('rel', $link->rel);
-        }
-
-        if (isset($link->download) && $link->download) {
-            $attr->add('download', $link->download);
-        }
-
-        if ($this->name) {
-            $attr->add('data-component', $this->name);
-        }
-
-        if ($this->chevron) {
-            $attr->add('data-chevron', true);
-        }
-
-        return $attr->toArray();
-    }
-
-    /**
-     * Get the view / contents that represent the component.
-     *
-     * @return \Illuminate\View\View|string
-     */
-    public function render()
-    {
-        return $this->view('components.ui.button');
+            ->structure(
+                Element::fragment('content')
+                    ->children(
+                        Element::fragment('iconSlot')
+                            ->propSlot('icon'),
+                        Element::fragment('label')
+                            ->richText('label', __('Button text...', 'sleak'), []),
+                    )
+                    ->slot()
+            )
+            ->toConfigArray();
     }
 }

@@ -104,15 +104,15 @@ class FieldThemeColorPicker extends \acf_field
 
         $this->renderSetting('color_mapping', [
             'label'        => __('Color Mapping', 'sleak'),
-            'instructions' => __('Map custom names to color slugs. Can be set as an array in code or entered as text (one per line). Format: custom-name: color-slug. Example: viola: viola-500', 'sleak'),
+            'instructions' => __('Map custom names to color slugs. Can be set as an array in code or entered as text (one per line). Format: custom-name: color-slug. Example: primary: primary-500', 'sleak'),
             'type'         => 'textarea',
-            'placeholder'  => "viola: viola-500\nviola-dark: viola-800\nblueberry: blueberry-500",
+            'placeholder'  => "primary: primary-500\nsecondary: secondary-500\nsuccess: success-500\nwarning: warning-500\ndanger: danger-500",
             'rows'         => 5,
         ], $field);
 
         $this->renderSetting('default_value', [
             'label'        => __('Default Color', 'sleak'),
-            'instructions' => __('Default color slug or mapped name (e.g., red-500 or viola)', 'sleak'),
+            'instructions' => __('Default color slug or mapped name (e.g., red-500 or primary)', 'sleak'),
             'type'         => 'text',
             'placeholder'  => 'red-500',
         ], $field);

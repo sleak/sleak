@@ -1,4 +1,4 @@
 <div {!! $attributes->merge($attr) !!}>
-    {!! $slot !!}
+    {!! $content !!}
 </div>
 

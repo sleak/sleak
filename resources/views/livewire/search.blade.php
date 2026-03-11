@@ -66,7 +66,7 @@
                                     <p class="text-gray-700 line-clamp-1">{!! $result['excerpt'] !!}</p>
                                 @endif
 
-                                <x-ui.link :link="['href' => $result['url']]" arrow="right" theme-color="viola">
+                                <x-ui.link :link="['href' => $result['url']]" arrow="right" theme-color="primary">
                                     {!! __('Read More', 'sleak') !!}
                                 </x-ui.link>
                             </div>

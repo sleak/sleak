@@ -2,41 +2,12 @@
 
 namespace App\View\Components\Ui;
 
-use Roots\Acorn\View\Component;
-use App\Utilities\ClassFactory;
-use App\Utilities\AttributeFactory;
-use App\Utilities\General;
+use App\Abstracts\BaseComponent;
+use App\Dsl\Component;
+use App\Dsl\Element;
 
-class Icon extends Component
+class Icon extends BaseComponent
 {
-    /**
-     * Name.
-     *
-     * @var string
-     */
-    public $name = 'icon';
-
-    /**
-     * The icon computed html attributes.
-     *
-     * @var array
-     */
-    public $attr = [];
-
-    /**
-     * The inner div classes.
-     *
-     * @var string
-     */
-    public $innerDivClasses = '';
-
-    /**
-     * The icon config.
-     *
-     * @var array
-     */
-    protected $config;
-
     /**
      * Create the component instance.
      */
@@ -56,39 +27,32 @@ class Icon extends Component
         public $cursor = false,
 
         /**
-         * The icon rotation value.
-         *
-         * @var string|false
-         */
-        public $rotate = false,
-
-        /**
          * The icon element.
          *
-         * @var string
+         * @var string|null
          */
-        public $element = 'div',
+        public $element = null,
 
         /**
          * The icon type.
          *
-         * @var string|false
+         * @var string
          */
-        public $type = false,
+        public $type = 'default',
 
         /**
          * The icon theme color.
          *
-         * @var string|false
+         * @var string
          */
-        public $theme = false,
+        public $theme = 'default',
 
         /**
          * The icon pill style.
          *
-         * @var bool
+         * @var string
          */
-        public $pill = false,
+        public $pill = 'false',
 
         /**
          * The icon link.
@@ -109,165 +73,136 @@ class Icon extends Component
          * @var string|false
          */
         public $class = false,
+
+        /**
+         * The icon style.
+         *
+         * @var string|null
+         */
+        public $style = null,
+
+        /**
+         * Whether the icon is interactive (button or link).
+         *
+         * @var bool
+         */
+        public $isInteractive = false,
     ) {
-        $this->config = config('components.icon', []);
-        $this->attr = $this->buildAttributes();
-    }
-
-    public function buildAttributes()
-    {
-        $classes = new ClassFactory();
-
-        // Base icon classes
-        if (isset($this->config['base'])) {
-            $classes->apply($this->config['base']);
-        }
-
-        // Size classes
-        $sizeClasses = '';
-        if ($this->size && isset($this->config['size'][$this->size])) {
-            $sizeClasses = $this->config['size'][$this->size];
-        }
-
-        // Boxed styling
-        if ($this->type === 'boxed') {
-            // Padding based on size
-            if ($this->size && isset($this->config['type']['boxed'][$this->size])) {
-                $classes->apply($this->config['type']['boxed'][$this->size]);
-            }
-
-            // Inner div gets the size classes when boxed
-            $innerDivBoxed = $this->config['innerDiv']['boxed'] ?? 'flex items-center justify-center [&>svg]:w-full [&>svg]:h-full';
-            $this->innerDivClasses = "{$sizeClasses} {$innerDivBoxed}";
-
-            // Pill styling (only applies when boxed)
-            $pillKey = $this->pill ? 'true' : 'false';
-            if (isset($this->config['pill'][$pillKey])) {
-                $classes->apply($this->config['pill'][$pillKey]);
-            }
-
-            // Theme colors (only applies when boxed)
-            $themeKey = $this->theme ?: 'default';
-            if (isset($this->config['theme'][$themeKey])) {
-                $classes->apply($this->config['theme'][$themeKey]);
-            }
-        } else {
-            // Wrapper gets the size classes when not boxed
-            if ($sizeClasses) {
-                $classes->apply($sizeClasses);
-            }
-            
-            // Default color for regular icons
-            if (isset($this->config['defaultColor'])) {
-                $classes->apply($this->config['defaultColor']);
-            }
-            
-            // Inner div fills the wrapper when not boxed
-            $this->innerDivClasses = $this->config['innerDiv']['default'] ?? 'w-full h-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-full';
-        }
-
-        // Cursor style
-        if ($this->cursor && isset($this->config['cursor'][$this->cursor])) {
-            $classes->apply($this->config['cursor'][$this->cursor]);
-        }
-
-        // Handle link conversion (needed to check if element becomes 'a')
-        if (gettype($this->link) === 'string') {
-            $this->link = General::buildLink($this->link);
-        } else {
-            $this->link = (object) $this->link;
-        }
-
-        // Check if link is provided
-        $isLink = (isset($this->link->href) && $this->link->href) || (isset($this->link->url) && $this->link->url);
-
-        // Interactive styles for buttons and links
-        if ($this->element === 'button' || $isLink) {
-            // Add cursor pointer if not already set
-            if (!$this->cursor && isset($this->config['interactive']['cursor'])) {
-                $classes->apply($this->config['interactive']['cursor']);
-            }
-
-            // Add interactive base classes
-            if (isset($this->config['interactive']['base'])) {
-                $classes->apply($this->config['interactive']['base']);
-            }
-            
-            // Theme-specific focus ring colors
-            $focusRingKey = ($this->type === 'boxed' && $this->theme) ? $this->theme : 'default';
-            if (isset($this->config['focusRing'][$focusRingKey])) {
-                $classes->apply($this->config['focusRing'][$focusRingKey]);
-            }
-        }
-
-        // Rotation
-        if ($this->rotate) {
-            if (isset($this->config['rotate'][$this->rotate])) {
-                $classes->apply($this->config['rotate'][$this->rotate]);
-            } else {
-                // For custom rotation values, use inline style
-                $classes->apply('transform');
-            }
-        }
-
-        // Custom class
-        if ($this->class) {
-            $classes->add($this->class);
-        }
-
-        $attr = new AttributeFactory();
-        $attr->add('class', $classes->get());
-
-        // Link attributes (link already converted above)
-        if (isset($this->link->href) && $this->link->href) {
-            $attr->add('href', $this->link->href);
-            $attr->add('role', 'button');
-            $this->element = 'a';
-        }
-
-        if (isset($this->link->url) && $this->link->url) {
-            $attr->add('href', $this->link->url);
-            $attr->add('role', 'button');
-            $this->element = 'a';
-        }
-
-        if (isset($this->link->title) && $this->link->title) {
-            $attr->add('title', $this->link->title);
-        }
-
-        if (isset($this->link->target) && $this->link->target) {
-            $attr->add('target', $this->link->target);
-        }
-
-        if (isset($this->link->rel) && $this->link->rel) {
-            $attr->add('rel', $this->link->rel);
-        }
-
-        if (isset($this->link->download) && $this->link->download) {
-            $attr->add('download', $this->link->download);
-        }
-
-        // Custom rotation value (if not standard)
-        if ($this->rotate && !in_array($this->rotate, ['0', '90', '180', '270', '360'])) {
-            $attr->add('style', "transform: rotate({$this->rotate}deg);");
-        }
-
-        // Component name
-        if ($this->name) {
-            $attr->add('data-component', $this->name);
-        }
-
-        return $attr->toArray();
+        parent::__construct(...func_get_args());
     }
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return \Illuminate\View\View|string
+     * Compose component config (DSL configuration).
+     * 
+     * @return array|null Component config array or null to use config file
      */
-    public function render()
+    public static function compose(): ?array
     {
-        return $this->view('components.ui.icon');
+        return Component::make('icon')
+            ->meta(
+                element: 'div',
+                slot: 'content',
+            )
+            
+            ->link()
+            
+            ->baseClasses('inline-flex items-center justify-center relative')
+            
+            // Cursor attribute (manual cursor still supported)
+            ->attribute('cursor')
+                ->variant('pointer', 'cursor-pointer')
+                ->variant('not-allowed', 'cursor-not-allowed')
+                ->variant('wait', 'cursor-wait')
+                ->variant('grab', 'cursor-grab')
+                ->variant('grabbing', 'cursor-grabbing')
+                ->end()
+            
+            // Type x Size matrix for padding (boxed and boxed-outline get padding)
+            ->matrix('type', 'size')
+                ->when('boxed')
+                    ->and('2xs', 'p-1.5')
+                    ->and('xs', 'p-2')
+                    ->and('sm', 'p-2.5')
+                    ->and('md', 'p-3')
+                    ->and('lg', 'p-4')
+                    ->and('xl', 'p-7')
+                ->when('boxed-outline')
+                    ->and('2xs', 'p-1')
+                    ->and('xs', 'p-2')
+                    ->and('sm', 'p-2.5')
+                    ->and('md', 'p-3')
+                    ->and('lg', 'p-4')
+                    ->and('xl', 'p-7')
+                ->end()
+            
+            // Pill attribute (rounded corners)
+            ->attribute('pill')
+                ->variant('true', 'rounded-full')
+                ->variant('false', 'rounded-lg')
+                ->end()
+            
+            // Type x Theme matrix for colors
+            ->matrix('type', 'theme')
+                ->when('boxed')
+                    ->and('primary', 'bg-primary-100 text-primary-700 fill-primary-700 focus-visible:ring-primary-500 contrast-more:ring-1 contrast-more:ring-black')
+                    ->and('secondary', 'bg-secondary-100 text-secondary-700 fill-secondary-700 focus-visible:ring-secondary-500 contrast-more:ring-1 contrast-more:ring-black')
+                    ->and('success', 'bg-green-100 text-green-700 fill-green-700 focus-visible:ring-green-500 contrast-more:ring-1 contrast-more:ring-black')
+                    ->and('warning', 'bg-orange-100 text-orange-700 fill-orange-700 focus-visible:ring-orange-500 contrast-more:ring-1 contrast-more:ring-black')
+                    ->and('danger', 'bg-red-100 text-red-700 fill-red-700 focus-visible:ring-red-500 contrast-more:ring-1 contrast-more:ring-black')
+                    ->and('default', 'bg-gray-100 text-gray-700 fill-gray-700 focus-visible:ring-gray-500 contrast-more:ring-1 contrast-more:ring-black')
+                ->when('boxed-outline')
+                    ->and('default', 'border-2 border-black bg-transparent text-black fill-black focus-visible:ring-black ring-offset-white contrast-more:ring-2 contrast-more:ring-black')
+                ->when('default')
+                    ->and('primary', 'text-primary-800 fill-primary-500')
+                    ->and('secondary', 'text-secondary-800 fill-secondary-500')
+                    ->and('success', 'text-green-800 fill-green-500')
+                    ->and('warning', 'text-orange-800 fill-orange-500')
+                    ->and('danger', 'text-red-800 fill-red-500')
+                    ->and('default', 'text-current fill-current')
+                ->end()
+            
+            // Dynamic attributes for link
+            ->dynamicAttribute('href', 'link.href', 'string')
+            ->dynamicAttribute('title', 'link.title', 'string')
+            ->dynamicAttribute('target', 'link.target', 'string')
+            ->dynamicAttribute('rel', 'link.rel', 'string')
+            ->dynamicAttribute('download', 'link.download', 'string')
+
+            // Interactive classes when link exists OR element is explicitly button/a
+            ->when('isInteractive', 'transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-2 cursor-pointer')
+            
+            ->structure(
+                Element::span('wrapper')
+                    ->attribute('size')
+                        ->variant('3xs', 'size-4')
+                        ->variant('2xs', 'size-4.5')
+                        ->variant('xs', 'size-5')
+                        ->variant('sm', 'size-6')
+                        ->variant('md', 'size-7')
+                        ->variant('lg', 'size-10')
+                        ->variant('xl', 'size-14')
+                        ->end()
+                    ->classes('flex items-center justify-center [&>svg]:w-full [&>svg]:h-full')
+                    ->children(
+                        Element::fragment('content')->slot()
+                    ),
+                Element::div('badge')
+                    ->classes('absolute -top-2 -right-2 z-10 leading-0')
+                    ->propSlot('badge')
+            )
+            ->toConfigArray();
+    }
+
+    /**
+     * Initialize the component.
+     *
+     * @param mixed ...$args
+     * @return void
+     */
+    protected function initialize(...$args)
+    {
+        parent::initialize(...$args);
+        
+        $this->isInteractive = $this->element === 'button' || $this->element === 'a';
     }
 }
-

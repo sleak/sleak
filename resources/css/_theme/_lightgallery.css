@@ -1,0 +1,17 @@
+.lg-container {
+    .lg-backdrop {
+        @apply bg-black/70 dark:bg-white/50 backdrop-blur-lg;
+    }
+    
+    .lg-outer .lg-thumb-outer {
+        background-color: transparent;
+    }
+
+    .lg-object.lg-image {
+        @apply rounded-xl;
+    }
+
+    .lg-outer .lg-thumb-item.active, .lg-outer .lg-thumb-item:hover {
+        @apply border-primary-500;
+    }
+}

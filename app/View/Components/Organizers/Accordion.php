@@ -31,6 +31,13 @@ class Accordion extends Component
     public string $id;
 
     /**
+     * The accordion config.
+     *
+     * @var array
+     */
+    protected array $config = [];
+
+    /**
      * Create the component instance.
      */
     public function __construct(
@@ -48,6 +55,9 @@ class Accordion extends Component
          */
         public ?string $class = null,
     ) {
+        // Load config once
+        $this->config = config('components.accordion', []);
+
         $this->id = 'accordion-' . Str::uuid()->toString();
         $this->attr = $this->buildAttributes();
     }
@@ -56,8 +66,10 @@ class Accordion extends Component
     {
         $classes = new ClassFactory();
 
-        // Base accordion classes
-        $classes->apply('w-full divide-y divide-gray-200 contrast-more:divide-black');
+        // Base accordion classes from config
+        if (isset($this->config['base'])) {
+            $classes->apply($this->config['base']);
+        }
 
         if ($this->class) {
             $classes->add($this->class);

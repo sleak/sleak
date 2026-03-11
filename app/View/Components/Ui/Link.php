@@ -42,6 +42,13 @@ class Link extends Component
      */
     public function __construct(
         /**
+         * The button element.
+         *
+         * @var string|null
+         */
+        public $element = 'a',
+
+        /**
          * The button size
          *
          * @var string
@@ -76,6 +83,13 @@ class Link extends Component
         ],
 
         /**
+         * Whether to underline the link.
+         *
+         * @var bool
+         */
+        public $underline = true,
+
+        /**
          * The button class
          *
          * @var string|bool
@@ -102,7 +116,7 @@ class Link extends Component
     {
         $classes = new ClassFactory();
 
-        $classes->apply('inline-flex items-center font-medium !underline underline-offset-3 decoration-2 transition-all duration-200 hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2');
+        $classes->apply('inline-flex items-center font-medium focus:outline-none focus-visible:outline-none');
 
         $customClass = is_string($this->class) ? $this->class : ($this->class ? (string) $this->class : '');
         $hasTextClass = $customClass && preg_match('/(^|\s)text-/', $customClass);
@@ -146,11 +160,15 @@ class Link extends Component
                 }
                 break;
             default:
-                $classes->apply('text-sm leading-6');
+                $classes->apply('leading-6');
                 if ($hasarrow) {
                     $classes->apply('gap-x-1.5');
                 }
                 break;
+        }
+
+        if ($this->underline) {
+            $classes->apply('!underline underline-offset-3 decoration-1 hover:decoration-2 focus-visible:decoration-2 transition-all duration-200 hover:underline-offset-4');
         }
 
         if ($this->class) {
@@ -235,10 +253,10 @@ class Link extends Component
                 'hoverDecoration' => 'hover:decoration-green-600',
             ],
             'warning' => [
-                'text' => 'text-amber-600',
-                'hoverText' => 'hover:text-amber-700',
-                'decoration' => '!decoration-amber-500',
-                'hoverDecoration' => 'hover:decoration-amber-600',
+                'text' => 'text-orange-600',
+                'hoverText' => 'hover:text-orange-700',
+                'decoration' => '!decoration-orange-500',
+                'hoverDecoration' => 'hover:decoration-orange-600',
             ],
             'danger' => [
                 'text' => 'text-red-600',

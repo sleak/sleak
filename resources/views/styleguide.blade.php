@@ -1017,6 +1017,7 @@
                     <p class="text-sm text-gray-600">Badges with different theme colors using light backgrounds with black text and darker borders.</p>
                 </div>
 
+                <x-ui.heading :level="4" size="sm">Solid Theme Colors</x-ui.heading>
                 <div class="flex flex-wrap items-center gap-4">
                     <x-ui.badge theme-color="primary">Primary</x-ui.badge>
                     <x-ui.badge theme-color="secondary">Secondary</x-ui.badge>
@@ -1024,6 +1025,16 @@
                     <x-ui.badge theme-color="warning">Warning</x-ui.badge>
                     <x-ui.badge theme-color="danger">Danger</x-ui.badge>
                     <x-ui.badge>Default</x-ui.badge>
+                </div>
+
+                <x-ui.heading :level="4" size="sm">Light Theme Colors</x-ui.heading>
+                <div class="flex flex-wrap items-center gap-4">
+                    <x-ui.badge theme-color="primary" theme-type="light">Primary</x-ui.badge>
+                    <x-ui.badge theme-color="secondary" theme-type="light">Secondary</x-ui.badge>
+                    <x-ui.badge theme-color="success" theme-type="light">Success</x-ui.badge>
+                    <x-ui.badge theme-color="warning" theme-type="light">Warning</x-ui.badge>
+                    <x-ui.badge theme-color="danger" theme-type="light">Danger</x-ui.badge>
+                    <x-ui.badge theme-type="light">Default</x-ui.badge>
                 </div>
             </div>
 
@@ -2411,6 +2422,137 @@
     </x-organizers.section>
 
     <x-organizers.section>
+        <x-organizers.container vertical-spacing="8">
+            <x-ui.heading :level="2" size="3xl">Tabs</x-ui.heading>
+
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Default</x-ui.heading>
+                    <p class="text-sm text-gray-600">Tabs with primary theme color. First tab selected by default.</p>
+
+                    @set($styleguideTabs, [
+                       ['id' => 'home', 'label' => 'Home'],
+                        ['id' => 'profile', 'label' => 'Profile'],
+                        ['id' => 'settings', 'label' => 'Settings'],
+                    ])
+
+                    <x-organizers.tabs :tabs="$styleguideTabs" theme-color="primary">
+                        <x-organizers.tab-item id="home">
+                            <h4 class="mb-2 text-lg font-bold">Welcome to your dashboard</h4>
+                            <p class="text-sm leading-relaxed text-gray-700">
+                                The Home tab serves as the primary landing page, providing an overview and quick access to the most essential features and information. It typically includes a welcome message, a summary of recent activity, and shortcuts to frequently used functions.
+                            </p>
+                        </x-organizers.tab-item>
+
+                        <x-organizers.tab-item id="profile">
+                            <h4 class="mb-2 text-lg font-bold">Manage your account</h4>
+                            <p class="text-sm leading-relaxed text-gray-700">
+                                The Profile tab allows you to view and manage your personal information and account settings. Here you can update contact details, change your password, and upload a profile picture.
+                            </p>
+                        </x-organizers.tab-item>
+
+                        <x-organizers.tab-item id="settings">
+                            <h4 class="mb-2 text-lg font-bold">Manage your application</h4>
+                            <p class="text-sm leading-relaxed text-gray-700">
+                                The Settings tab provides access to configuration options, enabling you to customize your experience. It includes notification settings, privacy options, and application themes.
+                            </p>
+                        </x-organizers.tab-item>
+                    </x-organizers.tabs>
+                </div>
+
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Theme Colors</x-ui.heading>
+                    <p class="text-sm text-gray-600">Tabs support theme colors: primary, secondary, success, warning, danger, gray.</p>
+
+                    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        <div>
+                            <x-organizers.tabs :tabs="$styleguideTabs" theme-color="primary">
+                                <x-organizers.tab-item id="home">
+                                    <p class="text-sm text-gray-700">Home content.</p>
+                                </x-organizers.tab-item>
+                                <x-organizers.tab-item id="profile">
+                                    <p class="text-sm text-gray-700">Profile content.</p>
+                                </x-organizers.tab-item>
+                                <x-organizers.tab-item id="settings">
+                                    <p class="text-sm text-gray-700">Settings content.</p>
+                                </x-organizers.tab-item>
+                            </x-organizers.tabs>
+                        </div>
+
+                        <div>
+                            <x-organizers.tabs :tabs="$styleguideTabs" theme-color="success">
+                                <x-organizers.tab-item id="home">
+                                    <p class="text-sm text-gray-700">Home content.</p>
+                                </x-organizers.tab-item>
+                                <x-organizers.tab-item id="profile">
+                                    <p class="text-sm text-gray-700">Profile content.</p>
+                                </x-organizers.tab-item>
+                                <x-organizers.tab-item id="settings">
+                                    <p class="text-sm text-gray-700">Settings content.</p>
+                                </x-organizers.tab-item>
+                            </x-organizers.tabs>
+                        </div>
+
+                        <div>
+                            <x-organizers.tabs :tabs="$styleguideTabs" theme-color="warning">
+                                <x-organizers.tab-item id="home">
+                                    <p class="text-sm text-gray-700">Home content.</p>
+                                </x-organizers.tab-item>
+                                <x-organizers.tab-item id="profile">
+                                    <p class="text-sm text-gray-700">Profile content.</p>
+                                </x-organizers.tab-item>
+                                <x-organizers.tab-item id="settings">
+                                    <p class="text-sm text-gray-700">Settings content.</p>
+                                </x-organizers.tab-item>
+                            </x-organizers.tabs>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">With Icons</x-ui.heading>
+                    <p class="text-sm text-gray-600">Add an <code class="bg-gray-100 px-1 py-0.5 rounded">icon</code> key to each tab in the config. Use Font Awesome icon names (e.g. <code class="bg-gray-100 px-1 py-0.5 rounded">far-home</code>, <code class="bg-gray-100 px-1 py-0.5 rounded">far-user</code>).</p>
+
+                    @set($styleguideTabsWithIcons, [
+                        ['id' => 'home', 'label' => 'Home', 'icon' => 'heroicon-o-home'],
+                        ['id' => 'profile', 'label' => 'Profile', 'icon' => 'heroicon-o-user'],
+                        ['id' => 'settings', 'label' => 'Settings', 'icon' => 'heroicon-o-cog-6-tooth'],
+                    ])
+
+                    <x-organizers.tabs :tabs="$styleguideTabsWithIcons" theme-color="primary">
+                        <x-organizers.tab-item id="home">
+                            <p class="text-sm text-gray-700">Home tab with home icon.</p>
+                        </x-organizers.tab-item>
+                        <x-organizers.tab-item id="profile">
+                            <p class="text-sm text-gray-700">Profile tab with user icon.</p>
+                        </x-organizers.tab-item>
+                        <x-organizers.tab-item id="settings">
+                            <p class="text-sm text-gray-700">Settings tab with gear icon.</p>
+                        </x-organizers.tab-item>
+                    </x-organizers.tabs>
+                </div>
+
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Initial Tab</x-ui.heading>
+                    <p class="text-sm text-gray-600">Use the <code class="bg-gray-100 px-1 py-0.5 rounded">default-tab</code> prop to open a specific tab on load.</p>
+
+                    <x-organizers.tabs :tabs="$styleguideTabs" default-tab="settings" theme-color="primary">
+                        <x-organizers.tab-item id="home">
+                            <p class="text-sm text-gray-700">Home content. This tab is not selected by default.</p>
+                        </x-organizers.tab-item>
+                        <x-organizers.tab-item id="profile">
+                            <p class="text-sm text-gray-700">Profile content. This tab is not selected by default.</p>
+                        </x-organizers.tab-item>
+                        <x-organizers.tab-item id="settings">
+                            <p class="text-sm text-gray-700">Settings content. This tab is selected on load via <code class="bg-gray-100 px-1 py-0.5 rounded">default-tab="settings"</code>.</p>
+                        </x-organizers.tab-item>
+                    </x-organizers.tabs>
+                </div>
+            </div>
+        </x-organizers.container>
+    </x-organizers.section>
+
+    <x-organizers.section>
         <x-organizers.container size="6xl">
             @php
                 $primaryMenu = [
@@ -3578,6 +3720,321 @@
     </x-organizers.section>
 
     <x-organizers.section>
+        <x-organizers.container>
+            <x-ui.heading :level="2" size="3xl">Image Card</x-ui.heading>
+
+            <!-- Basic Image Card Examples -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Basic Examples</x-ui.heading>
+                    <p class="text-sm text-gray-600">Image card component with image positioned behind the content as a background.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="4">
+                    <x-organizers.grid-column>
+                        <x-content.image-card>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=100" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <x-ui.heading :level="4" size="lg">Basic Image Card</x-ui.heading>
+                            <p>Image positioned behind the content as a background.</p>
+                        </x-content.image-card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.image-card>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=101" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <x-ui.heading :level="4" size="lg">Image Background</x-ui.heading>
+                            <p>Content appears above the background image with proper z-index layering.</p>
+                        </x-content.image-card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.image-card>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=102" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            <x-ui.heading :level="4" size="lg">No Header/Footer</x-ui.heading>
+                            <p>Image card only has body content, no header or footer slots.</p>
+                        </x-content.image-card>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+
+            <!-- Stretched Links -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Stretched Links</x-ui.heading>
+                    <p class="text-sm text-gray-600">Image cards can have stretched links via the after slot.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="4">
+                    <x-organizers.grid-column>
+                        <x-content.image-card>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=107" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+
+                            <x-ui.heading :level="4" size="lg">Image Card with Stretched Link</x-ui.heading>
+                            
+                            <p>This image card has a stretched link via the after slot that covers the entire card.</p>
+                            
+                            <x-slot name="after">
+                                <a href="https://example.com" class="absolute inset-0" aria-label="View card"></a>
+                            </x-slot>
+                        </x-content.image-card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.image-card>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=108" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+
+                            <x-ui.heading :level="4" size="lg">Stretched Link Example</x-ui.heading>
+                            
+                            <p>Another image card with stretched link overlay covering the entire component.</p>
+                            
+                            <x-slot name="after">
+                                <a href="https://example.com" class="absolute inset-0" aria-label="View card"></a>
+                            </x-slot>
+                        </x-content.image-card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.image-card>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=109" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+                            
+                            <x-ui.heading :level="4" size="lg">Link Overlay Image Card</x-ui.heading>
+                            
+                            <p>Third example of image card with stretched link via after slot.</p>
+                            
+                            <x-slot name="after">
+                                <a href="https://example.com" class="absolute inset-0" aria-label="View card"></a>
+                            </x-slot>
+                        </x-content.image-card>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+
+            <!-- Clickable with Image Zoom -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Clickable with Image Zoom</x-ui.heading>
+                    <p class="text-sm text-gray-600">When clickable is enabled, the image zooms on hover instead of scaling the entire card.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="4">
+                    <x-organizers.grid-column>
+                        <x-content.image-card clickable>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=110" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+
+                            <x-ui.heading :level="4" size="lg">Clickable Image Card</x-ui.heading>
+                            
+                            <p>Hover to see the image zoom effect. The card itself doesn't scale.</p>
+                        </x-content.image-card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.image-card clickable>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=111" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+
+                            <x-ui.heading :level="4" size="lg">Image Zoom Effect</x-ui.heading>
+                            
+                            <p>The background image scales up on hover while the card container stays the same size.</p>
+                        </x-content.image-card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.image-card clickable>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=112" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+
+                            <x-ui.heading :level="4" size="lg">Smooth Transition</x-ui.heading>
+                            
+                            <p>The zoom effect uses a smooth transition for a polished user experience.</p>
+                        </x-content.image-card>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+
+            <!-- Stretch Example -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Stretch in Columns</x-ui.heading>
+                    <p class="text-sm text-gray-600">Image cards with stretch prop set to true will fill the full height in column layouts.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="3" gap="4">
+                    <x-organizers.grid-column>
+                        <x-content.image-card stretch>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=113" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+
+                            <x-ui.heading :level="4" size="md">Stretched Image Card</x-ui.heading>
+                            
+                            <p>This image card has the stretch prop enabled, so it will fill the full height of its container.</p>
+                        </x-content.image-card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.image-card stretch>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=114" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+
+                            <x-ui.heading :level="4" size="md">Stretched Image Card</x-ui.heading>
+                            
+                            <p>This image card also stretches to match the height of the tallest card in the row. All three cards have the same height.</p>
+                        </x-content.image-card>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <x-content.image-card stretch>
+                            <x-slot name="image">
+                                <img src="https://picsum.photos/800/600?random=115" alt="Card image" class="w-full h-full object-cover" />
+                            </x-slot>
+
+                            <x-ui.heading :level="4" size="md">Stretched Image Card</x-ui.heading>
+                            
+                            <p>All three cards in this row have the same height because they all have stretch enabled.</p>
+                        </x-content.image-card>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+        </x-organizers.container>
+    </x-organizers.section>
+
+    <x-organizers.section>
+        <x-organizers.container>
+            <x-ui.heading :level="2" size="3xl">Video</x-ui.heading>
+
+            <!-- Primary Mode (main content with native controls) -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Primary Mode</x-ui.heading>
+                    <p class="text-sm text-gray-600">Video as main content with native controls. No overlay or custom play button.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="2" gap="4">
+                    <x-organizers.grid-column>
+                        <div class="space-y-2">
+                            <span class="text-xs font-mono text-gray-500">MP4 (WordPress media ID)</span>
+                            <x-content.video src="https://lorem.video/720p" aspect-ratio="video" poster="https://picsum.photos/800/600?random=116"></x-content.video>
+                        </div>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <div class="space-y-2">
+                            <span class="text-xs font-mono text-gray-500">YouTube (video ID)</span>
+                            <x-content.video src="dQw4w9WgXcQ" aspect-ratio="video"></x-content.video>
+                        </div>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+
+            <!-- Background Mode -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Background Mode</x-ui.heading>
+                    <p class="text-sm text-gray-600">Full-bleed video with overlay, slot content, and custom play/pause button.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="2" gap="4">
+                    <x-organizers.grid-column>
+                        <div class="space-y-2">
+                            <span class="text-xs font-mono text-gray-500">MP4 with overlay, autoplay</span>
+                            <x-content.video src="https://lorem.video/720p" :background="true" overlay="default" aspect-ratio="video" autoplay>
+                                <div class="space-y-2 text-center">
+                                    <x-ui.heading :level="4" size="2xl">Background Video</x-ui.heading>
+                                    <p>MP4 with overlay and custom play/pause control.</p>
+                                </div>
+                            </x-content.video>
+                        </div>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <div class="space-y-2">
+                            <span class="text-xs font-mono text-gray-500">YouTube with overlay</span>
+                            <x-content.video src="dQw4w9WgXcQ" :background="true" overlay="default" aspect-ratio="video">
+                                <div class="space-y-2 text-center">
+                                    <x-ui.heading :level="4" size="2xl">YouTube Background</x-ui.heading>
+                                    <p>YouTube with overlay and custom play/pause control.</p>
+                                </div>
+                            </x-content.video>
+                        </div>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+
+            <!-- Aspect Ratios -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Aspect Ratios</x-ui.heading>
+                    <p class="text-sm text-gray-600">Video component with different aspect ratio variants.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="3" gap="4">
+                    <x-organizers.grid-column>
+                        <div class="space-y-2">
+                            <span class="text-xs font-mono text-gray-500">16:9 (video)</span>
+                            <x-content.video src="dQw4w9WgXcQ" aspect-ratio="video"></x-content.video>
+                        </div>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <div class="space-y-2">
+                            <span class="text-xs font-mono text-gray-500">4:3</span>
+                            <x-content.video src="dQw4w9WgXcQ" aspect-ratio="4/3"></x-content.video>
+                        </div>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <div class="space-y-2">
+                            <span class="text-xs font-mono text-gray-500">Square</span>
+                            <x-content.video src="dQw4w9WgXcQ" aspect-ratio="square"></x-content.video>
+                        </div>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+
+            <!-- YouTube from URL -->
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">YouTube from URL</x-ui.heading>
+                    <p class="text-sm text-gray-600">YouTube videos can be loaded from full URLs (youtube.com/watch?v=..., youtu.be/...) in addition to the 11-character ID.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="2" gap="4">
+                    <x-organizers.grid-column>
+                        <div class="space-y-2">
+                            <span class="text-xs font-mono text-gray-500">src with URL</span>
+                            <x-content.video src="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aspect-ratio="video"></x-content.video>
+                        </div>
+                    </x-organizers.grid-column>
+
+                    <x-organizers.grid-column>
+                        <div class="space-y-2">
+                            <span class="text-xs font-mono text-gray-500">youtu.be short link</span>
+                            <x-content.video src="https://youtu.be/dQw4w9WgXcQ" aspect-ratio="video"></x-content.video>
+                        </div>
+                    </x-organizers.grid-column>
+                </x-organizers.grid>
+            </div>
+        </x-organizers.container>
+    </x-organizers.section>
+
+    <x-organizers.section>
         <x-organizers.container size="6xl">
             <x-ui.heading :level="2" size="3xl">Media</x-ui.heading>
 
@@ -4141,31 +4598,31 @@
                 </div>
 
                 <x-organizers.carousel :options="['containScroll' => 'trimSnaps', 'slidesToScroll' => 1, 'align' => 'start']">
-                    <x-organizers.carousel-slide class="flex-[0_0_calc(100%-2.5rem)]">
+                    <x-organizers.carousel-slide size="offset-100">
                         <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
                             <x-ui.placeholder-pattern />
                             <p class="relative text-gray-600">Slide 1</p>
                         </div>
                     </x-organizers.carousel-slide>
-                    <x-organizers.carousel-slide class="flex-[0_0_calc(100%-2.5rem)]">
+                    <x-organizers.carousel-slide size="offset-100">
                         <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
                             <x-ui.placeholder-pattern />
                             <p class="relative text-gray-600">Slide 2</p>
                         </div>
                     </x-organizers.carousel-slide>
-                    <x-organizers.carousel-slide class="flex-[0_0_calc(100%-2.5rem)]">
+                    <x-organizers.carousel-slide size="offset-100">
                         <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
                             <x-ui.placeholder-pattern />
                             <p class="relative text-gray-600">Slide 3</p>
                         </div>
                     </x-organizers.carousel-slide>
-                    <x-organizers.carousel-slide class="flex-[0_0_calc(100%-2.5rem)]">
+                    <x-organizers.carousel-slide size="offset-100">
                         <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
                             <x-ui.placeholder-pattern />
                             <p class="relative text-gray-600">Slide 4</p>
                         </div>
                     </x-organizers.carousel-slide>
-                    <x-organizers.carousel-slide class="flex-[0_0_calc(100%-2.5rem)]">
+                    <x-organizers.carousel-slide size="offset-100">
                         <div class="relative border-2 border-dashed border-gray-300 contrast-more:border-black rounded-lg p-8 text-center">
                             <x-ui.placeholder-pattern />
                             <p class="relative text-gray-600">Slide 5</p>
@@ -4781,6 +5238,57 @@
                         </x-organizers.carousel>
                     </div>
                 </div>
+            </div>
+
+            <!-- Image Slider -->
+            <div class="space-y-6 mt-16">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Image Slider</x-ui.heading>
+                    <p class="text-sm text-gray-600">Image slider with fade transition, lightbox support, and progress bar. Uses Embla Carousel and lightgallery.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-lg="3" gap="6">
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">Landscape</x-ui.heading>
+                        <x-content.image-slider
+                            :images="[
+                                ['src' => 'https://picsum.photos/id/1/800/600', 'full_src' => 'https://picsum.photos/id/1/1920/1280', 'alt' => 'Placeholder image 1'],
+                                ['src' => 'https://picsum.photos/id/10/800/600', 'full_src' => 'https://picsum.photos/id/10/1920/1280', 'alt' => 'Placeholder image 2'],
+                                ['src' => 'https://picsum.photos/id/15/800/600', 'full_src' => 'https://picsum.photos/id/15/1920/1280', 'alt' => 'Placeholder image 3'],
+                                ['src' => 'https://picsum.photos/id/20/800/600', 'full_src' => 'https://picsum.photos/id/20/1920/1280', 'alt' => 'Placeholder image 4'],
+                                ['src' => 'https://picsum.photos/id/237/800/600', 'full_src' => 'https://picsum.photos/id/237/1920/1280', 'alt' => 'Placeholder image 5'],
+                            ]"
+                            aspect-ratio="landscape"
+                            effect="fade"
+                        />
+                    </div>
+
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">Aspect Ratio: Auto</x-ui.heading>
+                        <x-content.image-slider
+                            :images="[
+                                ['src' => 'https://picsum.photos/id/1015/800/600', 'full_src' => 'https://picsum.photos/id/1015/1920/1280', 'alt' => 'Placeholder image 1'],
+                                ['src' => 'https://picsum.photos/id/1018/800/400', 'full_src' => 'https://picsum.photos/id/1018/1920/1067', 'alt' => 'Placeholder image 2'],
+                                ['src' => 'https://picsum.photos/id/1025/800/1200', 'full_src' => 'https://picsum.photos/id/1025/1920/2880', 'alt' => 'Placeholder image 3'],
+                            ]"
+                            aspect-ratio="auto"
+                            effect="fade"
+                        />
+                    </div>
+
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">Pine Needles, slide</x-ui.heading>
+                        <x-content.image-slider
+                            :images="[
+                                ['src' => 'https://picsum.photos/id/26/800/600', 'full_src' => 'https://picsum.photos/id/26/1920/1280', 'alt' => 'Placeholder image 1'],
+                                ['src' => 'https://picsum.photos/id/27/800/600', 'full_src' => 'https://picsum.photos/id/27/1920/1280', 'alt' => 'Placeholder image 2'],
+                                ['src' => 'https://picsum.photos/id/28/800/600', 'full_src' => 'https://picsum.photos/id/28/1920/1280', 'alt' => 'Placeholder image 3'],
+                            ]"
+                            aspect-ratio="landscape"
+                            effect="slide"
+                        />
+                    </div>
+                </x-organizers.grid>
             </div>
         </x-organizers.container>
     </x-organizers.section>

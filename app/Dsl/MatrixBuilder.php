@@ -16,7 +16,7 @@ final class MatrixBuilder
     }
     
     /**
-     * Set the first attribute value (e.g., themeColor = 'viola').
+     * Set the first attribute value (e.g., themeColor = 'primary').
      *
      * @param string|bool $value The first attribute value
      * @return self

@@ -98,41 +98,35 @@ return [
     */
 
     'colors' => [
-        'viola' => [
-            'base' => 'bg-viola-100',
-            'hover' => 'hover:bg-viola-200',
-            'active' => 'bg-viola-800 hover:bg-viola-700',
-            'focus' => 'focus-visible:outline-viola-500',
+        'primary' => [
+            'base' => 'bg-primary-100',
+            'hover' => 'hover:bg-primary-200',
+            'active' => 'bg-primary-800 hover:bg-primary-700',
+            'focus' => 'focus-visible:outline-primary-500',
         ],
-        'blueberry' => [
-            'base' => 'bg-blueberry-100',
-            'hover' => 'hover:bg-blueberry-200',
-            'active' => 'bg-blueberry-800 hover:bg-blueberry-700',
-            'focus' => 'focus-visible:outline-blueberry-500',
+        'secondary' => [
+            'base' => 'bg-secondary-100',
+            'hover' => 'hover:bg-secondary-200',
+            'active' => 'bg-secondary-800 hover:bg-secondary-700',
+            'focus' => 'focus-visible:outline-secondary-500',
         ],
-        'branberry' => [
-            'base' => 'bg-branberry-100',
-            'hover' => 'hover:bg-branberry-200',
-            'active' => 'bg-branberry-800 hover:bg-branberry-700',
-            'focus' => 'focus-visible:outline-branberry-500',
+        'success' => [
+            'base' => 'bg-success-100',
+            'hover' => 'hover:bg-success-200',
+            'active' => 'bg-success-800 hover:bg-success-700',
+            'focus' => 'focus-visible:outline-success-500',
         ],
-        'pine-needles' => [
-            'base' => 'bg-pine-needles-100',
-            'hover' => 'hover:bg-pine-needles-200',
-            'active' => 'bg-pine-needles-800 hover:bg-pine-needles-700',
-            'focus' => 'focus-visible:outline-pine-needles-500',
+        'warning' => [
+            'base' => 'bg-warning-100',
+            'hover' => 'hover:bg-warning-200',
+            'active' => 'bg-warning-800 hover:bg-warning-700',
+            'focus' => 'focus-visible:outline-warning-500',
         ],
-        'cloudberry' => [
-            'base' => 'bg-cloudberry-100',
-            'hover' => 'hover:bg-cloudberry-200',
-            'active' => 'bg-cloudberry-800 hover:bg-cloudberry-700',
-            'focus' => 'focus-visible:outline-cloudberry-500',
-        ],
-        'potato' => [
-            'base' => 'bg-potato-100',
-            'hover' => 'hover:bg-potato-200',
-            'active' => 'bg-potato-800 hover:bg-potato-700',
-            'focus' => 'focus-visible:outline-potato-500',
+        'danger' => [
+            'base' => 'bg-danger-100',
+            'hover' => 'hover:bg-danger-200',
+            'active' => 'bg-danger-800 hover:bg-danger-700',
+            'focus' => 'focus-visible:outline-danger-500',
         ],
         'gray' => [
             'base' => 'bg-gray-100',

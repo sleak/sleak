@@ -350,11 +350,16 @@ abstract class BaseComponent extends Component
                     /** @phpstan-ignore-next-line */
                     $value = $this->{$attrName};
                     
+                    // Skip only when value is null (not set); false is valid for boolean attributes
+                    if ($value === null) {
+                        continue;
+                    }
+                    
                     // Handle boolean values: convert to string for lookup
                     $lookupValue = is_bool($value) ? ($value ? 'true' : 'false') : $value;
                     
                     // Apply classes if value exists in mapping
-                    if ($value !== null && $value !== false && isset($mapping[$lookupValue])) {
+                    if (isset($mapping[$lookupValue])) {
                         $classes->apply($mapping[$lookupValue]);
                     }
                 }

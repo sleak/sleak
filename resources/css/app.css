@@ -22,3 +22,9 @@
 @import "./_theme/_shadows.css";
 @import "./_theme/_document-sidebar.css";
 @import "./_theme/_html-forms.css";
+@import "./_theme/_lightgallery.css";
+
+/* Image slider (lightgallery) */
+@import "lightgallery/css/lightgallery.css";
+@import "lightgallery/css/lg-zoom.css";
+@import "lightgallery/css/lg-thumbnail.css";

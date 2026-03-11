@@ -46,8 +46,9 @@ a[data-component="link"] {
             @apply gap-x-1;
 
             &::after {
-                mask-image: url("@svg/icons/external-link.svg");
+                mask-image: url("@svg/icons/arrow-right.svg");
                 display: inline-block;
+                transform: rotate(-45deg);
             }
         }
     }

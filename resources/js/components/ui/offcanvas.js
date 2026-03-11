@@ -41,7 +41,29 @@ export function offcanvas() {
                 this.open = false;
             });
 
-            // Handle escape key to close offcanvas (focus management handled by x-trap)
+            // Watch for open state changes to manage focus for screen readers
+            this.$watch('open', (isOpen) => {
+                const offcanvasContent = this.$refs.offcanvasContent;
+                const searchInput = offcanvasContent?.querySelector('input[type="search"]');
+                const autofocus = this.$el.dataset.autofocus !== 'false';
+
+                if (isOpen && autofocus) {
+                    setTimeout(() => {
+                        if (!this.open) {
+                            return;
+                        }
+
+                        if (searchInput) {
+                            searchInput.focus();
+                        } else if (offcanvasContent) {
+                            // Focus the dialog container so screen reader announces the aria-labelledby (title) first
+                            offcanvasContent.focus();
+                        }
+                    }, 100);
+                } else if (!isOpen && searchInput) {
+                    searchInput.blur();
+                }
+            });
         },
 
         // Set transition classes based on position
@@ -107,6 +129,7 @@ export function offcanvas() {
             const isVertical = this.position === 'top' || this.position === 'bottom';
             const classes = {};
 
+            classes['leading-normal'] = true;
             classes['w-[calc(100vw-2rem)]'] = true;
             classes['h-[calc(100dvh-2rem)]'] = true;
             

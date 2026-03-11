@@ -43,7 +43,20 @@ export function modal() {
                 });
             }
 
-            // Handle escape key to close modal (focus management handled by x-trap)
+            // Watch for open state changes to focus the dialog for screen readers
+            this.$watch('open', (isOpen) => {
+                const modalContent = this.$refs.backdrop;
+                const autofocus = this.$el.dataset.autofocus !== 'false';
+
+                if (isOpen && autofocus && modalContent) {
+                    setTimeout(() => {
+                        if (!this.open) {
+                            return;
+                        }
+                        modalContent.focus();
+                    }, 100);
+                }
+            });
         },
 
         handleAccept() {

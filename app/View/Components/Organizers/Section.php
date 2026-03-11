@@ -2,43 +2,12 @@
 
 namespace App\View\Components\Organizers;
 
-use Roots\Acorn\View\Component;
-use App\Utilities\ClassFactory;
-use App\Utilities\AttributeFactory;
-use App\Utilities\InlineStyleFactory;
+use App\Abstracts\BaseComponent;
+use App\Dsl\Component;
+use App\Dsl\Element;
 
-use function App\getImageSrcFromId;
-
-class Section extends Component
+class Section extends BaseComponent
 {
-    /**
-     * Name.
-     *
-     * @var string
-     */
-    public $name = 'section';
-
-    /**
-     * The section computed html attributes.
-     *
-     * @var array
-     */
-    public $attr = [];
-
-    /**
-     * The section config.
-     *
-     * @var array
-     */
-    protected $config;
-
-    /**
-     * The common config.
-     *
-     * @var array
-     */
-    protected $commonConfig;
-
     /**
      * Create the component instance.
      */
@@ -48,7 +17,7 @@ class Section extends Component
          *
          * @var string
          */
-        public $element = 'section',
+        public $element = null,
 
         /**
          * The segment theme color
@@ -62,7 +31,7 @@ class Section extends Component
          *
          * @var string
          */
-        public $size = 'md',
+        public $size = 'lg',
 
         /**
          * The segment full height
@@ -125,12 +94,12 @@ class Section extends Component
          *
          * @var string
          */
-        public $align = null,
+        public $verticalAlign = null,
 
         /**
          * The segment background image
          *
-         * @var string
+         * @var string|int
          */
         public $backgroundImage = null,
 
@@ -195,7 +164,7 @@ class Section extends Component
          *
          * @var string
          */
-        public $contentWidth = 'full',
+        public $align = 'full',
 
         /**
          * The segment style
@@ -204,186 +173,106 @@ class Section extends Component
          */
         public $style = null,
     ) {
-        $this->config = config('components.section', []);
-        $this->commonConfig = config('components.common', []);
-        $this->attr = $this->buildAttributes();
-    }
-
-    public function buildAttributes()
-    {
-        $classes = new ClassFactory();
-        $styles = new InlineStyleFactory();
-
-        // Base section classes
-        if (isset($this->config['base'])) {
-            $classes->apply($this->config['base']);
-        }
-
-        // Theme color
-        if ($this->themeColor && isset($this->config['themeColor'][$this->themeColor])) {
-            $classes->apply($this->config['themeColor'][$this->themeColor]);
-        }
-
-        // Size variations (padding)
-        if ($this->size && isset($this->config['size'][$this->size])) {
-            $classes->apply($this->config['size'][$this->size]);
-        }
-
-        // Full height
-        if ($this->fullHeight) {
-            if ($this->fullHeightRespectHeader && isset($this->config['fullHeight']['withHeader'])) {
-                $classes->apply($this->config['fullHeight']['withHeader']);
-            } else if (isset($this->config['fullHeight']['withoutHeader'])) {
-                $classes->apply($this->config['fullHeight']['withoutHeader']);
-            }
-        } else {
-            // Min height (only when full height is disabled)
-            // Base min height
-            if ($this->minHeight !== null && $this->minHeight !== '') {
-                if (isset($this->config['minHeight']['base'][$this->minHeight])) {
-                    $classes->apply($this->config['minHeight']['base'][$this->minHeight]);
-                }
-            }
-
-            // Responsive min height
-            if (isset($this->config['minHeight']['responsive'])) {
-                $responsiveProps = [
-                    'minHeightSm' => 'sm',
-                    'minHeightMd' => 'md',
-                    'minHeightLg' => 'lg',
-                    'minHeightXl' => 'xl',
-                ];
-
-                foreach ($responsiveProps as $prop => $breakpoint) {
-                    $value = $this->$prop;
-                    if ($value !== null && $value !== '') {
-                        if (isset($this->config['minHeight'][$breakpoint][$value])) {
-                            $classes->apply($this->config['minHeight'][$breakpoint][$value]);
-                        }
-                    }
-                }
-            }
-        }
-
-        // Justify content (for flexbox)
-        if ($this->justify && isset($this->commonConfig['justify'][$this->justify])) {
-            $classes->apply($this->commonConfig['justify'][$this->justify]);
-        }
-
-        // Align items (vertical alignment for flexbox)
-        if ($this->align && isset($this->commonConfig['verticalAlign'][$this->align])) {
-            $classes->apply($this->commonConfig['verticalAlign'][$this->align]);
-        }
-
-        if ($this->justify || $this->align) {
-            if (isset($this->config['flex'])) {
-                $classes->apply($this->config['flex']);
-            }
-        }
-
-        // Vertical spacing (using space-y-* for Laravel)
-        if (!$this->noVerticalSpacing && $this->verticalSpacing !== null) {
-            if (isset($this->commonConfig['verticalSpacing'][$this->verticalSpacing])) {
-                $classes->apply($this->commonConfig['verticalSpacing'][$this->verticalSpacing]);
-            }
-        }
-
-        // Overlay
-        if ($this->overlay) {
-            if (isset($this->config['overlayBase'])) {
-                $classes->apply($this->config['overlayBase']);
-            }
-
-            if (isset($this->config['overlay'][$this->overlay])) {
-                $classes->apply($this->config['overlay'][$this->overlay]);
-            }
-        }
-
-        // Background image and related styles
-        if ($this->backgroundImage) {
-            if (is_numeric($this->backgroundImage)) {
-                $url = getImageSrcFromId($this->backgroundImage, 'full');
-                $styles->add('background-image', $url);
-            } else {
-                $url = \esc_url($this->backgroundImage);
-                
-                $styles->add('background-image', $url);
-            }
-
-            if ($this->backgroundPosition) {
-                $styles->add('background-position', $this->backgroundPosition);
-            } else {
-                $styles->add('background-position', 'center');
-            }
-
-            if ($this->backgroundSize) {
-                $styles->add('background-size', $this->backgroundSize);
-            }
-
-            if ($this->backgroundRepeat) {
-                $styles->add('background-repeat', $this->backgroundRepeat);
-            }
-            
-            if (isset($this->config['backgroundImage'])) {
-                $classes->apply($this->config['backgroundImage']);
-            }
-        }
-
-        if (($this->backgroundImage || $this->themeColor) && $this->contentWidth !== 'full') {
-            if (isset($this->config['contrastBorder'])) {
-                $classes->apply($this->config['contrastBorder']);
-            }
-        }
-
-        // Content width
-        if ($this->contentWidth !== null && isset($this->config['contentWidth'][$this->contentWidth])) {
-            $classes->apply($this->config['contentWidth'][$this->contentWidth]);
-        }
-
-        // Class
-        if ($this->class) {
-            $classes->add($this->class);
-        }
-
-        $attr = new AttributeFactory();
-        $attr->add('class', $classes->get());
-
-        $styleString = '';
-        if ($styles->get()) {
-            $styleString = $styles->get();
-        }
-
-        if ($this->style) {
-            if ($styleString) {
-                $styleString .= ' ' . $this->style;
-            } else {
-                $styleString = $this->style;
-            }
-        }
-
-        if ($styleString) {
-            $attr->add('style', $styleString);
-        }
-
-        if ($this->name) {
-            $attr->add('data-component', $this->name);
-        }
-
-        if ($this->id) {
-            $attr->add('id', $this->id);
-        }
-
-        return $attr->toArray();
+        parent::__construct(...func_get_args());
     }
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return \Illuminate\View\View|string
+     * Compose component config (DSL configuration).
+     * 
+     * @return array|null Component config array or null to use config file
      */
-    public function render()
+    public static function compose(): ?array
     {
-        return $this->view('components.organizers.section');
+        return Component::make('section')
+            ->meta(
+                element: 'section',
+                slot: 'content',
+            )
+            
+            ->baseClasses('relative overflow-x-clip')
+            
+            ->attribute('themeColor')
+                ->variant('primary', 'bg-primary-100')
+                ->variant('primary-dark', 'bg-primary-700 dark:bg-primary-200')
+                ->variant('secondary', 'bg-secondary-100')
+                ->variant('secondary-dark', 'bg-secondary-700 dark:bg-secondary-200')
+                ->variant('success', 'bg-success-100')
+                ->variant('success-dark', 'bg-success-700 dark:bg-success-200')
+                ->variant('warning', 'bg-warning-100')
+                ->variant('warning-dark', 'bg-warning-700 dark:bg-warning-200')
+                ->variant('danger', 'bg-danger-100')
+                ->variant('danger-dark', 'bg-danger-700 dark:bg-danger-200')
+                ->variant('dark-gray', 'bg-gray-100 alternate')
+                ->variant('gray', 'bg-gray-100 dark:bg-gray-200')
+                ->end()
+            
+            ->attribute('size')
+                ->variant('none', '')
+                ->variant('xs', 'py-4')
+                ->variant('sm', 'py-6')
+                ->variant('md', 'py-10')
+                ->variant('lg', 'py-14')
+                ->variant('xl', 'py-16')
+                ->variant('2xl', 'py-20')
+                ->end()
+
+            // Full height matrix: fullHeight x fullHeightRespectHeader
+            ->matrix('fullHeight', 'fullHeightRespectHeader')
+                ->when(true)
+                    ->and(true, 'min-h-[calc(100vh-70px)]')
+                    ->and(false, 'min-h-screen')
+                ->end()
+            
+            ->attribute('overlay')
+                ->variant('default', 'before:bg-black/35 dark:before:bg-white/35')
+                ->variant('bottom', 'before:bg-gradient-to-t before:from-black/35 before:to-transparent dark:before:from-white/35')
+                ->variant('top', 'before:bg-gradient-to-b before:from-black/35 before:to-transparent dark:before:from-white/35')
+                ->end()
+
+            ->when('overlay', 'relative before:absolute before:inset-0 before:z-10 overflow-hidden')
+            
+            ->attribute('align')
+                ->variant('wide', 'max-w-7xl mx-auto')
+                ->variant('boxed', 'max-w-6xl mx-auto')
+                ->variant('full', '')
+                ->end()
+            
+            // Include justify and align from common config
+            ->includeCommon('justify', 'justify')
+            ->includeCommon('verticalAlign')
+
+            ->when('justify', 'flex')
+            ->when('verticalAlign', 'flex')
+            
+            // Min height (responsive attribute from common config)
+            ->includeCommon('minHeight')
+                ->conditional('fullHeight', '!=', true)
+                ->end()
+            
+            // Vertical spacing (from common config)
+            ->includeCommon('verticalSpacing')
+                ->conditional('noVerticalSpacing', '!=', true)
+                ->end()
+            
+            // Dynamic attributes
+            ->dynamicAttribute('id', 'id', 'string')
+            
+            // Style rules for background image
+            ->style('background-image', 'backgroundImage', 'imageUrl')
+            ->style('background-position', 'backgroundPosition', 'string', 'center')
+            ->style('background-size', 'backgroundSize', 'string', 'cover')
+            ->style('background-repeat', 'backgroundRepeat', 'string', 'no-repeat')
+
+            ->when('backgroundImage', 'bg-cover bg-center bg-no-repeat')
+            
+            ->structure(
+                Element::fragment('content')->slot()
+            )
+            ->toConfigArray() + [
+                // Container properties (used by container div, not the section itself)
+                'containerBase' => 'w-full mx-auto',
+                'containerOverlay' => 'relative z-10',
+                'containerPadding' => 'px-4 md:px-6 lg:px-8',
+            ];
     }
 }
-

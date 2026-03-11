@@ -16,6 +16,11 @@ export function dropdown() {
         openWithKeyboard() {
             this.openedWithKeyboard = true;
             this.isOpen = true;
+            this.$nextTick(() => {
+                if (this.$refs.menu) {
+                    this.$focus.within(this.$refs.menu).first();
+                }
+            });
         },
 
         close() {

@@ -1,4 +1,3 @@
-<span {!! $attributes->merge($attr) !!}>
-    {!! $slot !!}
-</span>
-
+<{{ $element }} {!! $attributes->merge($attr) !!}>
+    {!! $content !!}
+</{{ $element }}>

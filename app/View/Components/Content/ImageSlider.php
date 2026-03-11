@@ -1,0 +1,265 @@
+<?php
+
+namespace App\View\Components\Content;
+
+use Roots\Acorn\View\Component;
+use App\Utilities\ClassFactory;
+use App\Utilities\AttributeFactory;
+
+class ImageSlider extends Component
+{
+    /**
+     * Name.
+     *
+     * @var string
+     */
+    public $name = 'image-slider';
+
+    /**
+     * The component computed html attributes.
+     *
+     * @var array
+     */
+    public $attr = [];
+
+    /**
+     * The aspect ratio wrapper classes.
+     *
+     * @var string
+     */
+    public $aspectRatioWrapperClasses = '';
+
+    /**
+     * The embla container classes.
+     *
+     * @var string
+     */
+    public $containerClasses = '';
+
+    /**
+     * The image element classes.
+     *
+     * @var string
+     */
+    public $imageClasses = '';
+
+    /**
+     * Unique ID for this slider instance.
+     *
+     * @var string
+     */
+    public $uniqueId = '';
+
+    /**
+     * The processed embla options.
+     *
+     * @var array
+     */
+    public $emblaOptions = [];
+
+    /**
+     * Create the component instance.
+     */
+    public function __construct(
+        /**
+         * Array of image slides: [['src' => string, 'full_src' => string, 'alt' => string], ...]
+         *
+         * @var array
+         */
+        public array $images = [],
+
+        /**
+         * The slide image aspect ratio: 'square', 'landscape', 'portrait', 'wide', 'auto', or null.
+         * Matches ImageCard. Use 'auto' for natural image height.
+         *
+         * @var string|null
+         */
+        public $aspectRatio = 'auto',
+
+        /**
+         * Transition effect: 'slide' or 'fade'
+         *
+         * @var string
+         */
+        public string $effect = 'fade',
+
+        /**
+         * Show navigation arrows
+         *
+         * @var bool
+         */
+        public bool $showArrows = true,
+
+        /**
+         * Show progress indicator
+         *
+         * @var bool
+         */
+        public bool $showProgress = true,
+
+        /**
+         * Enable lightbox for click-to-enlarge
+         *
+         * @var bool
+         */
+        public bool $lightbox = true,
+
+        /**
+         * The slider class
+         *
+         * @var string|false
+         */
+        public $class = false,
+    ) {
+        $this->uniqueId = 'image-slider-' . uniqid();
+
+        if (count($this->images) <= 1) {
+            $this->showArrows = false;
+            $this->showProgress = false;
+        }
+
+        $this->emblaOptions = $this->buildEmblaOptions();
+        $this->aspectRatioWrapperClasses = $this->buildAspectRatioWrapperClasses();
+        $this->imageClasses = $this->buildImageClasses();
+        $this->containerClasses = $this->buildContainerClasses();
+        $this->attr = $this->buildAttributes();
+    }
+
+    /**
+     * Build Embla options.
+     *
+     * @return array
+     */
+    protected function buildEmblaOptions(): array
+    {
+        $options = [
+            'loop' => true,
+            'align' => 'start',
+            'slidesToScroll' => 1,
+        ];
+
+        if ($this->effect === 'fade') {
+            $options['containScroll'] = false;
+        }
+
+        return $options;
+    }
+
+    /**
+     * Build the aspect ratio wrapper classes.
+     * Matches ImageCard implementation.
+     *
+     * @return string
+     */
+    protected function buildAspectRatioWrapperClasses(): string
+    {
+        $classes = new ClassFactory();
+        $classes->apply('w-full overflow-hidden');
+
+        if ($this->aspectRatio === 'auto') {
+            return $classes->get();
+        }
+
+        if ($this->aspectRatio) {
+            switch ($this->aspectRatio) {
+                case 'square':
+                    $classes->apply('aspect-square');
+                    break;
+                case 'landscape':
+                    $classes->apply('aspect-3/2');
+                    break;
+                case 'portrait':
+                    $classes->apply('aspect-3/4');
+                    break;
+                case 'wide':
+                    $classes->apply('aspect-16/9');
+                    break;
+            }
+        } else {
+            $classes->apply('h-90');
+        }
+
+        return $classes->get();
+    }
+
+    /**
+     * Build the image element classes.
+     * For 'auto': natural height. For fixed aspect: fill the wrapper.
+     *
+     * @return string
+     */
+    protected function buildImageClasses(): string
+    {
+        $classes = new ClassFactory();
+        $classes->apply('w-full object-cover rounded-lg border border-gray-100');
+
+        if ($this->aspectRatio === 'auto') {
+            $classes->apply('h-auto');
+        } else {
+            $classes->apply('h-full');
+        }
+
+        return $classes->get();
+    }
+
+    /**
+     * Build the embla container classes.
+     * Uses items-start when aspect ratio is auto (for Auto Height plugin).
+     *
+     * @return string
+     */
+    protected function buildContainerClasses(): string
+    {
+        $classes = new ClassFactory();
+        $classes->apply('flex -mx-2');
+
+        if ($this->aspectRatio === 'auto') {
+            $classes->apply('items-start');
+        }
+
+        return $classes->get();
+    }
+
+    /**
+     * Build component attributes.
+     *
+     * @return array
+     */
+    public function buildAttributes(): array
+    {
+        $classes = new ClassFactory();
+
+        $classes->apply('xl:overflow-x-clip');
+
+        if ($this->class) {
+            $classes->add($this->class);
+        }
+
+        $attr = new AttributeFactory();
+        $attr->add('class', $classes->get());
+
+        if ($this->name) {
+            $attr->add('data-component', $this->name);
+        }
+
+        $attr->data('embla-options', $this->emblaOptions);
+        $attr->data('embla-effect', $this->effect);
+        $attr->data('embla-id', $this->uniqueId);
+        $attr->data('show-arrows', $this->showArrows ? 'true' : 'false');
+        $attr->data('show-progress', $this->showProgress ? 'true' : 'false');
+        $attr->data('lightbox', $this->lightbox ? 'true' : 'false');
+        $attr->data('aspect-ratio', $this->aspectRatio ?? '');
+
+        return $attr->toArray();
+    }
+
+    /**
+     * Get the view / contents that represent the component.
+     *
+     * @return \Illuminate\View\View|string
+     */
+    public function render()
+    {
+        return $this->view('components.content.image-slider');
+    }
+}

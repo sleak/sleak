@@ -1,5 +1,5 @@
 <div {!! $attributes->merge($attr) !!}>
-    <div class="flex -ml-4" data-embla-container>
+    <div class="flex -mx-1" data-embla-container>
         {!! $slot !!}
     </div>
 

@@ -2,30 +2,23 @@
 
 namespace App\View\Components\Ui;
 
-use Roots\Acorn\View\Component;
-use App\Utilities\ClassFactory;
-use App\Utilities\AttributeFactory;
+use App\Abstracts\BaseComponent;
+use App\Dsl\Component;
+use App\Dsl\Element;
 
-class Badge extends Component
+class Badge extends BaseComponent
 {
-    /**
-     * Name.
-     *
-     * @var string
-     */
-    public $name = 'badge';
-
-    /**
-     * The badge computed html attributes.
-     *
-     * @var array
-     */
-    public $attr = [];
-
     /**
      * Create the component instance.
      */
     public function __construct(
+        /**
+         * The badge element.
+         *
+         * @var string|null
+         */
+        public $element = null,
+
         /**
          * The badge size.
          *
@@ -36,23 +29,30 @@ class Badge extends Component
         /**
          * The badge theme color.
          *
-         * @var string|false
+         * @var string
          */
-        public $themeColor = false,
+        public $themeColor = 'default',
+
+        /**
+         * The badge theme type: 'solid' (default) or 'light'.
+         *
+         * @var string
+         */
+        public $themeType = 'solid',
 
         /**
          * The badge pill style.
          *
-         * @var bool
+         * @var string
          */
-        public $pill = false,
+        public $pill = 'false',
 
         /**
          * Whether the badge should be equilateral (same width and height).
          *
-         * @var bool
+         * @var string
          */
-        public $equilateral = false,
+        public $equilateral = 'false',
 
         /**
          * The badge class.
@@ -61,103 +61,94 @@ class Badge extends Component
          */
         public $class = false,
     ) {
-        $this->attr = $this->buildAttributes();
-    }
-
-    public function buildAttributes()
-    {
-        $classes = new ClassFactory();
-        $attributes = new AttributeFactory();
-
-        // Base badge classes
-        $classes->apply('inline-flex items-center justify-center font-semibold text-black');
-
-        // Size classes
-        switch ($this->size) {
-            case 'xs':
-                if ($this->equilateral) {
-                    $classes->apply('w-4 h-4 text-xs');
-                } else {
-                    $classes->apply('px-1.5 py-0.5 text-xs');
-                }
-                break;
-            case 'sm':
-                if ($this->equilateral) {
-                    $classes->apply('w-5 h-5 text-xs');
-                } else {
-                    $classes->apply('px-2 py-0.5 text-xs');
-                }
-                break;
-            case 'md':
-                if ($this->equilateral) {
-                    $classes->apply('w-6 h-6 text-sm');
-                } else {
-                    $classes->apply('px-2.5 py-1 text-sm');
-                }
-                break;
-            case 'lg':
-                if ($this->equilateral) {
-                    $classes->apply('w-7 h-7 text-base');
-                } else {
-                    $classes->apply('px-3 py-1.5 text-base');
-                }
-                break;
-            case 'xl':
-                if ($this->equilateral) {
-                    $classes->apply('w-8 h-8 text-lg');
-                } else {
-                    $classes->apply('px-3.5 py-2 text-lg');
-                }
-                break;
-        }
-
-        // Pill styling
-        if ($this->pill) {
-            $classes->apply('rounded-full');
-        } else {
-            $classes->apply('rounded-md');
-        }
-
-        // Theme colors - light backgrounds with black text and darker borders
-        switch ($this->themeColor) {
-            case 'primary':
-                $classes->apply('bg-primary-50 border border-primary-300');
-                break;
-            case 'secondary':
-                $classes->apply('bg-secondary-50 border border-secondary-300');
-                break;
-            case 'success':
-                $classes->apply('bg-green-50 border border-green-300');
-                break;
-            case 'warning':
-                $classes->apply('bg-orange-50 border border-orange-300');
-                break;
-            case 'danger':
-                $classes->apply('bg-red-50 border border-red-300');
-                break;
-            default:
-                $classes->apply('bg-gray-50 border border-gray-200');
-                break;
-        }
-
-        // Custom class
-        if ($this->class) {
-            $classes->apply($this->class);
-        }
-
-        $attributes->add('class', $classes->get());
-
-        return $attributes->toArray();
+        parent::__construct(...func_get_args());
     }
 
     /**
-     * Get the view / contents that represent the component.
+     * Initialize the component.
      *
-     * @return \Illuminate\View\View|string
+     * @param mixed ...$args
+     * @return void
      */
-    public function render()
+    protected function initialize(...$args)
     {
-        return $this->view('components.ui.badge');
+        parent::initialize(...$args);
+
+        // Backward compat: normalize themeColor false/null to 'default'
+        if ($this->themeColor === false || $this->themeColor === null) {
+            $this->themeColor = 'default';
+        }
+    }
+
+    /**
+     * Compose component config (DSL configuration).
+     *
+     * @return array|null Component config array or null to use config file
+     */
+    public static function compose(): ?array
+    {
+        return Component::make('badge')
+            ->meta(
+                element: 'span',
+                slot: 'content',
+            )
+
+            ->baseClasses(
+                'inline-flex items-center justify-center font-medium'
+            )
+
+            ->attribute('pill')
+                ->variant('true', 'rounded-full')
+                ->variant('false', 'rounded-md')
+                ->end()
+
+            // Size x equilateral matrix (equilateral changes padding vs dimensions)
+            ->matrix('equilateral', 'size')
+                ->when('true')
+                    ->and('xs', 'w-4 h-4 text-xs')
+                    ->and('sm', 'w-5 h-5 text-xs')
+                    ->and('md', 'w-6 h-6 text-sm')
+                    ->and('lg', 'w-7 h-7 text-base')
+                    ->and('xl', 'w-8 h-8 text-lg')
+                ->when('false')
+                    ->and('xs', 'px-1.5 py-0.3 text-xs')
+                    ->and('sm', 'px-2 py-0.5 text-xs')
+                    ->and('md', 'px-2.5 py-1 text-sm')
+                    ->and('lg', 'px-3 py-1.5 text-base')
+                    ->and('xl', 'px-3.5 py-2 text-lg')
+                ->end()
+
+            ->matrix('themeColor', 'themeType')
+                ->when('primary')
+                    ->and('solid', 'bg-primary-500 text-white')
+                    ->and('light', 'bg-primary-100 text-black')
+                ->when('secondary')
+                    ->and('solid', 'bg-secondary-500 text-white')
+                    ->and('light', 'bg-secondary-100 text-black')
+                ->when('warning')
+                    ->and('solid', 'bg-orange-500 text-white')
+                    ->and('light', 'bg-orange-100 text-black')
+                ->when('success')
+                    ->and('solid', 'bg-green-500 text-white')
+                    ->and('light', 'bg-green-100 text-black')
+                ->when('danger')
+                    ->and('solid', 'bg-red-500 text-white')
+                    ->and('light', 'bg-red-100 text-black')
+                ->when('gray')
+                    ->and('solid', 'bg-gray-50 text-gray-900')
+                    ->and('light', 'bg-gray-50 text-gray-900')
+                ->when('current')
+                    ->and('solid', 'bg-current-500 text-white')
+                    ->and('light', 'bg-current-100 text-black')
+                ->when('default')
+                    ->and('solid', 'bg-gray-800 text-white')
+                    ->and('light', 'bg-gray-100 text-black')
+                ->end()
+
+            ->structure(
+                Element::fragment('content')
+                    ->slot()
+            )
+            ->toConfigArray();
     }
 }
-

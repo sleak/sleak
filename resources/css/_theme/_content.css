@@ -22,7 +22,7 @@ a[data-type="link"] {
                     mask-position: center center;
                     display: inline-block;
                     margin-left: 0.3em;
-                    font-size: 85%;
+                    font-size: 80%;
                     vertical-align: middle;
                     width: 1em;
                     height: 1em;
@@ -43,7 +43,12 @@ a[data-type="link"] {
 }
 
 a:where(:not(.wp-element-button)) {
-    text-decoration: initial;
+    text-decoration: revert-layer !important;
+}
+
+/* Search result highlights (Typesense <mark> tags) */
+mark {
+    @apply px-0.5 rounded;
 }
 
 /* Blockquote */
@@ -72,4 +77,19 @@ ul.wp-block-list {
 
 ol.wp-block-list {
     @apply list-decimal;
+}
+
+/* Images */
+.wp-block-image,
+:where(figure) {
+    margin-bottom: revert-layer;
+}
+
+.wp-block-image.size-full img {
+    @apply w-full h-full;
+    @apply object-cover;
+}
+
+.wp-block-image.is-style-rounded img {
+    @apply rounded-xl;
 }

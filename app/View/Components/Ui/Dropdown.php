@@ -245,11 +245,11 @@ class Dropdown extends Component
             return $trimmed;
         }
 
-        if (str_contains($trimmed, 'heroicon-')) {
+        if (str_starts_with($trimmed, 'far-')) {
             return Blade::render(sprintf('<x-%s class="w-full h-full" />', $trimmed));
         }
 
-        return Blade::render(sprintf('@svg("%s", \'fill-current\')', $trimmed));
+        return Blade::render(sprintf('@svg("%s")', $trimmed));
     }
 }
 

@@ -36,7 +36,7 @@
         x-cloak
         x-show="isOpen('{{ $panelId }}')"
         x-collapse
-        class="{{ $contentClasses }}"
+        class="accordion-panel {{ $contentClasses }}"
     >
         <div class="{{ $contentInnerClasses }}">
             {{ $slot }}

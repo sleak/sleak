@@ -22,7 +22,7 @@
             >
                 <span class="text-sm w-full font-normal text-start overflow-hidden text-ellipsis whitespace-nowrap" x-text="getDisplayText()"></span>
 
-                <x-far-chevron-down class="size-4 text-gray-600 flex-shrink-0" aria-hidden="true" />
+                <x-heroicon-o-chevron-down class="size-4 text-gray-600 flex-shrink-0" aria-hidden="true" />
             </button>
 
             <input
@@ -92,7 +92,7 @@
                             
                             <span class="sr-only" x-text="selectedOption && selectedOption.value === item.value ? 'selected' : null"></span>
                             
-                            <x-far-check x-cloak x-show="selectedOption && selectedOption.value === item.value" class="size-4 text-current-500" aria-hidden="true" />
+                            <x-heroicon-o-check x-cloak x-show="selectedOption && selectedOption.value === item.value" class="size-4 text-current-500" aria-hidden="true" />
                         </li>
                     @endif
                 </template>
