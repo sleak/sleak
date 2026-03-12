@@ -35,43 +35,45 @@
                         </span>
                     </button>
 
-                    <div
-                        :id="$id('menu-dropdown-panel')"
-                        x-show="open"
-                        x-transition:enter="transition ease-out duration-200"
-                        x-transition:enter-start="opacity-0 translate-y-1"
-                        x-transition:enter-end="opacity-100 translate-y-0"
-                        x-transition:leave="transition ease-in duration-150"
-                        x-transition:leave-start="opacity-100 translate-y-0"
-                        x-transition:leave-end="opacity-0 translate-y-1"
-                        class="{{ $item->dropdownClasses }}"
-                        x-cloak
-                    >
-                        <div class="{{ $item->dropdownInnerClasses }}">
-                            @foreach ($item->children as $child)
-                                <div class="{{ $child->wrapperClasses }}">
-                                    <div class="flex-auto">
-                                        <a 
-                                            href="{{ $child->url }}"
-                                            class="{{ $child->triggerClasses }}"
-                                        >
-                                            @if (isset($child->icon) && $child->icon)
-                                                <x-ui.icon size="sm" type="boxed" :theme="$child->color ?? 'primary'">
-                                                    @svg($child->icon)
+                    <div class="default">
+                        <div
+                            :id="$id('menu-dropdown-panel')"
+                            x-show="open"
+                            x-transition:enter="transition ease-out duration-200"
+                            x-transition:enter-start="opacity-0 translate-y-1"
+                            x-transition:enter-end="opacity-100 translate-y-0"
+                            x-transition:leave="transition ease-in duration-150"
+                            x-transition:leave-start="opacity-100 translate-y-0"
+                            x-transition:leave-end="opacity-0 translate-y-1"
+                            class="{{ $item->dropdownClasses }}"
+                            x-cloak
+                        >
+                            <div class="{{ $item->dropdownInnerClasses }}">
+                                @foreach ($item->children as $child)
+                                    <div class="{{ $child->wrapperClasses }}">
+                                        <div class="flex-auto">
+                                            <a 
+                                                href="{{ $child->url }}"
+                                                class="{{ $child->triggerClasses }}"
+                                            >
+                                                @if (isset($child->icon) && $child->icon)
+                                                    <x-ui.icon size="sm" type="boxed" :theme="$child->color ?? 'primary'">
+                                                        @svg($child->icon)
+                                                    </x-ui.icon>
+                                                @endif
+
+                                                {{ $child->label }}
+
+                                                <x-ui.icon size="xs" class="{{ $child->indicatorIconClasses }}">
+                                                    <x-heroicon-o-chevron-right />
                                                 </x-ui.icon>
-                                            @endif
 
-                                            {{ $child->label }}
-
-                                            <x-ui.icon size="xs" class="{{ $child->indicatorIconClasses }}">
-                                                <x-heroicon-o-chevron-right />
-                                            </x-ui.icon>
-
-                                            <span class="absolute inset-0"></span>
-                                        </a>
+                                                <span class="absolute inset-0"></span>
+                                            </a>
+                                        </div>
                                     </div>
-                                </div>
-                            @endforeach
+                                @endforeach
+                            </div>
                         </div>
                     </div>
                 </div>

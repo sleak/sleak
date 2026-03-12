@@ -26,7 +26,10 @@
     --color-secondary-950: var(--color-secondary-950);
 }
 
-:root {
+:root,
+.default {
+    color-scheme: light;
+
     --primary-hue: 326;
     --primary-chroma: 0.2391;
     --primary-lightness: 0.6004;
@@ -58,6 +61,26 @@
     --color-secondary-800: oklch(calc(var(--secondary-lightness) * 0.7) var(--secondary-chroma) var(--secondary-hue));
     --color-secondary-900: oklch(calc(var(--secondary-lightness) * 0.6) var(--secondary-chroma) var(--secondary-hue));
     --color-secondary-950: oklch(calc(var(--secondary-lightness) * 0.55) var(--secondary-chroma) var(--secondary-hue));
+}
+
+/* Light mode theme overrides for default color scheme */
+.default {
+    --color-gray-50: oklch(0.984 0.001 var(--primary-hue));
+    --color-gray-100: oklch(0.968 0.002 var(--primary-hue));
+    --color-gray-200: oklch(0.929 0.004 var(--primary-hue));
+    --color-gray-300: oklch(0.869 0.008 var(--primary-hue));
+    --color-gray-400: oklch(0.704 0.015 var(--primary-hue));
+    --color-gray-500: oklch(0.554 0.018 var(--primary-hue));
+    --color-gray-600: oklch(0.446 0.016 var(--primary-hue));
+    --color-gray-700: oklch(0.372 0.017 var(--primary-hue));
+    --color-gray-800: oklch(0.340 0.015 var(--primary-hue));
+    --color-gray-900: oklch(0.208 0.016 var(--primary-hue));
+    --color-gray-950: oklch(0.129 0.016 var(--primary-hue));
+
+    --color-black: #000;
+    --color-white: #fff;
+
+    color: var(--color-gray-900);
 }
 
 /* Dark mode theme overrides */
@@ -164,5 +187,25 @@
     --color-white: #000;
 
     color-scheme: dark;
+    color: var(--color-gray-900);
+}
+
+/* Dark mode theme overrides for default color scheme */
+.dark .default {
+    --color-gray-950: oklch(0.984 0.001 var(--primary-hue));
+    --color-gray-900: oklch(0.968 0.002 var(--primary-hue));
+    --color-gray-800: oklch(0.929 0.004 var(--primary-hue));
+    --color-gray-700: oklch(0.869 0.008 var(--primary-hue));
+    --color-gray-600: oklch(0.704 0.015 var(--primary-hue));
+    --color-gray-500: oklch(0.554 0.018 var(--primary-hue));
+    --color-gray-400: oklch(0.446 0.016 var(--primary-hue));
+    --color-gray-300: oklch(0.372 0.017 var(--primary-hue));
+    --color-gray-200: oklch(0.340 0.015 var(--primary-hue));
+    --color-gray-100: oklch(0.208 0.016 var(--primary-hue));
+    --color-gray-50: oklch(0.129 0.016 var(--primary-hue));
+
+    --color-black: #fff;
+    --color-white: #000;
+
     color: var(--color-gray-900);
 }

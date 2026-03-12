@@ -31,7 +31,7 @@ class Section extends BaseComponent
          *
          * @var string
          */
-        public $size = 'lg',
+        public $size = 'md',
 
         /**
          * The segment full height

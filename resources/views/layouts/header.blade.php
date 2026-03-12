@@ -27,11 +27,11 @@
 
                         <div class="items-center gap-2 hidden sm:flex">
                             <x-ui.icon element="button" :aria-label="__('Search', 'sleak')" @click="openOffcanvas('offcanvas-search')" cursor="pointer">
-                                @svg('icons.search')
+                                <x-heroicon-o-magnifying-glass />
                             </x-ui.icon>
 
-                            <x-ui.icon @click="openOffcanvas('offcanvas-favorites')" cursor="pointer">
-                                @svg('icons.heart')
+                            <x-ui.icon element="button" @click="openOffcanvas('offcanvas-favorites')" cursor="pointer">
+                                <x-heroicon-o-heart />
 
                                 <x-slot name="badge">
                                     <x-ui.badge size="sm" theme-color="primary" pill equilateral>3</x-ui.badge>
@@ -88,7 +88,7 @@
             
             <x-ui.heading :level="3" size="xl" :id="$titleId" class="flex items-center gap-2">
                 <x-ui.icon class="mr-2">
-                    <x-icon-icons.heart />
+                    <x-heroicon-o-heart />
 
                     <x-slot name="badge">
                         <x-ui.badge size="sm" theme-color="primary" pill equilateral>3</x-ui.badge>

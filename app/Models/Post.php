@@ -31,14 +31,6 @@ class Post extends Model
     }
 
     /**
-     * Get schedules for event posts
-     */
-    public function schedules()
-    {
-        return $this->hasMany(Schedule::class, 'event_id', 'ID');
-    }
-
-    /**
      * Get term relationships (for taxonomy filtering).
      */
     public function termRelationships()
@@ -55,11 +47,19 @@ class Post extends Model
     }
 
     /**
-     * Get events
+     * Get posts
      */
-    public static function events()
+    public static function posts()
     {
-        return static::type('event');
+        return static::type('posts');
+    }
+
+    /**
+     * Get pages
+     */
+    public static function pages()
+    {
+        return static::type('page');
     }
 
     /**

@@ -2,6 +2,13 @@
     font-family: var(--font-sans) !important;
 }
 
+.block-editor-block-list__layout input
+.block-editor-block-list__layout select,
+.block-editor-block-list__layout textarea,
+.block-editor-block-list__layout button {
+    font-size: revert-layer !important;
+}
+
 html .is-root-container > .wp-block:not([data-type="sleak/section"]) {
     margin-bottom: 1rem !important;
     margin-top: 1rem !important;

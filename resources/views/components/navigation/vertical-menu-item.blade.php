@@ -20,7 +20,7 @@
     >
         @if (isset($item->icon) && $item->icon)
             @if ($item->size !== 'sm')
-                <x-ui.icon size="sm" type="boxed" theme="gray" class="flex-none">
+                <x-ui.icon size="sm" type="boxed" theme="white" class="flex-none">
                     @svg($item->icon)
                 </x-ui.icon>
             @else
@@ -34,7 +34,7 @@
 
         @if (! $item->hasChildren)
             <x-ui.icon :size="$item->size !== 'sm' ? 'sm' : 'xs'" :class="$item->arrowIconClasses">
-                <x-icon-icons.arrow-right />
+                <x-heroicon-o-arrow-right />
             </x-ui.icon>
         @endif
 

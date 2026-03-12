@@ -63,7 +63,7 @@
                 </li>
             @endif
 
-            <ul class="flex max-h-44 flex-col overflow-y-auto gap-1">
+            <ul class="flex max-h-80 flex-col overflow-y-auto gap-1">
                 <template x-for="(item, index) in displayOptions" x-bind:key="item.value">
                     @if($multiple)
                         <li 

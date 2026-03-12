@@ -385,7 +385,7 @@
                     <x-ui.button theme-color="primary" class="gap-x-2" arrow>
                         <x-slot name="icon">
                             <x-ui.icon size="sm">
-                                <x-icon-icons.home/>
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                         </x-slot>
 
@@ -494,22 +494,22 @@
                         <span class="text-sm font-medium text-gray-700 w-16">XS:</span>
                         <div class="flex items-center gap-4">
                             <x-ui.icon size="xs" type="boxed">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="xs" type="boxed" theme="primary">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="xs" type="boxed" theme="secondary">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="xs" type="boxed" theme="success">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="xs" type="boxed" theme="warning">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="xs" type="boxed" theme="danger">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                         </div>
                     </div>
@@ -517,22 +517,22 @@
                         <span class="text-sm font-medium text-gray-700 w-16">SM:</span>
                         <div class="flex items-center gap-4">
                             <x-ui.icon size="sm" type="boxed">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="sm" type="boxed" theme="primary">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="sm" type="boxed" theme="secondary">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="sm" type="boxed" theme="success">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="sm" type="boxed" theme="warning">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="sm" type="boxed" theme="danger">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                         </div> 
                     </div>
@@ -540,22 +540,22 @@
                         <span class="text-sm font-medium text-gray-700 w-16">MD:</span>
                         <div class="flex items-center gap-4">
                             <x-ui.icon size="md" type="boxed">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="md" type="boxed" theme="primary">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="md" type="boxed" theme="secondary">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="md" type="boxed" theme="success">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="md" type="boxed" theme="warning">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="md" type="boxed" theme="danger">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                         </div>
                     </div>
@@ -563,22 +563,22 @@
                         <span class="text-sm font-medium text-gray-700 w-16">LG:</span>
                         <div class="flex items-center gap-4">
                             <x-ui.icon size="lg" type="boxed">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" type="boxed" theme="primary">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" type="boxed" theme="secondary">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" type="boxed" theme="success">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" type="boxed" theme="warning">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" type="boxed" theme="danger">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                         </div>
                     </div>
@@ -586,22 +586,22 @@
                         <span class="text-sm font-medium text-gray-700 w-16">XL:</span>
                         <div class="flex items-center gap-4">
                             <x-ui.icon size="xl" type="boxed">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="xl" type="boxed" theme="primary">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="xl" type="boxed" theme="secondary">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="xl" type="boxed" theme="success">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="xl" type="boxed" theme="warning">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="xl" type="boxed" theme="danger">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                         </div>
                     </div>
@@ -617,22 +617,22 @@
 
                 <div class="flex flex-wrap gap-3">
                     <x-ui.icon size="md" type="boxed" pill>
-                        @svg('icons.home')
+                        <x-heroicon-o-home/>
                     </x-ui.icon>
                     <x-ui.icon size="md" type="boxed" theme="primary" pill>
-                        @svg('icons.home')
+                        <x-heroicon-o-home/>
                     </x-ui.icon>
                     <x-ui.icon size="md" type="boxed" theme="secondary" pill>
-                        @svg('icons.layers')
+                        <x-heroicon-o-square-3-stack-3d/>
                     </x-ui.icon>
                     <x-ui.icon size="md" type="boxed" theme="success" pill>
-                        @svg('icons.payment')
+                        <x-heroicon-o-credit-card/>
                     </x-ui.icon>
                     <x-ui.icon size="md" type="boxed" theme="warning" pill>
-                        @svg('icons.warning')
+                        <x-heroicon-o-exclamation-triangle/>
                     </x-ui.icon>
                     <x-ui.icon size="md" type="boxed" theme="danger" pill>
-                        @svg('icons.trash')
+                        <x-heroicon-o-trash/>
                     </x-ui.icon>
                 </div>
             </div>
@@ -648,31 +648,31 @@
                     <div class="flex items-center gap-4">
                         <span class="text-sm font-medium text-gray-700 w-16">XS:</span>
                         <x-ui.icon size="xs">
-                            @svg('icons.home')
+                            <x-heroicon-o-home/>
                         </x-ui.icon>
                     </div>
                     <div class="flex items-center gap-4">
                         <span class="text-sm font-medium text-gray-700 w-16">SM:</span>
                         <x-ui.icon size="sm">
-                            @svg('icons.home')
+                            <x-heroicon-o-home/>
                         </x-ui.icon>
                     </div>
                     <div class="flex items-center gap-4">
                         <span class="text-sm font-medium text-gray-700 w-16">MD:</span>
                         <x-ui.icon size="md">
-                            @svg('icons.home')
+                            <x-heroicon-o-home/>
                         </x-ui.icon>
                     </div>
                     <div class="flex items-center gap-4">
                         <span class="text-sm font-medium text-gray-700 w-16">LG:</span>
                         <x-ui.icon size="lg">
-                            @svg('icons.home')
+                            <x-heroicon-o-home/>
                         </x-ui.icon>
                     </div>
                     <div class="flex items-center gap-4">
                         <span class="text-sm font-medium text-gray-700 w-16">XL:</span>
                         <x-ui.icon size="xl">
-                            @svg('icons.home')
+                            <x-heroicon-o-home/>
                         </x-ui.icon>
                     </div>
                 </div>
@@ -687,37 +687,43 @@
 
                 <div class="flex flex-wrap items-center gap-4">
                     <x-ui.icon size="lg">
-                        @svg('icons.envelope')
+                        <x-heroicon-o-envelope/>
+
                         <x-slot name="badge">
                             <x-ui.badge size="sm" theme-color="danger" pill equilateral>3</x-ui.badge>
                         </x-slot>
                     </x-ui.icon>
                     <x-ui.icon size="lg">
-                        @svg('icons.heart')
+                        <x-heroicon-o-heart/>
+
                         <x-slot name="badge">
                             <x-ui.badge size="sm" theme-color="primary" pill equilateral>12</x-ui.badge>
                         </x-slot>
                     </x-ui.icon>
                     <x-ui.icon size="lg">
-                        @svg('icons.bag')
+                        <x-heroicon-o-shopping-bag/>
+
                         <x-slot name="badge">
                             <x-ui.badge size="sm" theme-color="success" pill equilateral>5</x-ui.badge>
                         </x-slot>
                     </x-ui.icon>
                     <x-ui.icon size="lg">
-                        @svg('icons.user')
+                        <x-heroicon-o-user/>
+
                         <x-slot name="badge">
                             <x-ui.badge size="sm" theme-color="success" pill equilateral>10</x-ui.badge>
                         </x-slot>
                     </x-ui.icon>
                     <x-ui.icon size="lg">
-                        @svg('icons.warning')
+                        <x-heroicon-o-exclamation-triangle/>
+
                         <x-slot name="badge">
                             <x-ui.badge size="sm" theme-color="warning" pill equilateral>!</x-ui.badge>
                         </x-slot>
                     </x-ui.icon>
                     <x-ui.icon size="lg">
-                        @svg('icons.star')
+                        <x-heroicon-o-star/>
+
                         <x-slot name="badge">
                             <x-ui.badge size="sm" theme-color="secondary" pill equilateral>!</x-ui.badge>
                         </x-slot>
@@ -738,19 +744,19 @@
                         <x-ui.heading :level="4" size="lg">Regular Icons as Buttons</x-ui.heading>
                         <div class="flex flex-wrap items-center gap-4">
                             <x-ui.icon size="lg" element="button">
-                                @svg('icons.heart')
+                                <x-heroicon-o-heart/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" element="button">
-                                @svg('icons.like')
+                                <x-heroicon-o-heart/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" element="button">
-                                @svg('icons.star')
+                                <x-heroicon-o-star/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" element="button">
-                                @svg('icons.trash')
+                                <x-heroicon-o-trash/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" element="button">
-                                @svg('icons.close')
+                                <x-heroicon-o-x-mark/>
                             </x-ui.icon>
                         </div>
                     </div>
@@ -762,16 +768,16 @@
                         <x-ui.heading :level="4" size="lg">Boxed Icons as Buttons</x-ui.heading>
                         <div class="flex flex-wrap items-center gap-4">
                             <x-ui.icon size="lg" element="button" type="boxed" theme="primary">
-                                @svg('icons.heart')
+                                <x-heroicon-o-heart/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" element="button" type="boxed" theme="secondary">
-                                @svg('icons.like')
+                                <x-heroicon-o-heart/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" element="button" type="boxed" theme="success">
-                                @svg('icons.star')
+                                <x-heroicon-o-star/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" element="button" type="boxed" theme="danger">
-                                @svg('icons.trash')
+                                <x-heroicon-o-trash/>
                             </x-ui.icon>
                         </div>
                     </div>
@@ -783,16 +789,16 @@
                         <x-ui.heading :level="4" size="lg">Regular Icons as Links</x-ui.heading>
                         <div class="flex flex-wrap items-center gap-4">
                             <x-ui.icon size="lg" :link="['href' => 'https://example.com']">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" :link="['href' => 'https://example.com']">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" :link="['href' => 'https://example.com', 'target' => '_blank']">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" :link="['href' => 'https://example.com']">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                         </div>
                     </div>
@@ -804,141 +810,19 @@
                         <x-ui.heading :level="4" size="lg">Boxed Icons as Links</x-ui.heading>
                         <div class="flex flex-wrap items-center gap-4">
                             <x-ui.icon size="lg" type="boxed" theme="primary" :link="['href' => 'https://example.com']">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" type="boxed" theme="secondary" :link="['href' => 'https://example.com']">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" type="boxed" theme="success" :link="['href' => 'https://example.com', 'target' => '_blank']">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                             <x-ui.icon size="lg" type="boxed" theme="warning" :link="['href' => 'https://example.com']">
-                                @svg('icons.home')
+                                <x-heroicon-o-home/>
                             </x-ui.icon>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <!-- All Available Icons -->
-            <div class="space-y-6">
-                <div class="space-y-3">
-                    <x-ui.heading :level="3" size="xl">All Available Icons</x-ui.heading>
-                    <p class="text-sm text-gray-600">Complete list of all available icons in the icon library.</p>
-                </div>
-
-                <div class="flex flex-wrap gap-3">
-                    <x-ui.icon title="bag">
-                        @svg('icons.bag')
-                    </x-ui.icon>
-                    <x-ui.icon title="close">
-                        @svg('icons.close')
-                    </x-ui.icon>
-                    <x-ui.icon title="cookie">
-                        @svg('icons.cookie')
-                    </x-ui.icon>
-                    <x-ui.icon title="copy-link">
-                        @svg('icons.copy-link')
-                    </x-ui.icon>
-                    <x-ui.icon title="copyright-symbol">
-                        @svg('icons.copyright-symbol')
-                    </x-ui.icon>
-                    <x-ui.icon title="download">
-                        @svg('icons.download')
-                    </x-ui.icon>
-                    <x-ui.icon title="envelope">
-                        @svg('icons.envelope')
-                    </x-ui.icon>
-                    <x-ui.icon title="external-link">
-                        @svg('icons.external-link')
-                    </x-ui.icon>
-                    <x-ui.icon title="external-link-bold">
-                        @svg('icons.external-link-bold')
-                    </x-ui.icon>
-                    <x-ui.icon title="file">
-                        @svg('icons.file')
-                    </x-ui.icon>
-                    <x-ui.icon title="folder">
-                        @svg('icons.folder')
-                    </x-ui.icon>
-                    <x-ui.icon title="hamburger-menu">
-                        @svg('icons.hamburger-menu')
-                    </x-ui.icon>
-                    <x-ui.icon title="headphones">
-                        @svg('icons.headphones')
-                    </x-ui.icon>
-                    <x-ui.icon title="heart">
-                        @svg('icons.heart')
-                    </x-ui.icon>
-                    <x-ui.icon title="home">
-                        @svg('icons.home')
-                    </x-ui.icon>
-                    <x-ui.icon title="information">
-                        @svg('icons.information')
-                    </x-ui.icon>
-                    <x-ui.icon title="layers">
-                        @svg('icons.layers')
-                    </x-ui.icon>
-                    <x-ui.icon title="like">
-                        @svg('icons.like')
-                    </x-ui.icon>
-                    <x-ui.icon title="location">
-                        @svg('icons.location')
-                    </x-ui.icon>
-                    <x-ui.icon title="minus">
-                        @svg('icons.minus')
-                    </x-ui.icon>
-                    <x-ui.icon title="news">
-                        @svg('icons.news')
-                    </x-ui.icon>
-                    <x-ui.icon title="option-dots">
-                        @svg('icons.option-dots')
-                    </x-ui.icon>
-                    <x-ui.icon title="payment">
-                        @svg('icons.payment')
-                    </x-ui.icon>
-                    <x-ui.icon title="phone">
-                        @svg('icons.phone')
-                    </x-ui.icon>
-                    <x-ui.icon title="plus">
-                        @svg('icons.plus')
-                    </x-ui.icon>
-                    <x-ui.icon title="reload">
-                        @svg('icons.reload')
-                    </x-ui.icon>
-                    <x-ui.icon title="return">
-                        @svg('icons.return')
-                    </x-ui.icon>
-                    <x-ui.icon title="search">
-                        @svg('icons.search')
-                    </x-ui.icon>
-                    <x-ui.icon title="shield">
-                        @svg('icons.shield')
-                    </x-ui.icon>
-                    <x-ui.icon title="star">
-                        @svg('icons.star')
-                    </x-ui.icon>
-                    <x-ui.icon title="tag">
-                        @svg('icons.tag')
-                    </x-ui.icon>
-                    <x-ui.icon title="thumbs-down">
-                        @svg('icons.thumbs-down')
-                    </x-ui.icon>
-                    <x-ui.icon title="thumbs-up">
-                        @svg('icons.thumbs-up')
-                    </x-ui.icon>
-                    <x-ui.icon title="trash">
-                        @svg('icons.trash')
-                    </x-ui.icon>
-                    <x-ui.icon title="truck">
-                        @svg('icons.truck')
-                    </x-ui.icon>
-                    <x-ui.icon title="user">
-                        @svg('icons.user')
-                    </x-ui.icon>
-                    <x-ui.icon title="warning">
-                        @svg('icons.warning')
-                    </x-ui.icon>
                 </div>
             </div>
 
@@ -2560,20 +2444,20 @@
                         'label' => 'Main',
                         'items' => [
                             ['label' => 'Dashboard', 'icon' => 'heroicon-o-home', 'link' => ['href' => '#']],
-                            ['label' => 'Projects', 'icon' => 'icons.folder', 'link' => ['href' => '#']],
+                            ['label' => 'Projects', 'icon' => 'heroicon-o-folder', 'link' => ['href' => '#']],
                             ['label' => 'Calendar', 'icon' => 'heroicon-o-calendar-days', 'link' => ['href' => '#']],
                         ],
                     ],
                     [
                         'label' => 'Teams',
                         'items' => [
-                            ['label' => 'Design', 'icon' => 'icons.layers', 'link' => ['href' => '#']],
-                            ['label' => 'Sales', 'icon' => 'icons.user', 'link' => ['href' => '#']],
+                            ['label' => 'Design', 'icon' => 'heroicon-o-square-3-stack-3d', 'link' => ['href' => '#']],
+                            ['label' => 'Sales', 'icon' => 'heroicon-o-user', 'link' => ['href' => '#']],
                         ],
                     ],
                     [
                         'items' => [
-                            ['label' => 'Help Center', 'icon' => 'icons.information', 'link' => ['href' => '#']],
+                            ['label' => 'Help Center', 'icon' => 'heroicon-o-information-circle', 'link' => ['href' => '#']],
                         ],
                     ],
                 ];
@@ -3736,8 +3620,9 @@
                             <x-slot name="image">
                                 <img src="https://picsum.photos/800/600?random=100" alt="Card image" class="w-full h-full object-cover" />
                             </x-slot>
+
                             <x-ui.heading :level="4" size="lg">Basic Image Card</x-ui.heading>
-                            <p>Image positioned behind the content as a background.</p>
+                            <p class="line-clamp-2">Image positioned behind the content as a background.</p>
                         </x-content.image-card>
                     </x-organizers.grid-column>
 
@@ -3746,8 +3631,9 @@
                             <x-slot name="image">
                                 <img src="https://picsum.photos/800/600?random=101" alt="Card image" class="w-full h-full object-cover" />
                             </x-slot>
+
                             <x-ui.heading :level="4" size="lg">Image Background</x-ui.heading>
-                            <p>Content appears above the background image with proper z-index layering.</p>
+                            <p class="line-clamp-2">Content appears above the background image with proper z-index layering.</p>
                         </x-content.image-card>
                     </x-organizers.grid-column>
 
@@ -3756,8 +3642,9 @@
                             <x-slot name="image">
                                 <img src="https://picsum.photos/800/600?random=102" alt="Card image" class="w-full h-full object-cover" />
                             </x-slot>
+                            
                             <x-ui.heading :level="4" size="lg">No Header/Footer</x-ui.heading>
-                            <p>Image card only has body content, no header or footer slots.</p>
+                            <p class="line-clamp-2">Image card only has body content, no header or footer slots.</p>
                         </x-content.image-card>
                     </x-organizers.grid-column>
                 </x-organizers.grid>
@@ -3779,7 +3666,7 @@
 
                             <x-ui.heading :level="4" size="lg">Image Card with Stretched Link</x-ui.heading>
                             
-                            <p>This image card has a stretched link via the after slot that covers the entire card.</p>
+                            <p class="line-clamp-2">This image card has a stretched link via the after slot that covers the entire card.</p>
                             
                             <x-slot name="after">
                                 <a href="https://example.com" class="absolute inset-0" aria-label="View card"></a>
@@ -3795,7 +3682,7 @@
 
                             <x-ui.heading :level="4" size="lg">Stretched Link Example</x-ui.heading>
                             
-                            <p>Another image card with stretched link overlay covering the entire component.</p>
+                            <p class="line-clamp-2">Another image card with stretched link overlay covering the entire component.</p>
                             
                             <x-slot name="after">
                                 <a href="https://example.com" class="absolute inset-0" aria-label="View card"></a>
@@ -3811,7 +3698,7 @@
                             
                             <x-ui.heading :level="4" size="lg">Link Overlay Image Card</x-ui.heading>
                             
-                            <p>Third example of image card with stretched link via after slot.</p>
+                            <p class="line-clamp-2">Third example of image card with stretched link via after slot.</p>
                             
                             <x-slot name="after">
                                 <a href="https://example.com" class="absolute inset-0" aria-label="View card"></a>
@@ -3837,7 +3724,7 @@
 
                             <x-ui.heading :level="4" size="lg">Clickable Image Card</x-ui.heading>
                             
-                            <p>Hover to see the image zoom effect. The card itself doesn't scale.</p>
+                            <p class="line-clamp-2">Hover to see the image zoom effect. The card itself doesn't scale.</p>
                         </x-content.image-card>
                     </x-organizers.grid-column>
 
@@ -3849,7 +3736,7 @@
 
                             <x-ui.heading :level="4" size="lg">Image Zoom Effect</x-ui.heading>
                             
-                            <p>The background image scales up on hover while the card container stays the same size.</p>
+                            <p class="line-clamp-2">The background image scales up on hover while the card container stays the same size.</p>
                         </x-content.image-card>
                     </x-organizers.grid-column>
 
@@ -3861,7 +3748,7 @@
 
                             <x-ui.heading :level="4" size="lg">Smooth Transition</x-ui.heading>
                             
-                            <p>The zoom effect uses a smooth transition for a polished user experience.</p>
+                            <p class="line-clamp-2">The zoom effect uses a smooth transition for a polished user experience.</p>
                         </x-content.image-card>
                     </x-organizers.grid-column>
                 </x-organizers.grid>
@@ -3881,9 +3768,9 @@
                                 <img src="https://picsum.photos/800/600?random=113" alt="Card image" class="w-full h-full object-cover" />
                             </x-slot>
 
-                            <x-ui.heading :level="4" size="md">Stretched Image Card</x-ui.heading>
+                            <x-ui.heading :level="4" size="lg">Stretched Image Card</x-ui.heading>
                             
-                            <p>This image card has the stretch prop enabled, so it will fill the full height of its container.</p>
+                            <p class="line-clamp-2">This image card has the stretch prop enabled, so it will fill the full height of its container.</p>
                         </x-content.image-card>
                     </x-organizers.grid-column>
 
@@ -3893,9 +3780,9 @@
                                 <img src="https://picsum.photos/800/600?random=114" alt="Card image" class="w-full h-full object-cover" />
                             </x-slot>
 
-                            <x-ui.heading :level="4" size="md">Stretched Image Card</x-ui.heading>
+                            <x-ui.heading :level="4" size="lg">Stretched Image Card</x-ui.heading>
                             
-                            <p>This image card also stretches to match the height of the tallest card in the row. All three cards have the same height.</p>
+                            <p class="line-clamp-2">This image card also stretches to match the height of the tallest card in the row. All three cards have the same height.</p>
                         </x-content.image-card>
                     </x-organizers.grid-column>
 
@@ -3905,9 +3792,9 @@
                                 <img src="https://picsum.photos/800/600?random=115" alt="Card image" class="w-full h-full object-cover" />
                             </x-slot>
 
-                            <x-ui.heading :level="4" size="md">Stretched Image Card</x-ui.heading>
+                            <x-ui.heading :level="4" size="lg">Stretched Image Card</x-ui.heading>
                             
-                            <p>All three cards in this row have the same height because they all have stretch enabled.</p>
+                            <p class="line-clamp-2">All three cards in this row have the same height because they all have stretch enabled.</p>
                         </x-content.image-card>
                     </x-organizers.grid-column>
                 </x-organizers.grid>

@@ -366,7 +366,7 @@ class Combobox extends Component
         $classes = new ClassFactory();
 
         // Base list classes
-        $classes->apply('absolute z-30 left-0 top-full mt-1 w-full flex max-h-44 flex-col overflow-hidden overflow-y-auto border bg-white rounded-lg shadow-lg p-2');
+        $classes->apply('absolute z-30 left-0 top-full mt-1 w-full flex max-h-80 flex-col overflow-hidden overflow-y-auto border bg-white rounded-lg shadow-lg p-2');
 
         // State variants
         switch ($this->state) {

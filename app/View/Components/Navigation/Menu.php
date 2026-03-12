@@ -103,7 +103,7 @@ class Menu extends Component
             if ($depth === 0 && $hasChildren) {
                 $defaultWrapperClasses = 'relative flex';
             } elseif ($depth > 0) {
-                $defaultWrapperClasses = 'group relative flex items-center gap-x-6 rounded-lg p-3 text-sm/6 hover:bg-gray-50';
+                $defaultWrapperClasses = 'group relative flex items-center gap-x-6 rounded-lg p-3 text-sm/6 hover:bg-gray-100';
             }
 
             $item->wrapperClasses = $this->mergeClasses(

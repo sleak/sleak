@@ -413,6 +413,7 @@ class ComponentStructureBuilder
     {
         $parts = explode('.', $key);
         $value = $this->attributes;
+
         foreach ($parts as $part) {
             if (is_array($value) && array_key_exists($part, $value)) {
                 $value = $value[$part];
@@ -420,6 +421,7 @@ class ComponentStructureBuilder
                 return null;
             }
         }
+
         return $value;
     }
 
@@ -449,9 +451,11 @@ class ComponentStructureBuilder
         if (is_numeric($value) && function_exists('App\getImageSrcFromId')) {
             return \App\getImageSrcFromId((int) $value, 'full');
         }
+
         if (is_string($value) && $value !== '') {
             return \esc_url($value);
         }
+
         return null;
     }
 
@@ -461,6 +465,7 @@ class ComponentStructureBuilder
     protected function transformCssUrl($value): string
     {
         $value = preg_replace('/^url\(|\)$/i', '', (string) ($value ?? ''));
+        
         return "url({$value})";
     }
 }

@@ -43,6 +43,12 @@ body.login {
 
         &:hover {
             border-color: var(--wp-admin-color-primary);
+            color: #fff;
+        }
+
+        &:focus {
+            box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--wp-admin-color-primary);
+            color: #fff;
         }
     }
 

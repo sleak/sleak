@@ -114,7 +114,7 @@ class Button extends BaseComponent
                 ->end()
 
             ->attribute('arrow')
-                ->variant('true', 'gap-x-1')
+                ->variant('true', 'gap-x-2')
                 ->end()
 
             ->attribute('pill')

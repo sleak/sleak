@@ -33,7 +33,7 @@ a[data-type="link"] {
 
     &[target="_blank"] {
         &::after {
-            mask-image: url("@svg/icons/external-link-bold.svg");
+            mask-image: url("@heroicons/o-arrow-up-right.svg");
         }
     }
 }

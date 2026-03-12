@@ -1,3 +1,4 @@
+import path from 'path';
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite';
 import laravel from 'laravel-vite-plugin'
@@ -37,6 +38,7 @@ export default defineConfig({
             '@fonts': '/resources/fonts',
             '@images': '/resources/images',
             '@svg': '/resources/svg',
+            '@heroicons': path.resolve(__dirname, 'vendor/blade-ui-kit/blade-heroicons/resources/svg'),
             '@utilities': '/resources/js/utilities',
             '@dsl': '/resources/js/dsl',
             '@components': '/resources/js/components',

@@ -36,10 +36,9 @@ class PrimaryMenu extends Field
                 ->setConfig('color_mapping', [
                     'primary' => 'primary-200',
                     'secondary' => 'secondary-200',
-                    'green' => 'green-200',
-                    'red' => 'red-200',
-                    'orange' => 'orange-200',
-                    'blue' => 'blue-200',
+                    'success' => 'green-200',
+                    'danger' => 'red-200',
+                    'warning' => 'orange-200',
                     'default' => 'gray-200',
                 ]);
 

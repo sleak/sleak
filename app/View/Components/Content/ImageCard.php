@@ -192,7 +192,7 @@ class ImageCard extends Component
     public function buildSlotAttributes()
     {
         $classes = new ClassFactory();
-        $classes->apply('alternate space-y-3');
+        $classes->apply('alternate space-y-1');
 
         $attributes = new AttributeFactory();
         $attributes->add('class', $classes->get());
