@@ -25,6 +25,42 @@
       "Switch to light theme": [
         "Växla till ljust tema"
       ],
+      "Size": [
+        "Storlek"
+      ],
+      "No Vertical Spacing": [
+        "Inget vertikalt mellanrum"
+      ],
+      "Vertical Spacing": [
+        "Vertikalt mellanrum"
+      ],
+      "None": [
+        "Ingen"
+      ],
+      "Container Settings": [
+        "Containerinställningar"
+      ],
+      "Fluid (no max-width)": [
+        "Flytande (ingen maxbredd)"
+      ],
+      "No horizontal padding": [
+        "Ingen horisontell utfyllnad"
+      ],
+      "Text Align": [
+        "Textjustering"
+      ],
+      "Justify Content": [
+        "Justera innehåll"
+      ],
+      "Vertical Align": [
+        "Vertikal justering"
+      ],
+      "Half Container Settings": [
+        "Inställningar för halv container"
+      ],
+      "Alignment": [
+        "Inriktning"
+      ],
       "Alert Settings": [
         "Varningsinställningar"
       ],
@@ -43,9 +79,6 @@
       "Error": [
         "Fel"
       ],
-      "Select Icon": [
-        "Välj ikon"
-      ],
       "Edit Link": [
         "Redigera länk"
       ],
@@ -61,20 +94,53 @@
       "Open in new tab": [
         "Öppna i ny flik"
       ],
+      "Select Icon": [
+        "Välj ikon"
+      ],
       "No icons available": [
         "Inga ikoner tillgängliga"
       ],
-      "Theme Color": [
-        "Temafärg"
+      "No icons match your search": [
+        "Inga ikoner matchar din sökning"
       ],
-      "Size": [
-        "Storlek"
+      "Remove Icon": [
+        "Ta bort ikon"
       ],
-      "No Vertical Spacing": [
-        "Inget vertikalt mellanrum"
+      "Search icons...": [
+        "Sökikoner..."
       ],
-      "Vertical Spacing": [
-        "Vertikalt mellanrum"
+      "Accordion Settings": [
+        "Dragspelsinställningar"
+      ],
+      "Single item open only": [
+        "Endast enskild vara öppen"
+      ],
+      "When enabled, only one accordion item can be open at a time.": [
+        "När det är aktiverat kan endast ett dragspelsobjekt vara öppet åt gången."
+      ],
+      "Additional CSS class": [
+        "Ytterligare CSS-klass"
+      ],
+      "Add custom CSS classes to the accordion wrapper.": [
+        "Lägg till anpassade CSS-klasser i dragspelsomslaget."
+      ],
+      "Accordion Item Settings": [
+        "Inställningar för dragspelsobjekt"
+      ],
+      "Open by default": [
+        "Öppna som standard"
+      ],
+      "Whether this item should be expanded when the page loads.": [
+        "Om det här objektet ska expanderas när sidan laddas."
+      ],
+      "Boxed style": [
+        "Boxad stil"
+      ],
+      "Render item with boxed styling (borders, background).": [
+        "Rendera objekt med inramad stil (kantlinjer, bakgrund)."
+      ],
+      "Accordion item title...": [
+        "Titel på dragspelsartikel..."
       ],
       "General Settings": [
         "Allmänna inställningar"
@@ -124,9 +190,6 @@
       "Min Height": [
         "Minsta höjd"
       ],
-      "None": [
-        "Ingen"
-      ],
       "Min Height (Small)": [
         "Minsta höjd (Liten)"
       ],
@@ -138,6 +201,12 @@
       ],
       "Min Height (Extra Large)": [
         "Minsta höjd (Extra Stor)"
+      ],
+      "Background Color": [
+        "Bakgrundsfärg"
+      ],
+      "Copied!": [
+        "Kopierad!"
       ],
       "Type": [
         "Typ"
@@ -186,24 +255,6 @@
       ],
       "Grabbing": [
         "Gripande"
-      ],
-      "Rotate": [
-        "Rotera"
-      ],
-      "0°": [
-        ""
-      ],
-      "90°": [
-        ""
-      ],
-      "180°": [
-        ""
-      ],
-      "270°": [
-        ""
-      ],
-      "360°": [
-        ""
       ],
       "Element": [
         "Element"
@@ -286,15 +337,6 @@
       "This is the third column. On mobile devices, all three columns will stack vertically for better readability and user experience.": [
         "Detta är den tredje kolumnen. På mobila enheter kommer alla tre kolumnerna att staplas vertikalt för bättre läsbarhet och användarupplevelse."
       ],
-      "Custom": [
-        "Anpassad"
-      ],
-      "Custom Layout": [
-        "Anpassad layout"
-      ],
-      "This is a custom grid layout. You can add as many columns as you need and customize their sizes and positioning to create the perfect layout for your content.": [
-        "Detta är en anpassad rutnätslayout. Du kan lägga till så många kolumner du behöver och anpassa deras storlekar och positionering för att skapa den perfekta layouten för ditt innehåll."
-      ],
       "Button Settings": [
         "Knappinställningar"
       ],
@@ -303,6 +345,21 @@
       ],
       "Gap": [
         "Mellanrum"
+      ],
+      "Tab content...": [
+        "Flikinhåll..."
+      ],
+      "Tab item settings": [
+        "Inställningar för flikobjekt"
+      ],
+      "ID": [
+        "ID"
+      ],
+      "tab-1": [
+        "flik-1"
+      ],
+      "Unique ID for the tab (edit the label in the tab button above).": [
+        "Unikt ID för fliken (redigera etiketten i flikknappen ovan)."
       ],
       "Theme Type": [
         "Tematyp"
@@ -313,23 +370,20 @@
       "Outline": [
         "Kontur"
       ],
+      "Theme Color": [
+        "Temafärg"
+      ],
       "Standard": [
         "Standard"
       ],
-      "Chevron": [
-        "Chevron"
+      "Light": [
+        "Ljus"
       ],
-      "Chevron Direction": [
-        "Chevronriktning"
+      "Arrow": [
+        "Pil"
       ],
-      "Right": [
-        "Höger"
-      ],
-      "Left": [
-        "Vänster"
-      ],
-      "Button text...": [
-        "Knapptext..."
+      "Appearance": [
+        "Utseende"
       ],
       "Size Settings": [
         "Storleksinställningar"
@@ -381,6 +435,33 @@
       ],
       "Spacing": [
         "Mellanrum"
+      ],
+      "Layout": [
+        "Layout"
+      ],
+      "Position relative": [
+        "Position relativ"
+      ],
+      "Tabs": [
+        "Flikar"
+      ],
+      "Tab 1": [
+        "Flik 1"
+      ],
+      "Tab settings": [
+        "Flikinställningar"
+      ],
+      "Theme color": [
+        "Temafärg"
+      ],
+      "Color for the active tab.": [
+        "Färg för den aktiva fliken."
+      ],
+      "Add custom CSS classes to the tab container.": [
+        "Lägg till anpassade CSS-klasser i flikbehållaren."
+      ],
+      "Tab label...": [
+        "Fliketikett..."
       ],
       "Gap Settings": [
         "Mellanrumsinställningar"

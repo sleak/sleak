@@ -1,0 +1,132 @@
+import { ToolbarGroup, ToolbarButton, Popover } from '@wordpress/components';
+import { BlockControls, __experimentalLinkControl as LinkControl } from '@wordpress/block-editor';
+import { useState, useRef } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
+import { IconPickerToolbarButton } from '@gutenberg/shared/IconPicker.jsx';
+
+const IconToolbar = ({ attributes, setAttributes }) => {
+    const { iconName, element, link } = attributes;
+    const [isLinkPickerVisible, setIsLinkPickerVisible] = useState(false);
+    const linkButtonRef = useRef(null);
+
+    const isLink = (link?.href || link?.url) ? true : false;
+    const showLinkControl = element === 'a' || element === 'button' || isLink;
+
+    const onChangeLink = (newLink) => {
+        const url = newLink?.url;
+        if (!newLink || !url || url.trim() === '') {
+            removeLink();
+            setIsLinkPickerVisible(false);
+            return;
+        }
+
+        setAttributes({
+            link: {
+                ...attributes.link,
+                href: url.trim(),
+                title: newLink.title || '',
+                target: newLink.opensInNewTab ? '_blank' : '',
+                rel: newLink.opensInNewTab ? 'noopener noreferrer' : '',
+                download: '',
+            },
+        });
+        setIsLinkPickerVisible(false);
+    };
+
+    const removeLink = () => {
+        setAttributes({
+            link: {
+                href: '',
+                title: '',
+                target: '',
+                rel: '',
+                download: '',
+            },
+        });
+    };
+
+    return (
+        <>
+            <BlockControls>
+                <ToolbarGroup>
+                    <IconPickerToolbarButton
+                        value={iconName}
+                        onChange={(name) => setAttributes({ iconName: name })}
+                        allowClear={false}
+                    />
+
+                    {showLinkControl && (
+                        <>
+                            <ToolbarButton
+                                ref={linkButtonRef}
+                                icon="admin-links"
+                                label={
+                                    isLink
+                                        ? __('Edit Link', 'sleak')
+                                        : __('Insert Link', 'sleak')
+                                }
+                                onClick={() =>
+                                    setIsLinkPickerVisible((prev) => !prev)
+                                }
+                                isPressed={isLinkPickerVisible}
+                            />
+                            {isLink && (
+                                <ToolbarButton
+                                    icon="editor-unlink"
+                                    label={__('Remove Link', 'sleak')}
+                                    onClick={removeLink}
+                                />
+                            )}
+                        </>
+                    )}
+                </ToolbarGroup>
+            </BlockControls>
+
+            {isLinkPickerVisible && (
+                <Popover
+                    anchorRef={linkButtonRef.current}
+                    position="bottom center"
+                    onClose={() => setIsLinkPickerVisible(false)}
+                >
+                    <LinkControl
+                        searchInputPlaceholder={__(
+                            'Search or type URL',
+                            'sleak'
+                        )}
+                        value={
+                            link?.href || link?.url
+                                ? {
+                                      url: link?.href || link?.url || '',
+                                      opensInNewTab: link?.target === '_blank',
+                                  }
+                                : undefined
+                        }
+                        onChange={onChangeLink}
+                        onRemove={removeLink}
+                        hasRichPreviews={false}
+                        forceIsEditingLink={isLinkPickerVisible}
+                        settings={[
+                            {
+                                id: 'opensInNewTab',
+                                title: __('Open in new tab', 'sleak'),
+                                onChange: (isChecked) =>
+                                    setAttributes({
+                                        link: {
+                                            ...attributes.link,
+                                            target: isChecked ? '_blank' : '',
+                                            rel: isChecked
+                                                ? 'noopener noreferrer'
+                                                : '',
+                                        },
+                                    }),
+                                checked: link?.target === '_blank',
+                            },
+                        ]}
+                    />
+                </Popover>
+            )}
+        </>
+    );
+};
+
+export default IconToolbar;

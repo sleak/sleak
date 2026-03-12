@@ -288,7 +288,7 @@ wp acorn sage-native-block:create sleak/example
 
 ### Location
 
-Native blocks are located in `resources/js/blocks/` and include:
+Native blocks are located in `resources/js/gutenberg/blocks/` and include:
 - Block registration JavaScript
 - Block editor JavaScript/JSX
 - Block styles (CSS)

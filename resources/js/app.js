@@ -1,6 +1,6 @@
+import { header } from '@core/header.js'
 import { ThemeManager } from '@core/themeManager.js'
 import { themeSwitcher } from '@components/ui/themeSwitcher.js'
-import { header } from '@layouts/header.js'
 import { offcanvas, openOffcanvas, closeAllOffcanvases } from '@components/ui/offcanvas.js'
 import { modal, openModal, confirmModal } from '@components/ui/modal.js'
 import { combobox } from '@components/forms/combobox.js'
@@ -46,11 +46,11 @@ function registerAlpineComponents() {
         return false;
     }
 
-    // Register layouts
+    // Register core
     Alpine.data('header', header);
+    Alpine.data('themeSwitcher', themeSwitcher);
 
     // Register components
-    Alpine.data('themeSwitcher', themeSwitcher);
     Alpine.data('offcanvas', offcanvas);
     Alpine.data('modal', modal);
     Alpine.data('combobox', combobox);

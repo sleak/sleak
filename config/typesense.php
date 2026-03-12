@@ -2,6 +2,7 @@
 
 return [
     'enabled' => env('TYPESENSE_ENABLED', true),
+    'default_language' => env('TYPESENSE_DEFAULT_LANGUAGE', 'sv'),
     'host' => env('TYPESENSE_HOST', 'localhost'),
     'port' => env('TYPESENSE_PORT', 8108),
     'api_key' => env('TYPESENSE_API_KEY', 'xyz'),

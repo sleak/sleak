@@ -35,6 +35,7 @@ class Blocks
         add_action('admin_enqueue_scripts', [$this, 'enqueueScripts'], 100);
         add_action('block_categories_all', [$this, 'registerBlockCategory']);
         add_filter('allowed_block_types_all', [$this, 'filterAllowedBlocks'], 10, 2);
+        add_filter('render_block_data', [$this, 'injectTabsBlockData'], 10, 2);
     }
 
     /**
@@ -42,7 +43,7 @@ class Blocks
      */
     public function registerBlocks()
     {
-        $blocks_dir = get_template_directory() . '/resources/js/blocks';
+        $blocks_dir = get_template_directory() . '/resources/js/gutenberg/blocks';
         if (!is_dir($blocks_dir)) {
             return;
         }
@@ -125,6 +126,8 @@ class Blocks
             'buttons' => config('components.buttons', []),
             'accordion' => config('components.accordion', []),
             'accordion-item' => config('components.accordion-item', []),
+            'tabs' => config('components.tabs', []),
+            'tab-item' => config('components.tab-item', []),
         ];
 
         wp_localize_script('editor-js', 'componentConfig', array_merge([
@@ -185,6 +188,8 @@ class Blocks
             'sleak/half-container',
             'sleak/accordion',
             'sleak/accordion-item',
+            'sleak/tabs',
+            'sleak/tab-item',
             'sleak/plain-card',
             'acf/video',
             'acf/posts',
@@ -192,6 +197,42 @@ class Blocks
         );
 
         return $allowed;
+    }
+
+    /**
+     * Inject tab metadata from inner blocks into sleak/tabs block attributes.
+     *
+     * @param array $parsed_block The parsed block data.
+     * @param array $source_block  The source block instance.
+     * @return array
+     */
+    public function injectTabsBlockData($parsed_block, $source_block)
+    {
+        if (($parsed_block['blockName'] ?? '') !== 'sleak/tabs') {
+            return $parsed_block;
+        }
+
+        $tabs = [];
+        $index = 0;
+        foreach ($parsed_block['innerBlocks'] ?? [] as $inner) {
+            if (($inner['blockName'] ?? '') === 'sleak/tab-item') {
+                $attrs = $inner['attrs'] ?? [];
+                $id = $attrs['id'] ?? '';
+                $label = $attrs['label'] ?? '';
+                $index++;
+                $resolvedId = $id ?: ($label ? sanitize_title($label) : 'tab-' . $index);
+                $resolvedLabel = $label ?: ($id ?: sprintf(__('Flik %d', 'sleak'), $index));
+                $tabs[] = [
+                    'id' => $resolvedId,
+                    'label' => $resolvedLabel,
+                ];
+            }
+        }
+
+        $parsed_block['attrs'] = $parsed_block['attrs'] ?? [];
+        $parsed_block['attrs']['_tabsArray'] = $tabs;
+
+        return $parsed_block;
     }
 
     /**

@@ -1,4 +1,4 @@
-<div class="relative" x-data="{ showResults: true }" x-on:click.outside="showResults = false" x-on:keydown.escape.window="showResults = false">
+<div class="relative" x-data="{ showResults: true }" x-on:keydown.escape.window="showResults = false">
     <form wire:submit="search" class="flex gap-x-4 relative md:static">
         <input type="hidden" wire:model="language" />
         <label for="search" class="sr-only">{{ __('Search', 'sleak') }}</label>

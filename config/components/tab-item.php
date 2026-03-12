@@ -21,5 +21,5 @@ return [
     |
     */
 
-    'inner' => 'space-y-4',
+    'inner' => 'space-y-4 space-nested-y-4',
 ];

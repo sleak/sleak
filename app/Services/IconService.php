@@ -128,11 +128,29 @@ class IconService
         }
 
         $this->icons = $icons;
-        $this->iconGroups = array_values(array_map(function ($group) {
+        $sortedGroups = array_values(array_map(function ($group) {
             $group['icons'] = array_values($group['icons']);
 
             return $group;
         }, array_values($groups)));
+
+        // Place custom icons (icons, default) last among available icon sets
+        usort($sortedGroups, function ($a, $b) {
+            $aIsCustom = in_array($a['id'], ['icons', 'default'], true);
+            $bIsCustom = in_array($b['id'], ['icons', 'default'], true);
+
+            if ($aIsCustom && ! $bIsCustom) {
+                return 1;
+            }
+
+            if (! $aIsCustom && $bIsCustom) {
+                return -1;
+            }
+            
+            return 0;
+        });
+
+        $this->iconGroups = $sortedGroups;
     }
 
     /**

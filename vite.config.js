@@ -40,11 +40,12 @@ export default defineConfig({
             '@svg': '/resources/svg',
             '@heroicons': path.resolve(__dirname, 'vendor/blade-ui-kit/blade-heroicons/resources/svg'),
             '@utilities': '/resources/js/utilities',
-            '@dsl': '/resources/js/dsl',
+            '@dsl': '/resources/js/gutenberg/dsl',
+            '@gutenberg': '/resources/js/gutenberg',
             '@components': '/resources/js/components',
             '@layouts': '/resources/js/layouts',
             '@features': '/resources/js/features',
             '@core': '/resources/js/core',
         },
-    }
+    },
 })

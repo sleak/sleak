@@ -1,3 +1,30 @@
 @theme {
+    --container-xs: 20rem;
+    --container-sm: 24rem;
+    --container-md: 28rem;
+    --container-lg: 32rem;
+    --container-xl: 36rem;
+    --container-2xl: 42rem;
+    --container-3xl: 46rem;
+    --container-4xl: 56rem;
+    --container-5xl: 70rem;
+    --container-6xl: 75rem;
+    --container-7xl: 80rem;
     --container-8xl: 85rem;
+    --container-9xl: 120rem;
+    
+    /* Half container variants - automatically calculate half of each size */
+    --container-half-xs: calc(var(--container-xs) / 2);
+    --container-half-sm: calc(var(--container-sm) / 2);
+    --container-half-md: calc(var(--container-md) / 2);
+    --container-half-lg: calc(var(--container-lg) / 2);
+    --container-half-xl: calc(var(--container-xl) / 2);
+    --container-half-2xl: calc(var(--container-2xl) / 2);
+    --container-half-3xl: calc(var(--container-3xl) / 2);
+    --container-half-4xl: calc(var(--container-4xl) / 2);
+    --container-half-5xl: calc(var(--container-5xl) / 2);
+    --container-half-6xl: calc(var(--container-6xl) / 2);
+    --container-half-7xl: calc(var(--container-7xl) / 2);
+    --container-half-8xl: calc(var(--container-8xl) / 2);
+    --container-half-9xl: calc(var(--container-9xl) / 2);
 }

@@ -22,7 +22,7 @@ return [
     */
 
     'boxed' => [
-        'true' => 'overflow-hidden border border-gray-200 bg-white text-gray-900 shadow-sm first:rounded-t-xl last:rounded-b-xl first:border-t last:border-b -mt-px first:mt-0 contrast-more:border-black',
+        'true' => 'overflow-hidden border border-gray-200 bg-white text-gray-900 first:rounded-t-xl last:rounded-b-xl first:border-t last:border-b -mt-px first:mt-0 contrast-more:border-black',
         'false' => 'bg-transparent text-gray-900',
     ],
 

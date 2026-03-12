@@ -1,0 +1,35 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "sleak/tabs",
+    "version": "0.1.0",
+    "title": "Flikar",
+    "category": "sleak",
+    "icon": "table-row-before",
+    "description": "Ett block för att visa flikar med innehåll.",
+    "example": [],
+    "supports": {
+        "html": false
+    },
+    "textdomain": "sleak",
+    "editorStyle": "file:./editor.css",
+    "render": "file:./render.php",
+    "attributes": {
+        "className": {
+            "type": "string",
+            "default": "wp-block-sleak-tabs"
+        },
+        "themeColor": {
+            "type": "string",
+            "default": "primary"
+        },
+        "defaultTab": {
+            "type": "string",
+            "default": ""
+        }
+    },
+    "providesContext": {
+        "sleak/activeTabId": "defaultTab"
+    },
+    "allowedBlocks": ["sleak/tab-item"]
+}

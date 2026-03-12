@@ -1,0 +1,116 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "sleak/section",
+    "version": "0.1.0",
+    "title": "Sektion",
+    "category": "sleak",
+    "icon": "align-wide",
+    "description": "Ett sektionsblock.",
+    "example": [],
+    "supports": {
+        "html": false,
+        "align": ["wide", "full"]
+    },
+    "textdomain": "sleak",
+    "editorStyle": "file:./editor.css",
+    "attributes": {
+        "className": {
+            "type": "string",
+            "default": "wp-block-sleak-section"
+        },
+        "dark": {
+            "type": "boolean",
+            "default": false
+        },
+        "themeColor": {
+            "type": "string"
+        },
+        "size": {
+            "type": "string",
+            "default": "lg"
+        },
+        "containerSize": {
+            "type": "string",
+            "default": "7xl"
+        },
+        "fullHeight": {
+            "type": "boolean",
+            "default": false
+        },
+        "fullHeightRespectHeader": {
+            "type": "boolean",
+            "default": false
+        },
+        "verticalAlign": {
+            "type": "string",
+            "default": "start"
+        },
+        "justify": {
+            "type": "string",
+            "default": "start"
+        },
+        "backgroundImage": {
+            "type": "number"
+        },
+        "backgroundPosition": {
+            "type": "string"
+        },
+        "backgroundSize": {
+            "type": "string",
+            "default": "cover"
+        },
+        "backgroundRepeat": {
+            "type": "string",
+            "default": "no-repeat"
+        },
+        "overlay": {
+            "type": "string",
+            "default": ""
+        },
+        "verticalSpacing": {
+            "type": "number",
+            "default": 5
+        },
+        "noVerticalSpacing": {
+            "type": "boolean",
+            "default": false
+        },
+        "align": {
+            "type": "string",
+            "default": "full"
+        },
+        "textAlign": {
+            "type": "string",
+            "default": false
+        },
+        "gridTemplate": {
+            "type": "string",
+            "default": "1"
+        },
+        "id": {
+            "type": "string"
+        },
+        "noHorizontalPadding": {
+            "type": "boolean",
+            "default": false
+        },
+        "minHeight": {
+            "type": "string"
+        },
+        "minHeightSm": {
+            "type": "string"
+        },
+        "minHeightMd": {
+            "type": "string"
+        },
+        "minHeightLg": {
+            "type": "string"
+        },
+        "minHeightXl": {
+            "type": "string"
+        }
+    },
+    "usesContext": ["postId", "postType"],
+    "render": "file:./render.php"
+}

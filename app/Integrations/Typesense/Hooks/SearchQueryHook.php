@@ -56,8 +56,9 @@ class SearchQueryHook
             $page = get_query_var('paged') ?: 1;
             $perPage = get_option('posts_per_page', 10);
 
-            // Get current language for Typesense search
-            $language = Polylang::currentLanguage();
+            // Get current language for Typesense search (fallback when Polylang inactive)
+            $language = Polylang::currentLanguage()
+                ?? config('typesense.default_language', 'sv');
 
             // Perform Typesense search
             $results = $this->searchService->search($searchQuery, [

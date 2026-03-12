@@ -1,0 +1,59 @@
+import {
+    useBlockProps,
+    InnerBlocks,
+    InspectorControls,
+} from '@wordpress/block-editor';
+import { __ } from '@wordpress/i18n';
+import { PanelBody, ToggleControl, TextControl } from '@wordpress/components';
+import { useInstanceId } from '@wordpress/compose';
+import { Accordion } from '@gutenberg/components';
+
+const ALLOWED_BLOCKS = ['sleak/accordion-item'];
+
+const template = [
+    ['sleak/accordion-item', { title: __('Accordion Item', 'sleak') }]
+];
+
+export default function Edit({ attributes, setAttributes }) {
+    const { single, className } = attributes;
+    const instanceId = useInstanceId(Edit, 'accordion');
+    const accordionId = `accordion-${instanceId}`;
+    const blockProps = useBlockProps();
+
+    return (
+        <>
+            <InspectorControls>
+                <PanelBody title={__('Accordion Settings', 'sleak')} initialOpen={true}>
+                    <ToggleControl
+                        label={__('Single item open only', 'sleak')}
+                        checked={single}
+                        onChange={(value) => setAttributes({ single: value })}
+                        help={__('When enabled, only one accordion item can be open at a time.', 'sleak')}
+                    />
+                    <TextControl
+                        label={__('Additional CSS class', 'sleak')}
+                        value={className || ''}
+                        onChange={(value) => setAttributes({ className: value })}
+                        help={__('Add custom CSS classes to the accordion wrapper.', 'sleak')}
+                    />
+                </PanelBody>
+            </InspectorControls>
+            
+            <Accordion
+                single={single}
+                className={className}
+                blockProps={blockProps}
+                accordionId={accordionId}
+            >
+                <InnerBlocks
+                    allowedBlocks={ALLOWED_BLOCKS}
+                    template={template}
+                    templateLock={false}
+                />
+                <div className="mt-3">
+                    <InnerBlocks.ButtonBlockAppender />
+                </div>
+            </Accordion>
+        </>
+    );
+}

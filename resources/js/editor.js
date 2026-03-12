@@ -3,7 +3,12 @@
  * Import editor blocks
  */
 import.meta.glob('./blocks/**/index.js', { eager: true });
-import.meta.glob('./blocks/filters/**/*.jsx', { eager: true });
+
+/**
+ * Import editor blocks
+ */
+import.meta.glob('./gutenberg/blocks/**/index.js', { eager: true });
+import.meta.glob('./gutenberg/filters/**/*.jsx', { eager: true });
 import domReady from '@wordpress/dom-ready';
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
@@ -14,7 +19,7 @@ import { tabs } from '@components/organizers/tabs.js';
 import { initCarousels } from '@components/organizers/carousel.js';
 import { initImageSliders } from '@components/content/imageSlider.js';
 import { video } from '@components/content/video.js'
-import { initializeIcons } from '@utilities/icons.jsx';
+import { initializeIcons } from '@gutenberg/utilities/icons.jsx';
 
 domReady(() => {
     Alpine.data('accordion', accordion);

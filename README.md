@@ -129,7 +129,7 @@ themes/sleak/   # → Root of your Sleak based theme
 │   │   ├── app.js                  # → Main frontend (Alpine.js components)
 │   │   ├── admin.js               # → Admin area JavaScript
 │   │   ├── editor.js              # → Gutenberg editor (loads blocks)
-│   │   ├── blocks/                # → Native Gutenberg blocks
+│   │   ├── gutenberg/                # → Native Gutenberg blocks
 │   │   ├── components/            # → Alpine.js components (connected to Blade)
 │   │   ├── core/                  # → General core implementations
 │   │   └── utilities/              # → General utilities across JS files
@@ -454,7 +454,7 @@ wp acorn sage-native-block:create sleak/hero
 
 ### Location
 
-Native blocks are located in `resources/js/blocks/` and include:
+Native blocks are located in `resources/js/gutenberg/blocks/` and include:
 - Block registration JavaScript
 - Block editor JavaScript/JSX
 - Block styles (CSS)

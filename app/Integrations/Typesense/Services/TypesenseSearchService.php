@@ -36,7 +36,8 @@ class TypesenseSearchService
             return $hydrate ? collect([]) : [];
         }
 
-        $language = $options['language'] ?? Polylang::currentLanguage();
+        $language = $options['language'] ?? Polylang::currentLanguage()
+            ?? config('typesense.default_language', 'sv');
 
         if (!$language) {
             return null;

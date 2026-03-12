@@ -19,6 +19,62 @@ class TypesenseIndexer
     }
 
     /**
+     * Get the default language when Polylang is not active
+     *
+     * @return string
+     */
+    protected function getDefaultLanguage(): string
+    {
+        return config('typesense.default_language', 'sv');
+    }
+
+    /**
+     * Get the effective language for a post (Polylang or default)
+     *
+     * @param int $postId
+     * @return string|null
+     */
+    protected function getPostLanguage(int $postId): ?string
+    {
+        if (Polylang::isActive()) {
+            return Polylang::getPostLanguage($postId);
+        }
+
+        return $this->getDefaultLanguage();
+    }
+
+    /**
+     * Get the effective language for a term (Polylang or default)
+     *
+     * @param int $termId
+     * @return string|null
+     */
+    protected function getTermLanguage(int $termId): ?string
+    {
+        if (Polylang::isActive()) {
+            return Polylang::getTermLanguage($termId);
+        }
+
+        return $this->getDefaultLanguage();
+    }
+
+    /**
+     * Get languages to index (Polylang list or single default)
+     *
+     * @return array<string>
+     */
+    protected function getLanguagesForIndexing(): array
+    {
+        if (Polylang::isActive()) {
+            $languages = Polylang::languagesList();
+
+            return !empty($languages) ? $languages : [$this->getDefaultLanguage()];
+        }
+
+        return [$this->getDefaultLanguage()];
+    }
+
+    /**
      * Get collection schema for a language
      *
      * @param string $language
@@ -73,7 +129,7 @@ class TypesenseIndexer
         }
 
         if (!$language) {
-            $language = Polylang::getPostLanguage($post->id);
+            $language = $this->getPostLanguage($post->id);
         }
 
         if (!$language) {
@@ -98,27 +154,26 @@ class TypesenseIndexer
      */
     public function indexAllPosts(bool $clearFirst = false, ?string $postType = null, bool $showErrors = false): array
     {
-        $stats = [
-            'sv' => ['indexed' => 0, 'errors' => 0, 'error_details' => []],
-            'en' => ['indexed' => 0, 'errors' => 0, 'error_details' => []],
-        ];
+        $languages = $this->getLanguagesForIndexing();
+        $stats = [];
+
+        foreach ($languages as $lang) {
+            $stats[$lang] = ['indexed' => 0, 'errors' => 0, 'error_details' => []];
+        }
 
         // Get all posts
         $query = PostQuery::create()->types($postType ?: 'any');
         $posts = $query->get();
 
         // Group posts by language and filter by publicly_queryable
-        $postsByLanguage = [
-            'sv' => [],
-            'en' => [],
-        ];
+        $postsByLanguage = array_fill_keys($languages, []);
 
         foreach ($posts as $post) {
             if (!$this->isPostTypePubliclyQueryable($post->type)) {
                 continue;
             }
 
-            $language = Polylang::getPostLanguage($post->id);
+            $language = $this->getPostLanguage($post->id);
 
             if ($language && isset($postsByLanguage[$language])) {
                 $postsByLanguage[$language][] = $post;
@@ -129,13 +184,10 @@ class TypesenseIndexer
         $categories = Category::query()->all();
 
         // Group categories by language
-        $categoriesByLanguage = [
-            'sv' => [],
-            'en' => [],
-        ];
+        $categoriesByLanguage = array_fill_keys($languages, []);
 
         foreach ($categories as $category) {
-            $language = Polylang::getTermLanguage($category->id);
+            $language = $this->getTermLanguage($category->id);
             if ($language && isset($categoriesByLanguage[$language])) {
                 $categoriesByLanguage[$language][] = $category;
             }
@@ -200,7 +252,7 @@ class TypesenseIndexer
      */
     public function deletePost(int $postId): bool
     {
-        $language = Polylang::getPostLanguage($postId);
+        $language = $this->getPostLanguage($postId);
 
         if (!$language) {
             return false;
@@ -246,7 +298,7 @@ class TypesenseIndexer
     public function indexCategory(Category $category, ?string $language = null): bool
     {
         if (!$language) {
-            $language = Polylang::getTermLanguage($category->id);
+            $language = $this->getTermLanguage($category->id);
         }
 
         if (!$language) {
@@ -269,7 +321,7 @@ class TypesenseIndexer
      */
     public function deleteCategory(int $categoryId): bool
     {
-        $language = Polylang::getTermLanguage($categoryId);
+        $language = $this->getTermLanguage($categoryId);
 
         if (!$language) {
             return false;
