@@ -1,9 +1,3 @@
-
-/**
- * Import editor blocks
- */
-import.meta.glob('./blocks/**/index.js', { eager: true });
-
 /**
  * Import editor blocks
  */
