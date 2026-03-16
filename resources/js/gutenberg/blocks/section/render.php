@@ -19,6 +19,7 @@ echo Blade::render('
         :vertical-align="$attributes->verticalAlign ?? null"
         :background-image="$attributes->backgroundImage ?? null"
         :background-position="$attributes->backgroundPosition ?? null"
+        :background-focal-point="$attributes->backgroundFocalPoint ?? null"
         :background-size="$attributes->backgroundSize ?? \'cover\'"
         :background-repeat="$attributes->backgroundRepeat ?? \'no-repeat\'"
         :overlay="$attributes->overlay ?? false"

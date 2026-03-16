@@ -107,9 +107,17 @@ class Section extends BaseComponent
         /**
          * The segment background position
          *
-         * @var string
+         * @var string|null
          */
         public $backgroundPosition = null,
+
+        /**
+         * Override focal point for background image. Use for static images (URL) or to override
+         * attachment focal point. Accepts array ['x' => 0.5, 'y' => 0.1] or CSS string "50% 10%".
+         *
+         * @var array|string|null
+         */
+        public $backgroundFocalPoint = null,
 
         /**
          * The segment background size
@@ -174,9 +182,16 @@ class Section extends BaseComponent
          */
         public $style = null,
     ) {
-        if (is_numeric($backgroundImage) && ($backgroundPosition === null || $backgroundPosition === '')) {
+        if ($backgroundFocalPoint !== null && $backgroundFocalPoint !== '') {
+            if (is_array($backgroundFocalPoint)) {
+                $this->backgroundPosition = FocalPoint::toCssPosition($backgroundFocalPoint);
+            } else {
+                $this->backgroundPosition = (string) $backgroundFocalPoint;
+            }
+        } elseif (is_numeric($backgroundImage) && ($backgroundPosition === null || $backgroundPosition === '')) {
             $this->backgroundPosition = FocalPoint::getCssPosition((int) $backgroundImage) ?? 'center';
         }
+        
         parent::__construct(...func_get_args());
     }
 

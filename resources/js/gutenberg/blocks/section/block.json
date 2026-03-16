@@ -56,6 +56,9 @@
         "backgroundPosition": {
             "type": "string"
         },
+        "backgroundFocalPoint": {
+            "type": "object"
+        },
         "backgroundSize": {
             "type": "string",
             "default": "cover"

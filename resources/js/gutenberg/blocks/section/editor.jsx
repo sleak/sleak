@@ -22,7 +22,8 @@ import {
     RangeControl,
     Button,
     ResponsiveWrapper,
-    TextControl
+    TextControl,
+    FocalPointPicker
 } from '@wordpress/components';
 
 import { useSelect } from '@wordpress/data';
@@ -67,12 +68,22 @@ export default function Edit({ attributes, setAttributes }) {
         backgroundSize,
         backgroundRepeat,
         overlay,
+        backgroundFocalPoint,
     } = attributes;
 
     const imageObject = useSelect((select) => {
         if (!backgroundImage) return null;
         return select(coreStore).getMedia(parseInt(backgroundImage));
     }, [backgroundImage]);
+
+    const DEFAULT_FOCAL_POINT = { x: 0.5, y: 0.5 };
+    const attachmentFocalPoint = imageObject?.sleak_focal_point ?? null;
+    const resolvedFocalPoint =
+        backgroundFocalPoint && typeof backgroundFocalPoint.x === 'number' && typeof backgroundFocalPoint.y === 'number'
+            ? backgroundFocalPoint
+            : attachmentFocalPoint && typeof attachmentFocalPoint.x === 'number' && typeof attachmentFocalPoint.y === 'number'
+                ? attachmentFocalPoint
+                : DEFAULT_FOCAL_POINT;
 
     const commonConfig = window.componentConfig?.common || {};
     const config = window.componentConfig?.section || {};
@@ -81,6 +92,10 @@ export default function Edit({ attributes, setAttributes }) {
     const normalizedAttributes = { ...attributes };
     if (normalizedAttributes.backgroundImage && imageObject) {
         normalizedAttributes.backgroundImage = imageObject.source_url;
+    }
+    if (imageObject && (backgroundFocalPoint || attachmentFocalPoint)) {
+        const fp = resolvedFocalPoint;
+        normalizedAttributes.backgroundPosition = `${Math.round((fp.x ?? 0.5) * 100)}% ${Math.round((fp.y ?? 0.5) * 100)}%`;
     }
 
     // Get container attributes for inner container div
@@ -314,16 +329,19 @@ export default function Edit({ attributes, setAttributes }) {
                         />
                     </div>
 
-                    <div style={{ marginBottom: '1rem' }}>
-                        <label className="components-base-control__label" style={{ display: 'block', marginBottom: '0.5rem' }}>
-                            {__('Background Color', 'sleak')}
-                        </label>
-                        <CircleSwatchPicker
-                            options={sectionColorPalette}
-                            value={themeColor}
-                            onChange={(newValue) => setAttributes({ themeColor: newValue })}
-                        />
-                    </div>
+                    {!backgroundImage && (
+                        <div style={{ marginBottom: '1rem' }}>
+                            <label className="components-base-control__label" style={{ display: 'block', marginBottom: '0.5rem' }}>
+                                {__('Background Color', 'sleak')}
+                            </label>
+                            
+                            <CircleSwatchPicker
+                                options={sectionColorPalette}
+                                value={themeColor}
+                                onChange={(newValue) => setAttributes({ themeColor: newValue })}
+                            />
+                        </div>
+                    )}
 
                     <MediaUploadCheck>
                         <MediaUpload
@@ -392,22 +410,24 @@ export default function Edit({ attributes, setAttributes }) {
 
                     {imageObject && (
                         <>
-                            <SelectControl
-                                label={__('Background Position', 'sleak')}
-                                value={backgroundPosition}
-                                options={[
-                                    { label: 'Center', value: 'center' },
-                                    { label: 'Top', value: 'top' },
-                                    { label: 'Bottom', value: 'bottom' },
-                                    { label: 'Left', value: 'left' },
-                                    { label: 'Right', value: 'right' },
-                                    { label: 'Top Left', value: 'top left' },
-                                    { label: 'Top Right', value: 'top right' },
-                                    { label: 'Bottom Left', value: 'bottom left' },
-                                    { label: 'Bottom Right', value: 'bottom right' },
-                                ]}
-                                onChange={(value) => setAttributes({ backgroundPosition: value })}
-                            />
+                            {backgroundImage && (
+                                <div style={{ marginBottom: '1rem' }}>
+                                    <label className="components-base-control__label" style={{ display: 'block', marginBottom: '0.5rem' }}>{__('Background Focal Point', 'sleak')}</label>
+                                    
+                                    <FocalPointPicker
+                                        url={imageObject.source_url}
+                                        value={resolvedFocalPoint}
+                                        onChange={(value) => setAttributes({ backgroundFocalPoint: value })}
+                                        onDrag={(value) => setAttributes({ backgroundFocalPoint: value })}
+                                        onDragStart={(value) => setAttributes({ backgroundFocalPoint: value })}
+                                        onDragEnd={(value) => setAttributes({ backgroundFocalPoint: value })}
+                                    />
+
+                                    <p className="components-base-control__help" style={{ marginTop: '0.5rem' }}>
+                                        {__('Set the focal point for the background image. This controls which part of the image is prioritized when cropped.', 'sleak')}
+                                    </p>
+                                </div>
+                            )}
 
                             <SelectControl
                                 label={__('Background Size', 'sleak')}
