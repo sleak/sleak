@@ -1,8 +1,9 @@
 @if (isset($items) && $items)
-    <div {!! $attributes->merge($attr) !!}>
-        @foreach ($items as $item)
+    <nav {!! $attributes->merge($attr) !!}>
+        <ul class="contents">
+            @foreach ($items as $item)
             @if ($item->children)
-                <div 
+                <li 
                     x-data="{ open: false }"
                     x-id="['menu-dropdown-trigger', 'menu-dropdown-panel']"
                     class="{{ $item->wrapperClasses }}"
@@ -48,9 +49,9 @@
                             class="{{ $item->dropdownClasses }}"
                             x-cloak
                         >
-                            <div class="{{ $item->dropdownInnerClasses }}">
+                            <ul class="{{ $item->dropdownInnerClasses }}">
                                 @foreach ($item->children as $child)
-                                    <div class="{{ $child->wrapperClasses }}">
+                                    <li class="{{ $child->wrapperClasses }}">
                                         <div class="flex-auto">
                                             <a 
                                                 href="{{ $child->url }}"
@@ -71,26 +72,29 @@
                                                 <span class="absolute inset-0"></span>
                                             </a>
                                         </div>
-                                    </div>
+                                    </li>
                                 @endforeach
-                            </div>
+                            </ul>
                         </div>
                     </div>
-                </div>
+                </li>
             @else
-                <a 
-                    class="{{ $item->triggerClasses }}"
-                    href="{{ $item->url }}"
-                >
-                    @if (isset($item->icon) && $item->icon)
-                        <x-ui.icon size="xs" type="boxed" :theme="$item->color ?? 'default'">
-                            @svg($item->icon)
-                        </x-ui.icon>
-                    @endif
+                <li class="contents">
+                    <a 
+                        class="{{ $item->triggerClasses }}"
+                        href="{{ $item->url }}"
+                    >
+                        @if (isset($item->icon) && $item->icon)
+                            <x-ui.icon size="xs" type="boxed" :theme="$item->color ?? 'default'">
+                                @svg($item->icon)
+                            </x-ui.icon>
+                        @endif
 
-                    <span>{!! $item->label !!}</span>
-                </a>
+                        <span>{!! $item->label !!}</span>
+                    </a>
+                </li>
             @endif
-        @endforeach
-    </div>
+            @endforeach
+        </ul>
+    </nav>
 @endif

@@ -1,7 +1,7 @@
 <div {!! $attributes->merge($attr) !!}>
-    <div class="flex -mx-2" data-embla-container>
+    <{{ $element }} class="flex -mx-2{{ $element === 'ul' ? ' list-none' : '' }}" data-embla-container>
         {!! $slot !!}
-    </div>
+    </{{ $element }}>
 
     @if($showArrows || $showDots || $showProgress)
         <div class="flex justify-between items-center mt-4">

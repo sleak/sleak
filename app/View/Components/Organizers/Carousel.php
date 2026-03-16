@@ -109,6 +109,13 @@ class Carousel extends Component
          * @var string|false
          */
         public $class = false,
+
+        /**
+         * The carousel container element (the sliding track with data-embla-container).
+         *
+         * @var string
+         */
+        public $element = 'div',
     ) {
         $this->uniqueId = 'carousel-' . uniqid();
         $this->emblaOptions = $this->buildEmblaOptions();

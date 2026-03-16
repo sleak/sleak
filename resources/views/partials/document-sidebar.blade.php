@@ -1,7 +1,7 @@
 <div class="sticky top-26 hidden lg:block">
    <div class="space-y-3">
         @if ($title)
-            <x-ui.heading level="h3" size="xl" class="ml-2 text-zinc-500">
+            <x-ui.heading level="3" size="xl" class="ml-2 text-zinc-500">
                 {!! $title !!} 
             </x-ui.heading>
         @endif

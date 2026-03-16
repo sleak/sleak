@@ -1,4 +1,4 @@
-<x-content.card clickable>
+<x-content.card :element="$element ?? 'div'" clickable>
     <x-slot name="image">
         @if($entity->hasImage())
             {!! $entity->image('large', ['class' => 'w-full aspect-2/1 object-cover']) !!}

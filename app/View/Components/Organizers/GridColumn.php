@@ -13,6 +13,13 @@ class GridColumn extends BaseComponent
      */
     public function __construct(
         /**
+         * The grid column root element.
+         *
+         * @var string|null
+         */
+        public $element = null,
+
+        /**
          * The grid column size
          *
          * @var int|null

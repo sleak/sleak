@@ -1,4 +1,4 @@
-<div {!! $attributes->merge($attr) !!}>
+<{{ $element }} {!! $attributes->merge($attr) !!}>
     @isset($header)
         <div class="{{ $headerClasses }}">
             {!! $header !!}
@@ -26,5 +26,5 @@
             {!! $after !!}
         </div>
     @endisset
-</div>
+</{{ $element }}>
 

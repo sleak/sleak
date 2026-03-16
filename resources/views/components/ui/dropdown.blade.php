@@ -39,13 +39,13 @@
             x-on:keydown.enter.prevent="$event.target.click()"
             x-on:keydown.space.prevent="$event.target.click()"
         >
-        <div class="flex max-h-70 flex-col overflow-y-auto gap-1">
+        <ul class="flex max-h-70 flex-col overflow-y-auto gap-1">
             @if($hasSections)
                 @foreach($menuSections as $section)
                     @if(!empty($section['label']))
-                        <div class="px-2 pb-1 pt-1">
+                        <li role="none" aria-hidden="true" class="px-2 pb-1 pt-1">
                             <span class="px-2 text-xs font-bold uppercase tracking-wide text-gray-500">{{ $section['label'] }}</span>
-                        </div>
+                        </li>
                     @endif
 
                     @foreach($section['items'] as $item)
@@ -57,35 +57,37 @@
                             $rel = $link['rel'] ?? null;
                             $ariaLabel = $link['aria-label'] ?? ($link['ariaLabel'] ?? null);
                         @endphp
+                        
+                        <li>
+                            <a
+                                href="{{ $href ?: '#' }}"
+                                @if(!empty($title)) title="{{ $title }}" @endif
+                                @if(!empty($target)) target="{{ $target }}" @endif
+                                @if(!empty($rel)) rel="{{ $rel }}" @endif
+                                @if(!empty($ariaLabel)) aria-label="{{ $ariaLabel }}" @else aria-label="{{ $item['label'] }}" @endif
+                                class="flex items-center gap-2 px-4 py-2 text-base text-gray-900 hover:bg-gray-50 dark:hover:bg-gray-100 focus-visible:bg-gray-50 dark:focus-visible:bg-gray-800 focus-visible:outline-none cursor-pointer rounded-md"
+                                role="menuitem"
+                                tabindex="0"
+                            >
+                                @if(!empty($item['icon']))
+                                    <span class="flex size-4 items-center justify-center text-current flex-shrink-0">
+                                        {!! $item['icon'] !!}
+                                    </span>
+                                @endif
 
-                        <a
-                            href="{{ $href ?: '#' }}"
-                            @if(!empty($title)) title="{{ $title }}" @endif
-                            @if(!empty($target)) target="{{ $target }}" @endif
-                            @if(!empty($rel)) rel="{{ $rel }}" @endif
-                            @if(!empty($ariaLabel)) aria-label="{{ $ariaLabel }}" @else aria-label="{{ $item['label'] }}" @endif
-                            class="flex items-center gap-2 px-4 py-2 text-base text-gray-900 hover:bg-gray-50 dark:hover:bg-gray-100 focus-visible:bg-gray-50 dark:focus-visible:bg-gray-800 focus-visible:outline-none cursor-pointer rounded-md"
-                            role="menuitem"
-                            tabindex="0"
-                        >
-                            @if(!empty($item['icon']))
-                                <span class="flex size-4 items-center justify-center text-current flex-shrink-0">
-                                    {!! $item['icon'] !!}
-                                </span>
-                            @endif
-
-                            <span>{!! $item['label'] !!}</span>
-                        </a>
+                                <span>{!! $item['label'] !!}</span>
+                            </a>
+                        </li>
                     @endforeach
                 @endforeach
             @endif
 
             @if(!$slot->isEmpty())
-                <div class="flex flex-col gap-1" role="none">
+                <li role="none" class="flex flex-col gap-1">
                     {{ $slot }}
-                </div>
+                </li>
             @endif
-        </div>
+        </ul>
     </div>
     </div>
 </div>

@@ -69,6 +69,13 @@ class Card extends Component
      */
     public function __construct(
         /**
+         * The card root element.
+         *
+         * @var string
+         */
+        public $element = 'div',
+
+        /**
          * The card theme color
          *
          * @var string

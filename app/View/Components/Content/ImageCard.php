@@ -76,6 +76,13 @@ class ImageCard extends Component
      */
     public function __construct(
         /**
+         * The card root element.
+         *
+         * @var string
+         */
+        public $element = 'div',
+
+        /**
          * The card image aspect ratio
          *
          * @var string

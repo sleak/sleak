@@ -55,6 +55,13 @@ class Media extends Component
      */
     public function __construct(
         /**
+         * The media root element.
+         *
+         * @var string
+         */
+        public $element = 'div',
+
+        /**
          * The media theme color
          *
          * @var string

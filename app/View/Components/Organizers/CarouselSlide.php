@@ -34,6 +34,13 @@ class CarouselSlide extends Component
      */
     public function __construct(
         /**
+         * The carousel slide root element.
+         *
+         * @var string
+         */
+        public $element = 'div',
+
+        /**
          * The carousel slide size
          *
          * @var integer|null

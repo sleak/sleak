@@ -112,7 +112,7 @@ class Menu extends Component
             );
 
             $defaultTriggerClasses = $depth === 0
-                ? 'flex items-center gap-x-2 text-sm/6 font-semibold'
+                ? 'flex items-center gap-x-2 text-sm/6 font-semibold cursor-pointer'
                 : 'block text-md font-semibold flex items-center gap-x-3';
 
             $item->triggerClasses = $this->mergeClasses(

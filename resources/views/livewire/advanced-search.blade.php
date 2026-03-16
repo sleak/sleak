@@ -115,7 +115,7 @@
                             </div>
                         @endif
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                             @foreach ($results as $result)
                                 @if($result instanceof \App\Taxonomies\Category)
                                     @set($highlightData, $highlights['category_' . $result->id] ?? [])
@@ -123,6 +123,7 @@
                                         'category' => $result,
                                         'custom_title' => $highlightData['title'] ?? null,
                                         'custom_excerpt' => $highlightData['excerpt'] ?? null,
+                                        'element' => 'li',
                                     ])
                                 @else
                                     @set($color, method_exists($result, 'getPrimaryCategory') ? $result->getPrimaryCategory()?->color() ?? null : null)
@@ -132,10 +133,11 @@
                                         'color' => $color,
                                         'custom_title' => $highlightData['title'] ?? null,
                                         'custom_excerpt' => $highlightData['excerpt'] ?? null,
+                                        'element' => 'li',
                                     ])
                                 @endif
                             @endforeach
-                        </div>
+                        </ul>
 
                         @if($this->hasMore())
                             <div class="text-center mt-12">

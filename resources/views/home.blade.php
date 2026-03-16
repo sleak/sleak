@@ -17,9 +17,9 @@
                 </x-ui.alert>
             @endnoposts
 
-            <x-organizers.grid cols="1" cols-md="2" gap="4" gap-md="6" gap-lg="8">
+            <x-organizers.grid element="ul" cols="1" cols-md="2" gap="4" gap-md="6" gap-lg="8">
                 @posts
-                    @includeFirst(['partials.post-types.content-' . get_post_type(), 'partials.post-types.content'])
+                    @includeFirst(['partials.post-types.content-' . get_post_type(), 'partials.post-types.content'], ['element' => 'li'])
                 @endposts
             </x-organizers.grid>
         </x-organizers.container>

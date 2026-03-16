@@ -44,9 +44,9 @@
 
         <div wire:loading.remove>
             @if ($query && $results && $results->isNotEmpty())
-                <div class="py-4 space-y-4">
+                <ul class="py-4 space-y-4">
                     @foreach ($results as $result)
-                        <x-content.media image-direction="right" alignment="center" size="xs" clickable>
+                        <x-content.media element="li" image-direction="right" alignment="center" size="xs" clickable>
                             <x-slot name="image">
                                 @if($result['image'])
                                     {!! $result['image'] !!}
@@ -73,10 +73,12 @@
                         </x-content.media>
 
                         @if (!$loop->last)
-                            <hr class="my-4 border-gray-200">
+                            <li role="separator" aria-hidden="true">
+                                <hr class="border-gray-200">
+                            </li>
                         @endif
                     @endforeach
-                </div>
+                </ul>
             @elseif ($query && $results && $results->isEmpty())
                 <div class="py-4">
                     <x-ui.alert type="warning">

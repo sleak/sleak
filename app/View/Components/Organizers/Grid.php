@@ -13,6 +13,13 @@ class Grid extends BaseComponent
      */
     public function __construct(
         /**
+         * The grid root element.
+         *
+         * @var string|null
+         */
+        public $element = null,
+
+        /**
          * The grid columns
          *
          * @var int|false

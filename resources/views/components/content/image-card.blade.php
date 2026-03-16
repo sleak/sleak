@@ -1,4 +1,4 @@
-<div {!! $attributes->merge($attr) !!}>
+<{{ $element }} {!! $attributes->merge($attr) !!}>
     <div class="{{ $aspectRatioWrapperClasses }}">
         @isset($image)
             <div class="{{ $imageWrapperClasses }}">
@@ -30,4 +30,4 @@
             {!! $after !!}
         @endisset
     </div>
-</div>
+</{{ $element }}>

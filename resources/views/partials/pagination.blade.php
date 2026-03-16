@@ -1,5 +1,5 @@
 @if ($pagi->hasPages())
-    <nav class="my-8" aria-label="pagination">
+    <nav class="my-8" aria-label="{!! __('Pagination', 'sleak') !!}">
         <ul class="flex shrink-0 items-center justify-center gap-2 text-sm font-medium">
             @if (! $pagi->onFirstPage())
                 <li class="mr-1">
