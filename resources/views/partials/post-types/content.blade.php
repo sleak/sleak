@@ -1,7 +1,7 @@
 <x-content.card :element="$element ?? 'div'" clickable>
     <x-slot name="image">
         @if($entity->hasImage())
-            {!! $entity->image('large', ['class' => 'w-full aspect-2/1 object-cover']) !!}
+            <x-content.image :id="$entity->thumbnail_id" size="large" aspect-ratio="2/1" figure-class="w-full" />
         @else
             <div class="w-full aspect-2/1 bg-gray-200 flex items-center justify-center">
                 <x-ui.icon size="xl">

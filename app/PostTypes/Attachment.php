@@ -3,6 +3,7 @@
 namespace App\PostTypes;
 
 use App\Abstracts\BasePostModel;
+use App\Integrations\FocalPointPicker\FocalPoint;
 use WP_Post;
 
 class Attachment extends BasePostModel
@@ -89,13 +90,25 @@ class Attachment extends BasePostModel
     }
 
     /**
-     * Get the full URL of the attachment.
+     * Get the full URL of the attachment (media file).
      *
      * @return string
      */
     public function url(): string
     {
         return $this->attributes['url'] ?? wp_get_attachment_url($this->id) ?? '';
+    }
+
+    /**
+     * Get the attachment page URL (permalink to the attachment post).
+     *
+     * @return string|null
+     */
+    public function attachmentPageUrl(): ?string
+    {
+        $url = get_attachment_link($this->id);
+        
+        return $url ?: null;
     }
 
     /**
@@ -151,5 +164,25 @@ class Attachment extends BasePostModel
     public function isImage(): bool
     {
         return strpos($this->mimeType(), 'image/') === 0;
+    }
+
+    /**
+     * Get focal point as array for this attachment.
+     *
+     * @return array<string, float>|null ['x' => 0.5, 'y' => 0.1] or null
+     */
+    public function focalPoint(): ?array
+    {
+        return FocalPoint::get($this->id);
+    }
+
+    /**
+     * Get focal point as CSS position string for this attachment.
+     *
+     * @return string e.g. "50% 10%"
+     */
+    public function focalPointCss(): string
+    {
+        return FocalPoint::getCssPosition($this->id) ?? '50% 50%';
     }
 }

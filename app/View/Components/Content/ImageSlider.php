@@ -44,6 +44,13 @@ class ImageSlider extends Component
     public $imageClasses = '';
 
     /**
+     * Aspect ratio for Image component (mapped from slider aspect ratio).
+     *
+     * @var string|null
+     */
+    public $imageAspectRatio = null;
+
+    /**
      * Unique ID for this slider instance.
      *
      * @var string
@@ -123,6 +130,24 @@ class ImageSlider extends Component
         $this->imageClasses = $this->buildImageClasses();
         $this->containerClasses = $this->buildContainerClasses();
         $this->attr = $this->buildAttributes();
+        $this->imageAspectRatio = $this->mapAspectRatioForImageComponent();
+    }
+
+    /**
+     * Map slider aspect ratio to Image component format.
+     *
+     * @return string|null
+     */
+    protected function mapAspectRatioForImageComponent(): ?string
+    {
+        return match ($this->aspectRatio) {
+            'square' => '1',
+            'landscape' => '3/2',
+            'portrait' => '3/4',
+            'wide' => '16/9',
+            'auto' => 'auto',
+            default => '3/2',
+        };
     }
 
     /**

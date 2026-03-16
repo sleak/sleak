@@ -1,5 +1,5 @@
 @if(has_post_thumbnail())
-    <x-organizers.section class="aspect-2/1 md:aspect-3/1 lg:rounded-2xl" content-width="wide" :background-image="get_the_post_thumbnail_url(get_the_ID(), 'full')"></x-organizers.section>
+    <x-organizers.section class="aspect-2/1 md:aspect-3/1" content-width="wide" :background-image="get_post_thumbnail_id()"></x-organizers.section>
 @endif
 
 <x-organizers.section>

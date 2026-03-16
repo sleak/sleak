@@ -162,21 +162,23 @@ class Search extends Component
     protected function formatResult($item): array
     {
         if ($item instanceof Category) {
+            $imageId = $item->imageId();
             return [
                 'id' => $item->id,
                 'url' => $item->permalink(),
                 'title' => is_array($item->name) ? '' : ($item->name ?? ''),
                 'excerpt' => $item->description ?? '',
-                'image' => $item->imageElement('medium', ['class' => 'w-full h-full aspect-1/1 object-cover']),
+                'image_id' => $imageId,
             ];
         }
 
+        $imageId = $item->hasImage() ? $item->thumbnail_id : null;
         return [
             'id' => $item->id,
             'url' => $item->permalink(),
             'title' => is_array($item->title) ? '' : ($item->title ?? ''),
             'excerpt' => $item->excerpt ?? '',
-            'image' => $item->image('medium', ['class' => 'w-full h-full aspect-1/1 object-cover rounded']),
+            'image_id' => $imageId,
         ];
     }
 

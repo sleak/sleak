@@ -3,10 +3,16 @@
         @if($images)
             @foreach($images as $index => $slide)
                 <div class="flex-[0_0_100%] min-w-0 px-2">
-                    <a href="{{ $slide['full_src'] ?? '#' }}" @if($lightbox) data-lightbox-item @endif class="block">
-                        <div class="{{ $aspectRatioWrapperClasses }}">
-                            <img src="{{ $slide['src'] ?? '' }}" alt="{{ $slide['alt'] ?? '' }}" class="{{ $imageClasses }}" loading="{{ ($aspectRatio === 'auto' && $index === 0) ? 'eager' : 'lazy' }}" />
-                        </div>
+                    <a href="{{ $slide['full_src'] ?? '#' }}" @if($lightbox) data-lightbox-item @endif class="block rounded-lg overflow-hidden">
+                        <x-content.image
+                            :id="$slide['id'] ?? null"
+                            :url="$slide['src'] ?? null"
+                            :alt="$slide['alt'] ?? ''"
+                            :aspect-ratio="$imageAspectRatio"
+                            size="large"
+                            :loading="($aspectRatio === 'auto' && $index === 0) ? 'eager' : 'lazy'"
+                            class="rounded-lg border border-gray-100"
+                        />
                     </a>
                 </div>
             @endforeach

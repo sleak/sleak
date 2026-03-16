@@ -5,6 +5,7 @@ namespace App\View\Components\Organizers;
 use App\Abstracts\BaseComponent;
 use App\Dsl\Component;
 use App\Dsl\Element;
+use App\Integrations\FocalPointPicker\FocalPoint;
 
 class Section extends BaseComponent
 {
@@ -173,6 +174,9 @@ class Section extends BaseComponent
          */
         public $style = null,
     ) {
+        if (is_numeric($backgroundImage) && ($backgroundPosition === null || $backgroundPosition === '')) {
+            $this->backgroundPosition = FocalPoint::getCssPosition((int) $backgroundImage) ?? 'center';
+        }
         parent::__construct(...func_get_args());
     }
 
@@ -259,7 +263,7 @@ class Section extends BaseComponent
             
             // Style rules for background image
             ->style('background-image', 'backgroundImage', 'imageUrl')
-            ->style('background-position', 'backgroundPosition', 'string', 'center')
+            ->style('background-position', 'backgroundPosition', 'focalPoint', 'center')
             ->style('background-size', 'backgroundSize', 'string', 'cover')
             ->style('background-repeat', 'backgroundRepeat', 'string', 'no-repeat')
 

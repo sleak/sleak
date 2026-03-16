@@ -22,10 +22,10 @@ a[data-type="link"] {
                     mask-position: center center;
                     display: inline-block;
                     margin-left: 0.3em;
-                    font-size: 80%;
+                    font-size: 90%;
                     vertical-align: middle;
-                    width: 1em;
-                    height: 1em;
+                    width: 1.1em;
+                    height: 1.1em;
                 }
             }
         }
@@ -83,13 +83,4 @@ ol.wp-block-list {
 .wp-block-image,
 :where(figure) {
     margin-bottom: revert-layer;
-}
-
-.wp-block-image.size-full img {
-    @apply w-full h-full;
-    @apply object-cover;
-}
-
-.wp-block-image.is-style-rounded img {
-    @apply rounded-xl;
 }

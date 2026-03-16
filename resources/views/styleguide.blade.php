@@ -5127,6 +5127,59 @@
                 </div>
             </div>
 
+            <!-- Image Component -->
+            <div class="space-y-6 mt-16">
+                <div class="space-y-3">
+                    <x-ui.heading :level="3" size="xl">Images</x-ui.heading>
+                    <p class="text-sm text-gray-600">The Image component supports focal point, aspect ratios, captions, links, and rounded corners. Use with attachment ID or URL.</p>
+                </div>
+
+                <x-organizers.grid cols="1" cols-md="2" cols-lg="4" gap="6">
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">By URL (16:9)</x-ui.heading>
+                        <x-content.image
+                            url="https://picsum.photos/id/237/800/600"
+                            alt="Placeholder image"
+                            aspect-ratio="16/9"
+                            figure-class="w-full"
+                        />
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">Square with caption</x-ui.heading>
+                        <x-content.image
+                            url="https://picsum.photos/id/1015/800/800"
+                            alt="Placeholder image"
+                            aspect-ratio="1"
+                            caption="A sample caption for the image."
+                            figure-class="w-full"
+                        />
+                    </div>
+
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">Rounded</x-ui.heading>
+                        <x-content.image
+                            url="https://picsum.photos/id/1025/800/600"
+                            alt="Placeholder image"
+                            aspect-ratio="3/2"
+                            :rounded="true"
+                            figure-class="w-full"
+                        />
+                    </div>
+
+                    <div class="space-y-2">
+                        <x-ui.heading :level="4" size="lg">Portrait with link</x-ui.heading>
+                        <x-content.image
+                            url="https://picsum.photos/id/26/600/800"
+                            alt="Placeholder image"
+                            aspect-ratio="3/4"
+                            :link="['href' => 'https://picsum.photos', 'target' => '_blank']"
+                            figure-class="w-full"
+                        />
+                    </div>
+                </x-organizers.grid>
+            </div>
+
             <!-- Image Slider -->
             <div class="space-y-6 mt-16">
                 <div class="space-y-3">

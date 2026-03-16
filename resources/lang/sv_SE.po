@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Sleak 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sleak\n"
 "POT-Creation-Date: 2025-11-03T00:11:15+00:00\n"
-"PO-Revision-Date: 2026-03-16 15:53+0100\n"
+"PO-Revision-Date: 2026-03-16 18:31+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: sv_SE\n"
@@ -337,7 +337,7 @@ msgstr "Acceptera"
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: app/Core/Blocks.php:148
+#: app/Core/Blocks.php:151
 msgid "sleak"
 msgstr "sleak"
 
@@ -1070,8 +1070,8 @@ msgstr "Sida"
 msgid "Next page"
 msgstr "Nästa sida"
 
-#: resources/views/livewire/search.blade.php:73
-#: resources/views/partials/post-types/content-search.blade.php:22
+#: resources/views/livewire/search.blade.php:72
+#: resources/views/partials/post-types/content-search.blade.php:21
 msgid "Read More"
 msgstr "Läs mer"
 
@@ -1290,7 +1290,7 @@ msgid "No icons available"
 msgstr "Inga ikoner tillgängliga"
 
 #: resources/views/livewire/advanced-search.blade.php:157
-#: resources/views/livewire/search.blade.php:89
+#: resources/views/livewire/search.blade.php:88
 #, php-format
 msgid "Nothing found for \"%s\""
 msgstr "Inget hittades för \"%s\""
@@ -1320,13 +1320,13 @@ msgstr "Inga giltiga ikonidentifierare angavs."
 msgid "Too many icons requested. Maximum 100 icons per request."
 msgstr "För många ikoner efterfrågade. Maximalt 100 ikoner per förfrågan."
 
-#: app/Core/Blocks.php:224
+#: app/Core/Blocks.php:227
 #, php-format
 msgid "Flik %d"
 msgstr "Flik %d"
 
 #: app/Core/Breadcrumbs.php:153
-#: resources/views/partials/taxonomies/content-category.blade.php:26
+#: resources/views/partials/taxonomies/content-category.blade.php:25
 msgid "Category"
 msgstr "Kategori"
 
@@ -1342,81 +1342,81 @@ msgstr "Bildgalleri"
 msgid "Image slider with lightbox, configurable aspect ratio, and navigation options"
 msgstr "Bildspel med lightbox, konfigurerbart bildförhållande och navigeringsalternativ"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:209
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:210
 msgid "Images"
 msgstr "Bilder"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:210
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:211
 msgid "Select images for the gallery. Drag to reorder."
 msgstr "Välj bilder för galleriet. Dra för att ändra ordning."
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:213
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:214
 #: app/Integrations/AdvancedCustomFields/Blocks/Video.php:243
 msgid "Aspect Ratio"
 msgstr "Bildförhållande"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:214
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:215
 msgid "Choose the aspect ratio for the images"
 msgstr "Välj bildförhållande för bilderna"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:216
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:217
 #: app/Integrations/AdvancedCustomFields/Blocks/Video.php:247
 msgid "Square"
 msgstr "Kvadrat"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:217
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:218
 msgid "Landscape (3:2)"
 msgstr "Landskap (3:2)"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:218
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:219
 msgid "Portrait (3:4)"
 msgstr "Porträtt (3:4)"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:219
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:220
 msgid "Wide (16:9)"
 msgstr "Bred (16:9)"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:220
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:221
 msgid "Auto (natural)"
 msgstr "Auto (naturligt)"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:225
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:226
 msgid "Transition Effect"
 msgstr "Övergångseffekt"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:226
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:227
 msgid "Choose the slide transition effect"
 msgstr "Välj övergångseffekt för bilderna"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:228
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:229
 msgid "Slide"
 msgstr "Glid"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:229
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:230
 msgid "Fade"
 msgstr "Tona"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:234
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:235
 msgid "Show Arrows"
 msgstr "Visa pilar"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:235
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:236
 msgid "Show navigation arrows"
 msgstr "Visa navigeringspilar"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:242
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:243
 msgid "Show Progress Bar"
 msgstr "Visa förloppsindikator"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:243
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:244
 msgid "Show the progress bar indicator"
 msgstr "Visa förloppsindikatorn"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:250
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:251
 msgid "Lightbox"
 msgstr "Lightbox"
 
-#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:251
+#: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:252
 msgid "Enable lightbox for click-to-enlarge"
 msgstr "Aktivera lightbox för klicka-för-att-förstora"
 
@@ -2152,3 +2152,11 @@ msgstr "Rendera som FAQ"
 #: resources/js/gutenberg/blocks/accordion/editor.jsx:37
 msgid "Add FAQ schema markup for search engine rich results. Only enable for Q&A content."
 msgstr "Lägg till FAQ-schemamarkering för sökmotorutökade resultat. Aktivera endast för innehåll med frågor och svar."
+
+#: app/Integrations/FocalPointPicker/Init.php:66
+msgid "Focal point from focal-point-picker plugin."
+msgstr "Fokuspunkt från focal-point-picker-pluginet."
+
+#: resources/js/gutenberg/filters/image.jsx:92
+msgid "Focal point"
+msgstr "Fokuspunkt"

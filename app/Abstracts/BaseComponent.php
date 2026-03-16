@@ -3,6 +3,7 @@
 namespace App\Abstracts;
 
 use Roots\Acorn\View\Component;
+use App\Integrations\FocalPointPicker\FocalPoint;
 use App\Utilities\ClassFactory;
 use App\Utilities\AttributeFactory;
 use App\Utilities\InlineStyleFactory;
@@ -627,13 +628,33 @@ abstract class BaseComponent extends Component
      * @return string|null
      */
     protected function transformStyleValue($value, string $transform, string $cssProperty): ?string
-    {   
+    {
         return match ($transform) {
             'imageUrl' => $this->transformImageUrl($value),
             'cssUrl' => $this->transformCssUrl($value),
+            'focalPoint' => $this->transformFocalPoint($value),
             'string' => (string) $value,
             default => (string) $value,
         };
+    }
+
+    /**
+     * Transform focal point: numeric attachment ID to CSS position, or pass through string.
+     *
+     * @param mixed $value Attachment ID (numeric) or CSS string (e.g. "50% 10%", "center")
+     * @return string|null
+     */
+    protected function transformFocalPoint($value): ?string
+    {
+        if (is_numeric($value)) {
+            return FocalPoint::getCssPosition((int) $value);
+        }
+
+        if (is_string($value) && $value !== '') {
+            return $value;
+        }
+
+        return null;
     }
 
     /**

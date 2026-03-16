@@ -1,3 +1,9 @@
+/* Focal point for core/image in editor – object-position from block/attachment focal point */
+.sleak-focal-point-preview img {
+    object-fit: cover;
+    object-position: calc(var(--focal-x, 0.5) * 100%) calc(var(--focal-y, 0.5) * 100%);
+}
+
 .block-editor-block-list__layout {
     font-family: var(--font-sans) !important;
 }
@@ -61,6 +67,18 @@ input, select, textarea, button {
     font-weight: revert-layer;
 }
 
+.wp-block-image.size-full img {
+    @apply w-full h-full;
+    @apply object-cover;
+}
+
+.wp-block-image.is-style-rounded img {
+    @apply rounded-xl;
+
+    @supports (corner-shape: squircle) {
+        corner-shape: squircle;
+    }
+}
 
 .edit-post-visual-editor__post-title-wrapper .wp-block-post-title {
     @apply font-sans;

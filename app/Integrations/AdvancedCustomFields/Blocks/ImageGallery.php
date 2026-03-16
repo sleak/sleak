@@ -156,6 +156,7 @@ class ImageGallery extends Block
         $imageIds = array_filter(array_map('intval', (array) $imageIds));
         $images = array_map(function ($imageId) {
             return [
+                'id' => (int) $imageId,
                 'src' => wp_get_attachment_image_url($imageId, 'large') ?: '',
                 'full_src' => wp_get_attachment_image_url($imageId, 'full') ?: '',
                 'alt' => get_post_meta($imageId, '_wp_attachment_image_alt', true) ?: '',
