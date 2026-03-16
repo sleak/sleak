@@ -161,7 +161,7 @@ class Carousel extends Component
         $classes = new ClassFactory();
 
         // Base carousel wrapper class
-        $classes->apply('overflow-hidden');
+        $classes->apply('xl:overflow-x-clip');
 
         // Custom class
         if ($this->class) {
