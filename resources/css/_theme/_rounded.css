@@ -25,6 +25,7 @@
 /* Add squircle corner shape to all rounded classes when supported */
 @supports (corner-shape: squircle) {
     [class*="rounded-"]:not([class*="rounded-full"]),
+    [class*="after:rounded-"]:not([class*="after:rounded-full"]):after,
     [class*="[&_img]:rounded-"] img {
         corner-shape: squircle;
     }

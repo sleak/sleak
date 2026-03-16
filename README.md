@@ -65,8 +65,11 @@ themes/sleak/   # → Root of your Sleak based theme
 │   ├── Admin/                      # → Admin-specific functionality
 │   ├── Console/                    # → Console commands
 │   │   └── Commands/               # → Custom artisan commands
+│   ├── Blocks/                     # → Gutenberg blocks and filters
+│   │   ├── Blocks.php              # → Block registration, editor setup
+│   │   └── Filters/                # → Render filters (e.g. core/image)
+│   │       └── CoreImage.php       # → core/image → Image component
 │   ├── Core/                       # → Core theme classes
-│   │   ├── Blocks.php              # → Block registration
 │   │   ├── Theme.php               # → Theme setup
 │   │   └── Widgets.php             # → Widget registration
 │   ├── Integrations/                # → Third-party integrations
@@ -166,11 +169,17 @@ The `app/` folder contains all autoloading classes organized by namespace. Each 
 
 **Example**: Admin assets, cleanup, custom admin functionality
 
+#### `App\Blocks`
+**Location**: `app/Blocks/`  
+**Purpose**: Gutenberg block registration and render filters  
+**Classes**:
+- `Blocks.php` - Block registration, editor setup, orchestration
+- `Filters/CoreImage.php` - core/image render_block filter
+
 #### `App\Core`
 **Location**: `app/Core/`  
 **Purpose**: WordPress core setup and configuration  
 **Classes**:
-- `Blocks.php` - Block registration
 - `Theme.php` - Theme setup (supports, menus, etc.)
 - `Widgets.php` - Widget registration
 

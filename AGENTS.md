@@ -65,9 +65,15 @@ The `app/` folder contains all autoloading classes organized by namespace:
 - **Location**: `app/Core/`
 - **Purpose**: WordPress core setup and configuration
 - **Classes**:
-  - `Blocks.php` - Block registration
   - `Theme.php` - Theme setup
   - `Widgets.php` - Widget registration
+
+#### `App\Blocks`
+- **Location**: `app/Blocks/`
+- **Purpose**: Gutenberg block registration and render filters
+- **Classes**:
+  - `Blocks.php` - Block registration, editor setup, orchestration
+  - `Filters/CoreImage.php` - core/image render_block filter (focal point, Image component)
 
 #### `App\View`
 - **Location**: `app/View/`

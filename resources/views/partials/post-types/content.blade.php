@@ -13,7 +13,7 @@
 
     <div class="space-y-3">
         <x-ui.heading element="div" size="lg" class="entry-title">
-            <a href="{{ $entity->permalink() }}" class="after:absolute after:inset-0 after:z-20">
+            <a href="{{ $entity->permalink() }}" class="after:absolute after:inset-0 after:z-20 after:rounded-xl underline-offset-3 hover:underline focus-visible:outline-none focus-visible:underline focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary-500">
                 {!! ($customTitle ?? $custom_title ?? null) ?: e($entity->title) !!}
             </a>
         </x-ui.heading>

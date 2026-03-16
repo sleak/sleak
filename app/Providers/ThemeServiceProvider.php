@@ -3,7 +3,7 @@
 namespace App\Providers;
 
 use App\Core\Theme;
-use App\Core\Blocks;
+use App\Blocks\Blocks;
 use App\Core\Widgets;
 use App\Core\DocumentSidebar;
 use App\Core\Header;
