@@ -15,7 +15,7 @@ const template = [
 ];
 
 export default function Edit({ attributes, setAttributes }) {
-    const { single, className } = attributes;
+    const { single, className, faq } = attributes;
     const instanceId = useInstanceId(Edit, 'accordion');
     const accordionId = `accordion-${instanceId}`;
     const blockProps = useBlockProps();
@@ -30,6 +30,12 @@ export default function Edit({ attributes, setAttributes }) {
                         onChange={(value) => setAttributes({ single: value })}
                         help={__('When enabled, only one accordion item can be open at a time.', 'sleak')}
                     />
+                    <ToggleControl
+                        label={__('Render as FAQ', 'sleak')}
+                        checked={faq}
+                        onChange={(value) => setAttributes({ faq: value })}
+                        help={__('Add FAQ schema markup for search engine rich results. Only enable for Q&A content.', 'sleak')}
+                    />
                     <TextControl
                         label={__('Additional CSS class', 'sleak')}
                         value={className || ''}
@@ -41,6 +47,7 @@ export default function Edit({ attributes, setAttributes }) {
             
             <Accordion
                 single={single}
+                faq={faq}
                 className={className}
                 blockProps={blockProps}
                 accordionId={accordionId}

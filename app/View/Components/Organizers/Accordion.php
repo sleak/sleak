@@ -49,6 +49,14 @@ class Accordion extends Component
         public bool $single = false,
 
         /**
+         * Add FAQ schema markup (itemscope itemtype="https://schema.org/FAQPage").
+         * Only enable for accordions displaying Q&A content.
+         *
+         * @var bool
+         */
+        public bool $faq = false,
+
+        /**
          * Custom wrapper classes supplied by the caller.
          *
          * @var string|null
@@ -82,6 +90,11 @@ class Accordion extends Component
 
         if ($this->name) {
             $attr->add('data-component', $this->name);
+        }
+
+        if ($this->faq) {
+            $attr->add('itemscope', null);
+            $attr->add('itemtype', 'https://schema.org/FAQPage');
         }
 
         return $attr->toArray();

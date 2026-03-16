@@ -75,7 +75,7 @@ input, select, textarea, button {
     display: contents;
 }
 
-.editor-styles-wrapper .acf-block-preview .block-editor-block-list:not([data-type="visitpitea/buttons"]) .block-editor-block-list__layout,
+.editor-styles-wrapper .acf-block-preview .block-editor-block-list:not([data-type="sleak/buttons"]) .block-editor-block-list__layout,
 .editor-styles-wrapper .acf-block-preview .block-editor-block-list__layout {
     display: block !important;
 }
@@ -116,6 +116,17 @@ html .post-type-post .editor-visual-editor__post-title-wrapper {
 
 .alternate {
     background-color: revert-layer;
+}
+
+ul.list-none {
+    list-style: none;
+    padding: revert-layer;
+    margin: revert-layer;
+}
+
+ul.list-none li {
+    margin: revert-layer;
+    padding: revert-layer;
 }
 
 /* Space nested-y utilities for Gutenberg editor using Tailwind spacing scale */

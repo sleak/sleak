@@ -1,6 +1,6 @@
 import ClassFactory from '@utilities/classFactory';
 
-export function Accordion({ single, className, blockProps = {}, accordionId, children }) {
+export function Accordion({ single, faq = false, className, blockProps = {}, accordionId, children }) {
     const config = window.componentConfig?.accordion || {};
 
     const classes = new ClassFactory();
@@ -13,10 +13,16 @@ export function Accordion({ single, className, blockProps = {}, accordionId, chi
         'x-init': `init('${accordionId}')`,
     };
 
+    const schemaProps = faq ? {
+        itemScope: true,
+        itemType: 'https://schema.org/FAQPage',
+    } : {};
+
     return (
         <div
             {...blockProps}
             {...alpineProps}
+            {...schemaProps}
             className={classes.get()}
             data-accordion-id={accordionId}
             data-single={single ? 'true' : 'false'}

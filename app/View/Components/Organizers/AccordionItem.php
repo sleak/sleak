@@ -39,6 +39,13 @@ class AccordionItem extends Component
     public string $contentInnerClasses = '';
 
     /**
+     * Attribute strings built by dedicated methods (includes class + FAQ schema when applicable).
+     */
+    public string $triggerAttr = '';
+    public string $panelAttr = '';
+    public string $contentInnerAttr = '';
+
+    /**
      * The accordion item config.
      *
      * @var array
@@ -71,6 +78,14 @@ class AccordionItem extends Component
         public bool $open = false,
 
         /**
+         * Add FAQ schema markup (Question/Answer).
+         * Only enable when used within an accordion displaying Q&A content.
+         *
+         * @var bool
+         */
+        public bool $faq = false,
+
+        /**
          * Render item with boxed styling.
          *
          * @var bool
@@ -96,6 +111,10 @@ class AccordionItem extends Component
         $this->iconClasses = $this->buildIconClasses();
         $this->contentClasses = $this->buildContentClasses();
         $this->contentInnerClasses = $this->buildContentInnerClasses();
+
+        $this->triggerAttr = $this->buildTriggerAttributes();
+        $this->panelAttr = $this->buildPanelAttributes();
+        $this->contentInnerAttr = $this->buildContentInnerAttributes();
 
         $this->attr = $this->buildAttributes();
     }
@@ -192,6 +211,51 @@ class AccordionItem extends Component
         return $classes->get();
     }
 
+    protected function buildTriggerAttributes(): string
+    {
+        $attr = new AttributeFactory();
+        $attr->add('class', 'flex-1 text-left');
+
+        if ($this->faq) {
+            $attr->add('itemprop', 'name');
+        }
+
+        return $attr->get();
+    }
+
+    protected function buildPanelAttributes(): string
+    {
+        $attr = new AttributeFactory();
+        $attr->add('id', $this->panelId);
+        $attr->add('role', 'region');
+        $attr->add('aria-labelledby', $this->triggerId);
+
+        if ($this->faq) {
+            $attr->add('itemprop', 'acceptedAnswer');
+            $attr->add('itemscope', null);
+            $attr->add('itemtype', 'https://schema.org/Answer');
+        }
+
+        $attr->add('x-cloak', null);
+        $attr->add('x-show', "isOpen('{$this->panelId}')");
+        $attr->add('x-collapse', null);
+        $attr->add('class', 'accordion-panel ' . $this->contentClasses);
+
+        return $attr->get();
+    }
+
+    protected function buildContentInnerAttributes(): string
+    {
+        $attr = new AttributeFactory();
+        $attr->add('class', $this->contentInnerClasses);
+
+        if ($this->faq) {
+            $attr->add('itemprop', 'text');
+        }
+        
+        return $attr->get();
+    }
+
     public function buildAttributes()
     {
         $classes = new ClassFactory();
@@ -220,6 +284,12 @@ class AccordionItem extends Component
             $attr->add('data-component', $this->name);
         }
 
+        if ($this->faq) {
+            $attr->add('itemprop', 'mainEntity');
+            $attr->add('itemscope', null);
+            $attr->add('itemtype', 'https://schema.org/Question');
+        }
+
         return $attr->toArray();
     }
 
@@ -233,3 +303,5 @@ class AccordionItem extends Component
         return $this->view('components.organizers.accordion-item');
     }
 }
+
+

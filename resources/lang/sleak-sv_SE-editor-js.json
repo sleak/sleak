@@ -7,6 +7,21 @@
         "lang": "sv_SE",
         "plural-forms": "nplurals=2; plural=(n != 1);"
       },
+      "Select Icon": [
+        "Välj ikon"
+      ],
+      "No icons available": [
+        "Inga ikoner tillgängliga"
+      ],
+      "No icons match your search": [
+        "Inga ikoner matchar din sökning"
+      ],
+      "Remove Icon": [
+        "Ta bort ikon"
+      ],
+      "Search icons...": [
+        "Sökikoner..."
+      ],
       "Light theme": [
         "Ljust tema"
       ],
@@ -25,6 +40,54 @@
       "Switch to light theme": [
         "Växla till ljust tema"
       ],
+      "Edit Link": [
+        "Redigera länk"
+      ],
+      "Insert Link": [
+        "Infoga länk"
+      ],
+      "Remove Link": [
+        "Ta bort länk"
+      ],
+      "Search or type URL": [
+        "Sök eller skriv URL"
+      ],
+      "Open in new tab": [
+        "Öppna i ny flik"
+      ],
+      "Gap": [
+        "Mellanrum"
+      ],
+      "Gap Settings": [
+        "Mellanrumsinställningar"
+      ],
+      "Gap (Small)": [
+        "Mellanrum (Liten)"
+      ],
+      "Gap (Medium)": [
+        "Mellanrum (Medium)"
+      ],
+      "Gap (Large)": [
+        "Mellanrum (Stor)"
+      ],
+      "Gap (Extra Large)": [
+        "Mellanrum (Extra stor)"
+      ],
+      "Choose a layout": [
+        "Välj en layout"
+      ],
+      "None": [
+        "Ingen"
+      ],
+      "Button Settings": [
+        "Knappinställningar"
+      ],
+      "Wrap buttons": [
+        "Radbryt knappar"
+      ],
+      "Tabs": [
+        "Flikar"
+      ],
       "Size": [
         "Storlek"
       ],
@@ -33,9 +96,6 @@
       ],
       "Vertical Spacing": [
         "Vertikalt mellanrum"
-      ],
-      "None": [
-        "Ingen"
       ],
       "Container Settings": [
         "Containerinställningar"
@@ -55,60 +115,6 @@
       "Vertical Align": [
         "Vertikal justering"
       ],
-      "Half Container Settings": [
-        "Inställningar för halv container"
-      ],
-      "Alignment": [
-        "Inriktning"
-      ],
-      "Alert Settings": [
-        "Varningsinställningar"
-      ],
-      "Theme": [
-        "Tema"
-      ],
-      "Info": [
-        "Info"
-      ],
-      "Success": [
-        "Framgång"
-      ],
-      "Warning": [
-        "Varning"
-      ],
-      "Error": [
-        "Fel"
-      ],
-      "Edit Link": [
-        "Redigera länk"
-      ],
-      "Insert Link": [
-        "Infoga länk"
-      ],
-      "Remove Link": [
-        "Ta bort länk"
-      ],
-      "Search or type URL": [
-        "Sök eller skriv URL"
-      ],
-      "Open in new tab": [
-        "Öppna i ny flik"
-      ],
-      "Select Icon": [
-        "Välj ikon"
-      ],
-      "No icons available": [
-        "Inga ikoner tillgängliga"
-      ],
-      "No icons match your search": [
-        "Inga ikoner matchar din sökning"
-      ],
-      "Remove Icon": [
-        "Ta bort ikon"
-      ],
-      "Search icons...": [
-        "Sökikoner..."
-      ],
       "Accordion Settings": [
         "Dragspelsinställningar"
       ],
@@ -123,6 +129,15 @@
       ],
       "Add custom CSS classes to the accordion wrapper.": [
         "Lägg till anpassade CSS-klasser i dragspelsomslaget."
+      ],
+      "Accordion Item": [
+        "Dragspelsobjekt"
+      ],
+      "Render as FAQ": [
+        "Rendera som FAQ"
+      ],
+      "Add FAQ schema markup for search engine rich results. Only enable for Q&A content.": [
+        "Lägg till FAQ-schemamarkering för sökmotorutökade resultat. Aktivera endast för innehåll med frågor och svar."
       ],
       "Accordion Item Settings": [
         "Inställningar för dragspelsobjekt"
@@ -142,80 +157,41 @@
       "Accordion item title...": [
         "Titel på dragspelsartikel..."
       ],
-      "General Settings": [
-        "Allmänna inställningar"
+      "Tab content...": [
+        "Flikinhåll..."
       ],
-      "Container Size": [
-        "Containerstorlek"
+      "Tab item settings": [
+        "Inställningar för flikobjekt"
       ],
-      "Full Height": [
-        "Full höjd"
+      "ID": [
+        "ID"
       ],
-      "Respect Header": [
-        "Respektera header"
+      "tab-1": [
+        "flik-1"
       ],
-      "Background Settings": [
-        "Bakgrundsinställningar"
+      "Unique ID for the tab (edit the label in the tab button above).": [
+        "Unikt ID för fliken (redigera etiketten i flikknappen ovan)."
       ],
-      "Dark Mode": [
-        "Mörkt läge"
+      "Theme Type": [
+        "Tematyp"
       ],
-      "Set background image": [
-        "Ange bakgrundsbild"
+      "Solid": [
+        "Solid"
       ],
-      "Replace image": [
-        "Ersätt bild"
+      "Outline": [
+        "Kontur"
       ],
-      "Remove image": [
-        "Ta bort bild"
-      ],
-      "Background Position": [
-        "Bakgrundsposition"
-      ],
-      "Background Size": [
-        "Bakgrundsstorlek"
-      ],
-      "Background Repeat": [
-        "Bakgrundsupprepning"
-      ],
-      "Overlay": [
-        "Överlägg"
-      ],
-      "Anchor ID": [
-        "Ankar-ID"
-      ],
-      "Add an ID for anchor links (e.g., #section-1)": [
-        "Lägg till ett ID för ankarlänkar (t.ex. #section-1)"
-      ],
-      "Min Height": [
-        "Minsta höjd"
-      ],
-      "Min Height (Small)": [
-        "Minsta höjd (Liten)"
-      ],
-      "Min Height (Medium)": [
-        "Minsta höjd (Medium)"
-      ],
-      "Min Height (Large)": [
-        "Minsta höjd (Stor)"
-      ],
-      "Min Height (Extra Large)": [
-        "Minsta höjd (Extra Stor)"
-      ],
-      "Background Color": [
-        "Bakgrundsfärg"
-      ],
-      "Copied!": [
-        "Kopierad!"
-      ],
-      "Type": [
-        "Typ"
+      "Theme Color": [
+        "Temafärg"
       ],
       "Extra Small": [
         "Extra liten"
       ],
       "Small": [
         "Liten"
+      ],
+      "Standard": [
+        "Standard"
       ],
       "Large": [
         "Stor"
@@ -226,8 +202,29 @@
       "Pill": [
         "Pill"
       ],
+      "Light": [
+        "Ljus"
+      ],
+      "Arrow": [
+        "Pil"
+      ],
+      "Dark Mode": [
+        "Mörkt läge"
+      ],
       "Medium": [
         "Medium"
+      ],
+      "Appearance": [
+        "Utseende"
+      ],
+      "Background Color": [
+        "Bakgrundsfärg"
+      ],
+      "Theme": [
+        "Tema"
+      ],
+      "Type": [
+        "Typ"
       ],
       "Icon Settings": [
         "Ikoninställningar"
@@ -270,6 +267,78 @@
       ],
       "Add custom CSS classes": [
         "Lägg till anpassade CSS-klasser"
+      ],
+      "Size Settings": [
+        "Storleksinställningar"
+      ],
+      "Size (Small)": [
+        "Storlek (Liten)"
+      ],
+      "Size (Medium)": [
+        "Storlek (Medium)"
+      ],
+      "Size (Large)": [
+        "Storlek (Stor)"
+      ],
+      "Size (Extra Large)": [
+        "Storlek (Extra stor)"
+      ],
+      "Start Position": [
+        "Startposition"
+      ],
+      "Start": [
+        "Start"
+      ],
+      "Start (Small)": [
+        "Start (Liten)"
+      ],
+      "Start (Medium)": [
+        "Start (Medium)"
+      ],
+      "Start (Large)": [
+        "Start (Stor)"
+      ],
+      "Start (Extra Large)": [
+        "Start (Extra stor)"
+      ],
+      "Order": [
+        "Ordning"
+      ],
+      "Order (Small)": [
+        "Ordning (Liten)"
+      ],
+      "Order (Medium)": [
+        "Ordning (Medium)"
+      ],
+      "Order (Large)": [
+        "Ordning (Stor)"
+      ],
+      "Order (Extra Large)": [
+        "Ordning (Extra stor)"
+      ],
+      "Spacing": [
+        "Mellanrum"
+      ],
+      "Layout": [
+        "Layout"
+      ],
+      "Position relative": [
+        "Position relativ"
+      ],
+      "Alert Settings": [
+        "Varningsinställningar"
+      ],
+      "Info": [
+        "Info"
+      ],
+      "Success": [
+        "Framgång"
+      ],
+      "Warning": [
+        "Varning"
+      ],
+      "Error": [
+        "Fel"
       ],
       "1 Column": [
         "1 kolumn"
@@ -337,114 +406,6 @@
       "This is the third column. On mobile devices, all three columns will stack vertically for better readability and user experience.": [
         "Detta är den tredje kolumnen. På mobila enheter kommer alla tre kolumnerna att staplas vertikalt för bättre läsbarhet och användarupplevelse."
       ],
-      "Button Settings": [
-        "Knappinställningar"
-      ],
-      "Wrap buttons": [
-        "Radbryt knappar"
-      ],
-      "Gap": [
-        "Mellanrum"
-      ],
-      "Tab content...": [
-        "Flikinhåll..."
-      ],
-      "Tab item settings": [
-        "Inställningar för flikobjekt"
-      ],
-      "ID": [
-        "ID"
-      ],
-      "tab-1": [
-        "flik-1"
-      ],
-      "Unique ID for the tab (edit the label in the tab button above).": [
-        "Unikt ID för fliken (redigera etiketten i flikknappen ovan)."
-      ],
-      "Theme Type": [
-        "Tematyp"
-      ],
-      "Solid": [
-        "Solid"
-      ],
-      "Outline": [
-        "Kontur"
-      ],
-      "Theme Color": [
-        "Temafärg"
-      ],
-      "Standard": [
-        "Standard"
-      ],
-      "Light": [
-        "Ljus"
-      ],
-      "Arrow": [
-        "Pil"
-      ],
-      "Appearance": [
-        "Utseende"
-      ],
-      "Size Settings": [
-        "Storleksinställningar"
-      ],
-      "Size (Small)": [
-        "Storlek (Liten)"
-      ],
-      "Size (Medium)": [
-        "Storlek (Medium)"
-      ],
-      "Size (Large)": [
-        "Storlek (Stor)"
-      ],
-      "Size (Extra Large)": [
-        "Storlek (Extra stor)"
-      ],
-      "Start Position": [
-        "Startposition"
-      ],
-      "Start": [
-        "Start"
-      ],
-      "Start (Small)": [
-        "Start (Liten)"
-      ],
-      "Start (Medium)": [
-        "Start (Medium)"
-      ],
-      "Start (Large)": [
-        "Start (Stor)"
-      ],
-      "Start (Extra Large)": [
-        "Start (Extra stor)"
-      ],
-      "Order": [
-        "Ordning"
-      ],
-      "Order (Small)": [
-        "Ordning (Liten)"
-      ],
-      "Order (Medium)": [
-        "Ordning (Medium)"
-      ],
-      "Order (Large)": [
-        "Ordning (Stor)"
-      ],
-      "Order (Extra Large)": [
-        "Ordning (Extra stor)"
-      ],
-      "Spacing": [
-        "Mellanrum"
-      ],
-      "Layout": [
-        "Layout"
-      ],
-      "Position relative": [
-        "Position relativ"
-      ],
-      "Tabs": [
-        "Flikar"
-      ],
       "Tab 1": [
         "Flik 1"
       ],
@@ -463,23 +424,68 @@
       "Tab label...": [
         "Fliketikett..."
       ],
-      "Gap Settings": [
-        "Mellanrumsinställningar"
+      "General Settings": [
+        "Allmänna inställningar"
       ],
-      "Gap (Small)": [
-        "Mellanrum (Liten)"
+      "Container Size": [
+        "Containerstorlek"
       ],
-      "Gap (Medium)": [
-        "Mellanrum (Medium)"
+      "Full Height": [
+        "Full höjd"
       ],
-      "Gap (Large)": [
-        "Mellanrum (Stor)"
+      "Respect Header": [
+        "Respektera header"
       ],
-      "Gap (Extra Large)": [
-        "Mellanrum (Extra stor)"
+      "Background Settings": [
+        "Bakgrundsinställningar"
       ],
-      "Choose a layout": [
-        "Välj en layout"
+      "Set background image": [
+        "Ange bakgrundsbild"
+      ],
+      "Replace image": [
+        "Ersätt bild"
+      ],
+      "Remove image": [
+        "Ta bort bild"
+      ],
+      "Background Position": [
+        "Bakgrundsposition"
+      ],
+      "Background Size": [
+        "Bakgrundsstorlek"
+      ],
+      "Background Repeat": [
+        "Bakgrundsupprepning"
+      ],
+      "Overlay": [
+        "Överlägg"
+      ],
+      "Anchor ID": [
+        "Ankar-ID"
+      ],
+      "Add an ID for anchor links (e.g., #section-1)": [
+        "Lägg till ett ID för ankarlänkar (t.ex. #section-1)"
+      ],
+      "Min Height": [
+        "Minsta höjd"
+      ],
+      "Min Height (Small)": [
+        "Minsta höjd (Liten)"
+      ],
+      "Min Height (Medium)": [
+        "Minsta höjd (Medium)"
+      ],
+      "Min Height (Large)": [
+        "Minsta höjd (Stor)"
+      ],
+      "Min Height (Extra Large)": [
+        "Minsta höjd (Extra Stor)"
+      ],
+      "Half Container Settings": [
+        "Inställningar för halv container"
+      ],
+      "Alignment": [
+        "Inriktning"
       ]
     }
   }

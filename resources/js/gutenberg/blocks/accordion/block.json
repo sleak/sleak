@@ -22,7 +22,14 @@
         "single": {
             "type": "boolean",
             "default": false
+        },
+        "faq": {
+            "type": "boolean",
+            "default": false
         }
+    },
+    "providesContext": {
+        "sleak/accordionFaq": "faq"
     },
     "allowedBlocks": ["sleak/accordion-item"]
 }

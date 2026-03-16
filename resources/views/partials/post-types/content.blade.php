@@ -12,7 +12,7 @@
     </x-slot>
 
     <div class="space-y-3">
-        <x-ui.heading :level="4" class="entry-title">
+        <x-ui.heading element="div" size="lg" class="entry-title">
             <a href="{{ $entity->permalink() }}" class="after:absolute after:inset-0 after:z-20">
                 {!! ($customTitle ?? $custom_title ?? null) ?: e($entity->title) !!}
             </a>

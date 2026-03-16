@@ -5,6 +5,7 @@ export function AccordionItem({
     title,
     open,
     boxed,
+    faq = false,
     className: extraClassName,
     blockProps = {},
     renderTitle,
@@ -48,9 +49,16 @@ export function AccordionItem({
     const contentClasses = contentCf.get();
     const contentInnerClasses = contentInnerCf.get();
 
+    const schemaProps = faq ? {
+        itemProp: 'mainEntity',
+        itemScope: true,
+        itemType: 'https://schema.org/Question',
+    } : {};
+
     return (
         <div
             {...blockProps}
+            {...schemaProps}
             className={className}
             data-accordion-item
             data-component="accordion-item"
@@ -70,7 +78,7 @@ export function AccordionItem({
                     'x-bind:class': `{ '${triggerActiveClasses}': isOpen('${panelId}') }`,
                 }}
             >
-                <span className="flex-1 text-left">
+                <span className="flex-1 text-left" {...(faq && { itemProp: 'name' })}>
                     {renderTitle ? renderTitle() : <span>{title}</span>}
                 </span>
 
@@ -88,6 +96,11 @@ export function AccordionItem({
                 id={panelId}
                 role="region"
                 aria-labelledby={triggerId}
+                {...(faq && {
+                    itemProp: 'acceptedAnswer',
+                    itemScope: true,
+                    itemType: 'https://schema.org/Answer',
+                })}
                 className={contentClasses}
                 style={{ display: open ? 'block' : 'none' }}
                 {...{
@@ -96,7 +109,7 @@ export function AccordionItem({
                     'x-collapse': 'true',
                 }}
             >
-                <div className={contentInnerClasses}>
+                <div className={contentInnerClasses} {...(faq && { itemProp: 'text' })}>
                     {children}
                 </div>
             </div>

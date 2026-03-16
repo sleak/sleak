@@ -14,7 +14,7 @@
         x-bind:aria-expanded="isOpen('{{ $panelId }}') ? 'true' : 'false'"
         x-bind:class="{ '{{ $triggerActiveClasses }}': isOpen('{{ $panelId }}') }"
     >
-        <span class="flex-1 text-left">
+        <span {!! $triggerAttr !!}>
             @if($hasTriggerSlot)
                 {{ $trigger }}
             @elseif($title)
@@ -29,16 +29,8 @@
         />
     </button>
 
-    <div
-        id="{{ $panelId }}"
-        role="region"
-        aria-labelledby="{{ $triggerId }}"
-        x-cloak
-        x-show="isOpen('{{ $panelId }}')"
-        x-collapse
-        class="accordion-panel {{ $contentClasses }}"
-    >
-        <div class="{{ $contentInnerClasses }}">
+    <div {!! $panelAttr !!}>
+        <div {!! $contentInnerAttr !!}>
             {{ $slot }}
         </div>
     </div>

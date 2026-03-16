@@ -4,7 +4,7 @@ import { PanelBody, ToggleControl } from '@wordpress/components';
 import { useInstanceId } from '@wordpress/compose';
 import { AccordionItem } from '@gutenberg/components';
 
-export default function Edit({ attributes, setAttributes }) {
+export default function Edit({ attributes, setAttributes, context }) {
     const { title, open, boxed } = attributes;
 
     const blockProps = useBlockProps();
@@ -41,6 +41,7 @@ export default function Edit({ attributes, setAttributes }) {
                 title={title}
                 open={open}
                 boxed={boxed}
+                faq={context?.['sleak/accordionFaq'] ?? false}
                 blockProps={blockProps}
                 panelId={panelId}
                 triggerId={triggerId}

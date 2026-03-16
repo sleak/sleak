@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Sleak 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sleak\n"
 "POT-Creation-Date: 2025-11-03T00:11:15+00:00\n"
-"PO-Revision-Date: 2026-03-12 15:55+0100\n"
+"PO-Revision-Date: 2026-03-16 15:53+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: sv_SE\n"
@@ -406,100 +406,98 @@ msgstr "Växla lösenordssynlighet"
 msgid "Optional"
 msgstr "Valfritt"
 
-#: resources/js/blocks/alert/editor.jsx:27
+#: resources/js/gutenberg/blocks/alert/editor.jsx:27
 msgid "Alert Settings"
 msgstr "Varningsinställningar"
 
-#: resources/js/blocks/alert/editor.jsx:29
-#: resources/js/blocks/icon/editor.jsx:134
-#: resources/js/blocks/plain-card/editor.jsx:91
-#: resources/js/blocks/section/editor.jsx:342
+#: resources/js/gutenberg/blocks/alert/editor.jsx:29
+#: resources/js/gutenberg/blocks/icon/editor.jsx:134
 msgid "Theme"
 msgstr "Tema"
 
-#: resources/js/blocks/alert/editor.jsx:32
+#: resources/js/gutenberg/blocks/alert/editor.jsx:32
 msgid "Info"
 msgstr "Info"
 
-#: resources/js/blocks/alert/editor.jsx:33
+#: resources/js/gutenberg/blocks/alert/editor.jsx:33
 msgid "Success"
 msgstr "Framgång"
 
-#: resources/js/blocks/alert/editor.jsx:34
+#: resources/js/gutenberg/blocks/alert/editor.jsx:34
 msgid "Warning"
 msgstr "Varning"
 
-#: resources/js/blocks/alert/editor.jsx:35
+#: resources/js/gutenberg/blocks/alert/editor.jsx:35
 msgid "Error"
 msgstr "Fel"
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:193
-#: resources/js/blocks/icon/editor.jsx:121
+#: resources/js/gutenberg/blocks/icon/editor.jsx:121
 msgid "Type"
 msgstr "Typ"
 
-#: resources/js/blocks/button/editor.jsx:89
-#: resources/js/blocks/buttons/editor.jsx:56
+#: resources/js/gutenberg/blocks/button/editor.jsx:89
+#: resources/js/gutenberg/blocks/buttons/editor.jsx:36
 msgid "Button Settings"
 msgstr "Knappinställningar"
 
-#: resources/js/blocks/button/editor.jsx:91
+#: resources/js/gutenberg/blocks/button/editor.jsx:91
 msgid "Theme Type"
 msgstr "Tematyp"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:28
-#: resources/js/blocks/button/editor.jsx:94
+#: resources/js/gutenberg/blocks/button/editor.jsx:94
 msgid "Solid"
 msgstr "Solid"
 
-#: resources/js/blocks/button/editor.jsx:96
+#: resources/js/gutenberg/blocks/button/editor.jsx:96
 msgid "Outline"
 msgstr "Kontur"
 
-#: resources/js/blocks/button/editor.jsx:103
+#: resources/js/gutenberg/blocks/button/editor.jsx:103
 msgid "Theme Color"
 msgstr "Temafärg"
 
-#: resources/js/blocks/button/editor.jsx:123
-#: resources/js/blocks/container/editor.jsx:48
-#: resources/js/blocks/grid-column/editor.jsx:70
-#: resources/js/blocks/half-container/editor.jsx:45
-#: resources/js/blocks/icon/editor.jsx:108
-#: resources/js/blocks/plain-card/editor.jsx:113
-#: resources/js/blocks/section/editor.jsx:177
+#: resources/js/gutenberg/blocks/button/editor.jsx:123
+#: resources/js/gutenberg/blocks/container/editor.jsx:48
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:70
+#: resources/js/gutenberg/blocks/half-container/editor.jsx:45
+#: resources/js/gutenberg/blocks/icon/editor.jsx:108
+#: resources/js/gutenberg/blocks/plain-card/editor.jsx:79
+#: resources/js/gutenberg/blocks/section/editor.jsx:154
 msgid "Size"
 msgstr "Storlek"
 
-#: resources/js/blocks/button/editor.jsx:126
-#: resources/js/blocks/icon/editor.jsx:111
+#: resources/js/gutenberg/blocks/button/editor.jsx:126
+#: resources/js/gutenberg/blocks/icon/editor.jsx:111
 msgid "Extra Small"
 msgstr "Extra liten"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:64
-#: resources/js/blocks/button/editor.jsx:127
-#: resources/js/blocks/icon/editor.jsx:112
-#: resources/js/blocks/plain-card/editor.jsx:117
+#: resources/js/gutenberg/blocks/button/editor.jsx:127
+#: resources/js/gutenberg/blocks/icon/editor.jsx:112
+#: resources/js/gutenberg/blocks/plain-card/editor.jsx:83
 msgid "Small"
 msgstr "Liten"
 
-#: resources/js/blocks/button/editor.jsx:128
+#: resources/js/gutenberg/blocks/button/editor.jsx:128
 msgid "Standard"
 msgstr "Standard"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:66
-#: resources/js/blocks/button/editor.jsx:129
-#: resources/js/blocks/icon/editor.jsx:114
-#: resources/js/blocks/plain-card/editor.jsx:119
+#: resources/js/gutenberg/blocks/button/editor.jsx:129
+#: resources/js/gutenberg/blocks/icon/editor.jsx:114
+#: resources/js/gutenberg/blocks/plain-card/editor.jsx:85
 msgid "Large"
 msgstr "Stor"
 
-#: resources/js/blocks/button/editor.jsx:130
-#: resources/js/blocks/icon/editor.jsx:115
+#: resources/js/gutenberg/blocks/button/editor.jsx:130
+#: resources/js/gutenberg/blocks/icon/editor.jsx:115
 msgid "Extra Large"
 msgstr "Extra stor"
 
-#: resources/js/blocks/button/editor.jsx:142
-#: resources/js/blocks/icon/editor.jsx:153
+#: resources/js/gutenberg/blocks/button/editor.jsx:142
+#: resources/js/gutenberg/blocks/icon/editor.jsx:153
 msgid "Pill"
 msgstr "Pill"
 
@@ -507,186 +505,187 @@ msgstr "Pill"
 msgid "Button text..."
 msgstr "Knapptext..."
 
-#: resources/js/blocks/buttons/editor.jsx:58
+#: resources/js/gutenberg/blocks/buttons/editor.jsx:38
 msgid "Wrap buttons"
 msgstr "Radbryt knappar"
 
-#: resources/js/blocks/buttons/editor.jsx:63
-#: resources/js/blocks/grid/editor.jsx:67
+#: resources/js/gutenberg/blocks/buttons/editor.jsx:43
+#: resources/js/gutenberg/blocks/grid/editor.jsx:67
 msgid "Gap"
 msgstr "Mellanrum"
 
-#: resources/js/blocks/grid-column/editor.jsx:68
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:68
 msgid "Size Settings"
 msgstr "Storleksinställningar"
 
-#: resources/js/blocks/grid-column/editor.jsx:78
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:78
 msgid "Size (Small)"
 msgstr "Storlek (Liten)"
 
-#: resources/js/blocks/grid-column/editor.jsx:86
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:86
 msgid "Size (Medium)"
 msgstr "Storlek (Medium)"
 
-#: resources/js/blocks/grid-column/editor.jsx:94
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:94
 msgid "Size (Large)"
 msgstr "Storlek (Stor)"
 
-#: resources/js/blocks/grid-column/editor.jsx:102
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:102
 msgid "Size (Extra Large)"
 msgstr "Storlek (Extra stor)"
 
-#: resources/js/blocks/grid-column/editor.jsx:111
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:111
 msgid "Start Position"
 msgstr "Startposition"
 
-#: app/Core/Breadcrumbs.php:56 resources/js/blocks/grid-column/editor.jsx:113
+#: app/Core/Breadcrumbs.php:56
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:113
 msgid "Start"
 msgstr "Start"
 
-#: resources/js/blocks/grid-column/editor.jsx:121
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:121
 msgid "Start (Small)"
 msgstr "Start (Liten)"
 
-#: resources/js/blocks/grid-column/editor.jsx:129
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:129
 msgid "Start (Medium)"
 msgstr "Start (Medium)"
 
-#: resources/js/blocks/grid-column/editor.jsx:137
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:137
 msgid "Start (Large)"
 msgstr "Start (Stor)"
 
-#: resources/js/blocks/grid-column/editor.jsx:145
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:145
 msgid "Start (Extra Large)"
 msgstr "Start (Extra stor)"
 
-#: resources/js/blocks/grid-column/editor.jsx:154
-#: resources/js/blocks/grid-column/editor.jsx:156
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:154
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:156
 msgid "Order"
 msgstr "Ordning"
 
-#: resources/js/blocks/grid-column/editor.jsx:170
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:170
 msgid "Order (Small)"
 msgstr "Ordning (Liten)"
 
-#: resources/js/blocks/grid-column/editor.jsx:184
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:184
 msgid "Order (Medium)"
 msgstr "Ordning (Medium)"
 
-#: resources/js/blocks/grid-column/editor.jsx:198
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:198
 msgid "Order (Large)"
 msgstr "Ordning (Stor)"
 
-#: resources/js/blocks/grid-column/editor.jsx:212
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:212
 msgid "Order (Extra Large)"
 msgstr "Ordning (Extra stor)"
 
-#: resources/js/blocks/grid-column/editor.jsx:235
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:235
 msgid "Spacing"
 msgstr "Mellanrum"
 
-#: resources/js/blocks/container/editor.jsx:87
-#: resources/js/blocks/grid-column/editor.jsx:237
-#: resources/js/blocks/half-container/editor.jsx:80
-#: resources/js/blocks/section/editor.jsx:223
+#: resources/js/gutenberg/blocks/container/editor.jsx:87
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:237
+#: resources/js/gutenberg/blocks/half-container/editor.jsx:80
+#: resources/js/gutenberg/blocks/section/editor.jsx:200
 msgid "No Vertical Spacing"
 msgstr "Inget vertikalt mellanrum"
 
-#: resources/js/blocks/container/editor.jsx:94
-#: resources/js/blocks/grid-column/editor.jsx:243
-#: resources/js/blocks/half-container/editor.jsx:87
-#: resources/js/blocks/section/editor.jsx:230
+#: resources/js/gutenberg/blocks/container/editor.jsx:94
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:243
+#: resources/js/gutenberg/blocks/half-container/editor.jsx:87
+#: resources/js/gutenberg/blocks/section/editor.jsx:207
 msgid "Vertical Spacing"
 msgstr "Vertikalt mellanrum"
 
-#: resources/js/blocks/grid/templates.jsx:10
+#: resources/js/gutenberg/blocks/grid/templates.jsx:10
 msgid "1 Column"
 msgstr "1 kolumn"
 
-#: resources/js/blocks/grid/templates.jsx:20
+#: resources/js/gutenberg/blocks/grid/templates.jsx:20
 msgid "Single column layout"
 msgstr "Enkolumnslayout"
 
-#: resources/js/blocks/grid/templates.jsx:21
+#: resources/js/gutenberg/blocks/grid/templates.jsx:21
 msgid "This is a single column layout. You can add any content here including text, images, buttons, and other blocks. This example text will help you see how your content will look in this layout."
 msgstr "Detta är en enkolumnslayout. Du kan lägga till vilket innehåll som helst här inklusive text, bilder, knappar och andra block. Denna exempeltext hjälper dig att se hur ditt innehåll kommer att se ut i denna layout."
 
-#: resources/js/blocks/grid/templates.jsx:28
+#: resources/js/gutenberg/blocks/grid/templates.jsx:28
 msgid "2 Columns (6:6)"
 msgstr "2 kolumner (6:6)"
 
-#: resources/js/blocks/grid/templates.jsx:39
+#: resources/js/gutenberg/blocks/grid/templates.jsx:39
 msgid "Left Column"
 msgstr "Vänster kolumn"
 
-#: resources/js/blocks/grid/templates.jsx:40
+#: resources/js/gutenberg/blocks/grid/templates.jsx:40
 msgid "This is the left column in a two-column layout. On mobile devices, this content will stack above the right column. On medium screens and larger, both columns will display side by side."
 msgstr "Detta är den vänstra kolumnen i en tvåkolumnslayout. På mobila enheter kommer detta innehåll att staplas ovanför den högra kolumnen. På medelstora skärmar och större kommer båda kolumnerna att visas sida vid sida."
 
-#: resources/js/blocks/grid/templates.jsx:50
+#: resources/js/gutenberg/blocks/grid/templates.jsx:50
 msgid "Right Column"
 msgstr "Höger kolumn"
 
-#: resources/js/blocks/grid/templates.jsx:51
+#: resources/js/gutenberg/blocks/grid/templates.jsx:51
 msgid "This is the right column in a two-column layout. You can add different types of content here such as images, forms, or additional text content to complement the left column."
 msgstr "Detta är den högra kolumnen i en tvåkolumnslayout. Du kan lägga till olika typer av innehåll här såsom bilder, formulär eller ytterligare textinnehåll för att komplettera den vänstra kolumnen."
 
-#: resources/js/blocks/grid/templates.jsx:58
+#: resources/js/gutenberg/blocks/grid/templates.jsx:58
 msgid "2 Columns (4:8)"
 msgstr "2 kolumner (4:8)"
 
-#: resources/js/blocks/grid/templates.jsx:70
-#: resources/js/blocks/grid/templates.jsx:82
-#: resources/js/blocks/grid/templates.jsx:102
-#: resources/js/blocks/grid/templates.jsx:114
+#: resources/js/gutenberg/blocks/grid/templates.jsx:70
+#: resources/js/gutenberg/blocks/grid/templates.jsx:82
+#: resources/js/gutenberg/blocks/grid/templates.jsx:102
+#: resources/js/gutenberg/blocks/grid/templates.jsx:114
 msgid "Column"
 msgstr "Kolumn"
 
-#: resources/js/blocks/grid/templates.jsx:71
+#: resources/js/gutenberg/blocks/grid/templates.jsx:71
 msgid "This is a smaller sidebar column. It's perfect for navigation, contact information, or supplementary content that doesn't need as much space as the main content area."
 msgstr "Detta är en mindre sidokolumn. Den är perfekt för navigering, kontaktinformation eller kompletterande innehåll som inte behöver lika mycket utrymme som huvudinnehållsområdet."
 
-#: resources/js/blocks/grid/templates.jsx:83
+#: resources/js/gutenberg/blocks/grid/templates.jsx:83
 msgid "You can add multiple paragraphs, images, and other content blocks here to create rich, engaging content for your visitors."
 msgstr "Du kan lägga till flera stycken, bilder och andra innehållsblock här för att skapa rikt, engagerande innehåll för dina besökare."
 
-#: resources/js/blocks/grid/templates.jsx:90
+#: resources/js/gutenberg/blocks/grid/templates.jsx:90
 msgid "2 Columns (8:4)"
 msgstr "2 kolumner (8:4)"
 
-#: resources/js/blocks/grid/templates.jsx:103
+#: resources/js/gutenberg/blocks/grid/templates.jsx:103
 msgid "This is the primary content area that takes up most of the available space. It's perfect for detailed articles, product descriptions, or any content that needs to be the main focus of the page."
 msgstr "Detta är det primära innehållsområdet som tar upp det mesta av det tillgängliga utrymmet. Det är perfekt för detaljerade artiklar, produktbeskrivningar eller vilket innehåll som helst som behöver vara sidans huvudfokus."
 
-#: resources/js/blocks/grid/templates.jsx:115
+#: resources/js/gutenberg/blocks/grid/templates.jsx:115
 msgid "This smaller column is great for quick links, contact details, or related content that supports the main article without taking up too much space."
 msgstr "Denna mindre kolumn är perfekt för snabblänkar, kontaktuppgifter eller relaterat innehåll som stödjer huvudartikeln utan att ta upp för mycket utrymme."
 
-#: resources/js/blocks/grid/templates.jsx:122
+#: resources/js/gutenberg/blocks/grid/templates.jsx:122
 msgid "3 Columns (4:4:4)"
 msgstr "3 kolumner (4:4:4)"
 
-#: resources/js/blocks/grid/templates.jsx:133
+#: resources/js/gutenberg/blocks/grid/templates.jsx:133
 msgid "Column One"
 msgstr "Kolumn ett"
 
-#: resources/js/blocks/grid/templates.jsx:134
+#: resources/js/gutenberg/blocks/grid/templates.jsx:134
 msgid "This is the first column in a three-column layout. Each column gets equal space and can contain different types of content such as features, services, or product highlights."
 msgstr "Detta är den första kolumnen i en trekolumnslayout. Varje kolumn får lika mycket utrymme och kan innehålla olika typer av innehåll såsom funktioner, tjänster eller produktframhävanden."
 
-#: resources/js/blocks/grid/templates.jsx:144
+#: resources/js/gutenberg/blocks/grid/templates.jsx:144
 msgid "Column Two"
 msgstr "Kolumn två"
 
-#: resources/js/blocks/grid/templates.jsx:145
+#: resources/js/gutenberg/blocks/grid/templates.jsx:145
 msgid "This is the second column. Three-column layouts are great for comparing features, displaying testimonials, or organizing content into logical groups."
 msgstr "Detta är den andra kolumnen. Trekolumnslayouter är perfekta för att jämföra funktioner, visa rekommendationer eller organisera innehåll i logiska grupper."
 
-#: resources/js/blocks/grid/templates.jsx:155
+#: resources/js/gutenberg/blocks/grid/templates.jsx:155
 msgid "Column Three"
 msgstr "Kolumn tre"
 
-#: resources/js/blocks/grid/templates.jsx:156
+#: resources/js/gutenberg/blocks/grid/templates.jsx:156
 msgid "This is the third column. On mobile devices, all three columns will stack vertically for better readability and user experience."
 msgstr "Detta är den tredje kolumnen. På mobila enheter kommer alla tre kolumnerna att staplas vertikalt för bättre läsbarhet och användarupplevelse."
 
@@ -694,89 +693,89 @@ msgstr "Detta är den tredje kolumnen. På mobila enheter kommer alla tre kolumn
 msgid "Custom"
 msgstr "Anpassad"
 
-#: resources/js/blocks/grid/editor.jsx:65
+#: resources/js/gutenberg/blocks/grid/editor.jsx:65
 msgid "Gap Settings"
 msgstr "Mellanrumsinställningar"
 
-#: resources/js/blocks/grid/editor.jsx:75
+#: resources/js/gutenberg/blocks/grid/editor.jsx:75
 msgid "Gap (Small)"
 msgstr "Mellanrum (Liten)"
 
-#: resources/js/blocks/grid/editor.jsx:83
+#: resources/js/gutenberg/blocks/grid/editor.jsx:83
 msgid "Gap (Medium)"
 msgstr "Mellanrum (Medium)"
 
-#: resources/js/blocks/grid/editor.jsx:91
+#: resources/js/gutenberg/blocks/grid/editor.jsx:91
 msgid "Gap (Large)"
 msgstr "Mellanrum (Stor)"
 
-#: resources/js/blocks/grid/editor.jsx:99
+#: resources/js/gutenberg/blocks/grid/editor.jsx:99
 msgid "Gap (Extra Large)"
 msgstr "Mellanrum (Extra stor)"
 
-#: resources/js/blocks/grid/editor.jsx:118
+#: resources/js/gutenberg/blocks/grid/editor.jsx:118
 msgid "Choose a layout"
 msgstr "Välj en layout"
 
-#: resources/js/blocks/section/editor.jsx:165
+#: resources/js/gutenberg/blocks/section/editor.jsx:142
 msgid "General Settings"
 msgstr "Allmänna inställningar"
 
-#: resources/js/blocks/section/editor.jsx:194
+#: resources/js/gutenberg/blocks/section/editor.jsx:171
 msgid "Container Size"
 msgstr "Containerstorlek"
 
-#: resources/js/blocks/section/editor.jsx:241
+#: resources/js/gutenberg/blocks/section/editor.jsx:218
 msgid "Full Height"
 msgstr "Full höjd"
 
-#: resources/js/blocks/section/editor.jsx:248
+#: resources/js/gutenberg/blocks/section/editor.jsx:225
 msgid "Respect Header"
 msgstr "Respektera header"
 
-#: resources/js/blocks/section/editor.jsx:331
+#: resources/js/gutenberg/blocks/section/editor.jsx:308
 msgid "Background Settings"
 msgstr "Bakgrundsinställningar"
 
-#: resources/js/blocks/plain-card/editor.jsx:83
-#: resources/js/blocks/section/editor.jsx:334
+#: resources/js/gutenberg/blocks/plain-card/editor.jsx:60
+#: resources/js/gutenberg/blocks/section/editor.jsx:311
 msgid "Dark Mode"
 msgstr "Mörkt läge"
 
-#: resources/js/blocks/section/editor.jsx:375
+#: resources/js/gutenberg/blocks/section/editor.jsx:341
 msgid "Set background image"
 msgstr "Ange bakgrundsbild"
 
-#: resources/js/blocks/section/editor.jsx:408
+#: resources/js/gutenberg/blocks/section/editor.jsx:374
 msgid "Replace image"
 msgstr "Ersätt bild"
 
-#: resources/js/blocks/section/editor.jsx:417
+#: resources/js/gutenberg/blocks/section/editor.jsx:383
 msgid "Remove image"
 msgstr "Ta bort bild"
 
-#: resources/js/blocks/section/editor.jsx:430
+#: resources/js/gutenberg/blocks/section/editor.jsx:396
 msgid "Background Position"
 msgstr "Bakgrundsposition"
 
-#: resources/js/blocks/section/editor.jsx:447
+#: resources/js/gutenberg/blocks/section/editor.jsx:413
 msgid "Background Size"
 msgstr "Bakgrundsstorlek"
 
-#: resources/js/blocks/section/editor.jsx:458
+#: resources/js/gutenberg/blocks/section/editor.jsx:424
 msgid "Background Repeat"
 msgstr "Bakgrundsupprepning"
 
-#: resources/js/blocks/section/editor.jsx:470
+#: resources/js/gutenberg/blocks/section/editor.jsx:436
 msgid "Overlay"
 msgstr "Överlägg"
 
-#: resources/js/blocks/button/block.json
+#: resources/js/gutenberg/blocks/button/block.json
 msgctxt "block title"
 msgid "Knapp"
 msgstr "Knapp"
 
-#: resources/js/blocks/section/block.json
+#: resources/js/gutenberg/blocks/section/block.json
 msgctxt "block title"
 msgid "Sektion"
 msgstr "Sektion"
@@ -928,8 +927,8 @@ msgstr "Välj innehållsbredd för sidan"
 msgid "Extra small"
 msgstr "Extra liten"
 
-#: resources/js/blocks/icon/editor.jsx:113
-#: resources/js/blocks/plain-card/editor.jsx:118
+#: resources/js/gutenberg/blocks/icon/editor.jsx:113
+#: resources/js/gutenberg/blocks/plain-card/editor.jsx:84
 msgid "Medium"
 msgstr "Medium"
 
@@ -966,7 +965,7 @@ msgid "Latest posts"
 msgstr "Senaste inlägg"
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:206
-#: resources/js/blocks/plain-card/editor.jsx:80
+#: resources/js/gutenberg/blocks/plain-card/editor.jsx:57
 msgid "Appearance"
 msgstr "Utseende"
 
@@ -1084,11 +1083,11 @@ msgstr "Meny"
 msgid "No content was found"
 msgstr "Inget innehåll hittades"
 
-#: resources/js/blocks/section/editor.jsx:168
+#: resources/js/gutenberg/blocks/section/editor.jsx:145
 msgid "Anchor ID"
 msgstr "Ankar-ID"
 
-#: resources/js/blocks/section/editor.jsx:171
+#: resources/js/gutenberg/blocks/section/editor.jsx:148
 msgid "Add an ID for anchor links (e.g., #section-1)"
 msgstr "Lägg till ett ID för ankarlänkar (t.ex. #section-1)"
 
@@ -1132,39 +1131,39 @@ msgid "Style guide"
 msgstr "Stilguide"
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Video.php:303
-#: resources/js/blocks/section/editor.jsx:257
-#: resources/js/blocks/section/editor.jsx:260
+#: resources/js/gutenberg/blocks/section/editor.jsx:234
+#: resources/js/gutenberg/blocks/section/editor.jsx:237
 msgid "Min Height"
 msgstr "Minsta höjd"
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Video.php:267
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:80
-#: resources/js/blocks/container/editor.jsx:108
-#: resources/js/blocks/container/editor.jsx:123
-#: resources/js/blocks/container/editor.jsx:140
-#: resources/js/blocks/grid/editor.jsx:151
-#: resources/js/blocks/half-container/editor.jsx:101
-#: resources/js/blocks/section/editor.jsx:263
-#: resources/js/blocks/section/editor.jsx:277
-#: resources/js/blocks/section/editor.jsx:291
-#: resources/js/blocks/section/editor.jsx:305
-#: resources/js/blocks/section/editor.jsx:319
+#: resources/js/gutenberg/blocks/container/editor.jsx:108
+#: resources/js/gutenberg/blocks/container/editor.jsx:123
+#: resources/js/gutenberg/blocks/container/editor.jsx:140
+#: resources/js/gutenberg/blocks/grid/editor.jsx:151
+#: resources/js/gutenberg/blocks/half-container/editor.jsx:101
+#: resources/js/gutenberg/blocks/section/editor.jsx:240
+#: resources/js/gutenberg/blocks/section/editor.jsx:254
+#: resources/js/gutenberg/blocks/section/editor.jsx:268
+#: resources/js/gutenberg/blocks/section/editor.jsx:282
+#: resources/js/gutenberg/blocks/section/editor.jsx:296
 msgid "None"
 msgstr "Ingen"
 
-#: resources/js/blocks/section/editor.jsx:274
+#: resources/js/gutenberg/blocks/section/editor.jsx:251
 msgid "Min Height (Small)"
 msgstr "Minsta höjd (Liten)"
 
-#: resources/js/blocks/section/editor.jsx:288
+#: resources/js/gutenberg/blocks/section/editor.jsx:265
 msgid "Min Height (Medium)"
 msgstr "Minsta höjd (Medium)"
 
-#: resources/js/blocks/section/editor.jsx:302
+#: resources/js/gutenberg/blocks/section/editor.jsx:279
 msgid "Min Height (Large)"
 msgstr "Minsta höjd (Stor)"
 
-#: resources/js/blocks/section/editor.jsx:316
+#: resources/js/gutenberg/blocks/section/editor.jsx:293
 msgid "Min Height (Extra Large)"
 msgstr "Minsta höjd (Extra Stor)"
 
@@ -1196,102 +1195,102 @@ msgstr "Växla till ljust tema"
 msgid "Favorites"
 msgstr "Favoriter"
 
-#: resources/js/blocks/icon/editor.jsx:106
+#: resources/js/gutenberg/blocks/icon/editor.jsx:106
 msgid "Icon Settings"
 msgstr "Ikoninställningar"
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Video.php:268
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:37
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:81
-#: resources/js/blocks/icon/editor.jsx:124
-#: resources/js/blocks/icon/editor.jsx:164
+#: resources/js/gutenberg/blocks/icon/editor.jsx:124
+#: resources/js/gutenberg/blocks/icon/editor.jsx:164
 msgid "Default"
 msgstr "Standard"
 
-#: resources/js/blocks/icon/editor.jsx:125
+#: resources/js/gutenberg/blocks/icon/editor.jsx:125
 msgid "Boxed"
 msgstr "Boxad"
 
-#: resources/js/blocks/icon/editor.jsx:161
+#: resources/js/gutenberg/blocks/icon/editor.jsx:161
 msgid "Cursor"
 msgstr "Markör"
 
-#: resources/js/blocks/icon/editor.jsx:165
+#: resources/js/gutenberg/blocks/icon/editor.jsx:165
 msgid "Pointer"
 msgstr "Pekare"
 
-#: resources/js/blocks/icon/editor.jsx:166
+#: resources/js/gutenberg/blocks/icon/editor.jsx:166
 msgid "Not Allowed"
 msgstr "Inte tillåtet"
 
-#: resources/js/blocks/icon/editor.jsx:167
+#: resources/js/gutenberg/blocks/icon/editor.jsx:167
 msgid "Wait"
 msgstr "Vänta"
 
-#: resources/js/blocks/icon/editor.jsx:168
+#: resources/js/gutenberg/blocks/icon/editor.jsx:168
 msgid "Grab"
 msgstr "Hugg"
 
-#: resources/js/blocks/icon/editor.jsx:169
+#: resources/js/gutenberg/blocks/icon/editor.jsx:169
 msgid "Grabbing"
 msgstr "Gripande"
 
-#: resources/js/blocks/icon/editor.jsx:175
+#: resources/js/gutenberg/blocks/icon/editor.jsx:175
 msgid "Element"
 msgstr "Element"
 
-#: resources/js/blocks/icon/editor.jsx:178
+#: resources/js/gutenberg/blocks/icon/editor.jsx:178
 msgid "Div"
 msgstr "Div"
 
-#: resources/js/blocks/icon/editor.jsx:179
+#: resources/js/gutenberg/blocks/icon/editor.jsx:179
 msgid "Link"
 msgstr "Länk"
 
-#: resources/js/blocks/icon/editor.jsx:195
+#: resources/js/gutenberg/blocks/icon/editor.jsx:195
 msgid "Custom Class"
 msgstr "Anpassad klass"
 
-#: resources/js/blocks/icon/editor.jsx:198
+#: resources/js/gutenberg/blocks/icon/editor.jsx:198
 msgid "Add custom CSS classes"
 msgstr "Lägg till anpassade CSS-klasser"
 
-#: resources/js/blocks/shared/IconPicker.jsx:421
-#: resources/js/blocks/shared/IconPicker.jsx:498
+#: resources/js/gutenberg/shared/IconPicker.jsx:421
+#: resources/js/gutenberg/shared/IconPicker.jsx:498
 msgid "Select Icon"
 msgstr "Välj ikon"
 
-#: resources/js/blocks/button/toolbar.jsx:67
-#: resources/js/blocks/icon/toolbar.jsx:65
+#: resources/js/gutenberg/blocks/button/toolbar.jsx:67
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:65
 msgid "Edit Link"
 msgstr "Redigera länk"
 
-#: resources/js/blocks/button/toolbar.jsx:68
-#: resources/js/blocks/icon/toolbar.jsx:66
+#: resources/js/gutenberg/blocks/button/toolbar.jsx:68
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:66
 msgid "Insert Link"
 msgstr "Infoga länk"
 
-#: resources/js/blocks/button/toolbar.jsx:78
-#: resources/js/blocks/icon/toolbar.jsx:76
+#: resources/js/gutenberg/blocks/button/toolbar.jsx:78
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:76
 msgid "Remove Link"
 msgstr "Ta bort länk"
 
-#: resources/js/blocks/button/toolbar.jsx:92
-#: resources/js/blocks/icon/toolbar.jsx:92
+#: resources/js/gutenberg/blocks/button/toolbar.jsx:92
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:92
 msgid "Search or type URL"
 msgstr "Sök eller skriv URL"
 
-#: resources/js/blocks/button/toolbar.jsx:111
-#: resources/js/blocks/icon/toolbar.jsx:111
+#: resources/js/gutenberg/blocks/button/toolbar.jsx:111
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:111
 msgid "Open in new tab"
 msgstr "Öppna i ny flik"
 
-#: resources/js/blocks/shared/IconPicker.jsx:572
+#: resources/js/gutenberg/shared/IconPicker.jsx:572
 msgid "No icons available"
 msgstr "Inga ikoner tillgängliga"
 
-#: resources/views/livewire/advanced-search.blade.php:155
-#: resources/views/livewire/search.blade.php:87
+#: resources/views/livewire/advanced-search.blade.php:157
+#: resources/views/livewire/search.blade.php:89
 #, php-format
 msgid "Nothing found for \"%s\""
 msgstr "Inget hittades för \"%s\""
@@ -1740,11 +1739,11 @@ msgid "Oldest first"
 msgstr "Äldst först"
 
 #: app/View/Components/Organizers/Tabs.php:202
-#: resources/js/blocks/tabs/editor.jsx:149
+#: resources/js/gutenberg/components/Tabs.jsx:45
 msgid "Tabs"
 msgstr "Flikar"
 
-#: resources/js/blocks/tabs/render.php:17
+#: resources/js/gutenberg/blocks/tabs/render.php:17
 #, php-format
 msgid "Tab %d"
 msgstr "Flik %d"
@@ -1792,305 +1791,300 @@ msgstr "Visar %s av %s resultat"
 msgid "query time: %s ms"
 msgstr "frågetid: %s ms"
 
-#: resources/views/livewire/advanced-search.blade.php:148
+#: resources/views/livewire/advanced-search.blade.php:150
 msgid "Show more"
 msgstr "Visa mer"
 
-#: resources/views/livewire/advanced-search.blade.php:149
+#: resources/views/livewire/advanced-search.blade.php:151
 msgid "Loading..."
 msgstr "Laddar..."
 
-#: resources/views/livewire/advanced-search.blade.php:160
+#: resources/views/livewire/advanced-search.blade.php:162
 msgid "Enter a search query to begin"
 msgstr "Ange en sökfråga för att börja"
 
-#: resources/js/blocks/accordion-item/editor.jsx:49
+#: resources/js/gutenberg/blocks/accordion-item/editor.jsx:24
 msgid "Accordion Item Settings"
 msgstr "Inställningar för dragspelsobjekt"
 
-#: resources/js/blocks/accordion-item/editor.jsx:51
+#: resources/js/gutenberg/blocks/accordion-item/editor.jsx:26
 msgid "Open by default"
 msgstr "Öppna som standard"
 
-#: resources/js/blocks/accordion-item/editor.jsx:54
+#: resources/js/gutenberg/blocks/accordion-item/editor.jsx:29
 msgid "Whether this item should be expanded when the page loads."
 msgstr "Om det här objektet ska expanderas när sidan laddas."
 
-#: resources/js/blocks/accordion-item/editor.jsx:57
+#: resources/js/gutenberg/blocks/accordion-item/editor.jsx:32
 msgid "Boxed style"
 msgstr "Boxad stil"
 
-#: resources/js/blocks/accordion-item/editor.jsx:60
+#: resources/js/gutenberg/blocks/accordion-item/editor.jsx:35
 msgid "Render item with boxed styling (borders, background)."
 msgstr "Rendera objekt med inramad stil (kantlinjer, bakgrund)."
 
-#: resources/js/blocks/accordion-item/editor.jsx:90
+#: resources/js/gutenberg/blocks/accordion-item/editor.jsx:53
 msgid "Accordion item title..."
 msgstr "Titel på dragspelsartikel..."
 
-#: resources/js/blocks/accordion/editor.jsx:54
+#: resources/js/gutenberg/blocks/accordion/editor.jsx:26
 msgid "Accordion Settings"
 msgstr "Dragspelsinställningar"
 
-#: resources/js/blocks/accordion/editor.jsx:56
+#: resources/js/gutenberg/blocks/accordion/editor.jsx:28
 msgid "Single item open only"
 msgstr "Endast enskild vara öppen"
 
-#: resources/js/blocks/accordion/editor.jsx:59
+#: resources/js/gutenberg/blocks/accordion/editor.jsx:31
 msgid "When enabled, only one accordion item can be open at a time."
 msgstr "När det är aktiverat kan endast ett dragspelsobjekt vara öppet åt gången."
 
-#: resources/js/blocks/accordion/editor.jsx:62
-#: resources/js/blocks/tabs/editor.jsx:138
+#: resources/js/gutenberg/blocks/accordion/editor.jsx:40
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:113
 msgid "Additional CSS class"
 msgstr "Ytterligare CSS-klass"
 
-#: resources/js/blocks/accordion/editor.jsx:65
+#: resources/js/gutenberg/blocks/accordion/editor.jsx:43
 msgid "Add custom CSS classes to the accordion wrapper."
 msgstr "Lägg till anpassade CSS-klasser i dragspelsomslaget."
 
-#: resources/js/blocks/button/editor.jsx:95
+#: resources/js/gutenberg/blocks/button/editor.jsx:95
 msgid "Light"
 msgstr "Ljus"
 
-#: resources/js/blocks/button/editor.jsx:136
+#: resources/js/gutenberg/blocks/button/editor.jsx:136
 msgid "Arrow"
 msgstr "Pil"
 
-#: resources/js/blocks/container/editor.jsx:45
+#: resources/js/gutenberg/blocks/container/editor.jsx:45
 msgid "Container Settings"
 msgstr "Containerinställningar"
 
-#: resources/js/blocks/container/editor.jsx:71
+#: resources/js/gutenberg/blocks/container/editor.jsx:71
 msgid "Fluid (no max-width)"
 msgstr "Flytande (ingen maxbredd)"
 
-#: resources/js/blocks/container/editor.jsx:79
-#: resources/js/blocks/section/editor.jsx:215
+#: resources/js/gutenberg/blocks/container/editor.jsx:79
+#: resources/js/gutenberg/blocks/section/editor.jsx:192
 msgid "No horizontal padding"
 msgstr "Ingen horisontell utfyllnad"
 
-#: resources/js/blocks/container/editor.jsx:105
-#: resources/js/blocks/half-container/editor.jsx:98
+#: resources/js/gutenberg/blocks/container/editor.jsx:105
+#: resources/js/gutenberg/blocks/half-container/editor.jsx:98
 msgid "Text Align"
 msgstr "Textjustering"
 
-#: resources/js/blocks/container/editor.jsx:120
+#: resources/js/gutenberg/blocks/container/editor.jsx:120
 msgid "Justify Content"
 msgstr "Justera innehåll"
 
-#: resources/js/blocks/container/editor.jsx:137
+#: resources/js/gutenberg/blocks/container/editor.jsx:137
 msgid "Vertical Align"
 msgstr "Vertikal justering"
 
-#: resources/js/blocks/grid-column/editor.jsx:227
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:227
 msgid "Layout"
 msgstr "Layout"
 
-#: resources/js/blocks/grid-column/editor.jsx:229
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:229
 msgid "Position relative"
 msgstr "Position relativ"
 
-#: resources/js/blocks/half-container/editor.jsx:42
+#: resources/js/gutenberg/blocks/half-container/editor.jsx:42
 msgid "Half Container Settings"
 msgstr "Inställningar för halv container"
 
-#: resources/js/blocks/half-container/editor.jsx:68
+#: resources/js/gutenberg/blocks/half-container/editor.jsx:68
 msgid "Alignment"
 msgstr "Inriktning"
 
-#: resources/js/blocks/plain-card/editor.jsx:102
-#: resources/js/blocks/section/editor.jsx:353
+#: resources/js/gutenberg/blocks/plain-card/editor.jsx:68
+#: resources/js/gutenberg/blocks/section/editor.jsx:319
 msgid "Background Color"
 msgstr "Bakgrundsfärg"
 
-#: resources/js/blocks/shared/IconPicker.jsx:229
+#: resources/js/gutenberg/shared/IconPicker.jsx:229
 msgid "No icons match your search"
 msgstr "Inga ikoner matchar din sökning"
 
-#: resources/js/blocks/shared/IconPicker.jsx:514
+#: resources/js/gutenberg/shared/IconPicker.jsx:514
 msgid "Remove Icon"
 msgstr "Ta bort ikon"
 
-#: resources/js/blocks/shared/IconPicker.jsx:519
+#: resources/js/gutenberg/shared/IconPicker.jsx:519
 msgid "Search icons..."
 msgstr "Sökikoner..."
 
-#: resources/js/blocks/tab-item/editor.jsx:15
+#: resources/js/gutenberg/blocks/tab-item/editor.jsx:11
 msgid "Tab content..."
 msgstr "Flikinhåll..."
 
-#: resources/js/blocks/tab-item/editor.jsx:63
+#: resources/js/gutenberg/blocks/tab-item/editor.jsx:36
 msgid "Tab item settings"
 msgstr "Inställningar för flikobjekt"
 
-#: resources/js/blocks/tab-item/editor.jsx:65
+#: resources/js/gutenberg/blocks/tab-item/editor.jsx:38
 msgid "ID"
 msgstr "ID"
 
-#: resources/js/blocks/tab-item/editor.jsx:68
+#: resources/js/gutenberg/blocks/tab-item/editor.jsx:41
 msgid "tab-1"
 msgstr "flik-1"
 
-#: resources/js/blocks/tab-item/editor.jsx:69
+#: resources/js/gutenberg/blocks/tab-item/editor.jsx:42
 msgid "Unique ID for the tab (edit the label in the tab button above)."
 msgstr "Unikt ID för fliken (redigera etiketten i flikknappen ovan)."
 
-#: resources/js/blocks/tabs/editor.jsx:21
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:17
 msgid "Tab 1"
 msgstr "Flik 1"
 
-#: resources/js/blocks/tabs/editor.jsx:123
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:98
 msgid "Tab settings"
 msgstr "Flikinställningar"
 
-#: resources/js/blocks/tabs/editor.jsx:126
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:101
 msgid "Theme color"
 msgstr "Temafärg"
 
-#: resources/js/blocks/tabs/editor.jsx:134
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:109
 msgid "Color for the active tab."
 msgstr "Färg för den aktiva fliken."
 
-#: resources/js/blocks/tabs/editor.jsx:141
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:116
 msgid "Add custom CSS classes to the tab container."
 msgstr "Lägg till anpassade CSS-klasser i flikbehållaren."
 
-#: resources/js/blocks/tabs/editor.jsx:173
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:133
 msgid "Tab label..."
 msgstr "Fliketikett..."
 
-#: resources/js/utilities/clipboard.js:49
-#: resources/js/utilities/clipboard.js:97
-msgid "Copied!"
-msgstr "Kopierad!"
-
-#: resources/js/blocks/accordion-item/block.json
+#: resources/js/gutenberg/blocks/accordion-item/block.json
 msgctxt "block title"
 msgid "Dragspelsobjekt"
 msgstr "Dragspelsobjekt"
 
-#: resources/js/blocks/accordion-item/block.json
+#: resources/js/gutenberg/blocks/accordion-item/block.json
 msgctxt "block description"
 msgid "Ett enda dragspelsobjekt."
 msgstr "Ett enda dragspelsobjekt."
 
-#: resources/js/blocks/accordion/block.json
+#: resources/js/gutenberg/blocks/accordion/block.json
 msgctxt "block title"
 msgid "Dragspel"
 msgstr "Dragspel"
 
-#: resources/js/blocks/accordion/block.json
+#: resources/js/gutenberg/blocks/accordion/block.json
 msgctxt "block description"
 msgid "Ett block för att visa dragspelsobjekt."
 msgstr "Ett block för att visa dragspelsobjekt."
 
-#: resources/js/blocks/alert/block.json
+#: resources/js/gutenberg/blocks/alert/block.json
 msgctxt "block title"
 msgid "Notifikation"
 msgstr "Notifikation"
 
-#: resources/js/blocks/alert/block.json
+#: resources/js/gutenberg/blocks/alert/block.json
 msgctxt "block description"
 msgid "Ett block för att visa en notifikation."
 msgstr "Ett block för att visa en notifikation."
 
-#: resources/js/blocks/button/block.json
+#: resources/js/gutenberg/blocks/button/block.json
 msgctxt "block description"
 msgid "Ett knappblock."
 msgstr "Ett knappblock."
 
-#: resources/js/blocks/buttons/block.json
+#: resources/js/gutenberg/blocks/buttons/block.json
 msgctxt "block title"
 msgid "Knappar"
 msgstr "Knappar"
 
-#: resources/js/blocks/buttons/block.json
+#: resources/js/gutenberg/blocks/buttons/block.json
 msgctxt "block description"
 msgid "Ett block för att visa flera knappar."
 msgstr "Ett block för att visa flera knappar."
 
-#: resources/js/blocks/container/block.json
+#: resources/js/gutenberg/blocks/container/block.json
 msgctxt "block title"
 msgid "Behållare"
 msgstr "Behållare"
 
-#: resources/js/blocks/container/block.json
+#: resources/js/gutenberg/blocks/container/block.json
 msgctxt "block description"
 msgid "Ett behållarblock."
 msgstr "Ett behållarblock."
 
-#: resources/js/blocks/grid-column/block.json
+#: resources/js/gutenberg/blocks/grid-column/block.json
 msgctxt "block title"
 msgid "Rutnätskolumn"
 msgstr "Rutnätskolumn"
 
-#: resources/js/blocks/grid-column/block.json
+#: resources/js/gutenberg/blocks/grid-column/block.json
 msgctxt "block description"
 msgid "Ett kolumnblock för rutnätsblocket."
 msgstr "Ett kolumnblock för rutnätsblocket."
 
-#: resources/js/blocks/grid/block.json
+#: resources/js/gutenberg/blocks/grid/block.json
 msgctxt "block title"
 msgid "Rutnät"
 msgstr "Rutnät"
 
-#: resources/js/blocks/grid/block.json
+#: resources/js/gutenberg/blocks/grid/block.json
 msgctxt "block description"
 msgid "Ett rutnätsblock."
 msgstr "Ett rutnätsblock."
 
-#: resources/js/blocks/half-container/block.json
+#: resources/js/gutenberg/blocks/half-container/block.json
 msgctxt "block title"
 msgid "Halvt behållarblock"
 msgstr "Halvt behållarblock"
 
-#: resources/js/blocks/half-container/block.json
+#: resources/js/gutenberg/blocks/half-container/block.json
 msgctxt "block description"
 msgid "Ett halvt behållarblock."
 msgstr "Ett halvt behållarblock."
 
-#: resources/js/blocks/icon/block.json
+#: resources/js/gutenberg/blocks/icon/block.json
 msgctxt "block title"
 msgid "Ikon"
 msgstr "Ikon"
 
-#: resources/js/blocks/icon/block.json
+#: resources/js/gutenberg/blocks/icon/block.json
 msgctxt "block description"
 msgid "Ett ikonblock."
 msgstr "Ett ikonblock."
 
-#: resources/js/blocks/plain-card/block.json
+#: resources/js/gutenberg/blocks/plain-card/block.json
 msgctxt "block title"
 msgid "Kort"
 msgstr "Kort"
 
-#: resources/js/blocks/plain-card/block.json
+#: resources/js/gutenberg/blocks/plain-card/block.json
 msgctxt "block description"
 msgid "Ett kortblock med tema- och utfyllnadsalternativ."
 msgstr "Ett kortblock med tema- och utfyllnadsalternativ."
 
-#: resources/js/blocks/section/block.json
+#: resources/js/gutenberg/blocks/section/block.json
 msgctxt "block description"
 msgid "Ett sektionsblock."
 msgstr "Ett sektionsblock."
 
-#: resources/js/blocks/tab-item/block.json
+#: resources/js/gutenberg/blocks/tab-item/block.json
 msgctxt "block title"
 msgid "Flikobjekt"
 msgstr "Flikobjekt"
 
-#: resources/js/blocks/tab-item/block.json
+#: resources/js/gutenberg/blocks/tab-item/block.json
 msgctxt "block description"
 msgid "Ett enda flikobjekt med innehåll."
 msgstr "Ett enda flikobjekt med innehåll."
 
-#: resources/js/blocks/tabs/block.json
+#: resources/js/gutenberg/blocks/tabs/block.json
 msgctxt "block title"
 msgid "Flikar"
 msgstr "Flikar"
 
-#: resources/js/blocks/tabs/block.json
+#: resources/js/gutenberg/blocks/tabs/block.json
 msgctxt "block description"
 msgid "Ett block för att visa flikar med innehåll."
 msgstr "Ett block för att visa flikar med innehåll."
@@ -2134,3 +2128,27 @@ msgstr "8xl"
 msgctxt "Font size name"
 msgid "9xl"
 msgstr "9xl"
+
+#: resources/views/components/modules/mobile-navigation.blade.php:2
+msgid "Mobile navigation"
+msgstr "Mobilmeny"
+
+#: resources/views/components/modules/primary-navigation.blade.php:2
+msgid "Main navigation"
+msgstr "Huvudmeny"
+
+#: resources/views/partials/pagination.blade.php:2
+msgid "Pagination"
+msgstr "Paginering"
+
+#: resources/js/gutenberg/blocks/accordion/editor.jsx:14
+msgid "Accordion Item"
+msgstr "Dragspelsobjekt"
+
+#: resources/js/gutenberg/blocks/accordion/editor.jsx:34
+msgid "Render as FAQ"
+msgstr "Rendera som FAQ"
+
+#: resources/js/gutenberg/blocks/accordion/editor.jsx:37
+msgid "Add FAQ schema markup for search engine rich results. Only enable for Q&A content."
+msgstr "Lägg till FAQ-schemamarkering för sökmotorutökade resultat. Aktivera endast för innehåll med frågor och svar."

@@ -104,6 +104,13 @@ class Grid extends BaseComponent
         public $fluid = false,
 
         /**
+         * The grid list
+         *
+         * @var string|false
+         */
+        public $list = false,
+
+        /**
          * The grid class
          *
          * @var string|false
@@ -129,11 +136,26 @@ class Grid extends BaseComponent
             ->includeCommon('gap')
             ->includeCommon('align')
 
+            ->when('list', 'list-none')
+
             ->structure(
                 Element::fragment('content')->slot()
             )
             
             ->toConfigArray();
+    }
+
+    /**
+     * Initialize the component.
+     *
+     * @param mixed ...$args
+     * @return void
+     */
+    protected function initialize(...$args)
+    {
+        parent::initialize(...$args);
+        
+        $this->list = $this->element === 'ul';
     }
 }
 
