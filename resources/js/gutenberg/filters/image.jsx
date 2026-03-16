@@ -119,7 +119,7 @@ const withFocalPointPreview = createHigherOrderComponent((BlockListBlock) => {
         }
 
         const attributes = props.block?.attributes ?? props.attributes ?? {};
-        const { id, url, focalPoint } = attributes;
+        const { id, url, focalPoint, sizeSlug, className } = attributes;
 
         const { focalPoint: resolvedFocalPoint } = useSelect(
             (select) => {
@@ -137,12 +137,23 @@ const withFocalPointPreview = createHigherOrderComponent((BlockListBlock) => {
         const x = resolvedFocalPoint?.x ?? 0.5;
         const y = resolvedFocalPoint?.y ?? 0.5;
 
+        const hasSizeFull = sizeSlug === 'full';
+        const hasRounded = (className || '').includes('is-style-rounded');
+
+        const wrapperClasses = [
+            props.wrapperProps?.className,
+            '[&_img]:object-cover',
+            '[&_img]:object-[calc(var(--focal-x)*100%)_calc(var(--focal-y)*100%)]',
+            hasSizeFull && '[&_img]:w-full [&_img]:h-full',
+            hasRounded && '[&_img]:rounded-xl',
+        ].filter(Boolean).join(' ');
+
         return (
             <BlockListBlock
                 {...props}
                 wrapperProps={{
                     ...props.wrapperProps,
-                    className: [props.wrapperProps?.className, 'sleak-focal-point-preview'].filter(Boolean).join(' '),
+                    className: wrapperClasses,
                     style: {
                         ...props.wrapperProps?.style,
                         '--focal-x': x,
