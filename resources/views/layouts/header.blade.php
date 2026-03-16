@@ -8,8 +8,7 @@
             <x-organizers.container size="8xl">
                 <div class="flex items-center justify-between">
                     <div class="flex lg:flex-1 gap-x-4">
-                        <a href="{{ home_url('/') }}">
-                            <span class="sr-only">{!! $siteName !!}</span>
+                        <a href="{{ home_url('/') }}" aria-label="{!! $siteName !!}">
                             @svg('logotypes.sleak', 'h-7 w-auto')
                         </a>
 

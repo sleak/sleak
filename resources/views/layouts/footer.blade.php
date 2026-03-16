@@ -4,8 +4,7 @@
             <x-organizers.grid gap="8">
                 <x-organizers.grid-column size="12" size-lg="3">
                     @if ($siteName)
-                        <a href="{{ home_url('/') }}" class="inline-block">
-                            <span class="sr-only">{!! $siteName !!}</span>
+                        <a href="{{ home_url('/') }}" class="inline-block" aria-label="{!! $siteName !!}">
                             @svg('logotypes.sleak', 'h-8 w-auto')
                         </a>
                     @endif
