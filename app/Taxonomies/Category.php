@@ -2,12 +2,10 @@
 
 namespace App\Taxonomies;
 
-use App\Utilities\PostFactory;
 use App\Support\TermCollection;
 use App\Abstracts\BaseTaxonomyModel;
 use App\Integrations\AdvancedCustomFields\Acf;
 
-use function App\getImageElement;
 use function App\getImageSrcFromId;
 
 /**
@@ -38,24 +36,6 @@ class Category extends BaseTaxonomyModel
     public function image(): ?string
     {   
         return getImageSrcFromId($this->imageId(), 'full');
-    }
-
-    /**
-     * Get the taxonomy image element for the category.
-     *
-     * @param string $size Image size
-     * @param array|string $attr Image attributes (array with 'class' key, or string)
-     * @return string|null Image element or null if no image
-     */
-    public function imageElement($size = 'full', $attr = []): ?string
-    {
-        $imageId = $this->imageId();
-        
-        if (!$imageId) {
-            return null;
-        }
-        
-        return getImageElement($imageId, $size, $attr);
     }
 
     /**

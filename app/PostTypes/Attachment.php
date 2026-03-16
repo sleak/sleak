@@ -9,16 +9,6 @@ use WP_Post;
 class Attachment extends BasePostModel
 {
     /**
-     * Get the post type slug (WordPress built-in).
-     *
-     * @return string
-     */
-    public static function getPostType(): string
-    {
-        return 'attachment';
-    }
-
-    /**
      * Transform hydrated data to add attachment-specific fields.
      *
      * @param array $data
@@ -87,6 +77,29 @@ class Attachment extends BasePostModel
         ];
 
         return $sizes;
+    }
+    
+    /**
+     * Get the image element HTML for this attachment.
+     *
+     * @param string $size Image size (thumbnail, medium, large, full, etc.)
+     * @param array<string, string> $attr Image attributes (class, alt, loading, style, etc.)
+     * @return string HTML img element or empty string if not an image
+     */
+    public function imageElement(string $size = 'full', array $attr = []): string
+    {
+        if (!$this->isImage()) {
+            return '';
+        }
+
+        $defaults = [
+            'alt' => $this->alt(),
+        ];
+        $attr = array_merge($defaults, $attr);
+
+        $html = wp_get_attachment_image($this->id, $size, false, $attr);
+
+        return is_string($html) ? $html : '';
     }
 
     /**

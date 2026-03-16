@@ -4,7 +4,6 @@
     @if($caption || $figureClass)
         <figure {!! $figureAttributes !!}>
     @endif
-
         @if($aspectRatioWrapperClasses)
             <div class="{{ $aspectRatioWrapperClasses }}">
                 {!! $imageMarkup !!}
@@ -14,9 +13,8 @@
         @endif
 
         @if($caption)
-            <figcaption class="wp-element-caption">{!! $caption !!}</figcaption>
+            <figcaption>{!! $caption !!}</figcaption>
         @endif
-
     @if($caption || $figureClass)
         </figure>
     @endif

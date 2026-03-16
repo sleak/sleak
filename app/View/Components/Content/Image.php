@@ -246,16 +246,19 @@ class Image extends Component
         if ($this->id !== null) {
             $classes = $this->buildImageClasses();
             $attachment = Attachment::find($this->id);
-            $resolvedAlt = $this->alt ?? ($attachment?->alt() ?? '');
+
+            if (!$attachment) {
+                return '';
+            }
 
             $attr = [
                 'class' => $classes,
-                'alt' => $resolvedAlt,
+                'alt' => $this->alt ?? $attachment->alt(),
                 'loading' => $this->loading,
                 'style' => 'object-position: ' . $objectPosition,
             ];
 
-            return wp_get_attachment_image($this->id, $this->size, false, $attr);
+            return $attachment->imageElement($this->size, $attr);
         }
 
         if ($this->url !== null && $this->url !== '') {

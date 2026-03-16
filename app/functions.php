@@ -127,21 +127,3 @@ function getImageSrcFromId($imageId, $imageSize = 'large')
 
     return $imageSrc;
 }
-
-/**
- * Quick helper function to get the image element from an wordpress attachment id
- *
- * @since 1.0.0
- * @return string
- */
-
-function getImageElement($imageId, $imageSize = 'large', $class = '')
-{
-    $image = '';
-
-    if ($imageId) {
-        $image = wp_get_attachment_image($imageId, $imageSize, false, ['class' => $class]);
-    }
-
-    return $image;
-}
