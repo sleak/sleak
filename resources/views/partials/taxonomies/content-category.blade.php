@@ -1,5 +1,5 @@
 @if($category)
-    <x-content.card :element="$element ?? 'div'" clickable stretch :theme-color="$category->color() ?? null">
+    <x-content.card :element="$element ?? 'div'" clickable stretch>
         <x-slot name="image">
             @if($category->icon())
                 <div class="absolute top-4 left-4">
@@ -14,7 +14,7 @@
             @else
                 <div class="w-full aspect-2/1 bg-gray-200 flex items-center justify-center">
                     <x-ui.icon size="xl">
-                        <x-far-image/>
+                        <x-heroicon-o-photo/>
                     </x-ui.icon>
                 </div>
             @endif

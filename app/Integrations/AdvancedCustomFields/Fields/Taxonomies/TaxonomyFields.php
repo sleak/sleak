@@ -40,10 +40,10 @@ class TaxonomyFields extends Field
                 ->setConfig('color_mapping', [
                     'primary' => 'primary-500',
                     'secondary' => 'secondary-500',
-                    'green' => 'green-500',
-                    'red' => 'red-500',
-                    'orange' => 'orange-500',
-                    'blue' => 'blue-500',
+                    'success' => 'green-500',
+                    'danger' => 'red-500',
+                    'warning' => 'orange-500',
+                    'info' => 'blue-500',
                     'default' => 'gray-900',
                 ]);
 

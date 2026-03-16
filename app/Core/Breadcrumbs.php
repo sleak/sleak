@@ -80,6 +80,14 @@ class Breadcrumbs
             return $this->getTaxonomyBreadcrumbs();
         }
 
+        if (is_category()) {
+            return $this->getCategoryBreadcrumbs();
+        }
+
+        if (is_tag()) {
+            return $this->getTagBreadcrumbs();
+        }
+
         if (is_archive()) {
             return $this->getArchiveBreadcrumbs();
         }
@@ -126,27 +134,22 @@ class Breadcrumbs
             return [];
         }
 
-        // Handle 'category' taxonomy with Category model
-        if ($term->taxonomy === 'category') {
-            return $this->getCategoryBreadcrumbs($term);
-        }
-
-        // Handle 'post_tag' taxonomy with Tag model
-        if ($term->taxonomy === 'post_tag') {
-            return $this->getTagBreadcrumbs($term);
-        }
-
         return [];
     }
 
     /**
-     * Get breadcrumbs for category taxonomy.
+     * Get breadcrumbs for category archive pages.
      * 
-     * @param \WP_Term $term Term object
      * @return array
      */
-    private function getCategoryBreadcrumbs(\WP_Term $term): array
+    private function getCategoryBreadcrumbs(): array
     {
+        $term = get_queried_object(); // @phpstan-ignore-line
+        
+        if (!$term instanceof \WP_Term) {
+            return [];
+        }
+
         $category = Category::hydrate($term);
         $breadcrumbs = [
             [
@@ -186,20 +189,19 @@ class Breadcrumbs
         return $breadcrumbs;
     }
 
-    /**
-     * Get breadcrumbs for tag taxonomy.
-     * Only includes tags that have permalinks enabled.
-     * 
-     * @param \WP_Term $term Term object
-     * @return array
-     */
-    private function getTagBreadcrumbs(\WP_Term $term): array
+    private function getTagBreadcrumbs(): array
     {
+        $term = get_queried_object(); // @phpstan-ignore-line
+        
+        if (!$term instanceof \WP_Term) {
+            return [];
+        }
+
         $tag = Tag::hydrate($term);
         $breadcrumbs = [
             [
                 'label' => __('Tag', 'sleak'),
-                'url' => get_post_type_archive_link('tag'),
+                'url' => get_post_type_archive_link('post_tag'),
                 'icon' => null,
                 'current' => false,
             ]
@@ -207,7 +209,7 @@ class Breadcrumbs
 
         // If tag has a parent, build parent chain (only include parents with permalinks)
         if ($tag->parent > 0) {
-            $ancestors = get_ancestors($tag->id, 'tags', 'taxonomy');
+            $ancestors = get_ancestors($tag->id, 'post_tag', 'taxonomy');
             $ancestors = array_reverse($ancestors);
 
             foreach ($ancestors as $ancestorId) {

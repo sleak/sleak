@@ -19,7 +19,7 @@
                         class="{{ $item->triggerClasses }}"
                     >
                         @if (isset($item->icon) && $item->icon)
-                            <x-ui.icon size="xs" type="boxed" :theme="$item->color ?? 'default'">
+                            <x-ui.icon size="xs" :theme="$item->color ?? 'default'">
                                 @svg($item->icon)
                             </x-ui.icon>
                         @endif
@@ -85,7 +85,7 @@
                         href="{{ $item->url }}"
                     >
                         @if (isset($item->icon) && $item->icon)
-                            <x-ui.icon size="xs" type="boxed" :theme="$item->color ?? 'default'">
+                            <x-ui.icon size="xs" :theme="$item->color ?? 'default'">
                                 @svg($item->icon)
                             </x-ui.icon>
                         @endif

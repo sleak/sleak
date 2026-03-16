@@ -451,7 +451,7 @@ class AdvancedSearch extends Component
             $type = $resultData['type'] ?? 'post';
 
             if ($type === 'category') {
-                $term = get_term($id, 'categories');
+                $term = get_term($id, 'category');
 
                 if ($term && !is_wp_error($term)) {
                     $results[] = Category::hydrate($term);

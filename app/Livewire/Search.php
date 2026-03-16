@@ -107,7 +107,7 @@ class Search extends Component
                 // Results are already hydrated (BasePostModel or Category instances)
                 foreach ($typesenseResults as $item) {
                     try {
-                        if ($item instanceof BasePostModel) {
+                        if ($item instanceof BasePostModel || $item instanceof Category) {
                             $results[] = $this->formatResult($item);
                         }
                     } catch (\Exception $e) {

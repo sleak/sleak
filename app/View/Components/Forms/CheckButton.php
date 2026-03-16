@@ -176,13 +176,13 @@ class CheckButton extends Component
                     $buttonClasses->apply('bg-secondary-200 text-black peer-checked:bg-secondary-800 peer-checked:text-white peer-focus:outline-secondary-600');
                     break;
                 case 'success':
-                    $buttonClasses->apply('bg-success-200 text-black peer-checked:bg-success-800 peer-checked:text-white peer-focus:outline-success-600');
+                    $buttonClasses->apply('bg-green-200 text-black peer-checked:bg-green-800 peer-checked:text-white peer-focus:outline-green-600');
                     break;
                 case 'danger':
-                    $buttonClasses->apply('bg-danger-200 text-black peer-checked:bg-danger-800 peer-checked:text-white peer-focus:outline-danger-600');
+                    $buttonClasses->apply('bg-red-200 text-black peer-checked:bg-red-800 peer-checked:text-white peer-focus:outline-red-600');
                     break;
                 case 'warning':
-                    $buttonClasses->apply('bg-warning-200 text-black peer-checked:bg-warning-800 peer-checked:text-white peer-focus:outline-warning-600');
+                    $buttonClasses->apply('bg-orange-200 text-black peer-checked:bg-warning-800 peer-checked:text-white peer-focus:outline-warning-600');
                     break;
                 default:
                     $buttonClasses->apply('bg-gray-200 text-black peer-checked:bg-gray-800 peer-checked:text-white peer-focus:outline-gray-600');
@@ -197,13 +197,13 @@ class CheckButton extends Component
                     $buttonClasses->apply('bg-secondary-700 text-secondary-100 peer-checked:bg-secondary-950 peer-checked:text-white peer-focus:outline-secondary-600');
                     break;
                 case 'success':
-                    $buttonClasses->apply('bg-success-700 text-success-100 peer-checked:bg-success-950 peer-checked:text-white peer-focus:outline-success-600');
+                    $buttonClasses->apply('bg-green-700 text-green-100 peer-checked:bg-green-950 peer-checked:text-white peer-focus:outline-green-600');
                     break;
                 case 'danger':
-                    $buttonClasses->apply('bg-danger-700 text-danger-100 peer-checked:bg-danger-950 peer-checked:text-white peer-focus:outline-danger-600');
+                    $buttonClasses->apply('bg-red-700 text-red-100 peer-checked:bg-danger-950 peer-checked:text-white peer-focus:outline-danger-600');
                     break;
                 case 'warning':
-                    $buttonClasses->apply('bg-warning-700 text-warning-100 peer-checked:bg-warning-950 peer-checked:text-white peer-focus:outline-warning-600');
+                    $buttonClasses->apply('bg-orange-700 text-orange-100 peer-checked:bg-warning-950 peer-checked:text-white peer-focus:outline-warning-600');
                     break;
                 default:
                     $buttonClasses->apply('bg-gray-700 text-gray-100 peer-checked:bg-gray-950 peer-checked:text-white peer-focus:outline-gray-600');
@@ -219,13 +219,13 @@ class CheckButton extends Component
                     $buttonClasses->apply('border-2 border-secondary-800 text-secondary-800 bg-transparent peer-checked:bg-secondary-600 peer-checked:text-white peer-checked:border-secondary-600 peer-focus:outline-secondary-600');
                     break;
                 case 'success':
-                    $buttonClasses->apply('border-2 border-success-800 text-success-800 bg-transparent peer-checked:bg-success-600 peer-checked:text-white peer-checked:border-success-600 peer-focus:outline-success-600');
+                    $buttonClasses->apply('border-2 border-green-800 text-green-800 bg-transparent peer-checked:bg-success-600 peer-checked:text-white peer-checked:border-success-600 peer-focus:outline-success-600');
                     break;
                 case 'danger':
-                    $buttonClasses->apply('border-2 border-danger-800 text-danger-800 bg-transparent peer-checked:bg-danger-600 peer-checked:text-white peer-checked:border-danger-600 peer-focus:outline-danger-600');
+                    $buttonClasses->apply('border-2 border-red-800 text-red-800 bg-transparent peer-checked:bg-danger-600 peer-checked:text-white peer-checked:border-danger-600 peer-focus:outline-danger-600');
                     break;
                 case 'warning':
-                    $buttonClasses->apply('border-2 border-warning-800 text-warning-800 bg-transparent peer-checked:bg-warning-600 peer-checked:text-white peer-checked:border-warning-600 peer-focus:outline-warning-600');
+                    $buttonClasses->apply('border-2 border-orange-800 text-orange-800 bg-transparent peer-checked:bg-warning-600 peer-checked:text-white peer-checked:border-warning-600 peer-focus:outline-warning-600');
                     break;
                 default:
                     $buttonClasses->apply('border-2 border-gray-800 text-gray-800 bg-transparent peer-checked:bg-gray-600 peer-checked:text-white peer-checked:border-gray-600 peer-focus:outline-gray-600');

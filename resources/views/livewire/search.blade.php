@@ -57,18 +57,18 @@
 
                             <div class="space-y-1">
                                 <x-ui.heading :level="5" size="md">
-                                    <a href="{{ $result['url'] }}" class="after:absolute after:inset-0 after:z-30">
+                                    <a href="{{ $result['url'] }}" class="after:absolute after:inset-0 after:z-30 outline-none focus-visible:after:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary-500 focus-visible:after:ring-offset-2 focus-visible:after:rounded-lg focus-visible:after:ring-offset-white">
                                         {!! $result['title'] !!}
                                     </a>
                                 </x-ui.heading>
                                 
                                 @if($result['excerpt'])
-                                    <p class="text-gray-700 line-clamp-1">{!! $result['excerpt'] !!}</p>
+                                    <p class="text-gray-700 line-clamp-2">{!! $result['excerpt'] !!}</p>
+                                @else
+                                    <x-ui.link arrow="right" theme-color="primary">
+                                        {!! __('Read More', 'sleak') !!}
+                                    </x-ui.link>
                                 @endif
-
-                                <x-ui.link :link="['href' => $result['url']]" arrow="right" theme-color="primary">
-                                    {!! __('Read More', 'sleak') !!}
-                                </x-ui.link>
                             </div>
                         </x-content.media>
 
