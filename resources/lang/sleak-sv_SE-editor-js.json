@@ -448,9 +448,6 @@
       "Remove image": [
         "Ta bort bild"
       ],
-      "Background Position": [
-        "Bakgrundsposition"
-      ],
       "Background Size": [
         "Bakgrundsstorlek"
       ],
@@ -480,6 +477,12 @@
       ],
       "Min Height (Extra Large)": [
         "Minsta höjd (Extra Stor)"
+      ],
+      "Background Focal Point": [
+        "Bakgrundsfokuspunkt"
+      ],
+      "Set the focal point for the background image. This controls which part of the image is prioritized when cropped.": [
+        "Ställ in fokuspunkten för bakgrundsbilden. Detta styr vilken del av bilden som prioriteras vid beskärning."
       ],
       "Half Container Settings": [
         "Inställningar för halv container"

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-03-16T17:31:08+00:00\n"
+"POT-Creation-Date: 2026-03-17T13:56:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sleak\n"
@@ -54,11 +54,11 @@ msgstr ""
 msgid "Too many icons requested. Maximum 100 icons per request."
 msgstr ""
 
-#: app/Core/Blocks.php:151
+#: app/Blocks/Blocks.php:149
 msgid "sleak"
 msgstr ""
 
-#: app/Core/Blocks.php:227
+#: app/Blocks/Filters/Tabs.php:40
 #, php-format
 msgid "Flik %d"
 msgstr ""
@@ -68,12 +68,12 @@ msgstr ""
 msgid "Start"
 msgstr ""
 
-#: app/Core/Breadcrumbs.php:153
+#: app/Core/Breadcrumbs.php:156
 #: resources/views/partials/taxonomies/content-category.blade.php:25
 msgid "Category"
 msgstr ""
 
-#: app/Core/Breadcrumbs.php:201
+#: app/Core/Breadcrumbs.php:203
 msgid "Tag"
 msgstr ""
 
@@ -340,11 +340,11 @@ msgstr ""
 #: resources/js/gutenberg/blocks/container/editor.jsx:140
 #: resources/js/gutenberg/blocks/grid/editor.jsx:151
 #: resources/js/gutenberg/blocks/half-container/editor.jsx:101
-#: resources/js/gutenberg/blocks/section/editor.jsx:240
-#: resources/js/gutenberg/blocks/section/editor.jsx:254
-#: resources/js/gutenberg/blocks/section/editor.jsx:268
-#: resources/js/gutenberg/blocks/section/editor.jsx:282
-#: resources/js/gutenberg/blocks/section/editor.jsx:296
+#: resources/js/gutenberg/blocks/section/editor.jsx:255
+#: resources/js/gutenberg/blocks/section/editor.jsx:269
+#: resources/js/gutenberg/blocks/section/editor.jsx:283
+#: resources/js/gutenberg/blocks/section/editor.jsx:297
+#: resources/js/gutenberg/blocks/section/editor.jsx:311
 msgid "None"
 msgstr ""
 
@@ -389,8 +389,8 @@ msgid "Apply rounded corners to the video"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Video.php:303
-#: resources/js/gutenberg/blocks/section/editor.jsx:234
-#: resources/js/gutenberg/blocks/section/editor.jsx:237
+#: resources/js/gutenberg/blocks/section/editor.jsx:249
+#: resources/js/gutenberg/blocks/section/editor.jsx:252
 msgid "Min Height"
 msgstr ""
 
@@ -754,6 +754,13 @@ msgstr ""
 msgid "Read more"
 msgstr ""
 
+#: resources/views/category.blade.php:16
+#: resources/views/home.blade.php:16
+#: resources/views/index.blade.php:10
+#: resources/views/tag.blade.php:16
+msgid "Sorry, no results were found."
+msgstr ""
+
 #: resources/views/components/forms/combobox.blade.php:66
 msgid "No matches found"
 msgstr ""
@@ -806,29 +813,24 @@ msgstr ""
 msgid "Submit Form"
 msgstr ""
 
-#: resources/views/home.blade.php:16
-#: resources/views/index.blade.php:10
-msgid "Sorry, no results were found."
-msgstr ""
-
-#: resources/views/layouts/footer.blade.php:40
+#: resources/views/layouts/footer.blade.php:39
 msgid "All rights reserved."
 msgstr ""
 
-#: resources/views/layouts/header.blade.php:17
+#: resources/views/layouts/header.blade.php:16
 msgid "Skip to content"
 msgstr ""
 
-#: resources/views/layouts/header.blade.php:49
-#: resources/views/layouts/header.blade.php:77
+#: resources/views/layouts/header.blade.php:48
+#: resources/views/layouts/header.blade.php:76
 msgid "Style guide"
 msgstr ""
 
-#: resources/views/layouts/header.blade.php:99
+#: resources/views/layouts/header.blade.php:98
 msgid "Favorites"
 msgstr ""
 
-#: resources/views/layouts/header.blade.php:105
+#: resources/views/layouts/header.blade.php:104
 msgid "No favorites yet"
 msgstr ""
 
@@ -885,8 +887,7 @@ msgstr ""
 msgid "Enter a search query to begin"
 msgstr ""
 
-#: resources/views/livewire/search.blade.php:72
-#: resources/views/partials/post-types/content-search.blade.php:21
+#: resources/views/livewire/search.blade.php:71
 msgid "Read More"
 msgstr ""
 
@@ -1044,7 +1045,7 @@ msgstr ""
 #: resources/js/gutenberg/blocks/half-container/editor.jsx:45
 #: resources/js/gutenberg/blocks/icon/editor.jsx:108
 #: resources/js/gutenberg/blocks/plain-card/editor.jsx:79
-#: resources/js/gutenberg/blocks/section/editor.jsx:154
+#: resources/js/gutenberg/blocks/section/editor.jsx:169
 msgid "Size"
 msgstr ""
 
@@ -1114,21 +1115,21 @@ msgid "Fluid (no max-width)"
 msgstr ""
 
 #: resources/js/gutenberg/blocks/container/editor.jsx:79
-#: resources/js/gutenberg/blocks/section/editor.jsx:192
+#: resources/js/gutenberg/blocks/section/editor.jsx:207
 msgid "No horizontal padding"
 msgstr ""
 
 #: resources/js/gutenberg/blocks/container/editor.jsx:87
 #: resources/js/gutenberg/blocks/grid-column/editor.jsx:237
 #: resources/js/gutenberg/blocks/half-container/editor.jsx:80
-#: resources/js/gutenberg/blocks/section/editor.jsx:200
+#: resources/js/gutenberg/blocks/section/editor.jsx:215
 msgid "No Vertical Spacing"
 msgstr ""
 
 #: resources/js/gutenberg/blocks/container/editor.jsx:94
 #: resources/js/gutenberg/blocks/grid-column/editor.jsx:243
 #: resources/js/gutenberg/blocks/half-container/editor.jsx:87
-#: resources/js/gutenberg/blocks/section/editor.jsx:207
+#: resources/js/gutenberg/blocks/section/editor.jsx:222
 msgid "Vertical Spacing"
 msgstr ""
 
@@ -1399,84 +1400,88 @@ msgid "Add custom CSS classes"
 msgstr ""
 
 #: resources/js/gutenberg/blocks/plain-card/editor.jsx:60
-#: resources/js/gutenberg/blocks/section/editor.jsx:311
+#: resources/js/gutenberg/blocks/section/editor.jsx:326
 msgid "Dark Mode"
 msgstr ""
 
 #: resources/js/gutenberg/blocks/plain-card/editor.jsx:68
-#: resources/js/gutenberg/blocks/section/editor.jsx:319
+#: resources/js/gutenberg/blocks/section/editor.jsx:335
 msgid "Background Color"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:142
+#: resources/js/gutenberg/blocks/section/editor.jsx:157
 msgid "General Settings"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:145
+#: resources/js/gutenberg/blocks/section/editor.jsx:160
 msgid "Anchor ID"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:148
+#: resources/js/gutenberg/blocks/section/editor.jsx:163
 msgid "Add an ID for anchor links (e.g., #section-1)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:171
+#: resources/js/gutenberg/blocks/section/editor.jsx:186
 msgid "Container Size"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:218
+#: resources/js/gutenberg/blocks/section/editor.jsx:233
 msgid "Full Height"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:225
+#: resources/js/gutenberg/blocks/section/editor.jsx:240
 msgid "Respect Header"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:251
+#: resources/js/gutenberg/blocks/section/editor.jsx:266
 msgid "Min Height (Small)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:265
+#: resources/js/gutenberg/blocks/section/editor.jsx:280
 msgid "Min Height (Medium)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:279
+#: resources/js/gutenberg/blocks/section/editor.jsx:294
 msgid "Min Height (Large)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:293
+#: resources/js/gutenberg/blocks/section/editor.jsx:308
 msgid "Min Height (Extra Large)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:308
+#: resources/js/gutenberg/blocks/section/editor.jsx:323
 msgid "Background Settings"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:341
+#: resources/js/gutenberg/blocks/section/editor.jsx:359
 msgid "Set background image"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:374
+#: resources/js/gutenberg/blocks/section/editor.jsx:392
 msgid "Replace image"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:383
+#: resources/js/gutenberg/blocks/section/editor.jsx:401
 msgid "Remove image"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:396
-msgid "Background Position"
+#: resources/js/gutenberg/blocks/section/editor.jsx:415
+msgid "Background Focal Point"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:413
+#: resources/js/gutenberg/blocks/section/editor.jsx:427
+msgid "Set the focal point for the background image. This controls which part of the image is prioritized when cropped."
+msgstr ""
+
+#: resources/js/gutenberg/blocks/section/editor.jsx:433
 msgid "Background Size"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:424
+#: resources/js/gutenberg/blocks/section/editor.jsx:444
 msgid "Background Repeat"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:436
+#: resources/js/gutenberg/blocks/section/editor.jsx:456
 msgid "Overlay"
 msgstr ""
 
