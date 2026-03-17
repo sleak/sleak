@@ -49,7 +49,7 @@
                         <x-content.media element="li" image-direction="right" alignment="center" size="xs" clickable>
                             <x-slot name="image">
                                 @if($result['image_id'] ?? null)
-                                    <x-content.image :id="$result['image_id']" size="medium" aspect-ratio="1" figure-class="w-full h-full" />
+                                    <x-content.image :id="$result['image_id']" size="medium" aspect-ratio="1" figure-class="w-full h-full" show-caption="false" />
                                 @else
                                     <div class="w-full aspect-1/1 bg-gray-200"></div>
                                 @endif

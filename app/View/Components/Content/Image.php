@@ -12,6 +12,13 @@ use App\Utilities\General;
 class Image extends Component
 {
     /**
+     * Resolved attachment instance (cached to avoid multiple Attachment::find calls).
+     *
+     * @var \App\PostTypes\Attachment|null
+     */
+    protected $attachment = null;
+
+    /**
      * Figure element HTML attributes (data-component, class).
      *
      * @var string
@@ -38,6 +45,13 @@ class Image extends Component
      * @var string
      */
     public $linkAttributes = '';
+
+    /**
+     * Aspect ratio wrapper classes.
+     *
+     * @var string|null
+     */
+    public $aspectRatioWrapperClasses = null;
 
     /**
      * Create the component instance.
@@ -133,12 +147,64 @@ class Image extends Component
          * @var bool
          */
         public bool $rounded = false,
+
+        /**
+         * Whether to show caption (from attachment or explicit caption prop).
+         *
+         * @var bool
+         */
+        public bool $showCaption = true,
     ) {
         $this->link = $this->normalizeLink($this->link);
         $this->hasLink = $this->linkHasHref($this->link);
         $this->linkAttributes = $this->buildLinkAttributes($this->link);
         $this->imageMarkup = $this->buildImageMarkup();
         $this->figureAttributes = $this->buildFigureAttributes();
+        $this->aspectRatioWrapperClasses = $this->buildAspectRatioWrapperClasses();
+        $this->caption = $this->resolveCaption();
+    }
+
+    /**
+     * Get the attachment (lazy-loaded, cached).
+     *
+     * @return \App\PostTypes\Attachment|null
+     */
+    protected function getAttachment(): ?Attachment
+    {
+        if ($this->id === null) {
+            return null;
+        }
+
+        if ($this->attachment === null) {
+            $this->attachment = Attachment::find($this->id);
+        }
+
+        return $this->attachment;
+    }
+
+    /**
+     * Resolve caption: use explicit caption, or fall back to attachment caption when id is set.
+     *
+     * @return string|null
+     */
+    protected function resolveCaption(): ?string
+    {
+        if (!$this->showCaption) {
+            return null;
+        }
+
+        if ($this->caption !== null && $this->caption !== '') {
+            return $this->caption;
+        }
+
+        $attachment = $this->getAttachment();
+        if ($attachment) {
+            $caption = $attachment->caption();
+
+            return $caption !== '' ? $caption : null;
+        }
+
+        return null;
     }
 
     /**
@@ -202,7 +268,14 @@ class Image extends Component
             $attr->add('download', $link->download);
         }
 
-        $attr->add('aria-disabled', 'true');
+        if (!empty($link->class)) {
+            $attr->add('class', $link->class);
+        }
+
+        $attachment = $this->getAttachment();
+        if ($attachment) {
+            $attr->add('aria-label', $attachment->alt());
+        }
 
         return $attr->get() ?? '';
     }
@@ -223,12 +296,9 @@ class Image extends Component
                 return $this->focalPoint;
             }
         }
-        if ($this->id !== null) {
-            $attachment = Attachment::find($this->id);
-            
-            if ($attachment) {
-                return $attachment->focalPointCss();
-            }
+        $attachment = $this->getAttachment();
+        if ($attachment) {
+            return $attachment->focalPointCss();
         }
 
         return '50% 50%';
@@ -243,13 +313,9 @@ class Image extends Component
     {
         $objectPosition = $this->resolveObjectPosition();
 
-        if ($this->id !== null) {
+        $attachment = $this->getAttachment();
+        if ($attachment) {
             $classes = $this->buildImageClasses();
-            $attachment = Attachment::find($this->id);
-
-            if (!$attachment) {
-                return '';
-            }
 
             $attr = [
                 'class' => $classes,
@@ -287,7 +353,12 @@ class Image extends Component
     protected function buildImageClasses(): string
     {
         $classes = new ClassFactory();
-        $classes->apply('block w-full h-full');
+        $classes->apply('block w-full');
+
+        if (!$this->class || !preg_match('/\bh-/', $this->class)) {
+            $classes->apply('h-full');
+        }
+        
         $classes->apply('object-' . $this->objectFit);
 
         if ($this->rounded) {
@@ -309,14 +380,14 @@ class Image extends Component
      *
      * @return string|null
      */
-    public function aspectRatioWrapperClasses(): ?string
+    protected function buildAspectRatioWrapperClasses(): ?string
     {
         if (!$this->aspectRatio) {
             return null;
         }
         
         $classes = new ClassFactory();
-        $classes->apply('w-full overflow-hidden');
+        $classes->apply('w-full h-full overflow-hidden');
 
         $ratio = $this->aspectRatio;
 
@@ -353,6 +424,10 @@ class Image extends Component
 
         $classes = new ClassFactory();
         $classes->apply('space-y-2');
+
+        if ($this->size === 'full') {
+            $classes->apply('w-full h-full');
+        }
 
         if ($this->figureClass) {
             $classes->add($this->figureClass);

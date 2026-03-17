@@ -10,7 +10,7 @@
             @endif
 
             @if($category->imageId())
-                <x-content.image :id="$category->imageId()" size="large" aspect-ratio="2/1" figure-class="w-full h-55 overflow-hidden" />
+                <x-content.image :id="$category->imageId()" size="large" aspect-ratio="2/1" figure-class="w-full h-55 overflow-hidden" show-caption="false" />
             @else
                 <div class="w-full aspect-2/1 bg-gray-200 flex items-center justify-center">
                     <x-ui.icon size="xl">

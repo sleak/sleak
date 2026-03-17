@@ -3,6 +3,7 @@
 namespace App\View\Components\Content;
 
 use Roots\Acorn\View\Component;
+use App\PostTypes\Attachment;
 use App\Utilities\ClassFactory;
 use App\Utilities\AttributeFactory;
 
@@ -69,7 +70,9 @@ class ImageSlider extends Component
      */
     public function __construct(
         /**
-         * Array of image slides: [['src' => string, 'full_src' => string, 'alt' => string], ...]
+         * Array of image slides or attachment IDs.
+         * - IDs: [1, 2, 3] – resolved via Attachment (focal point, alt, sizes).
+         * - Slides: [['id' => int?, 'src' => string, 'full_src' => string, 'alt' => string], ...]
          *
          * @var array
          */
@@ -118,6 +121,7 @@ class ImageSlider extends Component
          */
         public $class = false,
     ) {
+        $this->images = $this->normalizeImages($this->images);
         $this->uniqueId = 'image-slider-' . uniqid();
 
         if (count($this->images) <= 1) {
@@ -131,6 +135,60 @@ class ImageSlider extends Component
         $this->containerClasses = $this->buildContainerClasses();
         $this->attr = $this->buildAttributes();
         $this->imageAspectRatio = $this->mapAspectRatioForImageComponent();
+    }
+
+    /**
+     * Normalize images input to slide format.
+     * Accepts IDs (int or numeric string) or existing slide arrays.
+     *
+     * @param array $images
+     * @return array
+     */
+    protected function normalizeImages(array $images): array
+    {
+        $slides = [];
+
+        foreach ($images as $item) {
+            if (is_numeric($item)) {
+                $id = (int) $item;
+                $attachment = Attachment::find($id);
+
+                if (!$attachment || !$attachment->isImage()) {
+                    continue;
+                }
+
+                $slides[] = [
+                    'id' => $id,
+                    'src' => $attachment->src('large'),
+                    'full_src' => $attachment->src('full'),
+                    'alt' => $attachment->alt(),
+                ];
+                continue;
+            }
+
+            if (is_array($item)) {
+                $slide = array_merge([
+                    'id' => null,
+                    'src' => null,
+                    'full_src' => null,
+                    'alt' => '',
+                ], $item);
+                
+                // Resolve from attachment when id is set but src/full_src missing
+                if (!empty($slide['id']) && (empty($slide['src']) || empty($slide['full_src']))) {
+                    $attachment = Attachment::find($slide['id']);
+                    if ($attachment && $attachment->isImage()) {
+                        $slide['src'] = $slide['src'] ?: $attachment->src('large');
+                        $slide['full_src'] = $slide['full_src'] ?: $attachment->src('full');
+                        $slide['alt'] = $slide['alt'] ?: $attachment->alt();
+                    }
+                }
+
+                $slides[] = $slide;
+            }
+        }
+
+        return $slides;
     }
 
     /**

@@ -36,6 +36,7 @@ class CoreImage
         $url = $attrs['url'] ?? null;
         $alt = $attrs['alt'] ?? null;
         $focalPoint = $attrs['focalPoint'] ?? null;
+        $scale = $attrs['scale'] ?? null;
         $caption = $this->resolveCoreImageCaption($attrs, $content);
         $sizeSlug = $attrs['sizeSlug'] ?? 'large';
         $align = $attrs['align'] ?? null;
@@ -58,6 +59,7 @@ class CoreImage
                 :alt="$alt"
                 :focal-point="$focalPoint"
                 :size="$sizeSlug"
+                :object-fit="$scale"
                 :aspect-ratio="$aspectRatio"
                 :caption="$caption"
                 :link="$link"
@@ -69,6 +71,7 @@ class CoreImage
                 'url' => $url,
                 'alt' => $alt,
                 'focalPoint' => $focalPoint,
+                'scale' => $scale,
                 'sizeSlug' => $sizeSlug,
                 'aspectRatio' => $aspectRatio,
                 'caption' => $caption,
@@ -110,11 +113,14 @@ class CoreImage
         return wp_kses_post($caption);
     }
 
+    /** @var array<string> Allowed inline/block tags in rich-text captions. */
+    private const RICH_TEXT_TAGS = ['p', 'strong', 'em', 's', 'a', 'br', 'code', 'sub', 'sup'];
+
     /**
-     * Convert rich-text attribute array to HTML string.
+     * Convert block editor rich-text array to HTML.
      *
-     * @param array $value Rich-text structure (nested arrays with type, props, children)
-     * @return string
+     * Caption with source "rich-text" is stored as nested nodes: type, props (children, href, etc.).
+     * Output is sanitized by wp_kses_post before rendering.
      */
     protected function richTextArrayToHtml(array $value): string
     {
@@ -122,6 +128,7 @@ class CoreImage
         foreach ($value as $node) {
             if (is_string($node)) {
                 $html .= esc_html($node);
+                
                 continue;
             }
 
@@ -129,21 +136,25 @@ class CoreImage
                 continue;
             }
 
-            $type = $node['type'] ?? 'span';
+            $type = strtolower($node['type'] ?? 'span');
             $props = $node['props'] ?? [];
             $children = $props['children'] ?? $node['children'] ?? [];
-            $childHtml = is_array($children) ? $this->richTextArrayToHtml($children) : esc_html((string) $children);
-            $tag = in_array(strtolower($type), ['p', 'strong', 'em', 's', 'a', 'br', 'code', 'sub', 'sup'], true) ? $type : 'span';
-            
+            $childHtml = is_array($children)
+                ? $this->richTextArrayToHtml($children)
+                : esc_html((string) $children);
+
+            $tag = in_array($type, self::RICH_TEXT_TAGS, true) ? $type : 'span';
+
             if ($tag === 'br') {
                 $html .= '<br>';
             } elseif ($tag === 'a') {
-                $href = $props['href'] ?? '';
-                $html .= '<a href="' . esc_url($href) . '">' . $childHtml . '</a>';
+                $href = esc_url($props['href'] ?? '');
+                $html .= '<a href="' . $href . '">' . $childHtml . '</a>';
             } else {
                 $html .= '<' . $tag . '>' . $childHtml . '</' . $tag . '>';
             }
         }
+
         return $html;
     }
 
@@ -155,10 +166,42 @@ class CoreImage
      */
     protected function parseCaptionFromContent(string $content): ?string
     {
-        if ($content === '' || ! preg_match('/<figcaption[^>]*>(.*?)<\/figcaption>/is', $content, $m)) {
+        if ($content === '') {
             return null;
         }
-        return trim($m[1]);
+        
+        $dom = $this->loadHtmlFragment($content);
+        $nodes = $dom->getElementsByTagName('figcaption');
+
+        if ($nodes->length === 0) {
+            return null;
+        }
+
+        return trim($this->getInnerHtml($nodes->item(0)));
+    }
+
+    /**
+     * Load HTML fragment into DOMDocument.
+     */
+    protected function loadHtmlFragment(string $html): \DOMDocument
+    {
+        $dom = new \DOMDocument();
+        @$dom->loadHTML('<div>' . $html . '</div>');
+
+        return $dom;
+    }
+
+    /**
+     * Get inner HTML of a DOM node.
+     */
+    protected function getInnerHtml(\DOMNode $node): string
+    {
+        $html = '';
+        foreach ($node->childNodes as $child) {
+            $html .= $node->ownerDocument->saveHTML($child);
+        }
+
+        return $html;
     }
 
     /**
@@ -180,59 +223,70 @@ class CoreImage
     }
 
     /**
-     * Build link array from core/image block attributes.
+     * Build link array from core/image block content.
      *
-     * Attributes with source "attribute" (href, linkTarget, rel) may not be in $attrs
-     * during render_block - fall back to parsing them from the block content.
+     * core/image is a static block: link attributes (href, target, rel, title, etc.)
+     * are serialized into the saved HTML, not in block attrs. Only `linkDestination`
+     * is available in attrs. We parse the <a> tag from content as the source of truth.
      *
-     * @param array $attrs Block attributes
-     * @param int|null $attachmentId Attachment ID for linkDestination=attachment
-     * @param string $content Rendered block content (to parse link from when attrs lack it)
+     * @param array $attrs Block attributes (only linkDestination is reliable)
+     * @param int|null $attachmentId Attachment ID (for attachment/media link fallback)
+     * @param string $content Rendered block content containing the <a> tag
      * @return array|null
      */
     protected function buildCoreImageLink(array $attrs, ?int $attachmentId, string $content = ''): ?array
     {
         $linkDestination = $attrs['linkDestination'] ?? 'none';
-        $href = $attrs['href'] ?? null;
-        $linkTarget = $attrs['linkTarget'] ?? null;
-        $rel = $attrs['rel'] ?? null;
-        $title = $attrs['title'] ?? null;
-
-        $link = [
-            'href' => null,
-            'title' => $title,
-            'target' => $linkTarget,
-            'rel' => $rel,
-        ];
-
-        if ($linkDestination === 'custom' && $href) {
-            $link['href'] = $href;
-        } elseif (($linkDestination === 'attachment' || $linkDestination === 'media') && $attachmentId) {
-            $attachment = Attachment::find($attachmentId);
-
-            if ($attachment) {
-                $link['href'] = $linkDestination === 'attachment'
-                    ? $attachment->attachmentPageUrl()
-                    : $attachment->url();
-            }
-        }
-
-        if (empty($link['href']) && $content !== '' && preg_match('/<a\s[^>]*href=["\']([^"\']+)["\'][^>]*>/i', $content, $m)) {
-            $link['href'] = $m[1];
-
-            if (empty($link['target']) && preg_match('/<a\s[^>]*target=["\']([^"\']+)["\'][^>]*>/i', $content, $tm)) {
-                $link['target'] = $tm[1];
-            }
-
-            if (empty($link['rel']) && preg_match('/<a\s[^>]*rel=["\']([^"\']+)["\'][^>]*>/i', $content, $rm)) {
-                $link['rel'] = $rm[1];
-            }
-        }
-
-        if (empty($link['href'])) {
+        if ($linkDestination === 'none') {
             return null;
         }
 
-        return $link;
+        $link = $content !== '' ? $this->parseAnchorFromContent($content) : null;
+
+        if ($link) {
+            return array_filter($link, fn ($v) => $v !== null && $v !== '');
+        }
+
+        if (($linkDestination === 'attachment' || $linkDestination === 'media') && $attachmentId) {
+            $attachment = Attachment::find($attachmentId);
+            if ($attachment) {
+                return [
+                    'href' => $linkDestination === 'attachment'
+                        ? $attachment->attachmentPageUrl()
+                        : $attachment->url(),
+                ];
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Parse all link attributes from first anchor in block content.
+     *
+     * @return array<string, string|null>
+     */
+    protected function parseAnchorFromContent(string $content): ?array
+    {
+        $dom = $this->loadHtmlFragment($content);
+        $anchors = $dom->getElementsByTagName('a');
+        if ($anchors->length === 0) {
+            return null;
+        }
+
+        $a = $anchors->item(0);
+        $href = $a->getAttribute('href');
+        if ($href === '') {
+            return null;
+        }
+
+        $result = ['href' => $href];
+
+        foreach (['target', 'rel', 'title', 'download', 'class', 'id'] as $attr) {
+            $val = $a->getAttribute($attr);
+            $result[$attr] = $val !== '' ? $val : null;
+        }
+        
+        return $result;
     }
 }

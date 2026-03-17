@@ -159,6 +159,17 @@ class Attachment extends BasePostModel
         return $this->attributes['alt'] ?? get_post_meta($this->id, '_wp_attachment_image_alt', true) ?: '';
     }
 
+     /**
+     * Get the caption text.
+     *
+     * @return string
+     */
+    public function caption(): string
+    {
+        return $this->attributes['caption'] ?? get_post_field('post_excerpt', $this->id) ?: '';
+    }
+
+
     /**
      * Get the MIME type.
      *
