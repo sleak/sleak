@@ -227,6 +227,10 @@ textarea:focus {
 	color: $menu-bubble-background;
 }
 
+/* Polylang */
+#wp-admin-bar-languages.pll-filtered-languages {
+	background-color: var(--wp-admin-color-primary) !important;
+}
 
 /* Admin Menu */
 

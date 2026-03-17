@@ -4,8 +4,12 @@ export function initCarousels() {
     const carouselElements = document.querySelectorAll('[data-component="carousel"]');
 
     carouselElements.forEach((carouselElement) => {
+        if (carouselElement.dataset.emblaInitialized) return;
+
         const container = carouselElement.querySelector('[data-embla-container]');
         if (!container) return;
+
+        carouselElement.dataset.emblaInitialized = 'true';
 
         const uniqueId = carouselElement.dataset.emblaId;
         const showArrows = carouselElement.dataset.showArrows === 'true';

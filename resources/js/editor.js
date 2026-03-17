@@ -1,36 +1,16 @@
 /**
- * Import editor blocks
+ * Editor parent-window script
+ *
+ * Registers Gutenberg blocks, filters, and initializes the icon sprite.
+ * Block preview init runs here for non-iframe mode (any v2 block present).
+ * When all blocks are v3, editor-iframe.js runs inside the canvas instead.
  */
 import.meta.glob('./gutenberg/blocks/**/index.js', { eager: true });
 import.meta.glob('./gutenberg/filters/**/*.jsx', { eager: true });
 import domReady from '@wordpress/dom-ready';
-import Alpine from 'alpinejs';
-import focus from '@alpinejs/focus';
-import mask from '@alpinejs/mask';
-import collapse from '@alpinejs/collapse';
-import { accordion } from '@components/organizers/accordion.js';
-import { tabs } from '@components/organizers/tabs.js';
-import { initCarousels } from '@components/organizers/carousel.js';
-import { initImageSliders } from '@components/content/imageSlider.js';
-import { video } from '@components/content/video.js'
-import { initializeIcons } from '@gutenberg/utilities/icons.jsx';
+import { initBlockPreview, observeBlockPreviewUpdates } from '@gutenberg/editorPreview.js';
 
 domReady(() => {
-    Alpine.data('accordion', accordion);
-    Alpine.data('tabs', tabs);
-    Alpine.data('video', video);
-
-    Alpine.plugin(focus);
-    Alpine.plugin(mask);
-    Alpine.plugin(collapse);
-    window.Alpine = Alpine;
-    Alpine.start();
-
-    // Initialize icons from componentConfig
-    initializeIcons();
-
-    setTimeout(() => {
-        initCarousels();
-        initImageSliders();
-    }, 2000);
+    initBlockPreview();
+    observeBlockPreviewUpdates();
 });

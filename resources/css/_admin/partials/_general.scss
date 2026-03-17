@@ -2,6 +2,10 @@
     display: none;
 }
 
+.editor-sidebar__panel .acf-block-panel {
+    display: none !important;
+}
+
 #wpfooter {
     display: none;
 }

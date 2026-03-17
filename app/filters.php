@@ -78,7 +78,7 @@ add_filter('get_the_archive_title', function ($title) {
  * Add type="module" attribute to app and admin scripts.
  */
 add_filter('script_loader_tag', function ($tag, $handle) {
-    if ($handle === 'app-js' || $handle === 'admin-js' || $handle === 'editor-js') {
+    if (in_array($handle, ['app-js', 'admin-js', 'editor-js', 'editor-iframe-js'], true)) {
         return str_replace(' src', ' type="module" src', $tag);
     }
     

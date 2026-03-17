@@ -14,6 +14,7 @@ export default defineConfig({
                 'resources/js/app.js',
                 'resources/css/editor.css',
                 'resources/js/editor.js',
+                'resources/js/editor-iframe.js',
                 'resources/css/admin.scss',
                 'resources/js/admin.js',
                 'resources/css/_admin/color-profiles/sleak/sleak.scss',

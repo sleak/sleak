@@ -134,10 +134,6 @@ html .is-root-container:has(.wp-block-sleak-section) {
     padding: 0 !important;
 }
 
-.editor-sidebar .acf-block-panel {
-    display: none;
-}
-
 .alternate {
     background-color: revert-layer;
 }

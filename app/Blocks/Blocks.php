@@ -78,6 +78,26 @@ class Blocks
             'css' => "@import url('{$style}')",
         ];
 
+        // Inject componentConfig + Alpine/carousel/slider into the iframed editor canvas.
+        // The iframe has no access to wp_localize_script data. We inject config with
+        // icons that have SVG pre-loaded so the sprite populates without wp/React.
+        $iframeConfig = $this->getComponentConfig(true);
+        $iframeConfigJson = wp_json_encode($iframeConfig);
+        $inlineScript = sprintf(
+            '<script>window.componentConfig=%s;</script>',
+            $iframeConfigJson
+        );
+
+        $iframeScript = Vite::asset('resources/js/editor-iframe.js');
+        $moduleScript = sprintf(
+            '<script type="module" src="%s"></script>',
+            esc_url($iframeScript)
+        );
+
+        if (isset($settings['__unstableResolvedAssets']['scripts'])) {
+            $settings['__unstableResolvedAssets']['scripts'] .= $inlineScript . $moduleScript;
+        }
+
         return $settings;
     }
 
@@ -111,18 +131,27 @@ class Blocks
      */
     public function enqueueScripts()
     {
-        $this->preRegisterComponentConfigs();
-
         wp_enqueue_script('editor-js', Vite::asset('resources/js/editor.js'), ['wp-i18n'], null, true);
         wp_set_script_translations('editor-js', 'sleak', get_stylesheet_directory() . '/resources/lang/');
 
-        // Get icons metadata only (no SVG markup to avoid memory issues with thousands of Font Awesome icons)
-        $icons = $this->iconService->getAllIcons();
+        wp_localize_script('editor-js', 'componentConfig', $this->getComponentConfig(false));
+    }
 
-        // Collect component configs via filter
+    /**
+     * Build componentConfig for block editor (parent) and iframe.
+     *
+     * @param bool $withIconSvg Include SVG markup for all icons. Use true for iframe (no wp/React).
+     * @return array
+     */
+    protected function getComponentConfig(bool $withIconSvg = false): array
+    {
+        $this->preRegisterComponentConfigs();
+
+        $icons = $withIconSvg
+            ? $this->iconService->getAllIconsWithSvg()
+            : $this->iconService->getAllIcons();
+
         $componentConfigs = apply_filters('sleak/component_configs', []);
-        
-        // Legacy config files (for non-DSL components)
         $legacyConfigs = [
             'buttons' => config('components.buttons', []),
             'accordion' => config('components.accordion', []),
@@ -131,12 +160,12 @@ class Blocks
             'tab-item' => config('components.tab-item', []),
         ];
 
-        wp_localize_script('editor-js', 'componentConfig', array_merge([
+        return array_merge([
             'common' => config('components.common', []),
             'icons' => $icons,
             'iconAjaxUrl' => admin_url('admin-ajax.php'),
             'iconAjaxNonce' => wp_create_nonce('icon_ajax'),
-        ], $legacyConfigs, $componentConfigs));
+        ], $legacyConfigs, $componentConfigs);
     }
 
     /**

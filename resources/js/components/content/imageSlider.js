@@ -9,8 +9,12 @@ export function initImageSliders() {
     const sliderElements = document.querySelectorAll('[data-component="image-slider"]');
 
     sliderElements.forEach((sliderElement) => {
+        if (sliderElement.dataset.emblaInitialized) return;
+
         const container = sliderElement.querySelector('[data-embla-container]');
         if (!container) return;
+
+        sliderElement.dataset.emblaInitialized = 'true';
 
         const uniqueId = sliderElement.dataset.emblaId;
         const showArrows = sliderElement.dataset.showArrows === 'true';

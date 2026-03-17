@@ -125,6 +125,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 tabList={tabList}
                 activeTabId={activeTabId}
                 onTabClick={setActiveTab}
+                addButton={<InnerBlocks.ButtonBlockAppender />}
                 renderTabLabel={(tab) => (
                     <RichText
                         tagName="span"
@@ -132,7 +133,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                         onChange={(value) => updateTabLabel(tab.clientId, value)}
                         placeholder={__('Tab label...', 'sleak')}
                         withoutInteractiveFormatting
-                        __unstableOnSplit={() => {}}
+                        onSplit={() => {}}
                     />
                 )}
             >

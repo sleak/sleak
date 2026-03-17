@@ -9,6 +9,7 @@ export function Tabs({
     activeTabId,
     onTabClick,
     renderTabLabel,
+    addButton,
     children,
 }) {
     const config = window.componentConfig?.tabs || {};
@@ -39,10 +40,10 @@ export function Tabs({
 
     return (
         <div {...blockProps} className={wrapperCf.get()} data-component="tabs">
-            {tabList.length > 0 && (
+            {(tabList.length > 0 || addButton) && (
                 <div
-                    role="tablist"
-                    aria-label={__('Tabs', 'sleak')}
+                    role={tabList.length > 0 ? 'tablist' : undefined}
+                    aria-label={tabList.length > 0 ? __('Tabs', 'sleak') : undefined}
                     className={tablistClasses}
                 >
                     {tabList.map((tab) => {
@@ -69,6 +70,11 @@ export function Tabs({
                             </button>
                         );
                     })}
+                    {addButton && (
+                        <div className="shrink-0 ml-2 flex items-center">
+                            {addButton}
+                        </div>
+                    )}
                 </div>
             )}
             <div className="mt-4">
