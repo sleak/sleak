@@ -155,6 +155,7 @@ class Image extends Component
          */
         public bool $showCaption = true,
     ) {
+        $this->objectFit = $this->objectFit ?? 'cover';
         $this->link = $this->normalizeLink($this->link);
         $this->hasLink = $this->linkHasHref($this->link);
         $this->linkAttributes = $this->buildLinkAttributes($this->link);
