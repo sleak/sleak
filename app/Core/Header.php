@@ -7,16 +7,66 @@ use App\Utilities\PostFactory;
 class Header
 {
     /**
+     * Cached header top content to avoid running the filter twice.
+     *
+     * @var string|null
+     */
+    protected $headerTopContentCache = null;
+
+    /**
      * Initialize the header settings resolver.
      */
     public function __construct()
     {
-        if (! function_exists('add_filter')) {
+        if (! function_exists('add_filter') || ! function_exists('add_action')) {
             return;
         }
 
         // Register resolver on filter with priority 5 (early, but allows overrides)
         add_filter('sleak/header/settings', [$this, 'resolve'], 5, 2);
+        add_action('get_header', [$this, 'removeAdminBarBump']);
+    }
+
+    /**
+     * Remove WordPress default admin bar margin-top so our layout controls spacing.
+     *
+     * @return void
+     */
+    public function removeAdminBarBump(): void
+    {
+        if (! function_exists('remove_action')) {
+            return;
+        }
+
+        remove_action('wp_head', '_admin_bar_bump_cb');
+
+        if (function_exists('wp_enqueue_admin_bar_bump_styles')) {
+            remove_action('wp_head', 'wp_enqueue_admin_bar_bump_styles');
+        }
+    }
+
+    /**
+     * Get header top content from filter (cached per request).
+     *
+     * @return string
+     */
+    public function getHeaderTopContent(): string
+    {
+        if ($this->headerTopContentCache === null) {
+            $this->headerTopContentCache = apply_filters('sleak/header/top', '');
+        }
+
+        return $this->headerTopContentCache;
+    }
+
+    /**
+     * Check if header top section has any content to display.
+     *
+     * @return bool
+     */
+    public function hasHeaderTopContent(): bool
+    {
+        return ! empty($this->getHeaderTopContent()) || is_admin_bar_showing();
     }
 
     /**

@@ -4,6 +4,18 @@
     @endif
 
    <header class="{{ $headerElementClasses }}" :class="headerElementDynamicClasses">
+        @if ($hasHeaderTop)
+            <div id="header-top" x-show="showHeaderTop" x-collapse>
+                <div id="header-top-admin-bar-target" aria-hidden="true"></div>
+
+                @if ($headerTopContent)
+                    <div class="header-top-content">
+                        {!! $headerTopContent !!}
+                    </div>
+                @endif
+            </div>
+        @endif
+
         <div class="{{ $headerInnerClasses }}" :class="headerInnerDynamicClasses">
             <x-organizers.container size="8xl">
                 <div class="flex items-center justify-between">

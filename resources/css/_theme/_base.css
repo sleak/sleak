@@ -6,6 +6,11 @@ body {
     @apply h-full bg-white dark:bg-gray-50 text-gray-900;
 }
 
+/* Ensure first section is not hidden under transparent header */
+#main.header-transparent [data-component="section"]:first-child {
+    padding-top: var(--header-height, 4.5rem);
+}
+
 /* Alpine.js compatibility */
 [x-cloak] {
     display: none !important;

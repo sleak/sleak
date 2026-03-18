@@ -3,6 +3,7 @@
 namespace App\View\Composers;
 
 use Roots\Acorn\View\Composer;
+use App\Core\Header as CoreHeader;
 use App\Integrations\PolylangPro\Polylang;
 use App\Utilities\ClassFactory;
 use App\Utilities\AttributeFactory;
@@ -26,6 +27,24 @@ class Header extends Composer
     protected $headerSettings = null;
 
     /**
+     * The core header service.
+     *
+     * @var CoreHeader
+     */
+    protected $header;
+
+    /**
+     * Create the composer instance.
+     *
+     * @param CoreHeader $header
+     * @return void
+     */
+    public function __construct(CoreHeader $header)
+    {
+        $this->header = $header;
+    }
+
+    /**
      * Data to be passed to view before rendering.
      *
      * @return array
@@ -37,6 +56,8 @@ class Header extends Composer
         return [
             'homeUrl' => $this->homeUrl(),
             'isTransparent' => $this->headerSettings['type'] === 'transparent',
+            'hasHeaderTop' => $this->header->hasHeaderTopContent(),
+            'headerTopContent' => $this->header->getHeaderTopContent(),
             'headerWrapperAttributes' => $this->buildHeaderWrapperAttributes(),
             'headerElementClasses' => $this->buildHeaderElementClasses(),
             'headerInnerClasses' => $this->buildHeaderInnerClasses(),
@@ -73,10 +94,12 @@ class Header extends Composer
         $wrapperAttributes->add('class', $wrapperClasses->get());
         
         $headerColorValue = $headerColor !== 'none' && $headerColor !== '' ? "'{$headerColor}'" : 'null';
-        $xDataValue = sprintf('header(%s, %s, %s)', 
+        $hasHeaderTop = $this->header->hasHeaderTopContent();
+        $xDataValue = sprintf('header(%s, %s, %s, %s)', 
             $isTransparent ? 'true' : 'false', 
             $isDark ? 'true' : 'false',
-            $headerColorValue
+            $headerColorValue,
+            $hasHeaderTop ? 'true' : 'false'
         );
         $wrapperAttributes->add('x-data', $xDataValue);
 

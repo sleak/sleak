@@ -1,22 +1,82 @@
 /**
  * Header component for Alpine.js
- * Handles scroll detection and mobile menu state
+ * Handles scroll detection, header top visibility, and mobile menu state
  */
-export function header(isTransparent = false, isDark = false, headerColor = null) {
+export function header(isTransparent = false, isDark = false, headerColor = null, hasHeaderTop = false) {
     return {
         isTransparent: isTransparent,
         isDark: isDark,
         headerColor: headerColor,
+        hasHeaderTop: hasHeaderTop,
         scrolled: false,
+        showHeaderTop: true,
+        lastScrollY: 0,
+        scrollThreshold: 10,
         dropdownMenuOpen: false,
 
         init() {
             this.updateScrollState();
+            this.lastScrollY = window.scrollY;
             window.addEventListener('scroll', () => this.updateScrollState(), { passive: true });
+
+            if (this.hasHeaderTop) {
+                this.$nextTick(() => this.relocateAdminBar());
+            }
+
+            if (this.isTransparent) {
+                this.$nextTick(() => this.setupHeaderHeightObserver());
+            }
+        },
+
+        setupHeaderHeightObserver() {
+            const headerEl = this.$el.querySelector('header');
+            if (!headerEl) return;
+
+            const updateHeaderHeight = () => {
+                const height = headerEl.offsetHeight;
+                document.documentElement.style.setProperty('--header-height', `${height}px`);
+            };
+
+            updateHeaderHeight();
+
+            const resizeObserver = new ResizeObserver(updateHeaderHeight);
+            resizeObserver.observe(headerEl);
+
+            window.addEventListener('resize', updateHeaderHeight);
+
+            if (typeof this.$cleanup === 'function') {
+                this.$cleanup(() => {
+                    resizeObserver.disconnect();
+                    window.removeEventListener('resize', updateHeaderHeight);
+                });
+            }
+        },
+
+        relocateAdminBar() {
+            const adminBar = document.getElementById('wpadminbar');
+            const target = document.getElementById('header-top-admin-bar-target');
+
+            if (adminBar && target) {
+                target.appendChild(adminBar);
+                adminBar.style.position = 'relative';
+                adminBar.style.top = '';
+            }
         },
 
         updateScrollState() {
-            this.scrolled = window.scrollY > 1;
+            const currentScrollY = window.scrollY;
+            this.scrolled = currentScrollY > 1;
+
+            if (this.hasHeaderTop && Math.abs(currentScrollY - this.lastScrollY) > this.scrollThreshold) {
+                this.showHeaderTop = currentScrollY < this.lastScrollY;
+                this.lastScrollY = currentScrollY;
+            } else if (this.hasHeaderTop) {
+                this.lastScrollY = currentScrollY;
+            }
+
+            if (currentScrollY <= 1) {
+                this.showHeaderTop = true;
+            }
         },
 
         get headerColorClass() {
