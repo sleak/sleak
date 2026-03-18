@@ -25,16 +25,6 @@ class Page extends BasePostModel
     {
         return $this->fields->header_theme ?? '';
     }
-
-    /**
-     * Get header color
-     *
-     * @return string
-     */
-    public function headerColor(): string
-    {
-        return $this->fields->header_color ?? '';
-    }
     
     /**
      * Get content width

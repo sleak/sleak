@@ -37,23 +37,6 @@ class PageSettings extends Field
                     'default' => __('Default', 'sleak'),
                     'dark' => __('Dark', 'sleak'),
                 ])
-
-            ->addField('header_color', 'theme-color-picker')
-                ->setLabel(__('Header Color', 'sleak'))
-                ->setInstructions(__('Select header color for the page', 'sleak'))
-                ->setConfig('return_format', 'slug')
-                ->setConfig('allowed_variants', ['500'])
-                ->setConfig('allow_null', true)
-                ->setConfig('color_mapping', [
-                    'primary' => 'primary-500',
-                    'secondary' => 'secondary-500',
-                    'green' => 'green-500',
-                    'red' => 'red-500',
-                    'orange' => 'orange-500',
-                    'blue' => 'blue-500',
-                    'default' => 'gray-500',
-                ])
-                ->conditional('header_type', '==', 'solid')
             
             ->addSelect('content_width')
                 ->setLabel(__('Content Width', 'sleak'))

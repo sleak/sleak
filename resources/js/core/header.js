@@ -2,11 +2,10 @@
  * Header component for Alpine.js
  * Handles scroll detection, header top visibility, and mobile menu state
  */
-export function header(isTransparent = false, isDark = false, headerColor = null, hasHeaderTop = false) {
+export function header(isTransparent = false, isDark = false, hasHeaderTop = false) {
     return {
         isTransparent: isTransparent,
         isDark: isDark,
-        headerColor: headerColor,
         hasHeaderTop: hasHeaderTop,
         scrolled: false,
         showHeaderTop: true,
@@ -79,26 +78,16 @@ export function header(isTransparent = false, isDark = false, headerColor = null
             }
         },
 
-        get headerColorClass() {
-            if (this.headerColor && !this.isTransparent) {
-                return this.headerColor;
-            }
-
-            return '';
-        },
-
         get headerInnerDynamicClasses() {
             return {
                 'backdrop-blur-xl backdrop-saturate-200 contrast-more:backdrop-transparent': this.scrolled,
                 'bg-gray-100/80': !this.isDark && !this.isTransparent && this.scrolled,
                 'bg-gray-900/80 dark:bg-gray-100/80': this.isDark && !this.isTransparent && this.scrolled,
-                'bg-white': !this.isDark && !this.isTransparent && !this.headerColor,
-                'bg-gray-100': !this.isDark && !this.isTransparent && this.headerColor,
-                'bg-gray-900 dark:bg-gray-100 ': this.isDark && !this.isTransparent && this.headerColor,
+                'bg-white': !this.isDark && !this.isTransparent,
+                'bg-gray-900 dark:bg-gray-100': this.isDark && !this.isTransparent,
                 'bg-transparent contrast-more:bg-white border-gray-300/30': !this.scrolled && this.isTransparent,
                 'bg-white/80': this.isTransparent && this.scrolled,
-                'alternate': (!this.scrolled && this.isDark && this.isTransparent) || (this.isDark && !this.isTransparent),
-                [this.headerColorClass]: this.headerColorClass
+                'alternate': (!this.scrolled && this.isDark && this.isTransparent) || (this.isDark && !this.isTransparent)
             };
         },
 

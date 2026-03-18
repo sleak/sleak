@@ -85,20 +85,17 @@ class Header extends Composer
     {
         $isTransparent = $this->headerSettings['type'] === 'transparent';
         $isDark = $this->headerSettings['theme'] === 'dark';
-        $headerColor = $this->headerSettings['color'];
 
         $wrapperClasses = new ClassFactory();
         $wrapperClasses->add('relative');
 
         $wrapperAttributes = new AttributeFactory();
         $wrapperAttributes->add('class', $wrapperClasses->get());
-        
-        $headerColorValue = $headerColor !== 'none' && $headerColor !== '' ? "'{$headerColor}'" : 'null';
+
         $hasHeaderTop = $this->header->hasHeaderTopContent();
-        $xDataValue = sprintf('header(%s, %s, %s, %s)', 
-            $isTransparent ? 'true' : 'false', 
+        $xDataValue = sprintf('header(%s, %s, %s)',
+            $isTransparent ? 'true' : 'false',
             $isDark ? 'true' : 'false',
-            $headerColorValue,
             $hasHeaderTop ? 'true' : 'false'
         );
         $wrapperAttributes->add('x-data', $xDataValue);
@@ -138,22 +135,16 @@ class Header extends Composer
     {
         $isTransparent = $this->headerSettings['type'] === 'transparent';
         $isDark = $this->headerSettings['theme'] === 'dark';
-        $headerColor = $this->headerSettings['color'];
 
         $innerClasses = new ClassFactory();
         $innerClasses->add('transition-all motion-reduce:transition-none duration-300 py-4 lg:py-3 border-gray-300/30');
-        
+
         if ($isDark) {
             $innerClasses->add('alternate');
 
             if (! $isTransparent) {
                 $innerClasses->add('bg-white');
             }
-        }
-
-        // Add header color class when solid (not transparent) - for initial state
-        if ($headerColor !== 'none' && $headerColor !== '' && ! $isTransparent) {
-            $innerClasses->add($headerColor);
         }
 
         return $innerClasses->get();

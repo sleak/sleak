@@ -113,15 +113,6 @@ class Header
                     $settings['theme'] = $theme;
                 }
             }
-
-            // Check for headerColor method
-            if ($page && is_object($page) && method_exists($page, 'headerColor')) {
-                /** @var \App\PostTypes\Page $page */
-                $color = $page->headerColor();
-                if ($color !== '' && $color !== 'none') {
-                    $settings['color'] = $color;
-                }
-            }
         }
 
         // Priority 2: Config file defaults (for non-pages or fallback)
