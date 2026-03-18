@@ -1,0 +1,22 @@
+/* Misc editor overrides */
+
+:root {
+    :where(.wp-block-image.is-style-rounded img, .wp-block-image .is-style-rounded img) {
+        border-radius: revert-layer;
+    }
+}
+
+.alternate {
+    background-color: revert-layer;
+}
+
+ul.list-none {
+    list-style: none;
+    padding: revert-layer;
+    margin: revert-layer;
+
+    li {
+        margin: revert-layer;
+        padding: revert-layer;
+    }
+}

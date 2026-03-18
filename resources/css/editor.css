@@ -23,9 +23,6 @@
 @import "./_theme/_base.css";
 @import "./_theme/_lightgallery.css";
 
-/* Editor overrides */
-@import "./_editor/_overrides.css";
-
 /* Image slider (lightgallery) */
 @import "lightgallery/css/lightgallery.css";
 @import "lightgallery/css/lg-zoom.css";

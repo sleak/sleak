@@ -1,0 +1,40 @@
+/* Block editor typography, layout, display and images */
+
+.block-editor-block-list__layout {
+    font-family: var(--font-sans) !important;
+
+    input,
+    select,
+    textarea,
+    button {
+        font-size: revert-layer !important;
+    }
+
+    &:not(.wp-block-list):not(.wp-block-list-item):not(.wp-block-group):not(.wp-block-quote) {
+        display: contents;
+    }
+
+    &.is-root-container > .acf-block-component {
+        max-width: 100%;
+    }
+}
+
+.block-editor-inner-blocks {
+    display: contents;
+}
+
+.editor-styles-wrapper .acf-block-preview {
+    .block-editor-block-list:not([data-type="sleak/buttons"]) .block-editor-block-list__layout,
+    .block-editor-block-list__layout {
+        display: block !important;
+    }
+}
+
+.block-editor__container img {
+    height: inherit;
+
+    &[class^="h-"],
+    &[class*=" h-"] {
+        height: revert-layer;
+    }
+}

@@ -13,6 +13,7 @@ export default defineConfig({
                 'resources/css/app.css',
                 'resources/js/app.js',
                 'resources/css/editor.css',
+                'resources/css/editor-overrides.scss',
                 'resources/js/editor.js',
                 'resources/js/editor-iframe.js',
                 'resources/css/admin.scss',

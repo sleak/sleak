@@ -73,9 +73,13 @@ class Blocks
     public function blockEditorSettings($settings)
     {
         $style = Vite::asset('resources/css/editor.css');
+        $overrides = Vite::asset('resources/css/editor-overrides.scss');
 
         $settings['styles'][] = [
             'css' => "@import url('{$style}')",
+        ];
+        $settings['styles'][] = [
+            'css' => "@import url('{$overrides}')",
         ];
 
         // Inject componentConfig + Alpine/carousel/slider into the iframed editor canvas.

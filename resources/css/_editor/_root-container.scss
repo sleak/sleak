@@ -1,0 +1,58 @@
+/* Root container layout - two modes based on post type
+ *
+ * ARTICLE: 50rem max-width, centered – posts, custom post types.
+ *   Uses body.post-type-post (and body:not(.post-type-page) for custom types).
+ *
+ * PAGE: 90rem title, full-width sections – pages using section block.
+ *   Uses :has(.wp-block-sleak-section) for padding 0 = full-screen sections.
+ *   post-type-page is on body (admin body class).
+ */
+
+html {
+    /* Shared: base padding; becomes 0 when section block used (full-width template) */
+    .is-root-container {
+        padding: 0 1rem !important;
+        display: block !important;
+
+        &:has(.wp-block-sleak-section) {
+            padding: 0 !important;
+        }
+
+        > .wp-block:not([data-type="sleak/section"]) {
+            margin-bottom: 1rem !important;
+            margin-top: 1rem !important;
+        }
+    }
+
+    /* Article layout (post + custom post types) – body has post-type-* class */
+    .post-type-post,
+    body:not(.post-type-page) {
+        .editor-visual-editor__post-title-wrapper {
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 50rem;
+            padding: 0 1rem;
+        }
+
+        .is-root-container {
+            display: block !important;
+            max-width: 50rem !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+    }
+
+    /* Page layout – full-width title, nested block spacing */
+    .post-type-page {
+        .wp-block-post-title {
+            margin-bottom: 2rem;
+            max-width: 90rem;
+            padding: 0 1rem;
+        }
+
+        .is-root-container > .wp-block > .wp-block {
+            margin-bottom: 0 !important;
+            margin-top: 0 !important;
+        }
+    }
+}

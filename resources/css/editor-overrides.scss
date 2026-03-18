@@ -1,0 +1,6 @@
+// Editor overrides – Gutenberg block editor. Sass only, no Tailwind.
+@use "_editor/block-editor";
+@use "_editor/root-container";
+@use "_editor/typography";
+@use "_editor/space-nested";
+@use "_editor/misc";
