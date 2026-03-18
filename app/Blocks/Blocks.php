@@ -31,7 +31,7 @@ class Blocks
 
         add_action('init', [$this, 'registerBlocks']);
         add_filter('block_editor_settings_all', [$this, 'blockEditorSettings']);
-        add_filter('admin_head', [$this, 'adminHead']);
+        add_action('admin_head', [$this, 'adminHead']);
         add_action('admin_enqueue_scripts', [$this, 'enqueueScripts'], 100);
         add_action('block_categories_all', [$this, 'registerBlockCategory']);
         add_filter('allowed_block_types_all', [$this, 'filterAllowedBlocks'], 10, 2);
@@ -115,15 +115,17 @@ class Blocks
         if (! get_current_screen()?->is_block_editor()) {
             return;
         }
-
-        $dependencies = json_decode(Vite::content('editor.deps.json'));
-
-        foreach ($dependencies as $dependency) {
-            if (! wp_script_is($dependency)) {
-                wp_enqueue_script($dependency);
+    
+        if (! Vite::isRunningHot()) {
+            $dependencies = json_decode(Vite::content('editor.deps.json'));
+    
+            foreach ($dependencies as $dependency) {
+                if (! wp_script_is($dependency)) {
+                    wp_enqueue_script($dependency);
+                }
             }
         }
-
+        
         // Output icon sprite container for Gutenberg editor
         echo '<svg hidden class="hidden" id="blade-icons-sprite"></svg>';
     }
