@@ -25,8 +25,7 @@ html {
     }
 
     /* Article layout (post + custom post types) – body has post-type-* class */
-    .post-type-post,
-    body:not(.post-type-page) {
+    body[class*='post-type-']:not(.post-type-page) {
         .editor-visual-editor__post-title-wrapper {
             margin-left: auto;
             margin-right: auto;
