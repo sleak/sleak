@@ -8,6 +8,9 @@ dslRegistry.alert = Alert;
 export const Button = createDslComponent('button', {}, dslRegistry);
 dslRegistry.button = Button;
 
+export const Link = createDslComponent('link', {}, dslRegistry);
+dslRegistry.link = Link;
+
 export const Badge = createDslComponent('badge', {}, dslRegistry);
 dslRegistry.badge = Badge;
 
@@ -31,5 +34,14 @@ dslRegistry['half-container'] = HalfContainer;
 
 export const PlainCard = createDslComponent('plain-card', {}, dslRegistry);
 dslRegistry['plain-card'] = PlainCard;
+
+export const Media = createDslComponent('media', {}, dslRegistry);
+dslRegistry.media = Media;
+
+export const ImageCard = createDslComponent('image-card', {}, dslRegistry);
+dslRegistry['image-card'] = ImageCard;
+
+export const Card = createDslComponent('card', {}, dslRegistry);
+dslRegistry.card = Card;
 
 export { dslRegistry };

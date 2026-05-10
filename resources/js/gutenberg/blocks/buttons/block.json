@@ -35,5 +35,5 @@
             "default": ""
         }
     },
-    "allowedBlocks": ["sleak/button"]
+    "allowedBlocks": ["sleak/button", "sleak/link"]
 }

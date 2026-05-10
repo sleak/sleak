@@ -10,8 +10,6 @@ import { __ } from '@wordpress/i18n';
 import { PanelBody, SelectControl, ToggleControl } from '@wordpress/components';
 import { Buttons } from '@gutenberg/components';
 
-const ALLOWED_BLOCKS = ['sleak/button'];
-
 const template = [
     ['sleak/button']
 ];
@@ -61,7 +59,6 @@ export default function Edit({ attributes, setAttributes }) {
                 blockProps={blockProps}
             >
                 <InnerBlocks
-                    allowedBlocks={ALLOWED_BLOCKS}
                     template={template}
                     templateLock={false}
                 />

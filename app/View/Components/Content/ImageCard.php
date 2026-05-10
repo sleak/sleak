@@ -2,276 +2,153 @@
 
 namespace App\View\Components\Content;
 
-use Roots\Acorn\View\Component;
-use App\Utilities\ClassFactory;
-use App\Utilities\AttributeFactory;
+use App\Abstracts\BaseComponent;
+use App\Dsl\Component;
+use App\Dsl\Element;
 
-class ImageCard extends Component
+class ImageCard extends BaseComponent
 {
     /**
-     * Name.
+     * When true, apply fixed min height for "no aspect ratio" layouts (matches legacy behavior).
      *
-     * @var string
+     * @var bool
      */
-    public $name = 'image-card';
-
-    /**
-     * The card computed html attributes.
-     *
-     * @var array
-     */
-    public $attr = [];
-
-    /**
-     * The card image aspect ratio classes.
-     *
-     * @var string
-     */
-    public $aspectRatioClasses = '';
-
-    /**
-     * The card body classes.
-     *
-     * @var string
-     */
-    public $bodyClasses = '';
-
-    /**
-     * The card slot attributes.
-     *
-     * @var string
-     */
-    public $slotAttributes = '';
-
-    /**
-     * The card image wrapper classes.
-     *
-     * @var string
-     */
-    public $imageWrapperClasses = '';
-
-    /**
-     * The card image controls classes.
-     *
-     * @var string
-     */
-    public $imageControlsClasses = '';
-
-    /**
-     * The card overlay classes.
-     *
-     * @var string
-     */
-    public $overlayClasses = '';
-
-    /**
-     * The card aspect ratio wrapper classes.
-     *
-     * @var string
-     */
-    public $aspectRatioWrapperClasses = '';
+    public $fillHeight = false;
 
     /**
      * Create the component instance.
      */
     public function __construct(
-        /**
-         * The card root element.
-         *
-         * @var string
-         */
         public $element = 'div',
-
-        /**
-         * The card image aspect ratio
-         *
-         * @var string
-         */
         public $aspectRatio = 'landscape',
-
-        /**
-         * The card stretch
-         *
-         * @var bool
-         */
         public $stretch = false,
-
-        /**
-         * The card clickable
-         *
-         * @var bool
-         */
         public $clickable = false,
-
-        /**
-         * Whether to show the overlay
-         *
-         * @var bool
-         */
         public $overlay = true,
-
-        /**
-         * The card class
-         *
-         * @var string
-         */
+        public bool $boxed = true,
+        public ?string $tone = null,
+        public $hasLink = false,
         public $class = null,
     ) {
-        $this->bodyClasses = $this->buildBodyClasses();
-        $this->slotAttributes = $this->buildSlotAttributes();
-        $this->imageWrapperClasses = $this->buildImageWrapperClasses();
-        $this->imageControlsClasses = $this->buildImageControlsClasses();
-        $this->overlayClasses = $this->buildOverlayClasses();
-        $this->aspectRatioWrapperClasses = $this->buildAspectRatioWrapperClasses();
-        $this->attr = $this->buildAttributes();
+        parent::__construct(...func_get_args());
     }
 
-    public function buildAttributes()
+    /**
+     * {@inheritdoc}
+     */
+    protected function initialize(...$args): void
     {
-        $classes = new ClassFactory();
+        $this->normalizeToneAttribute();
 
-        // Base card classes
-        $classes->apply('rounded-xl overflow-hidden relative contrast-more:ring-1 contrast-more:ring-black @container');
+        $ratio = is_string($this->aspectRatio) ? trim($this->aspectRatio) : '';
+        $this->fillHeight = !$this->stretch && $ratio === '';
+    }
 
-        // Stretch
-        if ($this->stretch) {
-            $classes->apply('h-full flex flex-col');
+    /**
+     * Accept stored semantic keys (primary) and legacy full class names (tone-primary).
+     */
+    protected function normalizeToneAttribute(): void
+    {
+        if ($this->tone === null) {
+            return;
         }
 
-        // Clickable - add group class for image zoom effect
-        if ($this->clickable) {
-            $classes->apply('group');
+        $raw = trim($this->tone);
+        if ($raw === '') {
+            $this->tone = null;
+
+            return;
         }
 
-        // Focus ring
-        $classes->apply('focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500');
-
-        // Class
-        if ($this->class) {
-            $classes->add($this->class);
+        if (str_starts_with($raw, 'tone-')) {
+            $raw = substr($raw, strlen('tone-'));
         }
 
-        $attr = new AttributeFactory();
-        $attr->add('class', $classes->get());
-
-        if ($this->name) {
-            $attr->add('data-component', $this->name);
-        }
-
-        return $attr->toArray();
+        $this->tone = $raw !== '' ? $raw : null;
     }
 
     /**
-     * Build the image wrapper classes.
-     *
-     * @return string
+     * DSL config — structure is fully declared here (Gutenberg reads the same config).
      */
-    public function buildImageWrapperClasses()
+    public static function compose(): ?array
     {
-        $classes = new ClassFactory();
-        $classes->apply('absolute inset-0 z-0 overflow-hidden');
-
-        if ($this->clickable) {
-            $classes->apply('transition-transform duration-300 ease-in-out group-hover:scale-105');
-        }
-
-        return $classes->get();
-    }
-
-    /**
-     * Build the body classes.
-     *
-     * @return string
-     */
-    public function buildBodyClasses()
-    {
-        $classes = new ClassFactory();
-        $classes->apply('px-6 py-5 space-y-3 absolute bottom-0 left-0 right-0 z-15');
-
-        return $classes->get();
-    }
-
-    /**
-     * Build the slot attributes.
-     *
-     * @return string
-     */
-    public function buildSlotAttributes()
-    {
-        $classes = new ClassFactory();
-        $classes->apply('alternate space-y-1');
-
-        $attributes = new AttributeFactory();
-        $attributes->add('class', $classes->get());
-
-        return $attributes->get();
-    }
-
-    /**
-     * Build the image controls classes.
-     *
-     * @return string
-     */
-    public function buildImageControlsClasses()
-    {
-        $classes = new ClassFactory();
-        $classes->apply('absolute inset-0');
-
-        return $classes->get();
-    }
-
-    /**
-     * Build the overlay classes.
-     *
-     * @return string
-     */
-    public function buildOverlayClasses()
-    {
-        $classes = new ClassFactory();
-        $classes->apply('absolute inset-0 z-5 bg-gradient-to-t from-black/90 via-black/30 dark:via-white/30 dark:from-white/90 to-transparent pointer-events-none');
-
-        return $classes->get();
-    }
-
-    /**
-     * Build the aspect ratio wrapper classes.
-     *
-     * @return string
-     */
-    public function buildAspectRatioWrapperClasses()
-    {
-        $classes = new ClassFactory();
-        $classes->apply('w-full relative');
-
-        if ($this->aspectRatio) {
-            switch ($this->aspectRatio) {
-                case 'square':
-                    $classes->apply('aspect-square');
-                    break;
-                case 'landscape':
-                    $classes->apply('aspect-4/3 @md:aspect-3/2');
-                    break;
-                case 'portrait':
-                    $classes->apply('aspect-4/3');
-                    break;
-                case 'wide':
-                    $classes->apply('aspect-1/1 @md:aspect-4/3 @xl:aspect-16/9');
-                    break;
-            }
-        } else {
-            $classes->apply('h-90');
-        }
-
-        return $classes->get();
-    }
-
-    /**
-     * Get the view / contents that represent the component.
-     *
-     * @return \Illuminate\View\View|string
-     */
-    public function render()
-    {
-        return $this->view('components.content.image-card');
+        return Component::make('image-card')
+            ->meta(
+                element: 'div',
+                slot: 'inner',
+            )
+            ->baseClasses('overflow-hidden relative contrast-more:ring-1 contrast-more:ring-black @container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500')
+            ->attribute('tone')
+                ->variant('primary', 'tone-primary')
+                ->variant('secondary', 'tone-secondary')
+                ->end()
+            ->attribute('stretch')
+                ->variant('true', 'h-full flex flex-col')
+                ->end()
+            ->attribute('clickable')
+                ->variant('true', 'group')
+                ->end()
+            ->attribute('hasLink')
+                ->variant('true', 'group')
+                ->end()
+            ->when('boxed', 'rounded-lg')
+            ->structure(
+                Element::div('aspectOuter')
+                    ->classes('w-full relative')
+                    ->attribute('stretch')
+                        ->variant('true', 'h-full')
+                        ->end()
+                    ->attribute('fillHeight')
+                        ->variant('true', 'h-90')
+                        ->end()
+                    ->attribute('aspectRatio')
+                        ->variant('square', 'aspect-square')
+                        ->variant('landscape', 'aspect-3/2')
+                        ->variant('portrait', 'aspect-3/4')
+                        ->variant('wide', 'aspect-16/9')
+                        ->variant('auto', 'aspect-auto')
+                        ->end()
+                    ->children(
+                        Element::div('imageWrap')
+                            ->classes('absolute inset-0 z-0 overflow-hidden')
+                            ->attribute('clickable')
+                                ->variant('true', 'transition-transform duration-300 ease-in-out group-hover:scale-105')
+                                ->end()
+                            ->children(
+                                Element::div('imageInner')
+                                    ->classes('h-full w-full')
+                                    ->propSlot('image'),
+                                Element::div('overlay')
+                                    ->classes('absolute inset-0 z-5 bg-gradient-to-t from-black/90 via-black/30 dark:via-white/30 dark:from-white/90 to-transparent pointer-events-none')
+                                    ->conditional('overlay')
+                            ),
+                        Element::div('body')
+                            ->classes('absolute bottom-0 left-0 right-0 z-10 px-6 py-5 space-y-3')
+                            ->attribute('hasLink')
+                                ->variant('true', 'pointer-events-none')
+                                ->end()
+                            ->children(
+                                Element::div('contentRow')
+                                    ->classes('flex w-full min-w-0 flex-row items-start gap-3')
+                                    ->children(
+                                        Element::div('inner')
+                                            ->classes('dark min-w-0 flex-1 space-y-1 space-nested-y-1')
+                                            ->attribute('hasLink')
+                                                ->variant(
+                                                    'true',
+                                                    'linked-card-headings linked-card-headings--arrow-end group-hover:[&_.wp-block-heading]:underline group-focus-within:[&_.wp-block-heading]:underline [&_.wp-block-heading]:underline-offset-3'
+                                                )
+                                                ->end()
+                                            ->slot(),
+                                        Element::div('bodyTrail')
+                                            ->classes('pointer-events-none shrink-0 self-start pt-1')
+                                            ->propSlot('bodyTrail')
+                                    )
+                            ),
+                        Element::div('after')
+                            ->classes('absolute inset-0 z-20 pointer-events-none')
+                            ->propSlot('after')
+                    )
+            )
+            ->toConfigArray();
     }
 }

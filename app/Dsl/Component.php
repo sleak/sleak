@@ -70,16 +70,59 @@ final class Component
         // If map is provided, use old API (backward compatible)
         if ($map !== null) {
             if ($condition !== null) {
-                $map['_condition'] = is_string($condition) 
+                $map['_condition'] = is_string($condition)
                     ? ['key' => $condition, 'operator' => 'truthy']
                     : $condition;
             }
-            $this->attributes[$name] = $map;
+            $this->pushAttributeLayer($name, $map);
+
             return $this;
         }
-        
+
         // Return builder for fluent API
         return new AttributeBuilder($this, $name);
+    }
+
+    /**
+     * Stack another variant map for the same component property (multiple ->attribute('size') chains).
+     *
+     * First layer stays a plain map; a second call wraps as { "_layers": [ map1, map2, ... ] }.
+     *
+     * @param  array<string, mixed>  $map
+     */
+    public function pushAttributeLayer(string $name, array $map): void
+    {
+        if (!array_key_exists($name, $this->attributes)) {
+            $this->attributes[$name] = $map;
+
+            return;
+        }
+
+        $existing = $this->attributes[$name];
+
+        if ($this->isLayeredAttributeContainer($existing)) {
+            /** @var array<int, array<string, mixed>> $layers */
+            $layers = $existing['_layers'];
+            $layers[] = $map;
+            $this->attributes[$name] = ['_layers' => $layers];
+
+            return;
+        }
+
+        /** @var array<string, mixed> $existing */
+        $this->attributes[$name] = [
+            '_layers' => [$existing, $map],
+        ];
+    }
+
+    /**
+     * @param  mixed  $value
+     */
+    private function isLayeredAttributeContainer($value): bool
+    {
+        return is_array($value)
+            && array_key_exists('_layers', $value)
+            && is_array($value['_layers']);
     }
 
     /**

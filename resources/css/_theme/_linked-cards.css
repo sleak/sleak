@@ -1,0 +1,33 @@
+/*
+ * Linked card (hasLink): first heading gets a trailing arrow (option 2: :first-of-type).
+ * Inner slot adds .linked-card-headings from Card DSL when the card has a stretched link.
+ * Arrow matches [data-component="button"][data-arrow] (mask SVG), sits after the title — not justify-between.
+ * flex-nowrap keeps the pseudo-element arrow on the same row as the title (no lone arrow line).
+ */
+.linked-card-headings .wp-block-heading:first-of-type {
+    @apply flex w-full max-w-full min-w-0 flex-row flex-nowrap items-center gap-x-3;
+}
+
+.linked-card-headings .wp-block-heading:first-of-type::after {
+    content: "";
+
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+    width: 1.1em;
+    height: 1.1em;
+    background-color: currentColor;
+    mask-image: url("@svg/icons/arrow-right.svg");
+    mask-size: 100%;
+    mask-repeat: no-repeat;
+    mask-position: center center;
+}
+
+/* Title row: same mask arrow as .linked-card-headings, flush to the trailing card edge. */
+.linked-card-headings--arrow-end .wp-block-heading:first-of-type {
+    @apply gap-x-0;
+}
+
+.linked-card-headings--arrow-end .wp-block-heading:first-of-type::after {
+    margin-left: auto;
+}

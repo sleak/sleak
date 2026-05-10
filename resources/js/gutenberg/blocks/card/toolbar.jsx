@@ -1,0 +1,155 @@
+import { ToolbarGroup, ToolbarButton, Popover, TextControl } from '@wordpress/components';
+import { BlockControls, __experimentalLinkControl as LinkControl } from '@wordpress/block-editor';
+import { useState, useRef } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
+
+const CardToolbar = ({ attributes, setAttributes }) => {
+    const { link } = attributes;
+    const [isLinkPickerVisible, setIsLinkPickerVisible] = useState(false);
+    const linkButtonRef = useRef(null);
+
+    const isLink = link?.href || link?.url ? true : false;
+
+    const onChangeLink = (newLink) => {
+        const url = newLink?.url;
+        if (!newLink || !url || url.trim() === '') {
+            removeLink();
+            setIsLinkPickerVisible(false);
+            return;
+        }
+
+        const pickedTitle =
+            typeof newLink.title === 'string' && newLink.title.trim() !== ''
+                ? newLink.title.trim()
+                : (attributes.link?.title ?? '');
+
+        setAttributes({
+            link: {
+                ...attributes.link,
+                href: url.trim(),
+                title: pickedTitle,
+                target: newLink.opensInNewTab ? '_blank' : '',
+                rel: newLink.opensInNewTab ? 'noopener noreferrer' : '',
+                download: '',
+            },
+        });
+        setIsLinkPickerVisible(false);
+    };
+
+    const removeLink = () => {
+        setAttributes({
+            link: {
+                href: '',
+                title: '',
+                target: '',
+                rel: '',
+                download: '',
+            },
+        });
+    };
+
+    return (
+        <>
+            <BlockControls>
+                <ToolbarGroup>
+                    <ToolbarButton
+                        ref={linkButtonRef}
+                        icon="admin-links"
+                        label={
+                            isLink
+                                ? __('Edit Link', 'sleak')
+                                : __('Insert Link', 'sleak')
+                        }
+                        onClick={() => setIsLinkPickerVisible((prev) => !prev)}
+                        isPressed={isLinkPickerVisible}
+                    />
+                    {isLink && (
+                        <ToolbarButton
+                            icon="editor-unlink"
+                            label={__('Remove Link', 'sleak')}
+                            onClick={removeLink}
+                        />
+                    )}
+                </ToolbarGroup>
+            </BlockControls>
+
+            {isLinkPickerVisible && (
+                <Popover
+                    anchorRef={linkButtonRef.current}
+                    position="bottom center"
+                    onClose={() => setIsLinkPickerVisible(false)}
+                >
+                    <div
+                        style={{
+                            minWidth: 'min(100vw - 32px, 360px)',
+                            padding: '12px 16px',
+                        }}
+                    >
+                        <LinkControl
+                            searchInputPlaceholder={__(
+                                'Search or type URL',
+                                'sleak',
+                            )}
+                            value={
+                                link?.href || link?.url
+                                    ? {
+                                          url: link?.href || link?.url || '',
+                                          opensInNewTab:
+                                              link?.target === '_blank',
+                                          title: link?.title ?? '',
+                                      }
+                                    : undefined
+                            }
+                            onChange={onChangeLink}
+                            onRemove={removeLink}
+                            hasRichPreviews={false}
+                            forceIsEditingLink={isLinkPickerVisible}
+                            settings={[
+                                {
+                                    id: 'opensInNewTab',
+                                    title: __(
+                                        'Open in new tab',
+                                        'sleak',
+                                    ),
+                                    onChange: (isChecked) =>
+                                        setAttributes({
+                                            link: {
+                                                ...attributes.link,
+                                                target: isChecked
+                                                    ? '_blank'
+                                                    : '',
+                                                rel: isChecked
+                                                    ? 'noopener noreferrer'
+                                                    : '',
+                                            },
+                                        }),
+                                    checked: link?.target === '_blank',
+                                },
+                            ]}
+                        />
+                        {isLink && (
+                            <TextControl
+                                label={__('Title', 'sleak')}
+                                help={__(
+                                    'Accessible name for the link (aria-label).',
+                                    'sleak',
+                                )}
+                                value={link?.title ?? ''}
+                                onChange={(value) =>
+                                    setAttributes({
+                                        link: {
+                                            ...attributes.link,
+                                            title: value,
+                                        },
+                                    })
+                                }
+                            />
+                        )}
+                    </div>
+                </Popover>
+            )}
+        </>
+    );
+};
+
+export default CardToolbar;

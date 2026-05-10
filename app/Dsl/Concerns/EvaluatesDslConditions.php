@@ -44,8 +44,8 @@ trait EvaluatesDslConditions
 
         return match ($operator) {
             'truthy' => $value !== null && $value !== false && $value !== '',
-            'equals' => $value === $expectedValue,
-            'notEquals' => $value !== $expectedValue,
+            'equals', '==' => $value === $expectedValue,
+            'notEquals', '!=' => $value !== $expectedValue,
             'any' => $this->evaluateAnyCondition($condition),
             'all' => $this->evaluateAllCondition($condition),
             default => false,

@@ -219,8 +219,10 @@ class VerticalMenu extends Component
 
         // Default: apply background colors
         $colorClasses = $this->getColorClasses($depth === 0 ? $item->color ?? null : null);
-        $classes->apply($colorClasses['base']);
-        $classes->apply($colorClasses['hover']);
+        if (! $item->active) {
+            $classes->apply($colorClasses['base']);
+            $classes->apply($colorClasses['hover']);
+        }
 
         if ($item->active) {
             $classes->apply($colorClasses['active']);
@@ -231,7 +233,7 @@ class VerticalMenu extends Component
     }
 
     /**
-     * Build link classes (stretched overlay).
+     * Build link classes (stretch hit area via ::after; see vertical-menu link config).
      */
     protected function buildLinkClasses($item): string
     {
@@ -380,7 +382,7 @@ class VerticalMenu extends Component
     /**
      * Get Tailwind color classes for menu items based on color name.
      *
-     * @param string|null $color Color name (primary, secondary, etc.) or null for default gray
+     * @param string|null $color Color name (primary, secondary, success, warning, danger, gray) or null for gray
      * @return array Array with keys: base, hover, active, focus
      */
     protected function getColorClasses(?string $color): array
@@ -419,6 +421,10 @@ class VerticalMenu extends Component
         // Add title if present
         if (!empty($item->titleAttribute)) {
             $attr->add('title', esc_attr($item->titleAttribute));
+        }
+
+        if (!empty($item->isCurrent)) {
+            $attr->add('aria-current', 'page');
         }
 
         return $attr->get();

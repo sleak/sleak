@@ -227,17 +227,55 @@ class ComponentStructureBuilder
                 }
                 continue;
             }
-            
-            // Apply classes for this attribute value
-            // Note: Pass-through patterns (keys === values) are handled automatically
-            // because $attrClasses[$attrValue] will equal $attrValue in that case
-            if (isset($attrClasses[$attrValue]) && is_string($attrClasses[$attrValue])) {
-                $classes->apply($attrClasses[$attrValue]);
+
+            $lookupKey = $this->variantLookupKey($attrValue);
+            if ($lookupKey === '') {
+                if (isset($attrClasses['default']) && is_string($attrClasses['default'])) {
+                    $classes->apply($attrClasses['default']);
+                }
+                continue;
+            }
+
+            if (isset($attrClasses[$lookupKey]) && is_string($attrClasses[$lookupKey])) {
+                $classes->apply($attrClasses[$lookupKey]);
             } elseif (isset($attrClasses['default']) && is_string($attrClasses['default'])) {
-                // Fallback to default for this attribute
                 $classes->apply($attrClasses['default']);
             }
         }
+    }
+
+    /**
+     * Align runtime values with DSL variant() keys (e.g. variant('true', ...) and string "true"/"1" from attrs).
+     *
+     * @param  mixed  $attrValue
+     */
+    protected function variantLookupKey($attrValue): string
+    {
+        if (is_bool($attrValue)) {
+            return $attrValue ? 'true' : 'false';
+        }
+        if ($attrValue === 1) {
+            return 'true';
+        }
+        if ($attrValue === 0) {
+            return 'false';
+        }
+        if (is_string($attrValue)) {
+            $s = trim($attrValue);
+            if ($s === '') {
+                return '';
+            }
+            if (strcasecmp($s, 'true') === 0 || $s === '1') {
+                return 'true';
+            }
+            if (strcasecmp($s, 'false') === 0 || $s === '0') {
+                return 'false';
+            }
+
+            return $s;
+        }
+
+        return (string) $attrValue;
     }
 
     /**

@@ -2,49 +2,14 @@
 
 namespace App\View\Components\Content;
 
-use Roots\Acorn\View\Component;
-use App\Utilities\ClassFactory;
-use App\Utilities\AttributeFactory;
+use App\Abstracts\BaseComponent;
+use App\Dsl\Component;
+use App\Dsl\Element;
 
-class Media extends Component
+class Media extends BaseComponent
 {
     /**
-     * Name.
-     *
-     * @var string
-     */
-    public $name = 'media';
-
-    /**
-     * The media computed html attributes.
-     *
-     * @var array
-     */
-    public $attr = [];
-
-    /**
-     * The media body size classes.
-     *
-     * @var string
-     */
-    public $bodySizeClasses = '';
-
-    /**
-     * The media image wrapper classes.
-     *
-     * @var string
-     */
-    public $imageWrapperClasses = '';
-
-    /**
-     * The media image inner wrapper classes.
-     *
-     * @var string
-     */
-    public $imageInnerWrapperClasses = '';
-
-    /**
-     * The media after slot classes.
+     * Classes for the after (stretched link) slot wrapper.
      *
      * @var string
      */
@@ -64,9 +29,16 @@ class Media extends Component
         /**
          * The media theme color
          *
-         * @var string
+         * @var string|null
          */
         public $themeColor = null,
+
+        /**
+         * Cross-axis alignment (top|center|bottom), same prop name as grid. False when unset until initialize.
+         *
+         * @var string|false|null
+         */
+        public $align = 'center',
 
         /**
          * The media size
@@ -74,13 +46,6 @@ class Media extends Component
          * @var string
          */
         public $size = 'md',
-
-        /**
-         * The media alignment
-         *
-         * @var string
-         */
-        public $alignment = 'center',
 
         /**
          * The media image direction
@@ -104,258 +69,175 @@ class Media extends Component
         public $clickable = false,
 
         /**
+         * When the card has a stretched link overlay (full-area link).
+         *
+         * @var bool
+         */
+        public $hasLink = false,
+
+        /**
+         * Optional semantic tone on the root. Null = no tone class.
+         *
+         * @var string|null
+         */
+        public ?string $tone = null,
+
+        /**
+         * Boxed layout: rounded container, padding, and background from theme color when set.
+         *
+         * @var bool
+         */
+        public bool $boxed = true,
+
+        /**
          * The media class
          *
-         * @var string
+         * @var string|null
          */
         public $class = null,
     ) {
-        $this->bodySizeClasses = $this->buildBodySizeClasses();
-        $this->imageWrapperClasses = $this->buildImageWrapperClasses();
-        $this->imageInnerWrapperClasses = $this->buildImageInnerWrapperClasses();
-        $this->afterClasses = $this->buildAfterClasses();
-        $this->attr = $this->buildAttributes();
-    }
-
-    public function buildAttributes()
-    {
-        $classes = new ClassFactory();
-
-        // Base media classes - always flex-row, never wrap
-        $classes->apply('flex flex-row relative');
-
-        // Theme color - only add background if theme color is set (boxed)
-        if ($this->themeColor) {
-            switch ($this->themeColor) {
-                case 'primary':
-                    $classes->apply('bg-primary-50');
-                    break;
-                case 'secondary':
-                    $classes->apply('bg-secondary-50');
-                    break;
-                case 'green':
-                    $classes->apply('bg-green-50');
-                    break;
-                case 'orange':
-                    $classes->apply('bg-orange-50');
-                    break;
-                case 'red':
-                    $classes->apply('bg-red-50');
-                    break;
-                case 'blue':
-                    $classes->apply('bg-blue-50');
-                    break;
-                case 'default':
-                    $classes->apply('bg-gray-100');
-                    break;
-            }
-
-            // Boxed: ensure items stretch to fill height
-            $classes->apply('items-stretch');
-        } else {
-            // Unboxed: add gap between image and body based on size
-            switch ($this->size) {
-                case 'xs':
-                    $classes->apply('gap-2 md:gap-4');
-                    break;
-                case 'sm':
-                    $classes->apply('gap-3 md:gap-5');
-                    break;
-                case 'md':
-                    $classes->apply('gap-5 md:gap-6');
-                    break;
-                case 'lg':
-                    $classes->apply('gap-6 md:gap-7');
-                    break;
-            }
-        }
-
-        // Image direction
-        if ($this->imageDirection === 'right') {
-            $classes->apply('flex-row-reverse');
-        }
-
-        // Alignment - only apply if not boxed (boxed cards use items-stretch, alignment goes on body)
-        if (!$this->themeColor) {
-            switch ($this->alignment) {
-                case 'start':
-                    $classes->apply('items-start');
-                    break;
-                case 'center':
-                    $classes->apply('items-center');
-                    break;
-                case 'end':
-                    $classes->apply('items-end');
-                    break;
-            }
-        }
-
-        // Stretch
-        if ($this->stretch) {
-            $classes->apply('h-full');
-        }
-
-        // Clickable - hover zoom effect
-        if ($this->clickable) {
-            $classes->apply('transition-transform duration-200 ease-in-out hover:scale-102');
-        }
-
-        // Focus ring - only for boxed (has theme color)
-        if ($this->themeColor) {
-            $classes->apply('rounded-xl overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500');
-        }
-
-        // Class
-        if ($this->class) {
-            $classes->add($this->class);
-        }
-
-        $attr = new AttributeFactory();
-        $attr->add('class', $classes->get());
-
-        if ($this->name) {
-            $attr->add('data-component', $this->name);
-        }
-
-        return $attr->toArray();
+        parent::__construct(...func_get_args());
     }
 
     /**
-     * Build the size classes for the body.
-     *
-     * @return string
+     * {@inheritdoc}
      */
-    public function buildBodySizeClasses()
+    protected function initialize(...$args): void
     {
-        $classes = new ClassFactory();
-
-        // Base classes - flex-1
-        $classes->apply('flex-1');
-
-        // Alignment - apply to body when boxed (parent uses items-stretch)
-        if ($this->themeColor) {
-            switch ($this->alignment) {
-                case 'start':
-                    $classes->apply('self-start');
-                    break;
-                case 'center':
-                    $classes->apply('self-center');
-                    break;
-                case 'end':
-                    $classes->apply('self-end');
-                    break;
-            }
-        }
-
-        // Only add padding if boxed (has theme color)
-        if ($this->themeColor) {
-            switch ($this->size) {
-                case 'xs':
-                    $classes->apply('p-2 md:p-4 text-xs');
-                    break;
-                case 'sm':
-                    $classes->apply('p-3 md:p-5 text-sm');
-                    break;
-                case 'md':
-                    $classes->apply('p-5 md:p-6');
-                    break;
-                case 'lg':
-                    $classes->apply('p-6 md:p-7 text-lg');
-                    break;
-            }
-        } else {
-            // Unboxed: only add text size, no padding
-            switch ($this->size) {
-                case 'xs':
-                    $classes->apply('text-xs');
-                    break;
-                case 'sm':
-                    $classes->apply('text-sm');
-                    break;
-                case 'md':
-                    // Default text size
-                    break;
-                case 'lg':
-                    $classes->apply('text-lg');
-                    break;
-            }
-        }
-
-        return $classes->get();
+        $this->boxed = $this->themeColor !== null && $this->themeColor !== '';
+        $this->align = $this->align ?: 'center';
     }
 
     /**
-     * Build the image wrapper classes.
-     *
-     * @return string
+     * Compose DSL config for Blade + Gutenberg.
      */
-    public function buildImageWrapperClasses()
+    public static function compose(): ?array
     {
-        $classes = new ClassFactory();
+        return Component::make('media')
+            ->meta(
+                element: 'div',
+                slot: 'inner',
+            )
+            ->baseClasses('flex flex-row relative')
 
-        // Base classes - flex-shrink-0 to prevent shrinking, relative z-10 for layering
-        $classes->apply('flex-shrink-0 relative z-10');
+            ->attribute('tone')
+                ->variant('primary', 'tone-primary')
+                ->variant('secondary', 'tone-secondary')
+                ->end()
 
-        // Image width based on size with responsive breakpoints
-        // Smaller on mobile, larger on desktop
-        switch ($this->size) {
-            case 'xs':
-                $classes->apply('w-14 sm:w-16 md:w-20 lg:w-24');
-                break;
-            case 'sm':
-                $classes->apply('w-18 sm:w-20 md:w-24 lg:w-28');
-                break;
-            case 'md':
-                $classes->apply('w-22 sm:w-24 md:w-28 lg:w-36');
-                break;
-            case 'lg':
-                $classes->apply('w-26 sm:w-28 md:w-40 lg:w-44');
-                break;
-        }
+            ->attribute('themeColor')
+                ->variant('primary', 'bg-primary-100')
+                ->variant('secondary', 'bg-secondary-100')
+                ->variant('green', 'bg-green-100')
+                ->variant('orange', 'bg-orange-100')
+                ->variant('red', 'bg-red-100')
+                ->variant('blue', 'bg-blue-100')
+                ->variant('default', 'bg-gray-100')
+                ->conditional('boxed', '==', true)
+                ->end()
 
-        return $classes->get();
-    }
+            ->attribute('size')
+                ->variant('xs', 'p-2 md:p-4')
+                ->variant('sm', 'p-3 md:p-5')
+                ->variant('md', 'p-5 md:p-6')
+                ->variant('lg', 'p-6 md:p-7')
+                ->conditional('boxed', '==', true)
+                ->end()
 
-    /**
-     * Build the image inner wrapper classes.
-     *
-     * @return string
-     */
-    public function buildImageInnerWrapperClasses()
-    {
-        $classes = new ClassFactory();
-        $classes->apply('w-full');
+            ->attribute('size')
+                ->variant('xs', 'gap-2 md:gap-4')
+                ->variant('sm', 'gap-3 md:gap-5')
+                ->variant('md', 'gap-5 md:gap-6')
+                ->variant('lg', 'gap-6 md:gap-7')
+                ->end()
 
-        if ($this->themeColor) {
-            $classes->apply('h-full');
-        } else {
-            $classes->apply('rounded-xl overflow-hidden');
-        }
+            ->attribute('imageDirection')
+                ->variant('right', 'flex-row-reverse')
+                ->end()
 
-        return $classes->get();
-    }
+            ->attribute('align')
+                ->variant('top', 'items-start')
+                ->variant('center', 'items-center')
+                ->variant('bottom', 'items-end')
+                ->end()
 
-    /**
-     * Build the after slot classes.
-     *
-     * @return string
-     */
-    public function buildAfterClasses()
-    {
-        $classes = new ClassFactory();
-        $classes->apply('absolute inset-0 z-20');
-        
-        return $classes->get();
-    }
+            ->attribute('stretch')
+                ->variant('true', 'h-full')
+                ->end()
 
-    /**
-     * Get the view / contents that represent the component.
-     *
-     * @return \Illuminate\View\View|string
-     */
-    public function render()
-    {
-        return $this->view('components.content.media');
+            ->attribute('clickable')
+                ->variant('true', 'transition-transform duration-200 ease-in-out hover:scale-102')
+                ->end()
+
+            ->attribute('hasLink')
+                ->variant('true', 'group')
+                ->end()
+
+            ->when('boxed', 'items-stretch rounded-lg overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500')
+
+            ->structure(
+                Element::div('imageWrap')
+                    ->classes('flex-shrink-0 relative z-10')
+                    ->attribute('size')
+                        ->variant('xs', 'w-18 sm:w-19 md:w-20 lg:w-22')
+                        ->variant('sm', 'w-18 sm:w-20 md:w-24 lg:w-28')
+                        ->variant('md', 'w-22 sm:w-24 md:w-28 lg:w-36')
+                        ->variant('lg', 'w-26 sm:w-28 md:w-40 lg:w-44')
+                        ->end()
+                    ->children(
+                        Element::div('imageInner')
+                            ->classes('w-full h-full rounded-lg overflow-hidden')
+                            ->propSlot('image')
+                    ),
+                Element::div('body')
+                    ->classes('flex-1 min-w-0 flex')
+                    ->children(
+                        Element::div('contentRow')
+                            ->classes('flex w-full min-w-0 flex-row items-start')
+                            ->attribute('boxed')
+                                ->variant('true', 'gap-3')
+                                ->end()
+                            ->children(
+                                Element::div('inner')
+                                    ->classes('flex-1 space-y-2 space-nested-y-2')
+                                    ->attribute('align')
+                                        ->variant('top', 'self-start')
+                                        ->variant('center', 'self-center')
+                                        ->variant('bottom', 'self-end')
+                                        ->conditional('boxed', 'equals', true)
+                                        ->end()
+                                    ->attribute('size')
+                                        ->variant('xs', 'text-sm')
+                                        ->variant('sm', 'text-sm')
+                                        ->variant('md', '')
+                                        ->variant('lg', 'text-lg')
+                                        ->default('')
+                                        ->end()
+                                    ->attribute('hasLink')
+                                        ->variant(
+                                            'true',
+                                            'pointer-events-none group-hover:[&_.wp-block-heading]:underline group-focus-within:[&_.wp-block-heading]:underline [&_.wp-block-heading]:underline-offset-3'
+                                        )
+                                        ->end()
+                                    ->slot(),
+                                Element::div('bodyTrail')
+                                    ->classes('pointer-events-none shrink-0')
+                                    ->attribute('boxed')
+                                        ->variant('true', 'pt-1')
+                                        ->end()
+                                    ->attribute('align')
+                                        ->variant('top', 'self-start')
+                                        ->variant('center', 'self-center')
+                                        ->variant('bottom', 'self-end')
+                                        ->conditional('boxed', 'equals', true)
+                                        ->end()
+                                    ->propSlot('bodyTrail')
+                            )
+                    ),
+                Element::div('after')
+                    ->classes('absolute inset-0 z-20 pointer-events-none')
+                    ->propSlot('after')
+            )
+            ->toConfigArray();
     }
 }
-

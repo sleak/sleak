@@ -106,7 +106,11 @@ class Icon extends BaseComponent
             
             ->link()
             
-            ->baseClasses('inline-flex items-center justify-center relative')
+            ->baseClasses(
+                'inline-flex items-center justify-center relative ' .
+                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:underline focus-visible:underline-offset-4 ' .
+                'contrast-more:ring-1 contrast-more:ring-black'
+            )
             
             // Cursor attribute (manual cursor still supported)
             ->attribute('cursor')
@@ -144,22 +148,22 @@ class Icon extends BaseComponent
             // Type x Theme matrix for colors
             ->matrix('type', 'theme')
                 ->when('boxed')
-                    ->and('primary', 'bg-primary-100 text-primary-700 fill-primary-700 focus-visible:ring-primary-500 contrast-more:ring-1 contrast-more:ring-black')
-                    ->and('secondary', 'bg-secondary-100 text-secondary-700 fill-secondary-700 focus-visible:ring-secondary-500 contrast-more:ring-1 contrast-more:ring-black')
-                    ->and('success', 'bg-green-100 text-green-700 fill-green-700 focus-visible:ring-green-500 contrast-more:ring-1 contrast-more:ring-black')
-                    ->and('warning', 'bg-orange-100 text-orange-700 fill-orange-700 focus-visible:ring-orange-500 contrast-more:ring-1 contrast-more:ring-black')
-                    ->and('danger', 'bg-red-100 text-red-700 fill-red-700 focus-visible:ring-red-500 contrast-more:ring-1 contrast-more:ring-black')
-                    ->and('default', 'bg-gray-100 text-gray-900 fill-gray-900 focus-visible:ring-gray-500 contrast-more:ring-1 contrast-more:ring-black')
-                    ->and('white', 'bg-white text-gray-900 fill-gray-900 focus-visible:ring-gray-500 contrast-more:ring-1 contrast-more:ring-black')
+                    ->and('primary', 'bg-primary-100 text-primary-700 fill-primary-700 focus-visible:outline-primary-600')
+                    ->and('secondary', 'bg-secondary-100 text-secondary-700 fill-secondary-700 focus-visible:outline-secondary-600')
+                    ->and('success', 'bg-green-100 text-green-700 fill-green-700 focus-visible:ring-green-500')
+                    ->and('warning', 'bg-orange-100 text-orange-700 fill-orange-700 focus-visible:outline-orange-600')
+                    ->and('danger', 'bg-red-100 text-red-700 fill-red-700 focus-visible:outline-red-600')
+                    ->and('default', 'bg-gray-100 text-gray-900 fill-gray-900 focus-visible:outline-gray-700')
+                    ->and('white', 'bg-white text-gray-900 fill-gray-900 focus-visible:outline-gray-600')
                 ->when('boxed-outline')
                     ->and('default', 'border-2 border-black bg-transparent text-black fill-black focus-visible:ring-black ring-offset-white contrast-more:ring-2 contrast-more:ring-black')
                 ->when('default')
-                    ->and('primary', 'text-primary-800 fill-primary-500')
-                    ->and('secondary', 'text-secondary-800 fill-secondary-500')
-                    ->and('success', 'text-green-800 fill-green-500')
-                    ->and('warning', 'text-orange-800 fill-orange-500')
-                    ->and('danger', 'text-red-800 fill-red-500')
-                    ->and('default', 'text-current fill-current')
+                    ->and('primary', 'text-primary-800 fill-primary-500 focus-visible:outline-primary-600')
+                    ->and('secondary', 'text-secondary-800 fill-secondary-500 focus-visible:outline-secondary-600')
+                    ->and('success', 'text-green-800 fill-green-500 focus-visible:outline-green-600')
+                    ->and('warning', 'text-orange-800 fill-orange-500 focus-visible:outline-orange-600')
+                    ->and('danger', 'text-red-800 fill-red-500 focus-visible:outline-red-600')
+                    ->and('default', 'text-current fill-current focus-visible:outline-gray-700')
                 ->end()
             
             // Dynamic attributes for link
@@ -170,7 +174,7 @@ class Icon extends BaseComponent
             ->mapAttribute('download', 'link.download', 'string')
 
             // Interactive classes when link exists OR element is explicitly button/a
-            ->when('isInteractive', 'transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-2 cursor-pointer')
+            ->when('isInteractive', 'transition-colors transition-transform duration-200 hover:scale-105 hover:underline hover:underline-offset-4 cursor-pointer')
             
             ->structure(
                 Element::span('wrapper')

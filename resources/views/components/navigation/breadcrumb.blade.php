@@ -2,39 +2,36 @@
 
 @if(!empty($breadcrumbs))
     <nav
+        {!! $attributes !!}
         @class([
-            'flex items-center space-x-1 text-gray-600 overflow-x-auto -ml-2',
+            'flex items-center space-x-1 text-gray-600 overflow-x-auto -mx-1',
             'justify-center' => $justify === 'center',
             'justify-end' => $justify === 'end',
         ])
-        aria-label="Breadcrumb"
+        aria-label="{!! __('Breadcrumbs', 'sleak') !!}"
     >
-        <ol class="flex">
+        <ol class="flex gap-2 p-1">
             @foreach($breadcrumbs as $index => $breadcrumb)
-                <li class="flex items-center">
+                <li class="flex items-center [&:not(:first-child)]:before:mr-2 [&:not(:first-child)]:before:text-gray-600 [&:not(:first-child)]:before:content-['/']">
                     @set($hasValidUrl, !empty($breadcrumb['url']) && $breadcrumb['url'] !== '#')
                     @set($isClickable, $hasValidUrl && !$breadcrumb['current'])
                     
                     @if($isClickable)
-                        <a class="flex items-center space-x-1.5 px-2 py-1 rounded-md hover:bg-gray-100 transition-colors duration-150 text-gray-600 hover:text-gray-900" href="{{ $breadcrumb['url'] }}">
+                        <x-ui.link :link="['href' => $breadcrumb['url']]" class="flex items-center space-x-1.5">
                             @if($breadcrumb['icon'])
                                 <x-dynamic-component :component="$breadcrumb['icon']" class="w-4 h-4" />
                             @endif
 
-                            <span class="truncate max-w-[200px]">{{ $breadcrumb['label'] }}</span>
-                        </a>
+                            <span class="truncate max-w-[200px]">{!! $breadcrumb['label'] !!}</span>
+                        </x-ui.link>
                     @else
-                        <span class="flex items-center space-x-1.5 px-2 py-1 {{ $breadcrumb['current'] ? 'text-gray-900 font-medium' : 'text-gray-600' }}" {{ $breadcrumb['current'] ? 'aria-current="page"' : '' }}>
+                        <span class="flex items-center space-x-1.5 text-gray-900" @if($breadcrumb['current']) aria-current="page" @endif>
                             @if($breadcrumb['icon'])
                                 <x-dynamic-component :component="$breadcrumb['icon']" class="w-4 h-4" />
                             @endif
                             
-                            <span class="truncate max-w-[300px]">{{ $breadcrumb['label'] }}</span>
+                            <span class="truncate max-w-[300px]">{!! $breadcrumb['label'] !!}</span>
                         </span>
-                    @endif
-                    
-                    @if(!$loop->last)
-                        <x-heroicon-s-chevron-right class="w-3 h-3 text-gray-400 mx-1" />
                     @endif
                 </li>
             @endforeach

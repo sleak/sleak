@@ -291,6 +291,25 @@ abstract class BaseComponent extends Component
     }
 
     /**
+     * One attribute name may hold a single map or stacked maps under "_layers" (multiple ->attribute() chains).
+     *
+     * @param  mixed  $attributeConfig
+     * @return list<array<string, mixed>>
+     */
+    protected function expandAttributeConfigLayers($attributeConfig): array
+    {
+        if (!is_array($attributeConfig)) {
+            return [];
+        }
+
+        if (isset($attributeConfig['_layers']) && is_array($attributeConfig['_layers'])) {
+            return array_values($attributeConfig['_layers']);
+        }
+
+        return [$attributeConfig];
+    }
+
+    /**
      * Build component attributes.
      * Override this in child classes for custom attribute building.
      *
@@ -307,61 +326,58 @@ abstract class BaseComponent extends Component
 
         // Loop through attribute mappings defined in config
         if (isset($this->config['attributes']) && is_array($this->config['attributes'])) {
-            foreach ($this->config['attributes'] as $attrName => $mapping) {
-                // Check if this attribute has a condition (for conditional application)
-                $condition = null;
-                if (is_array($mapping) && isset($mapping['_condition'])) {
-                    $condition = $mapping['_condition'];
-                    // Remove condition from mapping for processing
-                    unset($mapping['_condition']);
-                }
-                
-                // Skip if condition is not met
-                if ($condition && !$this->evaluateCondition($condition)) {
-                    continue;
-                }
-                
-                // Handle responsive attributes (with base/sm/md/lg/xl/responsive structure)
-                if (is_array($mapping) && isset($mapping['base']) && isset($mapping['responsive'])) {
-                    // Base value
+            foreach ($this->config['attributes'] as $attrName => $attributeConfig) {
+                foreach ($this->expandAttributeConfigLayers($attributeConfig) as $layer) {
+                    if (!is_array($layer)) {
+                        continue;
+                    }
+
+                    $condition = $layer['_condition'] ?? null;
+                    $mapping = array_diff_key($layer, ['_condition' => true]);
+
+                    if ($condition && !$this->evaluateCondition($condition)) {
+                        continue;
+                    }
+
+                    // Handle responsive attributes (with base/sm/md/lg/xl/responsive structure)
+                    if (isset($mapping['base']) && isset($mapping['responsive'])) {
+                        // Base value
+                        if (property_exists($this, $attrName)) {
+                            /** @phpstan-ignore-next-line */
+                            $value = $this->{$attrName};
+                            if ($value !== null && $value !== false && $value !== '' && isset($mapping['base'][$value])) {
+                                $classes->apply($mapping['base'][$value]);
+                            }
+                        }
+
+                        // Responsive values
+                        foreach ($mapping['responsive'] as $prop => $breakpoint) {
+                            if (property_exists($this, $prop)) {
+                                /** @phpstan-ignore-next-line */
+                                $value = $this->{$prop};
+                                if ($value !== null && $value !== false && $value !== '' && isset($mapping[$breakpoint][$value])) {
+                                    $classes->apply($mapping[$breakpoint][$value]);
+                                }
+                            }
+                        }
+
+                        continue;
+                    }
+
+                    // Regular attribute mapping
                     if (property_exists($this, $attrName)) {
                         /** @phpstan-ignore-next-line */
                         $value = $this->{$attrName};
-                        if ($value !== null && $value !== false && $value !== '' && isset($mapping['base'][$value])) {
-                            $classes->apply($mapping['base'][$value]);
+
+                        if ($value === null) {
+                            continue;
                         }
-                    }
-                    
-                    // Responsive values
-                    foreach ($mapping['responsive'] as $prop => $breakpoint) {
-                        if (property_exists($this, $prop)) {
-                            /** @phpstan-ignore-next-line */
-                            $value = $this->{$prop};
-                            if ($value !== null && $value !== false && $value !== '' && isset($mapping[$breakpoint][$value])) {
-                                $classes->apply($mapping[$breakpoint][$value]);
-                            }
+
+                        $lookupValue = is_bool($value) ? ($value ? 'true' : 'false') : $value;
+
+                        if (isset($mapping[$lookupValue])) {
+                            $classes->apply($mapping[$lookupValue]);
                         }
-                    }
-                    continue;
-                }
-                
-                // Regular attribute mapping
-                // Check if component has this property
-                if (property_exists($this, $attrName)) {
-                    /** @phpstan-ignore-next-line */
-                    $value = $this->{$attrName};
-                    
-                    // Skip only when value is null (not set); false is valid for boolean attributes
-                    if ($value === null) {
-                        continue;
-                    }
-                    
-                    // Handle boolean values: convert to string for lookup
-                    $lookupValue = is_bool($value) ? ($value ? 'true' : 'false') : $value;
-                    
-                    // Apply classes if value exists in mapping
-                    if (isset($mapping[$lookupValue])) {
-                        $classes->apply($mapping[$lookupValue]);
                     }
                 }
             }
@@ -370,9 +386,14 @@ abstract class BaseComponent extends Component
         // Handle attribute matrices (e.g., themeColor x themeType)
         if (isset($this->config['attributeMatrices']) && is_array($this->config['attributeMatrices'])) {
             foreach ($this->config['attributeMatrices'] as $matrix) {
+                $matrixCondition = $matrix['_condition'] ?? null;
+                if ($matrixCondition && !$this->evaluateCondition($matrixCondition)) {
+                    continue;
+                }
+
                 $keys = $matrix['keys'] ?? [];
                 $map = $matrix['map'] ?? [];
-                
+
                 if (empty($keys) || empty($map)) {
                     continue;
                 }
@@ -721,8 +742,8 @@ abstract class BaseComponent extends Component
         
         return match ($operator) {
             'truthy' => $value !== null && $value !== false && $value !== '',
-            'equals' => $value === $expectedValue,
-            'notEquals' => $value !== $expectedValue,
+            'equals', '==' => $value === $expectedValue,
+            'notEquals', '!=' => $value !== $expectedValue,
             'any' => $this->evaluateAnyCondition($condition),
             'all' => $this->evaluateAllCondition($condition),
             default => false,

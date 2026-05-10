@@ -1,0 +1,72 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "sleak/image-card",
+    "version": "0.1.0",
+    "title": "Bildkort",
+    "category": "sleak",
+    "icon": "format-image",
+    "description": "Bildkort med text ovanpå bilden och valfri länk.",
+    "supports": {
+        "html": false,
+        "align": false
+    },
+    "textdomain": "sleak",
+    "attributes": {
+        "className": {
+            "type": "string",
+            "default": ""
+        },
+        "aspectRatio": {
+            "type": "string",
+            "default": "landscape"
+        },
+        "stretch": {
+            "type": "boolean",
+            "default": false
+        },
+        "clickable": {
+            "type": "boolean",
+            "default": false
+        },
+        "overlay": {
+            "type": "boolean",
+            "default": true
+        },
+        "boxed": {
+            "type": "boolean",
+            "default": true
+        },
+        "tone": {
+            "type": ["string", "null"],
+            "default": null
+        },
+        "imageId": {
+            "type": "number",
+            "default": 0
+        },
+        "imageUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "imageAlt": {
+            "type": "string",
+            "default": ""
+        },
+        "imageFocalPoint": {
+            "type": "object"
+        },
+        "link": {
+            "type": "object",
+            "default": {
+                "href": "",
+                "title": "",
+                "target": "",
+                "rel": "",
+                "download": ""
+            }
+        }
+    },
+    "editorStyle": "file:./editor.css",
+    "render": "file:./render.php"
+}

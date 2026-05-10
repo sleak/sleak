@@ -168,7 +168,7 @@ class Image extends Component
          *
          * @var bool
          */
-        public bool $fillContainer = true,
+        public bool $fillContainer = false,
 
         /**
          * From core/image saved HTML: preserve intrinsic width/height, layout styles, wp-image-{id}.

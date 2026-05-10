@@ -4,15 +4,15 @@
     $controlId = 'vm-' . Str::uuid()->toString();
 @endphp
 
-<li 
-    class="{{ $item->wrapperClasses }}" 
+<li
+    class="{{ $item->wrapperClasses }}"
     @if ($item->hasChildren)
         x-data="{ open: {{ $item->defaultOpen ? 'true' : 'false' }}, isActive: {{ $item->active ? 'true' : 'false' }} }"
     @elseif ($item->size !== 'sm')
         x-data="{ isActive: {{ $item->active ? 'true' : 'false' }} }"
     @endif
 >
-    <div 
+    <div
         class="{{ $item->contentWrapperClasses }}"
         @if ($item->size !== 'sm' && $item->hasChildren)
             x-bind:class="open && !isActive ? '{{ $item->openClasses ?? '' }}' : ''"
@@ -20,27 +20,25 @@
     >
         @if (isset($item->icon) && $item->icon)
             @if ($item->size !== 'sm')
-                <x-ui.icon size="sm" type="boxed" theme="white" class="flex-none">
+                <x-ui.icon size="sm" type="boxed" theme="white" class="flex-none" aria-hidden="true">
                     @svg($item->icon)
                 </x-ui.icon>
             @else
-                <x-ui.icon size="xs" class="flex-none">
+                <x-ui.icon size="xs" class="flex-none" aria-hidden="true">
                     @svg($item->icon)
                 </x-ui.icon>
             @endif
         @endif
 
-        <span>{!! $item->label ?? $item->title ?? '' !!}</span>
+        <a {!! $item->linkAttributesHtml ?? '' !!}>
+            {!! $item->label ?? $item->title ?? '' !!}
+        </a>
 
         @if (! $item->hasChildren)
-            <x-ui.icon :size="$item->size !== 'sm' ? 'sm' : 'xs'" :class="$item->arrowIconClasses">
+            <x-ui.icon :size="$item->size !== 'sm' ? 'sm' : 'xs'" :class="$item->arrowIconClasses" aria-hidden="true">
                 <x-heroicon-o-arrow-right />
             </x-ui.icon>
         @endif
-
-        <a {!! $item->linkAttributesHtml ?? '' !!}>
-            <span class="sr-only">{!! $item->label ?? $item->title ?? '' !!}</span>
-        </a>
 
         @if ($item->hasChildren)
             <x-ui.icon
@@ -48,6 +46,7 @@
                 class="{{ $item->toggleIconClasses }}"
                 x-bind:aria-expanded="open ? 'true' : 'false'"
                 aria-controls="{{ $controlId }}"
+                x-bind:aria-label="open ? '{{ __('Close submenu', 'sleak') }}' : '{{ __('Open submenu', 'sleak') }}'"
                 @click.stop="open = !open"
                 x-on:keydown.enter.prevent="open = !open"
                 x-on:keydown.space.prevent="open = !open"
@@ -56,8 +55,8 @@
                 :pill="true"
                 :size="$item->size === 'sm' ? '2xs' : 'sm'"
             >
-                <x-heroicon-o-chevron-down x-show="! open" />
-                <x-heroicon-o-chevron-up x-show="open" />
+                <x-heroicon-o-chevron-down x-show="! open" aria-hidden="true" />
+                <x-heroicon-o-chevron-up x-show="open" aria-hidden="true" />
             </x-ui.icon>
         @endif
     </div>
@@ -72,6 +71,7 @@
             x-transition:leave="transition ease-in duration-150"
             x-transition:leave-start="opacity-100 translate-y-0"
             x-transition:leave-end="opacity-0 -translate-y-1"
+            x-bind:aria-hidden="open ? 'false' : 'true'"
             x-cloak
             class="{{ $item->childrenWrapperClasses }}"
         >

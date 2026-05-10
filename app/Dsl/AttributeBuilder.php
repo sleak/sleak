@@ -89,8 +89,9 @@ final class AttributeBuilder
         if ($this->condition !== null) {
             $map['_condition'] = $this->condition;
         }
-        
-        $this->component->attributes[$this->name] = $map;
+
+        $this->component->pushAttributeLayer($this->name, $map);
+
         return $this->component;
     }
 }

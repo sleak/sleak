@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Sleak 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sleak\n"
 "POT-Creation-Date: 2025-11-03T00:11:15+00:00\n"
-"PO-Revision-Date: 2026-03-17 14:57+0100\n"
+"PO-Revision-Date: 2026-05-10 22:11+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: sv_SE\n"
@@ -56,7 +56,7 @@ msgstr "Tyvärr, inga resultat hittades."
 msgid "All rights reserved."
 msgstr "Alla rättigheter förbehållna."
 
-#: resources/views/layouts/header.blade.php:16
+#: resources/views/layouts/header.blade.php:29
 msgid "Skip to content"
 msgstr "Hoppa till innehåll"
 
@@ -338,7 +338,7 @@ msgstr "Acceptera"
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: app/Blocks/Blocks.php:149
+#: app/Blocks/Blocks.php:184
 msgid "sleak"
 msgstr "sleak"
 
@@ -358,7 +358,7 @@ msgstr "Sidfot - Kolumn 3"
 msgid "Footer - Column 4"
 msgstr "Sidfot - Kolumn 4"
 
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:59
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:42
 msgid "Content Width"
 msgstr "Innehållsbred"
 
@@ -413,6 +413,7 @@ msgstr "Varningsinställningar"
 
 #: resources/js/gutenberg/blocks/alert/editor.jsx:29
 #: resources/js/gutenberg/blocks/icon/editor.jsx:134
+#: resources/js/gutenberg/blocks/media/editor.jsx:539
 msgid "Theme"
 msgstr "Tema"
 
@@ -434,11 +435,12 @@ msgstr "Fel"
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:193
 #: resources/js/gutenberg/blocks/icon/editor.jsx:121
+#: resources/js/gutenberg/blocks/media/editor.jsx:495
 msgid "Type"
 msgstr "Typ"
 
 #: resources/js/gutenberg/blocks/button/editor.jsx:89
-#: resources/js/gutenberg/blocks/buttons/editor.jsx:36
+#: resources/js/gutenberg/blocks/buttons/editor.jsx:34
 msgid "Button Settings"
 msgstr "Knappinställningar"
 
@@ -456,14 +458,19 @@ msgid "Outline"
 msgstr "Kontur"
 
 #: resources/js/gutenberg/blocks/button/editor.jsx:103
+#: resources/js/gutenberg/blocks/link/editor.jsx:106
 msgid "Theme Color"
 msgstr "Temafärg"
 
 #: resources/js/gutenberg/blocks/button/editor.jsx:123
+#: resources/js/gutenberg/blocks/card/editor.jsx:347
 #: resources/js/gutenberg/blocks/container/editor.jsx:48
 #: resources/js/gutenberg/blocks/grid-column/editor.jsx:70
 #: resources/js/gutenberg/blocks/half-container/editor.jsx:45
 #: resources/js/gutenberg/blocks/icon/editor.jsx:108
+#: resources/js/gutenberg/blocks/link/editor.jsx:125
+#: resources/js/gutenberg/blocks/media/editor.jsx:307
+#: resources/js/gutenberg/blocks/media/editor.jsx:476
 #: resources/js/gutenberg/blocks/plain-card/editor.jsx:79
 #: resources/js/gutenberg/blocks/section/editor.jsx:169
 msgid "Size"
@@ -471,47 +478,63 @@ msgstr "Storlek"
 
 #: resources/js/gutenberg/blocks/button/editor.jsx:126
 #: resources/js/gutenberg/blocks/icon/editor.jsx:111
+#: resources/js/gutenberg/blocks/link/editor.jsx:128
+#: resources/js/gutenberg/blocks/media/editor.jsx:480
 msgid "Extra Small"
 msgstr "Extra liten"
 
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:64
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:47
 #: resources/js/gutenberg/blocks/button/editor.jsx:127
+#: resources/js/gutenberg/blocks/card/editor.jsx:351
 #: resources/js/gutenberg/blocks/icon/editor.jsx:112
+#: resources/js/gutenberg/blocks/link/editor.jsx:129
+#: resources/js/gutenberg/blocks/media/editor.jsx:311
+#: resources/js/gutenberg/blocks/media/editor.jsx:483
 #: resources/js/gutenberg/blocks/plain-card/editor.jsx:83
 msgid "Small"
 msgstr "Liten"
 
 #: resources/js/gutenberg/blocks/button/editor.jsx:128
+#: resources/js/gutenberg/blocks/link/editor.jsx:130
 msgid "Standard"
 msgstr "Standard"
 
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:66
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:49
 #: resources/js/gutenberg/blocks/button/editor.jsx:129
+#: resources/js/gutenberg/blocks/card/editor.jsx:353
 #: resources/js/gutenberg/blocks/icon/editor.jsx:114
+#: resources/js/gutenberg/blocks/link/editor.jsx:131
+#: resources/js/gutenberg/blocks/media/editor.jsx:313
+#: resources/js/gutenberg/blocks/media/editor.jsx:485
 #: resources/js/gutenberg/blocks/plain-card/editor.jsx:85
 msgid "Large"
 msgstr "Stor"
 
 #: resources/js/gutenberg/blocks/button/editor.jsx:130
 #: resources/js/gutenberg/blocks/icon/editor.jsx:115
+#: resources/js/gutenberg/blocks/link/editor.jsx:132
+#: resources/js/gutenberg/blocks/media/editor.jsx:487
 msgid "Extra Large"
 msgstr "Extra stor"
 
 #: resources/js/gutenberg/blocks/button/editor.jsx:142
 #: resources/js/gutenberg/blocks/icon/editor.jsx:153
+#: resources/js/gutenberg/blocks/media/editor.jsx:562
 msgid "Pill"
 msgstr "Pill"
 
-#: app/View/Components/Ui/Button.php:166
+#: app/View/Components/Ui/Button.php:165
 msgid "Button text..."
 msgstr "Knapptext..."
 
-#: resources/js/gutenberg/blocks/buttons/editor.jsx:38
+#: resources/js/gutenberg/blocks/buttons/editor.jsx:36
 msgid "Wrap buttons"
 msgstr "Radbryt knappar"
 
-#: resources/js/gutenberg/blocks/buttons/editor.jsx:43
+#: resources/js/gutenberg/blocks/buttons/editor.jsx:41
 #: resources/js/gutenberg/blocks/grid/editor.jsx:67
+#: resources/js/gutenberg/blocks/row/editor.jsx:31
+#: resources/js/gutenberg/blocks/stack/editor.jsx:30
 msgid "Gap"
 msgstr "Mellanrum"
 
@@ -747,10 +770,16 @@ msgstr "Mörkt läge"
 msgid "Set background image"
 msgstr "Ange bakgrundsbild"
 
+#: resources/js/gutenberg/blocks/card/editor.jsx:246
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:220
+#: resources/js/gutenberg/blocks/media/editor.jsx:417
 #: resources/js/gutenberg/blocks/section/editor.jsx:392
 msgid "Replace image"
 msgstr "Ersätt bild"
 
+#: resources/js/gutenberg/blocks/card/editor.jsx:262
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:236
+#: resources/js/gutenberg/blocks/media/editor.jsx:433
 #: resources/js/gutenberg/blocks/section/editor.jsx:401
 msgid "Remove image"
 msgstr "Ta bort bild"
@@ -909,6 +938,8 @@ msgstr "6xl"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Menus/PrimaryMenu.php:25
 #: app/Integrations/AdvancedCustomFields/Fields/Taxonomies/TaxonomyFields.php:30
+#: resources/js/gutenberg/blocks/media/editor.jsx:267
+#: resources/js/gutenberg/blocks/media/editor.jsx:474
 msgid "Icon"
 msgstr "Ikon"
 
@@ -916,24 +947,28 @@ msgstr "Ikon"
 msgid "Select icon to display before menu item"
 msgstr "Välj ikon att visa före menyalternativ"
 
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:60
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:43
 msgid "Select content width for the page"
 msgstr "Välj innehållsbredd för sidan"
 
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:63
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:46
+#: resources/js/gutenberg/blocks/card/editor.jsx:350
 msgid "Extra small"
 msgstr "Extra liten"
 
+#: resources/js/gutenberg/blocks/card/editor.jsx:352
 #: resources/js/gutenberg/blocks/icon/editor.jsx:113
+#: resources/js/gutenberg/blocks/media/editor.jsx:312
+#: resources/js/gutenberg/blocks/media/editor.jsx:484
 #: resources/js/gutenberg/blocks/plain-card/editor.jsx:84
 msgid "Medium"
 msgstr "Medium"
 
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:71
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:54
 msgid "Hide page header"
 msgstr "Dölj sidhuvud"
 
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:72
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:55
 msgid "Check to hide page header with title and breadcrumbs"
 msgstr "Kryssa i för att dölja sidhuvud med titel och brödsmulor"
 
@@ -962,6 +997,7 @@ msgid "Latest posts"
 msgstr "Senaste inlägg"
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:206
+#: resources/js/gutenberg/blocks/media/editor.jsx:261
 #: resources/js/gutenberg/blocks/plain-card/editor.jsx:57
 msgid "Appearance"
 msgstr "Utseende"
@@ -1054,7 +1090,7 @@ msgstr "Skicka formulär"
 msgid "Search"
 msgstr "Sök"
 
-#: resources/views/layouts/header.blade.php:104
+#: resources/views/layouts/header.blade.php:117
 msgid "No favorites yet"
 msgstr "Inga favoriter ännu"
 
@@ -1121,8 +1157,8 @@ msgstr "Zink (500)"
 msgid "Whoops! That page doesn’t exist."
 msgstr "Hoppsan! Den sidan finns inte."
 
-#: resources/views/layouts/header.blade.php:48
-#: resources/views/layouts/header.blade.php:76
+#: resources/views/layouts/header.blade.php:61
+#: resources/views/layouts/header.blade.php:89
 msgid "Style guide"
 msgstr "Stilguide"
 
@@ -1133,12 +1169,15 @@ msgid "Min Height"
 msgstr "Minsta höjd"
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Video.php:267
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:80
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:63
+#: resources/js/gutenberg/blocks/card/editor.jsx:341
 #: resources/js/gutenberg/blocks/container/editor.jsx:108
 #: resources/js/gutenberg/blocks/container/editor.jsx:123
 #: resources/js/gutenberg/blocks/container/editor.jsx:140
 #: resources/js/gutenberg/blocks/grid/editor.jsx:151
 #: resources/js/gutenberg/blocks/half-container/editor.jsx:101
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:312
+#: resources/js/gutenberg/blocks/link/editor.jsx:141
 #: resources/js/gutenberg/blocks/section/editor.jsx:255
 #: resources/js/gutenberg/blocks/section/editor.jsx:269
 #: resources/js/gutenberg/blocks/section/editor.jsx:283
@@ -1187,7 +1226,7 @@ msgstr "Växla till automatiskt tema"
 msgid "Switch to light theme"
 msgstr "Växla till ljust tema"
 
-#: resources/views/layouts/header.blade.php:98
+#: resources/views/layouts/header.blade.php:111
 msgid "Favorites"
 msgstr "Favoriter"
 
@@ -1197,13 +1236,15 @@ msgstr "Ikoninställningar"
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Video.php:268
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:37
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:81
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:64
 #: resources/js/gutenberg/blocks/icon/editor.jsx:124
 #: resources/js/gutenberg/blocks/icon/editor.jsx:164
+#: resources/js/gutenberg/blocks/media/editor.jsx:499
 msgid "Default"
 msgstr "Standard"
 
 #: resources/js/gutenberg/blocks/icon/editor.jsx:125
+#: resources/js/gutenberg/blocks/media/editor.jsx:503
 msgid "Boxed"
 msgstr "Boxad"
 
@@ -1257,27 +1298,42 @@ msgid "Select Icon"
 msgstr "Välj ikon"
 
 #: resources/js/gutenberg/blocks/button/toolbar.jsx:67
+#: resources/js/gutenberg/blocks/card/toolbar.jsx:60
 #: resources/js/gutenberg/blocks/icon/toolbar.jsx:65
+#: resources/js/gutenberg/blocks/link/toolbar.jsx:59
+#: resources/js/gutenberg/blocks/media/toolbar.jsx:87
 msgid "Edit Link"
 msgstr "Redigera länk"
 
 #: resources/js/gutenberg/blocks/button/toolbar.jsx:68
+#: resources/js/gutenberg/blocks/card/toolbar.jsx:61
 #: resources/js/gutenberg/blocks/icon/toolbar.jsx:66
+#: resources/js/gutenberg/blocks/link/toolbar.jsx:60
+#: resources/js/gutenberg/blocks/media/toolbar.jsx:88
 msgid "Insert Link"
 msgstr "Infoga länk"
 
 #: resources/js/gutenberg/blocks/button/toolbar.jsx:78
+#: resources/js/gutenberg/blocks/card/toolbar.jsx:69
 #: resources/js/gutenberg/blocks/icon/toolbar.jsx:76
+#: resources/js/gutenberg/blocks/link/toolbar.jsx:70
+#: resources/js/gutenberg/blocks/media/toolbar.jsx:96
 msgid "Remove Link"
 msgstr "Ta bort länk"
 
 #: resources/js/gutenberg/blocks/button/toolbar.jsx:92
+#: resources/js/gutenberg/blocks/card/toolbar.jsx:89
 #: resources/js/gutenberg/blocks/icon/toolbar.jsx:92
+#: resources/js/gutenberg/blocks/link/toolbar.jsx:90
+#: resources/js/gutenberg/blocks/media/toolbar.jsx:116
 msgid "Search or type URL"
 msgstr "Sök eller skriv URL"
 
 #: resources/js/gutenberg/blocks/button/toolbar.jsx:111
+#: resources/js/gutenberg/blocks/card/toolbar.jsx:110
 #: resources/js/gutenberg/blocks/icon/toolbar.jsx:111
+#: resources/js/gutenberg/blocks/link/toolbar.jsx:109
+#: resources/js/gutenberg/blocks/media/toolbar.jsx:137
 msgid "Open in new tab"
 msgstr "Öppna i ny flik"
 
@@ -1357,6 +1413,8 @@ msgstr "Välj bildförhållande för bilderna"
 
 #: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:217
 #: app/Integrations/AdvancedCustomFields/Blocks/Video.php:247
+#: resources/js/gutenberg/blocks/card/editor.jsx:338
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:308
 msgid "Square"
 msgstr "Kvadrat"
 
@@ -1481,6 +1539,7 @@ msgid "2:1"
 msgstr "2:1"
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Video.php:250
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:311
 msgid "Auto"
 msgstr "Auto"
 
@@ -1601,35 +1660,31 @@ msgstr "Välj huvudtema för sidan"
 msgid "Dark"
 msgstr "Mörk"
 
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:42
-msgid "Header Color"
-msgstr "Huvudfärg"
-
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:43
-msgid "Select header color for the page"
-msgstr "Välj huvudfärg för sidan"
-
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:65
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:48
 msgid "Medium (Standard)"
 msgstr "Medium (Standard)"
 
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:67
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:50
 msgid "Full width"
 msgstr "Full bredd"
 
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:76
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:59
 msgid "Page header layout"
 msgstr "Sidhuvudlayout"
 
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:77
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:60
 msgid "Select page header layout for the page"
 msgstr "Välj sidhuvudlayout för sidan"
 
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:82
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:65
 msgid "Right image"
 msgstr "Höger bild"
 
 #: app/Integrations/AdvancedCustomFields/Fields/Taxonomies/TaxonomyFields.php:27
+#: resources/js/gutenberg/blocks/card/editor.jsx:178
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:152
+#: resources/js/gutenberg/blocks/media/editor.jsx:266
+#: resources/js/gutenberg/blocks/media/editor.jsx:346
 msgid "Image"
 msgstr "Bild"
 
@@ -1735,7 +1790,7 @@ msgid "Oldest first"
 msgstr "Äldst först"
 
 #: app/View/Components/Organizers/Tabs.php:202
-#: resources/js/gutenberg/components/Tabs.jsx:45
+#: resources/js/gutenberg/components/Tabs.jsx:46
 msgid "Tabs"
 msgstr "Flikar"
 
@@ -1849,6 +1904,7 @@ msgid "Light"
 msgstr "Ljus"
 
 #: resources/js/gutenberg/blocks/button/editor.jsx:136
+#: resources/js/gutenberg/blocks/link/editor.jsx:138
 msgid "Arrow"
 msgstr "Pil"
 
@@ -1878,7 +1934,9 @@ msgstr "Justera innehåll"
 msgid "Vertical Align"
 msgstr "Vertikal justering"
 
+#: resources/js/gutenberg/blocks/card/editor.jsx:298
 #: resources/js/gutenberg/blocks/grid-column/editor.jsx:227
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:272
 msgid "Layout"
 msgstr "Layout"
 
@@ -1939,6 +1997,8 @@ msgstr "Flik 1"
 msgid "Tab settings"
 msgstr "Flikinställningar"
 
+#: resources/js/gutenberg/blocks/card/editor.jsx:304
+#: resources/js/gutenberg/blocks/media/editor.jsx:277
 #: resources/js/gutenberg/blocks/tabs/editor.jsx:101
 msgid "Theme color"
 msgstr "Temafärg"
@@ -1951,7 +2011,7 @@ msgstr "Färg för den aktiva fliken."
 msgid "Add custom CSS classes to the tab container."
 msgstr "Lägg till anpassade CSS-klasser i flikbehållaren."
 
-#: resources/js/gutenberg/blocks/tabs/editor.jsx:133
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:134
 msgid "Tab label..."
 msgstr "Fliketikett..."
 
@@ -2050,15 +2110,10 @@ msgctxt "block description"
 msgid "Ett ikonblock."
 msgstr "Ett ikonblock."
 
-#: resources/js/gutenberg/blocks/plain-card/block.json
+#: resources/js/gutenberg/blocks/card/block.json
 msgctxt "block title"
 msgid "Kort"
 msgstr "Kort"
-
-#: resources/js/gutenberg/blocks/plain-card/block.json
-msgctxt "block description"
-msgid "Ett kortblock med tema- och utfyllnadsalternativ."
-msgstr "Ett kortblock med tema- och utfyllnadsalternativ."
 
 #: resources/js/gutenberg/blocks/section/block.json
 msgctxt "block description"
@@ -2164,3 +2219,247 @@ msgstr "Bakgrundsfokuspunkt"
 #: resources/js/gutenberg/blocks/section/editor.jsx:427
 msgid "Set the focal point for the background image. This controls which part of the image is prioritized when cropped."
 msgstr "Ställ in fokuspunkten för bakgrundsbilden. Detta styr vilken del av bilden som prioriteras vid beskärning."
+
+#: app/View/Components/Ui/Link.php:156
+msgid "Link text..."
+msgstr "Länktext…"
+
+#: resources/views/components/navigation/vertical-menu-item.blade.php:50
+msgid "Close submenu"
+msgstr "Stäng undermenyn"
+
+#: resources/views/components/navigation/vertical-menu-item.blade.php:50
+msgid "Open submenu"
+msgstr "Öppna undermeny"
+
+#: resources/js/gutenberg/blocks/card/editor.jsx:55
+#: resources/js/gutenberg/blocks/card/toolbar.jsx:132
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:43
+#: resources/js/gutenberg/blocks/media/editor.jsx:594
+#: resources/js/gutenberg/blocks/media/toolbar.jsx:159
+msgid "Title"
+msgstr "Titel"
+
+#: resources/js/gutenberg/blocks/card/editor.jsx:65
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:53
+msgid "Text…"
+msgstr "Text…"
+
+#: resources/js/gutenberg/blocks/card/editor.jsx:164
+#: resources/js/gutenberg/blocks/card/editor.jsx:199
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:131
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:173
+#: resources/js/gutenberg/blocks/media/editor.jsx:214
+#: resources/js/gutenberg/blocks/media/editor.jsx:370
+msgid "Select image"
+msgstr "Välj bild"
+
+#: resources/js/gutenberg/blocks/card/editor.jsx:278
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:252
+#: resources/js/gutenberg/blocks/media/editor.jsx:449
+msgid "Image focal point"
+msgstr "Bildens fokuspunkt"
+
+#: resources/js/gutenberg/blocks/card/editor.jsx:289
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:263
+#: resources/js/gutenberg/blocks/media/editor.jsx:463
+msgid "Set the focal point for the image. This controls which part is prioritized when the image is cropped."
+msgstr "Ställ in fokuspunkten för bilden. Detta styr vilken del som prioriteras när bilden beskärs."
+
+#: resources/js/gutenberg/blocks/card/editor.jsx:318
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:278
+#: resources/js/gutenberg/blocks/media/editor.jsx:291
+msgid "Tone"
+msgstr "Tona"
+
+#: resources/js/gutenberg/blocks/card/editor.jsx:326
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:286
+#: resources/js/gutenberg/blocks/media/editor.jsx:299
+msgid "Optional. Uses palette 500 colors mapped to tone classes on the block."
+msgstr "Valfritt. Använder paletten 500 färger mappade till tonklasser på blocket."
+
+#: resources/js/gutenberg/blocks/card/editor.jsx:334
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:304
+msgid "Aspect ratio"
+msgstr "Bildförhållande"
+
+#: resources/js/gutenberg/blocks/card/editor.jsx:337
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:307
+msgid "Landscape"
+msgstr "Landskap"
+
+#: resources/js/gutenberg/blocks/card/editor.jsx:339
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:309
+msgid "Portrait"
+msgstr "Porträtt"
+
+#: resources/js/gutenberg/blocks/card/editor.jsx:340
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:310
+msgid "Wide"
+msgstr "Bred"
+
+#: resources/js/gutenberg/blocks/card/editor.jsx:359
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:317
+msgid "Stretch height"
+msgstr "Stretcha höjd"
+
+#: resources/js/gutenberg/blocks/card/editor.jsx:364
+#: resources/js/gutenberg/blocks/media/editor.jsx:334
+msgid "Clickable (hover scale)"
+msgstr "Klickbar (hoverskala)"
+
+#: resources/js/gutenberg/blocks/card/editor.jsx:369
+msgid "Boxed (rounded frame)"
+msgstr "Inramad (rundad ram)"
+
+#: resources/js/gutenberg/blocks/card/editor.jsx:372
+msgid "Rounded container and padding. Theme color fills the card when boxed. Turn off for a minimal layout."
+msgstr "Rundad förpackning och utfyllnad. Temafärgen fyller kortet när det är inramat. Stäng av för en minimalistisk layout."
+
+#: resources/js/gutenberg/blocks/card/toolbar.jsx:133
+#: resources/js/gutenberg/blocks/media/toolbar.jsx:160
+msgid "Accessible name for the link (aria-label)."
+msgstr "Tillgängligt namn för länken (aria-label)."
+
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:294
+msgid "Rounded frame"
+msgstr "Rundad ram"
+
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:297
+msgid "Adds rounded corners to the card. Turn off for a flush, edge-to-edge look."
+msgstr "Lägger till rundade hörn på kortet. Stäng av för ett slätt, kant-till-kant-utseende."
+
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:322
+msgid "Clickable (image zoom)"
+msgstr "Klickbar (bildzoom)"
+
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:327
+msgid "Gradient overlay"
+msgstr "Gradientöverlägg"
+
+#: resources/js/gutenberg/blocks/link/editor.jsx:103
+msgid "Link Settings"
+msgstr "Länkinställningar"
+
+#: resources/js/gutenberg/blocks/link/editor.jsx:142
+#: resources/js/gutenberg/blocks/media/editor.jsx:322
+msgid "Left"
+msgstr "Vänster"
+
+#: resources/js/gutenberg/blocks/link/editor.jsx:143
+#: resources/js/gutenberg/blocks/media/editor.jsx:323
+msgid "Right"
+msgstr "Höger"
+
+#: resources/js/gutenberg/blocks/link/editor.jsx:149
+msgid "Underline"
+msgstr "Understräck"
+
+#: resources/js/gutenberg/blocks/media/editor.jsx:235
+msgid "Pick an icon"
+msgstr "Välj en ikon"
+
+#: resources/js/gutenberg/blocks/media/editor.jsx:263
+msgid "Media type"
+msgstr "Medietyp"
+
+#: resources/js/gutenberg/blocks/media/editor.jsx:310
+msgid "XS"
+msgstr "XS"
+
+#: resources/js/gutenberg/blocks/media/editor.jsx:319
+msgid "Image position"
+msgstr "Bildposition"
+
+#: resources/js/gutenberg/blocks/media/editor.jsx:329
+msgid "Stretch"
+msgstr "Stretch"
+
+#: resources/js/gutenberg/blocks/media/editor.jsx:339
+msgid "Arrow indicator"
+msgstr "Pil indikator"
+
+#: resources/js/gutenberg/blocks/media/editor.jsx:517
+msgid "Fill media column"
+msgstr "Fyll mediekolumnen"
+
+#: resources/js/gutenberg/blocks/media/editor.jsx:522
+msgid "Stretch the icon to the full width and height of the image area (default type only)."
+msgstr "Sträck ut ikonen till bildområdets fulla bredd och höjd (endast standardtyp)."
+
+#: resources/js/gutenberg/blocks/row/editor.jsx:29
+msgid "Row settings"
+msgstr "Radinställningar"
+
+#: resources/js/gutenberg/blocks/row/editor.jsx:37
+msgid "Wrap"
+msgstr "Bryt"
+
+#: resources/js/gutenberg/blocks/stack/editor.jsx:28
+msgid "Stack settings"
+msgstr "Stackinställningar"
+
+#: resources/js/gutenberg/blocks/card/block.json
+msgctxt "block description"
+msgid "Kort med bild, text och valfri länk över hela ytan."
+msgstr ""
+
+#: resources/js/gutenberg/blocks/image-card/block.json
+msgctxt "block title"
+msgid "Bildkort"
+msgstr ""
+
+#: resources/js/gutenberg/blocks/image-card/block.json
+msgctxt "block description"
+msgid "Bildkort med text ovanpå bilden och valfri länk."
+msgstr ""
+
+#: resources/js/gutenberg/blocks/link/block.json
+msgctxt "block title"
+msgid "Länk"
+msgstr ""
+
+#: resources/js/gutenberg/blocks/link/block.json
+msgctxt "block description"
+msgid "Ett textlänkblock."
+msgstr ""
+
+#: resources/js/gutenberg/blocks/media/block.json
+msgctxt "block title"
+msgid "Mediekort"
+msgstr ""
+
+#: resources/js/gutenberg/blocks/media/block.json
+msgctxt "block description"
+msgid "Mediekort med bild, text och valfri länk."
+msgstr ""
+
+#: resources/js/gutenberg/blocks/plain-card/block.json
+msgctxt "block title"
+msgid "Enkelt kort"
+msgstr ""
+
+#: resources/js/gutenberg/blocks/plain-card/block.json
+msgctxt "block description"
+msgid "Ett enkelt kortblock med tema- och utfyllnadsalternativ."
+msgstr ""
+
+#: resources/js/gutenberg/blocks/row/block.json
+msgctxt "block title"
+msgid "Rad"
+msgstr ""
+
+#: resources/js/gutenberg/blocks/row/block.json
+msgctxt "block description"
+msgid "Horisontell layout för innehållsblock."
+msgstr ""
+
+#: resources/js/gutenberg/blocks/stack/block.json
+msgctxt "block title"
+msgid "Stapel"
+msgstr ""
+
+#: resources/js/gutenberg/blocks/stack/block.json
+msgctxt "block description"
+msgid "Vertikal layout för innehållsblock."
+msgstr ""

@@ -1,0 +1,108 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "sleak/media",
+    "version": "0.1.0",
+    "title": "Mediekort",
+    "category": "sleak",
+    "icon": "align-left",
+    "description": "Mediekort med bild, text och valfri länk.",
+    "supports": {
+        "html": false,
+        "align": false
+    },
+    "textdomain": "sleak",
+    "attributes": {
+        "className": {
+            "type": "string",
+            "default": ""
+        },
+        "themeColor": {
+            "type": "string",
+            "default": ""
+        },
+        "size": {
+            "type": "string",
+            "default": "md"
+        },
+        "verticalAlign": {
+            "type": "string",
+            "default": false
+        },
+        "imageDirection": {
+            "type": "string",
+            "default": "left"
+        },
+        "stretch": {
+            "type": "boolean",
+            "default": false
+        },
+        "clickable": {
+            "type": "boolean",
+            "default": false
+        },
+        "arrow": {
+            "type": "boolean",
+            "default": false
+        },
+        "tone": {
+            "type": ["string", "null"],
+            "default": null
+        },
+        "mediaType": {
+            "type": "string",
+            "default": "image"
+        },
+        "iconName": {
+            "type": "string",
+            "default": ""
+        },
+        "iconSize": {
+            "type": "string",
+            "default": "md"
+        },
+        "iconType": {
+            "type": "string",
+            "default": "default"
+        },
+        "iconTheme": {
+            "type": "string",
+            "default": "default"
+        },
+        "iconPill": {
+            "type": "string",
+            "default": "false"
+        },
+        "iconFillSlot": {
+            "type": "boolean",
+            "default": false
+        },
+        "imageId": {
+            "type": "number",
+            "default": 0
+        },
+        "imageUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "imageAlt": {
+            "type": "string",
+            "default": ""
+        },
+        "imageFocalPoint": {
+            "type": "object"
+        },
+        "link": {
+            "type": "object",
+            "default": {
+                "href": "",
+                "title": "",
+                "target": "",
+                "rel": "",
+                "download": ""
+            }
+        }
+    },
+    "editorStyle": "file:./editor.css",
+    "render": "file:./render.php"
+}

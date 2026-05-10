@@ -1,0 +1,56 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "sleak/link",
+    "version": "0.1.0",
+    "title": "Länk",
+    "category": "sleak",
+    "icon": "admin-links",
+    "description": "Ett textlänkblock.",
+    "example": [],
+    "supports": {
+        "html": false
+    },
+    "textdomain": "sleak",
+    "editorStyle": "file:./editor.css",
+    "render": "file:./render.php",
+    "attributes": {
+        "className": {
+            "type": "string",
+            "default": "wp-block-sleak-link"
+        },
+        "label": {
+            "type": "string",
+            "default": ""
+        },
+        "themeColor": {
+            "type": "string"
+        },
+        "size": {
+            "type": "string",
+            "default": "md"
+        },
+        "arrow": {
+            "type": "string",
+            "default": "none"
+        },
+        "underline": {
+            "type": "boolean",
+            "default": true
+        },
+        "textAlign": {
+            "type": "string",
+            "default": false
+        },
+        "link": {
+            "type": "object",
+            "default": {
+                "href": "",
+                "title": "",
+                "target": "",
+                "rel": "",
+                "download": ""
+            }
+        }
+    }
+}

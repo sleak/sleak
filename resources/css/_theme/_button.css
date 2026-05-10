@@ -15,7 +15,7 @@
 
     &[data-arrow] {
         &::after {
-            mask-image: url("@heroicons/o-arrow-right.svg") !important;
+            mask-image: url("@svg/icons/arrow-right.svg") !important;
             display: inline-block;
         }
     }
@@ -25,7 +25,7 @@
             @apply gap-x-1;
 
             &::after {
-                mask-image: url("@heroicons/o-arrow-up-right.svg") !important;
+                mask-image: url("@svg/icons/arrow-up-right.svg") !important;
                 display: inline-block;
             }
         }

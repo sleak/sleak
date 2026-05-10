@@ -186,21 +186,28 @@ export class ComponentStructureBuilder {
             // PHP converts boolean keys to numeric indices (0 = false, 1 = true).
             // Pattern: {0: '', 1: 'dark'} where 0 = false, 1 = true
             let lookupKey = attrValue;
-            
-            // Check if this is a boolean-to-numeric mapping pattern (PHP serialization quirk)
-            // Detect pattern: has numeric keys 0 and/or 1, and we have a boolean value
+
             const hasNumericBooleanPattern = (
                 typeof attrValue === 'boolean' &&
-                (attrClasses['0'] !== undefined || attrClasses['1'] !== undefined || 
+                (attrClasses['0'] !== undefined || attrClasses['1'] !== undefined ||
                  attrClasses[0] !== undefined || attrClasses[1] !== undefined)
             );
-            
+
             if (hasNumericBooleanPattern) {
-                // Convert boolean to numeric: false = 0, true = 1
                 lookupKey = attrValue ? 1 : 0;
             } else if (typeof attrValue === 'boolean') {
-                // Try string conversion as fallback (in case PHP uses "true"/"false" strings)
-                lookupKey = String(attrValue);
+                lookupKey = attrValue ? 'true' : 'false';
+            } else if (typeof attrValue === 'number' && (attrValue === 0 || attrValue === 1)) {
+                lookupKey = attrValue === 1 ? 'true' : 'false';
+            } else if (typeof attrValue === 'string') {
+                const s = attrValue.trim();
+                if (s.toLowerCase() === 'true' || s === '1') {
+                    lookupKey = 'true';
+                } else if (s.toLowerCase() === 'false' || s === '0') {
+                    lookupKey = 'false';
+                } else {
+                    lookupKey = s;
+                }
             }
             
             // Skip only if attribute value is null or undefined (allow false and empty string)
@@ -363,6 +370,25 @@ export class ComponentStructureBuilder {
     }
 
     /**
+     * One attribute name may be a single map or stacked maps under "_layers" (multiple ->attribute() chains in PHP DSL).
+     *
+     * @param {*} attributeConfig
+     * @return {Array<Object>}
+     */
+    expandAttributeConfigLayers(attributeConfig) {
+        if (attributeConfig === null || attributeConfig === undefined) {
+            return [];
+        }
+        if (typeof attributeConfig !== 'object' || Array.isArray(attributeConfig)) {
+            return [];
+        }
+        if (Array.isArray(attributeConfig._layers)) {
+            return attributeConfig._layers.slice();
+        }
+        return [attributeConfig];
+    }
+
+    /**
      * Build component-level attributes (classes and HTML attributes)
      * This handles base classes, attribute mappings, and custom className
      * 
@@ -384,78 +410,76 @@ export class ComponentStructureBuilder {
             const attributeMapping = this.config.meta?.attributeMapping || {};
             
             Object.keys(this.config.attributes).forEach(componentPropName => {
-                const mapping = this.config.attributes[componentPropName];
-                
-                // Check if this attribute has a condition (for conditional application)
-                let condition = null;
-                if (mapping && typeof mapping === 'object' && mapping._condition) {
-                    condition = mapping._condition;
-                }
-                
-                // Skip if condition is not met
-                if (condition && !this.evaluateCondition(condition)) {
-                    return;
-                }
-                
-                // Handle responsive attributes (with base/sm/md/lg/xl/responsive structure)
-                if (mapping && typeof mapping === 'object' && mapping.base && mapping.responsive) {
-                    // Base value
+                const attributeConfig = this.config.attributes[componentPropName];
+                const layers = this.expandAttributeConfigLayers(attributeConfig);
+
+                layers.forEach(layer => {
+                    if (!layer || typeof layer !== 'object' || Array.isArray(layer)) {
+                        return;
+                    }
+
+                    const condition = layer._condition ?? null;
+                    if (condition && !this.evaluateCondition(condition)) {
+                        return;
+                    }
+
+                    let mapping = { ...layer };
+                    delete mapping._condition;
+
+                    // Handle responsive attributes (with base/sm/md/lg/xl/responsive structure)
+                    if (mapping.base && mapping.responsive) {
+                        const blockAttrName = attributeMapping[componentPropName] || componentPropName;
+                        const value = this.blockAttributes[blockAttrName];
+
+                        let baseMapping = mapping.base;
+                        if (componentPropName === 'verticalSpacing' && window.componentConfig?.common?.verticalSpacingNested) {
+                            baseMapping = window.componentConfig.common.verticalSpacingNested;
+                        }
+
+                        if (value !== null && value !== undefined && value !== false && value !== '' && baseMapping[value]) {
+                            classes.apply(baseMapping[value]);
+                        }
+
+                        Object.keys(mapping.responsive).forEach(prop => {
+                            const breakpoint = mapping.responsive[prop];
+                            const responsiveValue = this.blockAttributes[prop];
+
+                            let responsiveMapping = mapping[breakpoint];
+                            if (prop.startsWith('verticalSpacing') && window.componentConfig?.common?.verticalSpacingNested) {
+                                responsiveMapping = window.componentConfig.common.verticalSpacingNested;
+                            }
+
+                            if (responsiveValue !== null && responsiveValue !== undefined && responsiveValue !== false && responsiveValue !== '' && responsiveMapping && responsiveMapping[responsiveValue]) {
+                                classes.apply(responsiveMapping[responsiveValue]);
+                            }
+                        });
+                        return;
+                    }
+
                     const blockAttrName = attributeMapping[componentPropName] || componentPropName;
                     const value = this.blockAttributes[blockAttrName];
-                    
-                    // Special handling for verticalSpacing in JavaScript: use verticalSpacingNested
-                    let baseMapping = mapping.base;
+                    const lookupValue = typeof value === 'boolean' ? (value ? 'true' : 'false') : value;
+
+                    let mappingToUse = mapping;
                     if (componentPropName === 'verticalSpacing' && window.componentConfig?.common?.verticalSpacingNested) {
-                        baseMapping = window.componentConfig.common.verticalSpacingNested;
+                        mappingToUse = window.componentConfig.common.verticalSpacingNested;
                     }
-                    
-                    if (value !== null && value !== undefined && value !== false && value !== '' && baseMapping[value]) {
-                        classes.apply(baseMapping[value]);
+
+                    if (value !== null && value !== undefined && mappingToUse[lookupValue]) {
+                        classes.apply(mappingToUse[lookupValue]);
                     }
-                    
-                    // Responsive values
-                    Object.keys(mapping.responsive).forEach(prop => {
-                        const breakpoint = mapping.responsive[prop];
-                        const responsiveValue = this.blockAttributes[prop];
-                        
-                        // Use nested version for responsive verticalSpacing too
-                        let responsiveMapping = mapping[breakpoint];
-                        if (prop.startsWith('verticalSpacing') && window.componentConfig?.common?.verticalSpacingNested) {
-                            responsiveMapping = window.componentConfig.common.verticalSpacingNested;
-                        }
-                        
-                        if (responsiveValue !== null && responsiveValue !== undefined && responsiveValue !== false && responsiveValue !== '' && responsiveMapping && responsiveMapping[responsiveValue]) {
-                            classes.apply(responsiveMapping[responsiveValue]);
-                        }
-                    });
-                    return;
-                }
-                
-                // Regular attribute mapping
-                // Get block attribute name (use mapping if exists, otherwise use component property name)
-                const blockAttrName = attributeMapping[componentPropName] || componentPropName;
-                
-                const value = this.blockAttributes[blockAttrName];
-                
-                // Handle boolean values: convert to string for lookup
-                const lookupValue = typeof value === 'boolean' ? (value ? 'true' : 'false') : value;
-                
-                // Special handling for verticalSpacing in JavaScript: use verticalSpacingNested
-                let mappingToUse = mapping;
-                if (componentPropName === 'verticalSpacing' && window.componentConfig?.common?.verticalSpacingNested) {
-                    mappingToUse = window.componentConfig.common.verticalSpacingNested;
-                }
-                
-                // Apply classes if value exists in mapping (allow false - e.g. pill=false maps to rounded-lg)
-                if (value !== null && value !== undefined && mappingToUse[lookupValue]) {
-                    classes.apply(mappingToUse[lookupValue]);
-                }
+                });
             });
         }
 
         // Handle attribute matrices (e.g., themeColor x themeType)
         if (this.config.attributeMatrices && Array.isArray(this.config.attributeMatrices)) {
             this.config.attributeMatrices.forEach(matrix => {
+                const matrixCondition = matrix._condition;
+                if (matrixCondition != null && !this.evaluateCondition(matrixCondition)) {
+                    return;
+                }
+
                 const keys = matrix.keys || [];
                 const map = matrix.map || {};
                 
@@ -764,8 +788,10 @@ export class ComponentStructureBuilder {
             case 'truthy':
                 return value !== null && value !== undefined && value !== false && value !== '';
             case 'equals':
+            case '==':
                 return value === expectedValue;
             case 'notEquals':
+            case '!=':
                 return value !== expectedValue;
             case 'any':
                 return this.evaluateAnyCondition(condition);

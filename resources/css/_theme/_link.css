@@ -30,13 +30,13 @@ a[data-component="link"] {
 
     &[data-arrow-left] {
         &::before {
-            mask-image: url("@heroicons/o-arrow-left.svg");
+            mask-image: url("@svg/icons/arrow-left.svg");
         }
     }
 
     &[data-arrow-right] {
         &::after {
-            mask-image: url("@heroicons/o-arrow-right.svg");
+            mask-image: url("@svg/icons/arrow-right.svg");
             display: inline-block;
         }
     }
@@ -46,7 +46,7 @@ a[data-component="link"] {
             @apply gap-x-1;
 
             &::after {
-                mask-image: url("@heroicons/o-arrow-up-right.svg");
+                mask-image: url("@svg/icons/arrow-up-right.svg");
                 display: inline-block;
             }
         }

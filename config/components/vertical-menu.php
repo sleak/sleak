@@ -44,13 +44,15 @@ return [
     | Vertical Menu Link Classes
     |--------------------------------------------------------------------------
     |
-    | Classes applied to the stretched link overlay.
+    | Stretched hit area via ::after (visible label lives in the anchor; WCAG).
+    | Parent content wrapper must stay `relative`; do not add `relative` on the anchor
+    | or the pseudo will not cover the full row.
     |
     */
 
     'link' => [
-        'base' => 'absolute inset-0 z-10 rounded-xl bg-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
-        'activeFocus' => 'focus-visible:outline-black',
+        'base' => 'flex-1 min-w-0 after:absolute after:inset-0 after:z-10 after:rounded-xl after:bg-transparent underline-offset-3 hover:underline focus-visible:outline-none focus-visible:underline focus-visible:after:ring-2 focus-visible:after:ring-offset-2',
+        'activeFocus' => 'focus-visible:after:ring-black',
         'arrowSm' => 'text-gray-300 contrast-more:text-black',
     ],
 
@@ -102,37 +104,37 @@ return [
             'base' => 'bg-primary-100',
             'hover' => 'hover:bg-primary-200',
             'active' => 'bg-primary-800 hover:bg-primary-700',
-            'focus' => 'focus-visible:outline-primary-500',
+            'focus' => 'focus-visible:after:ring-primary-500',
         ],
         'secondary' => [
             'base' => 'bg-secondary-100',
             'hover' => 'hover:bg-secondary-200',
             'active' => 'bg-secondary-800 hover:bg-secondary-700',
-            'focus' => 'focus-visible:outline-secondary-500',
+            'focus' => 'focus-visible:after:ring-secondary-500',
         ],
         'success' => [
             'base' => 'bg-green-100',
             'hover' => 'hover:bg-green-200',
             'active' => 'bg-green-800 hover:bg-green-700',
-            'focus' => 'focus-visible:outline-green-500',
+            'focus' => 'focus-visible:after:ring-green-500',
         ],
         'warning' => [
             'base' => 'bg-orange-100',
             'hover' => 'hover:bg-orange-200',
             'active' => 'bg-orange-800 hover:bg-orange-700',
-            'focus' => 'focus-visible:outline-orange-500',
+            'focus' => 'focus-visible:after:ring-orange-500',
         ],
         'danger' => [
             'base' => 'bg-red-100',
             'hover' => 'hover:bg-red-200',
             'active' => 'bg-red-800 hover:bg-red-700',
-            'focus' => 'focus-visible:outline-red-500',
+            'focus' => 'focus-visible:after:ring-red-500',
         ],
         'gray' => [
             'base' => 'bg-gray-100',
             'hover' => 'hover:bg-gray-200',
             'active' => 'bg-gray-800 hover:bg-gray-700',
-            'focus' => 'focus-visible:outline-gray-500',
+            'focus' => 'focus-visible:after:ring-gray-500',
         ],
     ],
 ];

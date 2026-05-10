@@ -2,27 +2,12 @@
 
 namespace App\View\Components\Ui;
 
-use Roots\Acorn\View\Component;
-use App\Utilities\ClassFactory;
-use App\Utilities\AttributeFactory;
-use App\Utilities\General;
+use App\Abstracts\BaseComponent;
+use App\Dsl\Component;
+use App\Dsl\Element;
 
-class Link extends Component
+class Link extends BaseComponent
 {
-    /**
-     * Name.
-     *
-     * @var string
-     */
-    public $name = 'link';
-
-    /**
-     * Computed HTML attributes.
-     *
-     * @var array
-     */
-    public $attr = [];
-
     /**
      * Display arrow on the left side.
      *
@@ -38,18 +23,25 @@ class Link extends Component
     public bool $arrowRight = false;
 
     /**
+     * Whether gap/spacing for decorative arrows applies.
+     *
+     * @var bool
+     */
+    public bool $hasArrow = false;
+
+    /**
      * Create the component instance.
      */
     public function __construct(
         /**
-         * The button element.
+         * The root element (defaults from DSL meta).
          *
          * @var string|null
          */
-        public $element = 'a',
+        public $element = null,
 
         /**
-         * The button size
+         * The link size
          *
          * @var string
          */
@@ -65,12 +57,12 @@ class Link extends Component
         /**
          * The link theme color.
          *
-         * @var string
+         * @var string|null
          */
-        public string $themeColor = 'default',
+        public $themeColor = 'default',
 
         /**
-         * The button link
+         * The link URL and metadata
          *
          * @var mixed
          */
@@ -90,17 +82,100 @@ class Link extends Component
         public $underline = true,
 
         /**
-         * The button class
+         * Additional classes
          *
          * @var string|bool
          */
         public $class = false,
     ) {
-        $this->normalisearrow();
-        $this->attr = $this->buildAttributes();
+        parent::__construct(...func_get_args());
     }
 
-    protected function normalisearrow(): void
+    /**
+     * Compose component config (DSL configuration).
+     *
+     * @return array|null Component config array or null to use config file
+     */
+    public static function compose(): ?array
+    {
+        return Component::make('link')
+            ->meta(
+                element: 'a',
+                slot: 'content',
+            )
+            ->link()
+
+            ->baseClasses(
+                'inline-flex items-center font-bold focus:outline-none focus-visible:outline-none'
+            )
+
+            ->attribute('themeColor')
+                ->variant('primary', 'text-primary-600 hover:text-primary-700 !decoration-primary-500 hover:decoration-primary-600')
+                ->variant('secondary', 'text-secondary-600 hover:text-secondary-700 !decoration-secondary-500 hover:decoration-secondary-600')
+                ->variant('success', 'text-green-600 hover:text-green-700 !decoration-green-500 hover:decoration-green-600')
+                ->variant('warning', 'text-orange-600 hover:text-orange-700 !decoration-orange-500 hover:decoration-orange-600')
+                ->variant('danger', 'text-red-600 hover:text-red-700 !decoration-red-500 hover:decoration-red-600')
+                ->variant('default', 'text-gray-800 hover:text-black !decoration-primary-500 hover:decoration-primary-600')
+                ->end()
+
+            ->attribute('underline')
+                ->variant('true', '!underline underline-offset-3 decoration-1 hover:decoration-2 focus-visible:decoration-2 transition-all duration-200 hover:underline-offset-4')
+                ->variant('false', '')
+                ->end()
+
+            ->matrix('size', 'hasArrow')
+                ->when('xs')
+                    ->and('true', 'text-xs leading-5 gap-x-1')
+                    ->and('false', 'text-xs leading-5')
+                ->when('sm')
+                    ->and('true', 'text-sm leading-5 gap-x-1.5')
+                    ->and('false', 'text-sm leading-5')
+                ->when('md')
+                    ->and('true', 'leading-6 gap-x-1.5')
+                    ->and('false', 'leading-6')
+                ->when('lg')
+                    ->and('true', 'text-base leading-7 gap-x-2')
+                    ->and('false', 'text-base leading-7')
+                ->when('xl')
+                    ->and('true', 'text-lg leading-7 gap-x-2')
+                    ->and('false', 'text-lg leading-7')
+                ->end()
+
+            ->mapAttribute('href', 'link.href', 'string')
+            ->mapAttribute('title', 'link.title', 'string')
+            ->mapAttribute('target', 'link.target', 'string')
+            ->mapAttribute('rel', 'link.rel', 'string')
+            ->mapAttribute('download', 'link.download', 'string')
+            ->mapAttribute('data-arrow-left', 'arrowLeft', 'bool')
+            ->mapAttribute('data-arrow-right', 'arrowRight', 'bool')
+
+            ->structure(
+                Element::fragment('content')
+                    ->children(
+                        Element::fragment('label')
+                            ->richText('label', __('Link text...', 'sleak'), []),
+                    )
+                    ->slot()
+            )
+            ->toConfigArray();
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    protected function initialize(...$args): void
+    {
+        parent::initialize(...$args);
+
+        if ($this->themeColor === null || $this->themeColor === '' || $this->themeColor === false) {
+            $this->themeColor = 'default';
+        }
+
+        $this->normalizeArrow();
+        $this->hasArrow = $this->arrowLeft || $this->arrowRight;
+    }
+
+    protected function normalizeArrow(): void
     {
         $value = $this->arrow;
 
@@ -111,188 +186,4 @@ class Link extends Component
         $this->arrowLeft = in_array($value, ['left'], true);
         $this->arrowRight = in_array($value, ['right', true], true);
     }
-
-    protected function buildAttributes(): array
-    {
-        $classes = new ClassFactory();
-
-        $classes->apply('inline-flex items-center font-medium focus:outline-none focus-visible:outline-none');
-
-        $customClass = is_string($this->class) ? $this->class : ($this->class ? (string) $this->class : '');
-        $hasTextClass = $customClass && preg_match('/(^|\s)text-/', $customClass);
-        $hasHoverTextClass = $customClass && preg_match('/(^|\s)hover:text-/', $customClass);
-        $hasDecorationClass = $customClass && preg_match('/(^|\s)decoration-/', $customClass);
-        $hasHoverDecorationClass = $customClass && preg_match('/(^|\s)hover:decoration-/', $customClass);
-
-        $this->applyThemeColor(
-            $classes,
-            $hasTextClass,
-            $hasHoverTextClass,
-            $hasDecorationClass,
-            $hasHoverDecorationClass
-        );
-
-        $hasarrow = $this->arrowLeft || $this->arrowRight;
-
-        switch ($this->size) {
-            case 'xs':
-                $classes->apply('text-xs leading-5');
-                if ($hasarrow) {
-                    $classes->apply('gap-x-1');
-                }
-                break;
-            case 'sm':
-                $classes->apply('text-sm leading-5');
-                if ($hasarrow) {
-                    $classes->apply('gap-x-1.5');
-                }
-                break;
-            case 'lg':
-                $classes->apply('text-base leading-7');
-                if ($hasarrow) {
-                    $classes->apply('gap-x-2');
-                }
-                break;
-            case 'xl':
-                $classes->apply('text-lg leading-7');
-                if ($hasarrow) {
-                    $classes->apply('gap-x-2');
-                }
-                break;
-            default:
-                $classes->apply('leading-6');
-                if ($hasarrow) {
-                    $classes->apply('gap-x-1.5');
-                }
-                break;
-        }
-
-        if ($this->underline) {
-            $classes->apply('!underline underline-offset-3 decoration-1 hover:decoration-2 focus-visible:decoration-2 transition-all duration-200 hover:underline-offset-4');
-        }
-
-        if ($this->class) {
-            $classes->add($this->class);
-        }
-
-        $attr = new AttributeFactory();
-        $attr->add('class', $classes->get());
-
-        if (gettype($this->link) === 'string') {
-            $this->link = General::buildLink($this->link);
-        } else {
-            $this->link = (object) ($this->link ?: []);
-        }
-
-        /** @var object $link */
-        $link = $this->link;
-
-        if (isset($link->href) && $link->href) {
-            $attr->add('href', $link->href);
-        }
-
-        if (isset($link->url) && $link->url) {
-            $attr->add('href', $link->url);
-        }
-
-        if (isset($link->title) && $link->title) {
-            $attr->add('title', $link->title);
-        }
-
-        if (isset($link->target) && $link->target) {
-            $attr->add('target', $link->target);
-        }
-
-        if (isset($link->rel) && $link->rel) {
-            $attr->add('rel', $link->rel);
-        }
-
-        if (isset($link->download) && $link->download) {
-            $attr->add('download', $link->download);
-        }
-
-        $attr->add('data-component', $this->name);
-
-        if ($this->arrowLeft) {
-            $attr->add('data-arrow-left', true);
-        }
-
-        if ($this->arrowRight) {
-            $attr->add('data-arrow-right', true);
-        }
-
-        return $attr->toArray();
-    }
-
-    protected function applyThemeColor(
-        ClassFactory $classes,
-        bool $hasTextClass,
-        bool $hasHoverTextClass,
-        bool $hasDecorationClass,
-        bool $hasHoverDecorationClass
-    ): void {
-        $theme = $this->themeColor ?: 'default';
-
-        $palette = match ($theme) {
-            'primary' => [
-                'text' => 'text-primary-600',
-                'hoverText' => 'hover:text-primary-700',
-                'decoration' => '!decoration-primary-500',
-                'hoverDecoration' => 'hover:decoration-primary-600',
-            ],
-            'secondary' => [
-                'text' => 'text-secondary-600',
-                'hoverText' => 'hover:text-secondary-700',
-                'decoration' => '!decoration-secondary-500',
-                'hoverDecoration' => 'hover:decoration-secondary-600',
-            ],
-            'success' => [
-                'text' => 'text-green-600',
-                'hoverText' => 'hover:text-green-700',
-                'decoration' => '!decoration-green-500',
-                'hoverDecoration' => 'hover:decoration-green-600',
-            ],
-            'warning' => [
-                'text' => 'text-orange-600',
-                'hoverText' => 'hover:text-orange-700',
-                'decoration' => '!decoration-orange-500',
-                'hoverDecoration' => 'hover:decoration-orange-600',
-            ],
-            'danger' => [
-                'text' => 'text-red-600',
-                'hoverText' => 'hover:text-red-700',
-                'decoration' => '!decoration-red-500',
-                'hoverDecoration' => 'hover:decoration-red-600',
-            ],
-            default => [
-                'text' => 'text-gray-800',
-                'hoverText' => 'hover:text-black',
-                'decoration' => '!decoration-primary-500',
-                'hoverDecoration' => 'hover:decoration-primary-600',
-            ],
-        };
-
-        if (! $hasTextClass && $palette['text']) {
-            $classes->apply($palette['text']);
-        }
-
-        if (! $hasHoverTextClass && $palette['hoverText']) {
-            $classes->apply($palette['hoverText']);
-        }
-
-        if (! $hasDecorationClass && $palette['decoration']) {
-            $classes->apply($palette['decoration']);
-        }
-
-        if (! $hasHoverDecorationClass && $palette['hoverDecoration']) {
-            $classes->apply($palette['hoverDecoration']);
-        }
-    }
-
-    public function render()
-    {
-        return $this->view('components.ui.link');
-    }
 }
-
-

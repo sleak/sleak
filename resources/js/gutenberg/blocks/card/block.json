@@ -1,0 +1,76 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "sleak/card",
+    "version": "0.1.0",
+    "title": "Kort",
+    "category": "sleak",
+    "icon": "grid-view",
+    "description": "Kort med bild, text och valfri länk över hela ytan.",
+    "supports": {
+        "html": false,
+        "align": false
+    },
+    "textdomain": "sleak",
+    "attributes": {
+        "className": {
+            "type": "string",
+            "default": ""
+        },
+        "boxed": {
+            "type": "boolean",
+            "default": true
+        },
+        "aspectRatio": {
+            "type": "string",
+            "default": "landscape"
+        },
+        "stretch": {
+            "type": "boolean",
+            "default": false
+        },
+        "clickable": {
+            "type": "boolean",
+            "default": false
+        },
+        "themeColor": {
+            "type": "string",
+            "default": ""
+        },
+        "tone": {
+            "type": ["string", "null"],
+            "default": null
+        },
+        "size": {
+            "type": "string",
+            "default": "md"
+        },
+        "imageId": {
+            "type": "number",
+            "default": 0
+        },
+        "imageUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "imageAlt": {
+            "type": "string",
+            "default": ""
+        },
+        "imageFocalPoint": {
+            "type": "object"
+        },
+        "link": {
+            "type": "object",
+            "default": {
+                "href": "",
+                "title": "",
+                "target": "",
+                "rel": "",
+                "download": ""
+            }
+        }
+    },
+    "editorStyle": "file:./editor.css",
+    "render": "file:./render.php"
+}

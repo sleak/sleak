@@ -43,6 +43,16 @@ export function offcanvas() {
 
             // Watch for open state changes to manage focus for screen readers
             this.$watch('open', (isOpen) => {
+                const ref = this.$el.dataset.ref;
+                
+                if (ref) {
+                    window.dispatchEvent(
+                        new CustomEvent('offcanvas-state-changed', {
+                            detail: { ref, open: isOpen },
+                        })
+                    );
+                }
+                
                 const offcanvasContent = this.$refs.offcanvasContent;
                 const searchInput = offcanvasContent?.querySelector('input[type="search"]');
                 const autofocus = this.$el.dataset.autofocus !== 'false';
@@ -169,7 +179,7 @@ export function offcanvas() {
 
 /**
  * Helper function to open an offcanvas by ref
- * Usage: openOffcanvas('mobile-menu')
+ * Usage: openOffcanvas('offcanvas-menu')
  */
 export function openOffcanvas(ref) {
     window.dispatchEvent(new CustomEvent(`open-offcanvas-${ref}`));
@@ -182,4 +192,3 @@ export function openOffcanvas(ref) {
 export function closeAllOffcanvases() {
     window.dispatchEvent(new CustomEvent('close-all-offcanvases'));
 }
-

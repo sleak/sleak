@@ -12,6 +12,9 @@ export function header(isTransparent = false, isDark = false, hasHeaderTop = fal
         lastScrollY: 0,
         scrollThreshold: 10,
         dropdownMenuOpen: false,
+        mainMenuOpen: false,
+        searchOpen: false,
+        favoritesOpen: false,
 
         init() {
             this.updateScrollState();
@@ -25,6 +28,24 @@ export function header(isTransparent = false, isDark = false, hasHeaderTop = fal
             if (this.isTransparent) {
                 this.$nextTick(() => this.setupHeaderHeightObserver());
             }
+
+            this._onOffcanvasState = (e) => {
+                const { ref, open } = e.detail ?? {};
+
+                if (ref === 'offcanvas-menu') {
+                    this.mainMenuOpen = !!open;
+                } else if (ref === 'offcanvas-search') {
+                    this.searchOpen = !!open;
+                } else if (ref === 'offcanvas-favorites') {
+                    this.favoritesOpen = !!open;
+                }
+            };
+
+            window.addEventListener('offcanvas-state-changed', this._onOffcanvasState);
+        },
+
+        destroy() {
+            window.removeEventListener('offcanvas-state-changed', this._onOffcanvasState);
         },
 
         setupHeaderHeightObserver() {

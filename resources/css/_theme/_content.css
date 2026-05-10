@@ -34,7 +34,7 @@ a[data-type] {
 
     &[target="_blank"] {
         &::after {
-            mask-image: url("@heroicons/o-arrow-up-right.svg");
+            mask-image: url("@svg/icons/arrow-up-right.svg");
         }
     }
 }
@@ -50,13 +50,9 @@ mark {
 
 /* Blockquote */
 blockquote {
-    @apply border-l-4 border-primary-500 pl-4;
-    @apply bg-zinc-100;
-    @apply rounded-xl;
-    @apply text-gray-900;
+    @apply border-l-4 border-primary-500 p-4;
+    @apply bg-primary-50;
     @apply italic;
-    @apply font-medium;
-    @apply font-serif;
     @apply text-lg;
     @apply leading-relaxed;
     @apply mx-0;
@@ -80,6 +76,10 @@ ol.wp-block-list {
 .wp-block-image,
 :where(figure) {
     margin-bottom: revert-layer;
+}
+
+html :where(img[class*=wp-image-]) {
+    height: revert-layer;
 }
 
 /* Embeds */

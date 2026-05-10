@@ -16,7 +16,7 @@ import { renderComponentStructure } from './componentStructureRenderer';
  * @returns {Function} React component
  */
 export function createDslComponent(componentName, defaultOptions = {}, registry = {}) {
-    const SLOT_PROP_NAMES = ['icon', 'badge', 'after', 'before'];
+    const SLOT_PROP_NAMES = ['icon', 'badge', 'after', 'before', 'image', 'bodyTrail'];
 
     function DslComponent({
         children,

@@ -37,11 +37,11 @@
                         <div class="h-4 w-px bg-gray-400 dark:bg-gray-600 alternate:bg-gray-800 hidden lg:block"></div>
 
                         <div class="items-center gap-2 hidden sm:flex">
-                            <x-ui.icon element="button" :aria-label="__('Search', 'sleak')" @click="openOffcanvas('offcanvas-search')" cursor="pointer">
+                            <x-ui.icon element="button" :aria-label="__('Search', 'sleak')" x-bind:aria-expanded="searchOpen ? 'true' : 'false'" aria-haspopup="dialog" aria-controls="offcanvas-search" @click="openOffcanvas('offcanvas-search')" cursor="pointer">
                                 <x-heroicon-o-magnifying-glass />
                             </x-ui.icon>
 
-                            <x-ui.icon element="button" @click="openOffcanvas('offcanvas-favorites')" cursor="pointer">
+                            <x-ui.icon element="button" x-bind:aria-expanded="favoritesOpen ? 'true' : 'false'" aria-haspopup="dialog" aria-controls="offcanvas-favorites" @click="openOffcanvas('offcanvas-favorites')" cursor="pointer">
                                 <x-heroicon-o-heart />
 
                                 <x-slot name="badge">
@@ -65,7 +65,7 @@
                         <x-ui.theme-switcher />
 
                         <div class="flex lg:hidden">
-                            <x-ui.button theme-type="outline" size="xs" element="button" :aria-label="__('Open main menu', 'sleak')" @click="openOffcanvas('mobile-menu')">
+                            <x-ui.button theme-type="outline" size="xs" element="button" :aria-label="__('Open main menu', 'sleak')" x-bind:aria-expanded="mainMenuOpen ? 'true' : 'false'" aria-haspopup="dialog" aria-controls="offcanvas-menu" @click="openOffcanvas('offcanvas-menu')">
                                 <x-heroicon-o-bars-3 class="size-6" />
                             </x-ui.button>
                         </div>
@@ -75,7 +75,7 @@
         </div>
     </header>
 
-    <x-ui.offcanvas position="end" size="sm" :title="__('Menu', 'sleak')" class="lg:hidden" data-ref="mobile-menu">
+    <x-ui.offcanvas position="end" size="sm" :title="__('Menu', 'sleak')" class="lg:hidden" data-ref="offcanvas-menu">
         <x-modules.mobile-navigation class="-mx-2 !w-auto" />
 
         <x-slot name="footer">
