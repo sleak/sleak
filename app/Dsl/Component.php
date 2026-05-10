@@ -108,17 +108,20 @@ final class Component
         return new MatrixBuilder($this, $keys);
     }
 
-    public function dynamicAttribute(string $attrName, string $source, string $transform = 'string', ?string $staticValue = null): self
+    /**
+     * Map a component property (dot paths supported) onto a DOM attribute.
+     */
+    public function mapAttribute(string $attrName, string $source, string $transform = 'string', ?string $staticValue = null): self
     {
         $this->dynamicAttributes[$attrName] = [
             'source' => $source,
             'transform' => $transform,
         ];
-        
+
         if ($staticValue !== null) {
             $this->dynamicAttributes[$attrName]['value'] = $staticValue;
         }
-        
+
         return $this;
     }
 
@@ -148,26 +151,32 @@ final class Component
 
     /**
      * Add a style rule that builds inline CSS from component properties.
-     * 
+     *
      * @param string $cssProperty CSS property name (e.g., 'background-image', 'background-position')
      * @param string $sourceKey Component property name (supports dot notation like 'link.href')
      * @param string $transform Transform type: 'string', 'imageUrl' (numeric ID → URL), 'cssUrl' (wrap in url(...))
      * @param string|null $default Default value if source is empty
+     * @param array|string|null $condition Optional; if set, rule runs only when the component condition matches
      * @return self
      */
-    public function style(string $cssProperty, string $sourceKey, string $transform = 'string', ?string $default = null): self
+    public function style(string $cssProperty, string $sourceKey, string $transform = 'string', ?string $default = null, array|string|null $condition = null): self
     {
         $rule = [
             'property' => $cssProperty,
             'source' => $sourceKey,
             'transform' => $transform,
         ];
-        
+
         if ($default !== null) {
             $rule['default'] = $default;
         }
-        
+
+        if ($condition !== null) {
+            $rule['condition'] = $condition;
+        }
+
         $this->styleRules[] = $rule;
+
         return $this;
     }
 

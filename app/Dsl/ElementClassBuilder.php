@@ -9,6 +9,7 @@ final class ElementClassBuilder
     private array $variants = [];
     private ?string $default = null;
     private ?array $condition = null;
+    private bool $passThrough = false;
     
     public function __construct(Element $element, string $attributeName)
     {
@@ -57,6 +58,16 @@ final class ElementClassBuilder
 
         return $this;
     }
+
+    /**
+     * Use the attribute value as literal class string(s) (no variant map).
+     */
+    public function passThrough(): self
+    {
+        $this->passThrough = true;
+
+        return $this;
+    }
     
     /**
      * Add a conditional application rule using fluent syntax.
@@ -84,6 +95,10 @@ final class ElementClassBuilder
         
         if ($this->default !== null) {
             $map['default'] = $this->default;
+        }
+
+        if ($this->passThrough) {
+            $map['_passThrough'] = true;
         }
         
         if ($this->condition !== null) {

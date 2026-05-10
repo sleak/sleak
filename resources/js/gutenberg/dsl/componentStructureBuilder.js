@@ -172,6 +172,15 @@ export class ComponentStructureBuilder {
             }
             
             const attrClasses = dynamicClasses[attrName];
+
+            if (attrClasses._passThrough) {
+                if (attrValue !== null && attrValue !== undefined && attrValue !== false && attrValue !== '') {
+                    classes.apply(String(attrValue));
+                } else if (attrClasses.default && typeof attrClasses.default === 'string') {
+                    classes.apply(attrClasses.default);
+                }
+                return;
+            }
             
             // Handle boolean values: when PHP arrays with boolean keys are serialized to JSON,
             // PHP converts boolean keys to numeric indices (0 = false, 1 = true).
@@ -314,16 +323,15 @@ export class ComponentStructureBuilder {
                     return;
                 }
                 
-                const value = this.attributes[sourceKey];
-                
-                if (value === null || value === undefined || value === false) {
+                const value = this.getNestedValue(this.attributes, sourceKey);
+
+                if (value === null || value === undefined || value === false || value === '') {
                     return;
                 }
-                
-                // Apply transform
+
                 const transformedValue = this.transformAttributeValue(value, transform);
-                
-                if (transformedValue !== null && transformedValue !== undefined) {
+
+                if (transformedValue !== null && transformedValue !== undefined && transformedValue !== false && transformedValue !== '') {
                     attributes[attrName] = transformedValue;
                 }
             });
@@ -536,11 +544,16 @@ export class ComponentStructureBuilder {
                 const sourceKey = rule.source;
                 const transform = rule.transform || 'string';
                 const defaultValue = rule.default;
-                
+                const styleCondition = rule.condition;
+
                 if (!cssProperty || !sourceKey) {
                     return;
                 }
-                
+
+                if (styleCondition !== null && styleCondition !== undefined && !this.evaluateCondition(styleCondition)) {
+                    return;
+                }
+
                 let value = this.getNestedValue(this.blockAttributes, sourceKey);
                 
                 // Use default if value is empty
@@ -619,15 +632,14 @@ export class ComponentStructureBuilder {
                 
                 // Get value (supports dot notation like 'link.href')
                 const value = this.getNestedValue(this.blockAttributes, sourceKey);
-                
-                if (value === null || value === undefined || value === false) {
+
+                if (value === null || value === undefined || value === false || value === '') {
                     return;
                 }
-                
-                // Apply transform
+
                 const transformedValue = this.transformAttributeValue(value, transform);
-                
-                if (transformedValue !== null && transformedValue !== undefined) {
+
+                if (transformedValue !== null && transformedValue !== undefined && transformedValue !== false && transformedValue !== '') {
                     componentAttributes[attrName] = transformedValue;
                 }
             });

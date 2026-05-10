@@ -2,11 +2,14 @@
 
 namespace App\Dsl;
 
+use App\Dsl\Concerns\EvaluatesDslConditions;
 use App\Integrations\FocalPointPicker\FocalPoint;
 use App\Utilities\ClassFactory;
 
 class ComponentStructureBuilder
 {
+    use EvaluatesDslConditions;
+
     /**
      * The component config.
      *
@@ -200,18 +203,30 @@ class ComponentStructureBuilder
         // Loop through each attribute mapping and combine classes
         foreach ($mappingKeys as $index => $attrName) {
             $attrValue = $values[$index] ?? null;
-            
-            // Skip if attribute value is invalid
-            if ($attrValue === null || $attrValue === false || $attrValue === '') {
-                continue;
-            }
-            
+
             // Check if this attribute name exists in dynamicClasses
             if (!isset($dynamicClasses[$attrName]) || !is_array($dynamicClasses[$attrName])) {
                 continue;
             }
-            
+
             $attrClasses = $dynamicClasses[$attrName];
+
+            if (!empty($attrClasses['_passThrough'])) {
+                if ($attrValue !== null && $attrValue !== false && $attrValue !== '') {
+                    $classes->apply((string) $attrValue);
+                } elseif (isset($attrClasses['default']) && is_string($attrClasses['default'])) {
+                    $classes->apply($attrClasses['default']);
+                }
+
+                continue;
+            }
+
+            if ($attrValue === null || $attrValue === false || $attrValue === '') {
+                if (isset($attrClasses['default']) && is_string($attrClasses['default'])) {
+                    $classes->apply($attrClasses['default']);
+                }
+                continue;
+            }
             
             // Apply classes for this attribute value
             // Note: Pass-through patterns (keys === values) are handled automatically
@@ -324,21 +339,20 @@ class ComponentStructureBuilder
             foreach ($config['dynamicAttributes'] as $attrName => $attrConfig) {
                 $sourceKey = $attrConfig['source'] ?? null;
                 $transform = $attrConfig['transform'] ?? 'string';
-                
+
                 if ($sourceKey === null) {
                     continue;
                 }
-                
-                $value = $this->attributes[$sourceKey] ?? null;
-                
-                if ($value === null || $value === false) {
+
+                $value = $this->getNestedAttribute($sourceKey);
+
+                if ($value === null || $value === false || $value === '') {
                     continue;
                 }
-                
-                // Apply transform
+
                 $transformedValue = $this->transformAttributeValue($value, $transform);
-                
-                if ($transformedValue !== null) {
+
+                if ($transformedValue !== null && $transformedValue !== false && $transformedValue !== '') {
                     $attributes[$attrName] = $transformedValue;
                 }
             }
@@ -383,8 +397,13 @@ class ComponentStructureBuilder
             $sourceKey = $rule['source'] ?? null;
             $transform = $rule['transform'] ?? 'string';
             $default = $rule['default'] ?? null;
+            $styleCondition = $rule['condition'] ?? null;
 
             if (!$cssProperty || !$sourceKey) {
+                continue;
+            }
+
+            if ($styleCondition !== null && !$this->evaluateCondition($styleCondition)) {
                 continue;
             }
 
@@ -405,6 +424,14 @@ class ComponentStructureBuilder
         }
 
         return implode('; ', $parts);
+    }
+
+    /**
+     * @return mixed
+     */
+    protected function resolveConditionValue(string $key)
+    {
+        return $this->getNestedAttribute($key);
     }
 
     /**

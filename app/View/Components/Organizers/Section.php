@@ -274,13 +274,13 @@ class Section extends BaseComponent
                 ->end()
             
             // Dynamic attributes
-            ->dynamicAttribute('id', 'id', 'string')
+            ->mapAttribute('id', 'id', 'string')
             
             // Style rules for background image
-            ->style('background-image', 'backgroundImage', 'imageUrl')
-            ->style('background-position', 'backgroundPosition', 'focalPoint', 'center')
-            ->style('background-size', 'backgroundSize', 'string', 'cover')
-            ->style('background-repeat', 'backgroundRepeat', 'string', 'no-repeat')
+            ->style('background-image', 'backgroundImage', 'imageUrl', null, 'backgroundImage')
+            ->style('background-position', 'backgroundPosition', 'focalPoint', 'center', 'backgroundImage')
+            ->style('background-size', 'backgroundSize', 'string', 'cover', 'backgroundImage')
+            ->style('background-repeat', 'backgroundRepeat', 'string', 'no-repeat', 'backgroundImage')
 
             ->when('backgroundImage', 'bg-cover bg-center bg-no-repeat')
             

@@ -125,12 +125,16 @@ final class Element
         return $this;
     }
 
-    public function mapAttr(string $attrName, string $sourceKey, string $transform = 'string'): self
+    /**
+     * Map a component property (dot paths supported) onto a DOM attribute.
+     */
+    public function mapAttribute(string $attrName, string $sourceKey, string $transform = 'string'): self
     {
         $this->dynamicAttributes[$attrName] = [
             'source' => $sourceKey,
             'transform' => $transform,
         ];
+
         return $this;
     }
 
@@ -141,9 +145,10 @@ final class Element
      * @param string $sourceKey Component property name (supports dot notation)
      * @param string $transform Transform type: 'string', 'imageUrl', 'cssUrl'
      * @param string|null $default Default value if source is empty
+     * @param array|string|null $condition Optional; if set, rule runs only when the condition matches
      * @return self
      */
-    public function style(string $cssProperty, string $sourceKey, string $transform = 'string', ?string $default = null): self
+    public function style(string $cssProperty, string $sourceKey, string $transform = 'string', ?string $default = null, array|string|null $condition = null): self
     {
         $rule = [
             'property' => $cssProperty,
@@ -153,7 +158,11 @@ final class Element
         if ($default !== null) {
             $rule['default'] = $default;
         }
+        if ($condition !== null) {
+            $rule['condition'] = $condition;
+        }
         $this->styleRules[] = $rule;
+
         return $this;
     }
 

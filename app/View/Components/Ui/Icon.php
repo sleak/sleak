@@ -163,11 +163,11 @@ class Icon extends BaseComponent
                 ->end()
             
             // Dynamic attributes for link
-            ->dynamicAttribute('href', 'link.href', 'string')
-            ->dynamicAttribute('title', 'link.title', 'string')
-            ->dynamicAttribute('target', 'link.target', 'string')
-            ->dynamicAttribute('rel', 'link.rel', 'string')
-            ->dynamicAttribute('download', 'link.download', 'string')
+            ->mapAttribute('href', 'link.href', 'string')
+            ->mapAttribute('title', 'link.title', 'string')
+            ->mapAttribute('target', 'link.target', 'string')
+            ->mapAttribute('rel', 'link.rel', 'string')
+            ->mapAttribute('download', 'link.download', 'string')
 
             // Interactive classes when link exists OR element is explicitly button/a
             ->when('isInteractive', 'transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-2 cursor-pointer')
