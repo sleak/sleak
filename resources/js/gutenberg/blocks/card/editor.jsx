@@ -38,12 +38,6 @@ const COLOR_SLUG_MAP = {
     'gray-100': 'default',
 };
 
-/** WP palette *-500 slugs → stored semantic tone keys (extend the map when adding palette steps). */
-const TONE_SLUG_MAP = {
-    'primary-500': 'primary',
-    'secondary-500': 'secondary',
-};
-
 const INNER_BLOCKS_ALLOWED = ['core/heading', 'core/paragraph', 'sleak/button', 'sleak/link', 'sleak/row', 'sleak/stack'];
 
 const INNER_BLOCKS_TEMPLATE = [
@@ -83,7 +77,6 @@ export default function Edit({ attributes, setAttributes }) {
         imageAlt,
         imageFocalPoint,
         link,
-        tone,
     } = attributes;
 
     const imageObject = useSelect(
@@ -123,20 +116,6 @@ export default function Edit({ attributes, setAttributes }) {
             return {
                 name: wpColor.name,
                 slug: COLOR_SLUG_MAP[wpSlug],
-                color: wpColor.color,
-            };
-        })
-        .filter(Boolean);
-
-    const tonePalette = Object.keys(TONE_SLUG_MAP)
-        .map((wpSlug) => {
-            const wpColor = wpColorPalette.find((c) => c.slug === wpSlug);
-            if (!wpColor) {
-                return null;
-            }
-            return {
-                name: wpColor.name,
-                slug: TONE_SLUG_MAP[wpSlug],
                 color: wpColor.color,
             };
         })
@@ -310,26 +289,6 @@ export default function Edit({ attributes, setAttributes }) {
                         />
                     </div>
 
-                    <div style={{ marginBottom: '1rem' }}>
-                        <label
-                            className="components-base-control__label"
-                            style={{ display: 'block', marginBottom: '0.5rem' }}
-                        >
-                            {__('Tone', 'sleak')}
-                        </label>
-                        <CircleSwatchPicker
-                            options={tonePalette}
-                            value={tone || null}
-                            onChange={(v) => setAttributes({ tone: v ?? null })}
-                        />
-                        <p className="components-base-control__help" style={{ marginTop: '0.5rem' }}>
-                            {__(
-                                'Optional. Uses palette 500 colors mapped to tone classes on the block.',
-                                'sleak',
-                            )}
-                        </p>
-                    </div>
-
                     <SelectControl
                         label={__('Aspect ratio', 'sleak')}
                         value={aspectRatio || ''}
@@ -379,7 +338,6 @@ export default function Edit({ attributes, setAttributes }) {
 
             <Card
                 themeColor={themeColor || null}
-                tone={tone || null}
                 imageAspectRatio={aspectRatio || null}
                 size={size || 'md'}
                 stretch={!!stretch}

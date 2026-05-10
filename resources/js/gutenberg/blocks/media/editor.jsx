@@ -40,13 +40,6 @@ const COLOR_SLUG_MAP = {
     'gray-100': 'default',
 };
 
-/** WP palette *-500 slugs → stored semantic tone keys (extend the map when adding palette steps). */
-const TONE_SLUG_MAP = {
-    'primary-500': 'primary',
-    'secondary-500': 'secondary',
-};
-
-
 /** Default (non-boxed) icon: stretch to fill the media column (matches render.php). */
 const ICON_FILL_SLOT_CLASSNAME =
     '!flex h-full w-full min-h-0 max-h-full [&>span]:!h-full [&>span]:!w-full [&>span]:!max-h-full [&_svg]:h-full [&_svg]:w-full';
@@ -76,7 +69,6 @@ export default function Edit({ attributes, setAttributes }) {
         imageAlt,
         imageFocalPoint,
         link,
-        tone,
         mediaType = 'image',
         iconName = '',
         iconSize = 'md',
@@ -168,20 +160,6 @@ export default function Edit({ attributes, setAttributes }) {
             return {
                 name: wpColor.name,
                 slug: COLOR_SLUG_MAP[wpSlug],
-                color: wpColor.color,
-            };
-        })
-        .filter(Boolean);
-
-    const tonePalette = Object.keys(TONE_SLUG_MAP)
-        .map((wpSlug) => {
-            const wpColor = wpColorPalette.find((c) => c.slug === wpSlug);
-            if (!wpColor) {
-                return null;
-            }
-            return {
-                name: wpColor.name,
-                slug: TONE_SLUG_MAP[wpSlug],
                 color: wpColor.color,
             };
         })
@@ -281,26 +259,6 @@ export default function Edit({ attributes, setAttributes }) {
                             value={themeColor || null}
                             onChange={(v) => setAttributes({ themeColor: v || '' })}
                         />
-                    </div>
-
-                    <div style={{ marginBottom: '1rem' }}>
-                        <label
-                            className="components-base-control__label"
-                            style={{ display: 'block', marginBottom: '0.5rem' }}
-                        >
-                            {__('Tone', 'sleak')}
-                        </label>
-                        <CircleSwatchPicker
-                            options={tonePalette}
-                            value={tone || null}
-                            onChange={(v) => setAttributes({ tone: v ?? null })}
-                        />
-                        <p className="components-base-control__help" style={{ marginTop: '0.5rem' }}>
-                            {__(
-                                'Optional. Uses palette 500 colors mapped to tone classes on the block.',
-                                'sleak',
-                            )}
-                        </p>
                     </div>
 
                     <SelectControl
@@ -578,7 +536,6 @@ export default function Edit({ attributes, setAttributes }) {
                 themeColor={themeColor || null}
                 boxed={boxed}
                 align={attributes.verticalAlign || 'center'}
-                tone={tone || null}
                 hasLink={hasLink}
                 blockProps={blockProps}
                 image={slotPreview}

@@ -221,7 +221,7 @@ class Section extends BaseComponent
                 ->variant('warning-dark', 'bg-warning-700 dark:bg-warning-200')
                 ->variant('danger', 'bg-danger-100')
                 ->variant('danger-dark', 'bg-danger-700 dark:bg-danger-200')
-                ->variant('dark-gray', 'bg-gray-100 alternate')
+                ->variant('dark-gray', 'bg-gray-100 dark')
                 ->variant('gray', 'bg-gray-100 dark:bg-gray-200')
                 ->end()
             

@@ -37,10 +37,6 @@
             "type": "string",
             "default": ""
         },
-        "tone": {
-            "type": ["string", "null"],
-            "default": null
-        },
         "size": {
             "type": "string",
             "default": "md"

@@ -37,10 +37,6 @@
             "type": "boolean",
             "default": true
         },
-        "tone": {
-            "type": ["string", "null"],
-            "default": null
-        },
         "imageId": {
             "type": "number",
             "default": 0

@@ -25,7 +25,6 @@ class ImageCard extends BaseComponent
         public $clickable = false,
         public $overlay = true,
         public bool $boxed = true,
-        public ?string $tone = null,
         public $hasLink = false,
         public $class = null,
     ) {
@@ -37,33 +36,8 @@ class ImageCard extends BaseComponent
      */
     protected function initialize(...$args): void
     {
-        $this->normalizeToneAttribute();
-
         $ratio = is_string($this->aspectRatio) ? trim($this->aspectRatio) : '';
         $this->fillHeight = !$this->stretch && $ratio === '';
-    }
-
-    /**
-     * Accept stored semantic keys (primary) and legacy full class names (tone-primary).
-     */
-    protected function normalizeToneAttribute(): void
-    {
-        if ($this->tone === null) {
-            return;
-        }
-
-        $raw = trim($this->tone);
-        if ($raw === '') {
-            $this->tone = null;
-
-            return;
-        }
-
-        if (str_starts_with($raw, 'tone-')) {
-            $raw = substr($raw, strlen('tone-'));
-        }
-
-        $this->tone = $raw !== '' ? $raw : null;
     }
 
     /**
@@ -77,10 +51,6 @@ class ImageCard extends BaseComponent
                 slot: 'inner',
             )
             ->baseClasses('overflow-hidden relative contrast-more:ring-1 contrast-more:ring-black @container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500')
-            ->attribute('tone')
-                ->variant('primary', 'tone-primary')
-                ->variant('secondary', 'tone-secondary')
-                ->end()
             ->attribute('stretch')
                 ->variant('true', 'h-full flex flex-col')
                 ->end()

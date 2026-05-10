@@ -35,7 +35,6 @@ echo Blade::render(
         :theme-color="$themeColor"
         :boxed="$boxed"
         :size="$size"
-        :tone="$tone"
         :has-link="$hasLink"
         :class="$className"
     >
@@ -75,7 +74,6 @@ echo Blade::render(
         'boxed' => $boxed,
         'clickable' => ! empty($attrs['clickable']),
         'themeColor' => $attrs['themeColor'] ?? null,
-        'tone' => $attrs['tone'] ?? null,
         'size' => $attrs['size'] ?? 'md',
         'className' => $attrs['className'] ?? null,
         'imageId' => $imageId,

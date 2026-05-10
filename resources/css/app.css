@@ -8,7 +8,6 @@
 @source "../../app/";
 
 @custom-variant dark (&:where(.dark, .dark *));
-@custom-variant alternate (&:where(.alternate, .alternate *));
 
 @import "./_theme/_base.css";
 @import "./_theme/_colors.css";

@@ -34,7 +34,7 @@
                             <x-modules.primary-navigation />
                         </div>
 
-                        <div class="h-4 w-px bg-gray-400 dark:bg-gray-600 alternate:bg-gray-800 hidden lg:block"></div>
+                        <div class="h-4 w-px bg-gray-400 dark:bg-gray-600 hidden lg:block"></div>
 
                         <div class="items-center gap-2 hidden sm:flex">
                             <x-ui.icon element="button" :aria-label="__('Search', 'sleak')" x-bind:aria-expanded="searchOpen ? 'true' : 'false'" aria-haspopup="dialog" aria-controls="offcanvas-search" @click="openOffcanvas('offcanvas-search')" cursor="pointer">
@@ -60,7 +60,7 @@
                             </x-ui.button>
                         </div>
 
-                        <div class="h-4 w-px bg-gray-400 dark:bg-gray-600 alternate:bg-gray-800 hidden sm:block"></div>
+                        <div class="h-4 w-px bg-gray-400 dark:bg-gray-600 hidden sm:block"></div>
 
                         <x-ui.theme-switcher />
 

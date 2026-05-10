@@ -53,7 +53,7 @@ export function getSectionContainerAttributes(attributes, config, commonConfig) 
 
     // Dark mode class should be applied on the container (not the section root)
     if (dark) {
-        containerClasses.apply('alternate');
+        containerClasses.apply('dark');
     }
 
     if (theme) {

@@ -59,7 +59,6 @@ echo Blade::render(
         :image-direction="$imageDirection"
         :stretch="$stretch"
         :clickable="$clickable"
-        :tone="$tone"
         :has-link="$hasLink"
         :class="$className"
     >
@@ -104,7 +103,6 @@ echo Blade::render(
         'stretch' => $stretchBool,
         'clickable' => !empty($attrs['clickable']),
         'showBodyTrail' => $showBodyTrail,
-        'tone' => $attrs['tone'] ?? null,
         'className' => $attrs['className'] ?? null,
         'imageId' => $imageId,
         'content' => $content,

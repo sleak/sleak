@@ -9,7 +9,6 @@
 @source "../js/";
 
 @custom-variant dark (&:where(.dark, .dark *));
-@custom-variant alternate (&:where(.alternate, .alternate *));
 
 /* Theme */
 @import "./_theme/_colors.css";

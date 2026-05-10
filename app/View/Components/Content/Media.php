@@ -76,13 +76,6 @@ class Media extends BaseComponent
         public $hasLink = false,
 
         /**
-         * Optional semantic tone on the root. Null = no tone class.
-         *
-         * @var string|null
-         */
-        public ?string $tone = null,
-
-        /**
          * Boxed layout: rounded container, padding, and background from theme color when set.
          *
          * @var bool
@@ -119,11 +112,6 @@ class Media extends BaseComponent
                 slot: 'inner',
             )
             ->baseClasses('flex flex-row relative')
-
-            ->attribute('tone')
-                ->variant('primary', 'tone-primary')
-                ->variant('secondary', 'tone-secondary')
-                ->end()
 
             ->attribute('themeColor')
                 ->variant('primary', 'bg-primary-100')

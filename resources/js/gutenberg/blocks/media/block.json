@@ -45,10 +45,6 @@
             "type": "boolean",
             "default": false
         },
-        "tone": {
-            "type": ["string", "null"],
-            "default": null
-        },
         "mediaType": {
             "type": "string",
             "default": "image"

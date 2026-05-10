@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Blade;
 
-$darkClass = !empty($attributes['dark']) ? 'alternate' : '';
+$darkClass = !empty($attributes['dark']) ? 'dark' : '';
 
 echo Blade::render('
     <x-organizers.section

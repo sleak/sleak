@@ -19,10 +19,6 @@ class Card extends BaseComponent
         public $stretch = false,
         public $clickable = false,
         public $hasLink = false,
-        /**
-         * Optional semantic tone on the root. Null = no tone class.
-         */
-        public ?string $tone = null,
 
         /**
          * @var bool
@@ -45,10 +41,6 @@ class Card extends BaseComponent
                 slot: 'inner',
             )
             ->baseClasses('relative flex flex-col gap-4 contrast-more:ring-1 contrast-more:ring-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500')
-            ->attribute('tone')
-                ->variant('primary', 'tone-primary')
-                ->variant('secondary', 'tone-secondary')
-                ->end()
             ->attribute('stretch')
                 ->variant('true', 'h-full')
                 ->end()

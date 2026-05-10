@@ -82,7 +82,7 @@ class PlainCard extends BaseComponent
                 ->variant('warning', 'bg-orange-100')
                 ->variant('danger', 'bg-red-100')
                 ->variant('info', 'bg-blue-100')
-                ->variant('dark-gray', 'bg-gray-100 alternate')
+                ->variant('dark-gray', 'bg-gray-100 dark')
                 ->variant('gray', 'bg-gray-100 dark:bg-gray-200')
                 ->end()
 

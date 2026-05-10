@@ -108,7 +108,7 @@ export function header(isTransparent = false, isDark = false, hasHeaderTop = fal
                 'bg-gray-900 dark:bg-gray-100': this.isDark && !this.isTransparent,
                 'bg-transparent contrast-more:bg-white border-gray-300/30': !this.scrolled && this.isTransparent,
                 'bg-white/80': this.isTransparent && this.scrolled,
-                'alternate': (!this.scrolled && this.isDark && this.isTransparent) || (this.isDark && !this.isTransparent)
+                'dark': (!this.scrolled && this.isDark && this.isTransparent) || (this.isDark && !this.isTransparent)
             };
         },
 

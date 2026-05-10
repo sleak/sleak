@@ -28,11 +28,6 @@ import { preventInCardLinkNavigation } from '@gutenberg/utilities/preventInCardL
 import CircleSwatchPicker from '@gutenberg/shared/CircleSwatchPicker';
 import ImageCardToolbar from './toolbar';
 
-const TONE_SLUG_MAP = {
-    'primary-500': 'primary',
-    'secondary-500': 'secondary',
-};
-
 const INNER_BLOCKS_ALLOWED = ['core/heading', 'core/paragraph'];
 
 const INNER_BLOCKS_TEMPLATE = [
@@ -65,7 +60,6 @@ export default function Edit({ attributes, setAttributes }) {
         clickable,
         overlay,
         boxed,
-        tone,
         imageId,
         imageUrl,
         imageAlt,
@@ -100,20 +94,6 @@ export default function Edit({ attributes, setAttributes }) {
         typeof resolvedFocalPoint?.x === 'number' && typeof resolvedFocalPoint?.y === 'number'
             ? `${Math.round(resolvedFocalPoint.x * 100)}% ${Math.round(resolvedFocalPoint.y * 100)}%`
             : undefined;
-
-    const tonePalette = Object.keys(TONE_SLUG_MAP)
-        .map((wpSlug) => {
-            const wpColor = wpColorPalette.find((c) => c.slug === wpSlug);
-            if (!wpColor) {
-                return null;
-            }
-            return {
-                name: wpColor.name,
-                slug: TONE_SLUG_MAP[wpSlug],
-                color: wpColor.color,
-            };
-        })
-        .filter(Boolean);
 
     const hasLink = !!(link?.href || link?.url);
 
@@ -270,26 +250,6 @@ export default function Edit({ attributes, setAttributes }) {
                 </PanelBody>
 
                 <PanelBody title={__('Layout', 'sleak')} initialOpen={true}>
-                    <div style={{ marginBottom: '1rem' }}>
-                        <label
-                            className="components-base-control__label"
-                            style={{ display: 'block', marginBottom: '0.5rem' }}
-                        >
-                            {__('Tone', 'sleak')}
-                        </label>
-                        <CircleSwatchPicker
-                            options={tonePalette}
-                            value={tone || null}
-                            onChange={(value) => setAttributes({ tone: value ?? null })}
-                        />
-                        <p className="components-base-control__help" style={{ marginTop: '0.5rem' }}>
-                            {__(
-                                'Optional. Uses palette 500 colors mapped to tone classes on the block.',
-                                'sleak',
-                            )}
-                        </p>
-                    </div>
-
                     <ToggleControl
                         label={__('Rounded frame', 'sleak')}
                         checked={boxedActive}
@@ -334,7 +294,6 @@ export default function Edit({ attributes, setAttributes }) {
             <ImageCard
                 {...attributes}
                 boxed={boxedActive}
-                tone={tone || null}
                 hasLink={hasLink}
                 blockProps={blockProps}
                 image={imagePreview}

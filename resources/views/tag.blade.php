@@ -1,7 +1,7 @@
 @extends('templates.app')
 
 @section('content')
-    <x-organizers.section size="2xl" content-width="wide" theme-color="primary" vertical-align="end" class="alternate aspect-2/1 md:aspect-3/1">
+    <x-organizers.section size="2xl" content-width="wide" theme-color="primary" vertical-align="end" class="dark aspect-2/1 md:aspect-3/1">
         <x-organizers.container size="md" text-align="center" vertical-spacing="2">            
            @include('partials.page-header')
         </x-organizers.container>

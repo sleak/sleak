@@ -140,7 +140,7 @@ class Header extends Composer
         $innerClasses->add('transition-all motion-reduce:transition-none duration-300 py-4 lg:py-3 border-gray-300/30');
 
         if ($isDark) {
-            $innerClasses->add('alternate');
+            $innerClasses->add('dark');
 
             if (! $isTransparent) {
                 $innerClasses->add('bg-white');

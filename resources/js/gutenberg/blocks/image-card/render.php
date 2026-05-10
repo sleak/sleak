@@ -31,7 +31,6 @@ echo Blade::render(
         :clickable="$clickable"
         :overlay="$overlay"
         :boxed="$boxed"
-        :tone="$tone"
         :has-link="$hasLink"
         :class="$className"
     >
@@ -63,7 +62,6 @@ echo Blade::render(
         'clickable' => !empty($attrs['clickable']),
         'overlay' => ($attrs['overlay'] ?? true) !== false,
         'boxed' => $boxed,
-        'tone' => $attrs['tone'] ?? null,
         'className' => $attrs['className'] ?? null,
         'imageId' => $imageId,
         'imageFocalPoint' => $imageFocalPoint,
