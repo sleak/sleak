@@ -9,6 +9,7 @@ import Alpine from 'alpinejs';
 import { accordion } from '@components/organizers/accordion.js';
 import { tabs } from '@components/organizers/tabs.js';
 import { video } from '@components/content/video.js';
+import { segment } from '@components/ui/segment.js';
 import focus from '@alpinejs/focus';
 import mask from '@alpinejs/mask';
 import collapse from '@alpinejs/collapse';
@@ -27,6 +28,7 @@ export function initBlockPreview() {
     Alpine.data('accordion', accordion);
     Alpine.data('tabs', tabs);
     Alpine.data('video', video);
+    Alpine.data('segment', segment);
 
     Alpine.plugin(focus);
     Alpine.plugin(mask);

@@ -5,6 +5,7 @@ import { offcanvas, openOffcanvas, closeAllOffcanvases } from '@components/ui/of
 import { modal, openModal, confirmModal } from '@components/ui/modal.js'
 import { combobox } from '@components/forms/combobox.js'
 import { dropdown } from '@components/ui/dropdown.js'
+import { segment } from '@components/ui/segment.js'
 import { accordion } from '@components/organizers/accordion.js'
 import { tabs } from '@components/organizers/tabs.js'
 import { initCarousels } from '@components/organizers/carousel.js'
@@ -55,6 +56,7 @@ function registerAlpineComponents() {
     Alpine.data('modal', modal);
     Alpine.data('combobox', combobox);
     Alpine.data('dropdown', dropdown);
+    Alpine.data('segment', segment);
     Alpine.data('accordion', accordion);
     Alpine.data('tabs', tabs);
     Alpine.data('video', video);

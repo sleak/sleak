@@ -1,0 +1,32 @@
+@if (! empty($items))
+    <nav {{ $attributes->merge($navAttr) }} @keydown="onSegmentKeydown($event)">
+        <div {!! $trackAttrHtml !!}>
+            <div
+                {!! $thumbAttrHtml !!}
+                :style="{
+                    width: 'calc((100% - 0.25rem) / ' + count + ')',
+                    transform: 'translateX(calc(' + activeIndex + ' * 100%))'
+                }"
+            ></div>
+
+            <div {!! $segmentsRowAttrHtml !!}>
+                @foreach ($preparedItems as $index => $row)
+                    @if ($row['hasHref'])
+                        <a
+                            {!! $row['linkAttrHtml'] !!}
+                            :class="isActive({{ $index }}) ? 'text-white' : 'text-gray-800'"
+                            x-bind:aria-current="isActive({{ $index }}) ? 'page' : null"
+                            @click="select({{ $index }}, @js($row['href']), $event)"
+                        >{!! $row['label'] !!}</a>
+                    @else
+                        <button
+                            {!! $row['buttonAttrHtml'] !!}
+                            :class="isActive({{ $index }}) ? 'text-white' : 'text-gray-800'"
+                            @click="select({{ $index }}, '', $event)"
+                        >{!! $row['label'] !!}</button>
+                    @endif
+                @endforeach
+            </div>
+        </div>
+    </nav>
+@endif

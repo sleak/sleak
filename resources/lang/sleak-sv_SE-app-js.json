@@ -142,12 +142,6 @@
       "Set the focal point for the image. This controls which part is prioritized when the image is cropped.": [
         "Ställ in fokuspunkten för bilden. Detta styr vilken del som prioriteras när bilden beskärs."
       ],
-      "Tone": [
-        "Tona"
-      ],
-      "Optional. Uses palette 500 colors mapped to tone classes on the block.": [
-        "Valfritt. Använder paletten 500 färger mappade till tonklasser på blocket."
-      ],
       "Aspect ratio": [
         "Bildförhållande"
       ],

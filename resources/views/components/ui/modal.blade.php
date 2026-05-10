@@ -39,7 +39,7 @@
         >
             @if($title)
                 <div
-                    class="flex items-center {{ $confirmation ? 'justify-center' : 'justify-between' }} border-b border-zinc-100 contrast-more:border-black px-5 py-4 md:px-7"
+                    class="flex items-center {{ $confirmation ? 'justify-center' : 'justify-between' }} border-b border-gray-100 contrast-more:border-black px-5 py-4 md:px-7"
                 >
                     @isset($header)
                         {!! $header !!}
@@ -72,7 +72,7 @@
             </div>
 
             @if(isset($footer))
-                <div class="flex items-center justify-end gap-3 border-t border-zinc-100 contrast-more:border-black px-5 py-4 md:px-7">
+                <div class="flex items-center justify-end gap-3 border-t border-gray-100 contrast-more:border-black px-5 py-4 md:px-7">
                     {{ $footer }}
                 </div>
             @endif

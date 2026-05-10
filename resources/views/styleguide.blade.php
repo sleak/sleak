@@ -238,20 +238,73 @@
                 </x-organizers.grid>
             </div>
 
+            <x-ui.heading :level="4" size="sm">General colors</x-ui.heading>
+
             <div class="space-y-4">
                 <x-ui.heading :level="4" size="sm">Green</x-ui.heading>
                 <x-organizers.grid cols="5" cols-md="11" gap="2">
-                    <div class="bg-green-50 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-950">50</div>
-                    <div class="bg-green-100 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-950">100</div>
-                    <div class="bg-green-200 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-950">200</div>
-                    <div class="bg-green-300 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-950">300</div>
-                    <div class="bg-green-400 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-950">400</div>
-                    <div class="bg-green-500 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-50">500</div>
-                    <div class="bg-green-600 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-50">600</div>
-                    <div class="bg-green-700 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-50">700</div>
-                    <div class="bg-green-800 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-50">800</div>
-                    <div class="bg-green-900 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-50">900</div>
-                    <div class="bg-green-950 aspect-square rounded-lg flex items-center justify-center text-xs font-medium text-green-50">950</div>
+                    <div class="bg-green-50 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-green-950">50</div>
+                    <div class="bg-green-100 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-green-950">100</div>
+                    <div class="bg-green-200 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-green-950">200</div>
+                    <div class="bg-green-300 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-green-950">300</div>
+                    <div class="bg-green-400 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-green-950">400</div>
+                    <div class="bg-green-500 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-green-50">500</div>
+                    <div class="bg-green-600 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-green-50">600</div>
+                    <div class="bg-green-700 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-green-50">700</div>
+                    <div class="bg-green-800 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-green-50">800</div>
+                    <div class="bg-green-900 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-green-50">900</div>
+                    <div class="bg-green-950 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-green-50">950</div>
+                </x-organizers.grid>
+            </div>
+
+            <div class="space-y-4">
+                <x-ui.heading :level="4" size="sm">Orange</x-ui.heading>
+                <x-organizers.grid cols="5" cols-md="11" gap="2">
+                    <div class="bg-orange-50 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-orange-950">50</div>
+                    <div class="bg-orange-100 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-orange-950">100</div>
+                    <div class="bg-orange-200 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-orange-950">200</div>
+                    <div class="bg-orange-300 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-orange-950">300</div>
+                    <div class="bg-orange-400 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-orange-950">400</div>
+                    <div class="bg-orange-500 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-orange-50">500</div>
+                    <div class="bg-orange-600 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-orange-50">600</div>
+                    <div class="bg-orange-700 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-orange-50">700</div>
+                    <div class="bg-orange-800 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-orange-50">800</div>
+                    <div class="bg-orange-900 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-orange-50">900</div>
+                    <div class="bg-orange-950 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-orange-50">950</div>
+                </x-organizers.grid>
+            </div>
+
+            <div class="space-y-4">
+                <x-ui.heading :level="4" size="sm">Blue</x-ui.heading>
+                <x-organizers.grid cols="5" cols-md="11" gap="2">
+                    <div class="bg-blue-50 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-blue-950">50</div>
+                    <div class="bg-blue-100 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-blue-950">100</div>
+                    <div class="bg-blue-200 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-blue-950">200</div>
+                    <div class="bg-blue-300 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-blue-950">300</div>
+                    <div class="bg-blue-400 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-blue-950">400</div>
+                    <div class="bg-blue-500 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-blue-50">500</div>
+                    <div class="bg-blue-600 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-blue-50">600</div>
+                    <div class="bg-blue-700 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-blue-50">700</div>
+                    <div class="bg-blue-800 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-blue-50">800</div>
+                    <div class="bg-blue-900 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-blue-50">900</div>
+                    <div class="bg-blue-950 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-blue-50">950</div>
+                </x-organizers.grid>
+            </div>
+
+            <div class="space-y-4">
+                <x-ui.heading :level="4" size="sm">Red</x-ui.heading>
+                <x-organizers.grid cols="5" cols-md="11" gap="2">
+                    <div class="bg-red-50 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-red-950">50</div>
+                    <div class="bg-red-100 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-red-950">100</div>
+                    <div class="bg-red-200 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-red-950">200</div>
+                    <div class="bg-red-300 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-red-950">300</div>
+                    <div class="bg-red-400 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-red-950">400</div>
+                    <div class="bg-red-500 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-red-50">500</div>
+                    <div class="bg-red-600 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-red-50">600</div>
+                    <div class="bg-red-700 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-red-50">700</div>
+                    <div class="bg-red-800 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-red-50">800</div>
+                    <div class="bg-red-900 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-red-50">900</div>
+                    <div class="bg-red-950 aspect-square rounded-lg flex items-center justify-center text-xs font-bold text-red-50">950</div>
                 </x-organizers.grid>
             </div>
         </x-organizers.container>
@@ -1660,6 +1713,127 @@
                             </div>
                         </x-organizers.grid-column>
                     </x-organizers.grid>
+                </div>
+            </div>
+
+            <!-- Segment -->
+            <div class="space-y-4">
+                <x-ui.heading :level="3" size="xl">Segment</x-ui.heading>
+                <p class="text-sm text-gray-600">A segmented control with a sliding thumb for a small set of options (for example language codes). Supports multiple segments, sizes, and a pill shape.</p>
+
+                <div class="space-y-4 mt-8">
+                    <x-ui.heading :level="4" size="lg">Default</x-ui.heading>
+                    <p class="text-sm text-gray-600">Rounded corners (pill off). Clicking a segment animates the thumb before navigation.</p>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <x-ui.segment
+                            :items="[
+                                ['label' => 'sv', 'href' => ''],
+                                ['label' => 'en', 'href' => ''],
+                            ]"
+                            :active-index="0"
+                            size="sm"
+                            aria-label="Example language toggle"
+                        />
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <x-ui.heading :level="4" size="lg">Pill</x-ui.heading>
+                    <p class="text-sm text-gray-600">Same as the header language switcher: rounded-full track and thumb.</p>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <x-ui.segment
+                            :items="[
+                                ['label' => 'sv', 'href' => ''],
+                                ['label' => 'en', 'href' => ''],
+                            ]"
+                            :active-index="1"
+                            size="sm"
+                            :pill="true"
+                            aria-label="Example pill segment"
+                        />
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <x-ui.heading :level="4" size="lg">Segment sizes</x-ui.heading>
+                    <p class="text-sm text-gray-600">Size follows the same scale as buttons.</p>
+                    <div class="space-y-4 max-w-xl">
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-bold text-gray-700 w-16 shrink-0">XS:</span>
+                            <x-ui.segment
+                                class="flex-1 min-w-0"
+                                size="xs"
+                                :pill="true"
+                                :items="[
+                                    ['label' => 'One', 'href' => ''],
+                                    ['label' => 'Two', 'href' => ''],
+                                    ['label' => 'Three', 'href' => ''],
+                                ]"
+                                :active-index="0"
+                                aria-label="Extra small segment"
+                            />
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-bold text-gray-700 w-16 shrink-0">SM:</span>
+                            <x-ui.segment
+                                class="flex-1 min-w-0"
+                                size="sm"
+                                :pill="true"
+                                :items="[
+                                    ['label' => 'One', 'href' => ''],
+                                    ['label' => 'Two', 'href' => ''],
+                                    ['label' => 'Three', 'href' => ''],
+                                ]"
+                                :active-index="0"
+                                aria-label="Small segment"
+                            />
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-bold text-gray-700 w-16 shrink-0">MD:</span>
+                            <x-ui.segment
+                                class="flex-1 min-w-0"
+                                size="md"
+                                :pill="true"
+                                :items="[
+                                    ['label' => 'One', 'href' => ''],
+                                    ['label' => 'Two', 'href' => ''],
+                                    ['label' => 'Three', 'href' => ''],
+                                ]"
+                                :active-index="0"
+                                aria-label="Medium segment"
+                            />
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-bold text-gray-700 w-16 shrink-0">LG:</span>
+                            <x-ui.segment
+                                class="flex-1 min-w-0"
+                                size="lg"
+                                :pill="true"
+                                :items="[
+                                    ['label' => 'One', 'href' => ''],
+                                    ['label' => 'Two', 'href' => ''],
+                                    ['label' => 'Three', 'href' => ''],
+                                ]"
+                                :active-index="0"
+                                aria-label="Large segment"
+                            />
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-bold text-gray-700 w-16 shrink-0">XL:</span>
+                            <x-ui.segment
+                                class="flex-1 min-w-0"
+                                size="xl"
+                                :pill="true"
+                                :items="[
+                                    ['label' => 'One', 'href' => ''],
+                                    ['label' => 'Two', 'href' => ''],
+                                    ['label' => 'Three', 'href' => ''],
+                                ]"
+                                :active-index="0"
+                                aria-label="Extra large segment"
+                            />
+                        </div>
+                    </div>
                 </div>
             </div>
 
