@@ -38,6 +38,7 @@ class CoreImage
         $focalPoint = $attrs['focalPoint'] ?? null;
         $scale = $attrs['scale'] ?? null;
         $caption = $this->resolveCoreImageCaption($attrs, $content);
+        $showCaption = $this->blockHtmlHasFigcaption($content);
         $sizeSlug = $attrs['sizeSlug'] ?? 'large';
         $align = $attrs['align'] ?? null;
         $className = $attrs['className'] ?? '';
@@ -52,6 +53,24 @@ class CoreImage
 
         $rounded = str_contains($figureClass, 'is-style-rounded');
 
+        $fillContainer = ! $this->coreImageHasCustomDimensions($attrs);
+
+        $serializedImgAttrs = $this->parseCoreImageImgFromSavedContent($content);
+        if (
+            ($serializedImgAttrs['style'] ?? null) === null
+            && ($serializedImgAttrs['width'] ?? null) === null
+            && ($serializedImgAttrs['height'] ?? null) === null
+            && $this->coreImageHasCustomDimensions($attrs)
+        ) {
+            $serializedImgAttrs = $this->buildCoreImageSerializedImgFromAttrs($attrs, $id);
+        }
+
+        $serializedImgAttrs = array_filter(
+            $serializedImgAttrs,
+            static fn ($v) => $v !== null && $v !== ''
+        );
+        $serializedImgAttrs = $serializedImgAttrs === [] ? null : $serializedImgAttrs;
+
         return Blade::render(
             '<x-content.image
                 :id="$id"
@@ -62,9 +81,12 @@ class CoreImage
                 :object-fit="$scale"
                 :aspect-ratio="$aspectRatio"
                 :caption="$caption"
+                :show-caption="$showCaption"
                 :link="$link"
                 :figure-class="$figureClass ?: null"
                 :rounded="$rounded"
+                :fill-container="$fillContainer"
+                :serialized-img-attrs="$serializedImgAttrs"
             />',
             [
                 'id' => $id,
@@ -75,9 +97,12 @@ class CoreImage
                 'sizeSlug' => $sizeSlug,
                 'aspectRatio' => $aspectRatio,
                 'caption' => $caption,
+                'showCaption' => $showCaption,
                 'link' => $link,
                 'figureClass' => $figureClass ?: null,
                 'rounded' => $rounded,
+                'fillContainer' => $fillContainer,
+                'serializedImgAttrs' => $serializedImgAttrs,
             ]
         );
     }
@@ -180,13 +205,26 @@ class CoreImage
         return trim($this->getInnerHtml($nodes->item(0)));
     }
 
+    public static function blockHtmlHasFigcaption(string $content): bool
+    {
+        if ($content === '') {
+            return false;
+        }
+
+        $dom = self::loadHtmlFragment($content);
+
+        return $dom->getElementsByTagName('figcaption')->length > 0;
+    }
+
     /**
      * Load HTML fragment into DOMDocument.
      */
-    protected function loadHtmlFragment(string $html): \DOMDocument
+    public static function loadHtmlFragment(string $html): \DOMDocument
     {
         $dom = new \DOMDocument();
-        @$dom->loadHTML('<div>' . $html . '</div>');
+        // loadHTML() treats input as ISO-8859-1 unless UTF-8 is declared; Gutenberg HTML is UTF-8.
+        $markup = '<?xml encoding="UTF-8">' . '<div>' . $html . '</div>';
+        @$dom->loadHTML($markup);
 
         return $dom;
     }
@@ -288,5 +326,174 @@ class CoreImage
         }
         
         return $result;
+    }
+
+    /**
+     * True when the block has explicit width and/or height from the editor (resize / dimensions).
+     */
+    protected function coreImageHasCustomDimensions(array $attrs): bool
+    {
+        $width = $attrs['width'] ?? null;
+        $height = $attrs['height'] ?? null;
+
+        return $this->coreImageDimensionIsSet($width) || $this->coreImageDimensionIsSet($height);
+    }
+
+    /**
+     * @param mixed $value
+     */
+    protected function coreImageDimensionIsSet($value): bool
+    {
+        if ($value === null || $value === '' || $value === false) {
+            return false;
+        }
+
+        if (is_numeric($value)) {
+            return (float) $value > 0;
+        }
+
+        if (is_string($value)) {
+            $trimmed = trim($value);
+
+            return $trimmed !== '' && $trimmed !== '0' && $trimmed !== '0px';
+        }
+
+        return true;
+    }
+
+    /**
+     * Read width, height, style, and class from the first <img> in core/image saved HTML.
+     * Matches what WordPress serializes (aspect-ratio, width: Npx, height:auto, wp-image-{id}, etc.).
+     *
+     * @return array{width?: string|null, height?: string|null, style?: string|null, class?: string|null}
+     */
+    protected function parseCoreImageImgFromSavedContent(string $content): array
+    {
+        $empty = ['width' => null, 'height' => null, 'style' => null, 'class' => null];
+
+        if ($content === '' || ! class_exists('WP_HTML_Tag_Processor')) {
+            return $empty;
+        }
+
+        $processor = new \WP_HTML_Tag_Processor($content);
+
+        if (! $processor->next_tag('img')) {
+            return $empty;
+        }
+
+        return [
+            'width' => $this->normalizeImgAttributeString($processor->get_attribute('width')),
+            'height' => $this->normalizeImgAttributeString($processor->get_attribute('height')),
+            'style' => $this->normalizeImgAttributeString($processor->get_attribute('style')),
+            'class' => $this->normalizeImgAttributeString($processor->get_attribute('class')),
+        ];
+    }
+
+    /**
+     * When saved HTML is missing dimensions/style on <img>, approximate Gutenberg’s inline styles from block attrs + attachment metadata.
+     *
+     * @param array<string, mixed> $attrs
+     * @return array{width?: string|null, height?: string|null, style?: string|null, class?: string|null}
+     */
+    protected function buildCoreImageSerializedImgFromAttrs(array $attrs, ?int $attachmentId): array
+    {
+        $empty = ['width' => null, 'height' => null, 'style' => null, 'class' => null];
+
+        $wAttr = $attrs['width'] ?? null;
+        $hAttr = $attrs['height'] ?? null;
+
+        if (($wAttr === null || $wAttr === '') && ($hAttr === null || $hAttr === '')) {
+            return $empty;
+        }
+
+        $meta = ($attachmentId && function_exists('wp_get_attachment_metadata'))
+            ? wp_get_attachment_metadata($attachmentId)
+            : null;
+        $mw = isset($meta['width']) ? (float) $meta['width'] : null;
+        $mh = isset($meta['height']) ? (float) $meta['height'] : null;
+
+        $styleParts = [];
+
+        if ($wAttr !== null && $wAttr !== '') {
+            $styleParts[] = 'width:' . $this->normalizeCssDimension((string) $wAttr);
+        }
+
+        if ($hAttr !== null && $hAttr !== '' && strtolower((string) $hAttr) !== 'auto') {
+            $styleParts[] = 'height:' . $this->normalizeCssDimension((string) $hAttr);
+        } else {
+            $styleParts[] = 'height:auto';
+        }
+
+        $class = $attachmentId ? 'wp-image-' . $attachmentId : null;
+
+        $htmlW = ($mw && $mw > 0) ? (string) (int) $mw : $this->normalizeImgDimensionAttr($wAttr);
+        $htmlH = ($mh && $mh > 0) ? (string) (int) $mh : $this->normalizeImgDimensionAttr($hAttr);
+
+        return [
+            'width' => $htmlW,
+            'height' => $htmlH,
+            'style' => $styleParts !== [] ? implode(';', $styleParts) : null,
+            'class' => $class,
+        ];
+    }
+
+    /**
+     * @param mixed $value
+     */
+    protected function normalizeImgAttributeString($value): ?string
+    {
+        if ($value === null || $value === false) {
+            return null;
+        }
+
+        $s = trim((string) $value);
+
+        return $s !== '' ? $s : null;
+    }
+
+    /**
+     * width/height HTML attributes: digits only (Gutenberg / browser output).
+     *
+     * @param mixed $value
+     */
+    protected function normalizeImgDimensionAttr($value): ?string
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+
+        if (is_numeric($value)) {
+            return (string) (int) $value;
+        }
+
+        $s = trim((string) $value);
+        if (preg_match('/^(\d+(?:\.\d+)?)px$/i', $s, $m)) {
+            return (string) (int) round((float) $m[1]);
+        }
+
+        if (is_numeric($s)) {
+            return (string) (int) $s;
+        }
+
+        return null;
+    }
+
+    protected function normalizeCssDimension(string $value): string
+    {
+        $t = trim($value);
+
+        if ($t === '') {
+            return $t;
+        }
+
+        if (preg_match('/^-?\d+(\.\d+)?(px|%|em|rem|vh|vw)?$/i', $t)) {
+            return $t;
+        }
+
+        if (is_numeric($t)) {
+            return $t . 'px';
+        }
+
+        return $t;
     }
 }

@@ -54,6 +54,13 @@ class Image extends Component
     public $aspectRatioWrapperClasses = null;
 
     /**
+     * Object fit: cover, contain, etc.
+     *
+     * @var string
+     */
+    public string $objectFit;
+
+    /**
      * Create the component instance.
      */
     public function __construct(
@@ -107,11 +114,11 @@ class Image extends Component
         public string $loading = 'lazy',
 
         /**
-         * Object fit: cover, contain, etc.
+         * Object fit: cover, contain, etc. Null defaults to cover (e.g. core/image when scale is unset).
          *
-         * @var string
+         * @var string|null
          */
-        public string $objectFit = 'cover',
+        ?string $objectFit = null,
 
         /**
          * Additional CSS classes.
@@ -154,8 +161,23 @@ class Image extends Component
          * @var bool
          */
         public bool $showCaption = true,
+
+        /**
+         * Stretch image and figure with w-full / h-full (fill aspect or full-width layout).
+         * False when explicit dimensions should win (e.g. core/image with custom width/height).
+         *
+         * @var bool
+         */
+        public bool $fillContainer = true,
+
+        /**
+         * From core/image saved HTML: preserve intrinsic width/height, layout styles, wp-image-{id}.
+         *
+         * @var array{width?: string, height?: string, style?: string, class?: string}|null
+         */
+        public ?array $serializedImgAttrs = null,
     ) {
-        $this->objectFit = $this->objectFit ?? 'cover';
+        $this->objectFit = $objectFit ?? 'cover';
         $this->link = $this->normalizeLink($this->link);
         $this->hasLink = $this->linkHasHref($this->link);
         $this->linkAttributes = $this->buildLinkAttributes($this->link);
@@ -306,6 +328,31 @@ class Image extends Component
     }
 
     /**
+     * Merge serialized block styles with focal-point object-position (focal wins for object-position).
+     */
+    protected function mergeImageInlineStyles(?string $fromSerialized, string $objectPosition): string
+    {
+        $rules = [];
+
+        if ($fromSerialized !== null && $fromSerialized !== '') {
+            foreach (explode(';', $fromSerialized) as $rule) {
+                $rule = trim($rule);
+                if ($rule === '') {
+                    continue;
+                }
+                if (stripos($rule, 'object-position:') === 0) {
+                    continue;
+                }
+                $rules[] = $rule;
+            }
+        }
+
+        $rules[] = 'object-position: ' . $objectPosition;
+
+        return implode('; ', $rules);
+    }
+
+    /**
      * Build the image markup.
      *
      * @return string
@@ -313,6 +360,10 @@ class Image extends Component
     protected function buildImageMarkup(): string
     {
         $objectPosition = $this->resolveObjectPosition();
+        $mergedStyle = $this->mergeImageInlineStyles(
+            ($this->serializedImgAttrs ?? [])['style'] ?? null,
+            $objectPosition,
+        );
 
         $attachment = $this->getAttachment();
         if ($attachment) {
@@ -322,8 +373,18 @@ class Image extends Component
                 'class' => $classes,
                 'alt' => $this->alt ?? $attachment->alt(),
                 'loading' => $this->loading,
-                'style' => 'object-position: ' . $objectPosition,
+                'style' => $mergedStyle,
             ];
+
+            $ser = $this->serializedImgAttrs ?? [];
+
+            if (!empty($ser['width'])) {
+                $attr['width'] = $ser['width'];
+            }
+
+            if (!empty($ser['height'])) {
+                $attr['height'] = $ser['height'];
+            }
 
             return $attachment->imageElement($this->size, $attr);
         }
@@ -331,15 +392,29 @@ class Image extends Component
         if ($this->url !== null && $this->url !== '') {
             $classes = $this->buildImageClasses();
             $resolvedAlt = $this->alt ?? '';
+            $ser = $this->serializedImgAttrs ?? [];
+            $w = $ser['width'] ?? '';
+            $h = $ser['height'] ?? '';
+            $dimAttrs = '';
+            if ($w !== '') {
+                $dimAttrs .= ' width="' . esc_attr($w) . '"';
+            }
+            if ($h !== '') {
+                $dimAttrs .= ' height="' . esc_attr($h) . '"';
+            }
+
+            $inlineStyle = trim(
+                'object-fit: ' . $this->objectFit . '; ' . $mergedStyle,
+            );
 
             return sprintf(
-                '<img src="%s" alt="%s" loading="%s" class="%s" style="object-fit: %s; object-position: %s" decoding="async" />',
+                '<img src="%s" alt="%s" loading="%s" class="%s" style="%s" decoding="async"%s />',
                 esc_url($this->url),
                 esc_attr($resolvedAlt),
                 esc_attr($this->loading),
                 esc_attr($classes),
-                esc_attr($this->objectFit),
-                esc_attr($objectPosition)
+                esc_attr($inlineStyle),
+                $dimAttrs,
             );
         }
 
@@ -354,12 +429,17 @@ class Image extends Component
     protected function buildImageClasses(): string
     {
         $classes = new ClassFactory();
-        $classes->apply('block w-full');
 
-        if (!$this->class || !preg_match('/\bh-/', $this->class)) {
-            $classes->apply('h-full');
+        if ($this->fillContainer) {
+            $classes->apply('block w-full');
+
+            if (!$this->class || !preg_match('/\bh-/', $this->class)) {
+                $classes->apply('h-full');
+            }
+        } else {
+            $classes->apply('max-w-full h-auto');
         }
-        
+
         $classes->apply('object-' . $this->objectFit);
 
         if ($this->rounded) {
@@ -368,6 +448,12 @@ class Image extends Component
 
         if ($this->class) {
             $classes->add($this->class);
+        }
+
+        $ser = $this->serializedImgAttrs ?? [];
+
+        if (!empty($ser['class'])) {
+            $classes->add($ser['class']);
         }
 
         return $classes->get();
@@ -386,9 +472,14 @@ class Image extends Component
         if (!$this->aspectRatio) {
             return null;
         }
-        
+
         $classes = new ClassFactory();
-        $classes->apply('w-full h-full overflow-hidden');
+
+        if ($this->fillContainer) {
+            $classes->apply('w-full h-full overflow-hidden');
+        } else {
+            $classes->apply('w-full overflow-hidden max-w-full');
+        }
 
         $ratio = $this->aspectRatio;
 
@@ -426,7 +517,7 @@ class Image extends Component
         $classes = new ClassFactory();
         $classes->apply('space-y-2');
 
-        if ($this->size === 'full') {
+        if ($this->fillContainer) {
             $classes->apply('w-full h-full');
         }
 

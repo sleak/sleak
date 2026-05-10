@@ -1,10 +1,11 @@
 /* Default content links */
-a[data-type="link"] {
+a[data-type] {
     @apply inline-flex;
     @apply items-center;
     @apply font-medium;
     @apply !underline underline-offset-3;
     @apply decoration-1 !decoration-primary-500 hover:decoration-primary-600;
+    @apply text-gray-900;
     @apply transition-all duration-200;
     @apply hover:underline-offset-4;
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2;
@@ -36,10 +37,6 @@ a[data-type="link"] {
             mask-image: url("@heroicons/o-arrow-up-right.svg");
         }
     }
-}
-
-a[data-type="link"] {
-    @apply text-gray-900;
 }
 
 a:where(:not(.wp-element-button)) {
@@ -83,4 +80,11 @@ ol.wp-block-list {
 .wp-block-image,
 :where(figure) {
     margin-bottom: revert-layer;
+}
+
+/* Embeds */
+.wp-block-embed iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
 }
