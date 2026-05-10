@@ -1,4 +1,4 @@
-import { ToolbarGroup, ToolbarButton, Popover } from '@wordpress/components';
+import { ToolbarGroup, ToolbarButton, Popover, TextControl } from '@wordpress/components';
 import { BlockControls, __experimentalLinkControl as LinkControl } from '@wordpress/block-editor';
 import { useState, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
@@ -12,34 +12,39 @@ const IconToolbar = ({ attributes, setAttributes }) => {
     const isLink = (link?.href || link?.url) ? true : false;
     const showLinkControl = element === 'a' || element === 'button' || isLink;
 
-    const onChangeLink = (newLink) => {
-        const url = newLink?.url;
-        if (!newLink || !url || url.trim() === '') {
-            removeLink();
-            setIsLinkPickerVisible(false);
-            return;
-        }
-
+    const removeLink = () => {
         setAttributes({
             link: {
-                ...attributes.link,
-                href: url.trim(),
-                title: newLink.title || '',
-                target: newLink.opensInNewTab ? '_blank' : '',
-                rel: newLink.opensInNewTab ? 'noopener noreferrer' : '',
+                href: '',
+                title: '',
+                ariaLabel: '',
+                target: '',
+                rel: '',
                 download: '',
             },
         });
         setIsLinkPickerVisible(false);
     };
 
-    const removeLink = () => {
+    const onChangeLink = (newLink) => {
+        const url = newLink?.url;
+        if (!newLink || !url || url.trim() === '') {
+            removeLink();
+            return;
+        }
+
+        const pickedTitle =
+            newLink.title && String(newLink.title).trim()
+                ? newLink.title
+                : attributes.link?.title || '';
+
         setAttributes({
             link: {
-                href: '',
-                title: '',
-                target: '',
-                rel: '',
+                ...attributes.link,
+                href: url.trim(),
+                title: pickedTitle,
+                target: newLink.opensInNewTab ? '_blank' : '',
+                rel: newLink.opensInNewTab ? 'noopener noreferrer' : '',
                 download: '',
             },
         });
@@ -88,41 +93,92 @@ const IconToolbar = ({ attributes, setAttributes }) => {
                     position="bottom center"
                     onClose={() => setIsLinkPickerVisible(false)}
                 >
-                    <LinkControl
-                        searchInputPlaceholder={__(
-                            'Search or type URL',
-                            'sleak'
-                        )}
-                        value={
-                            link?.href || link?.url
-                                ? {
-                                      url: link?.href || link?.url || '',
-                                      opensInNewTab: link?.target === '_blank',
-                                  }
-                                : undefined
-                        }
-                        onChange={onChangeLink}
-                        onRemove={removeLink}
-                        hasRichPreviews={false}
-                        forceIsEditingLink={isLinkPickerVisible}
-                        settings={[
-                            {
-                                id: 'opensInNewTab',
-                                title: __('Open in new tab', 'sleak'),
-                                onChange: (isChecked) =>
+                    <div
+                        style={{
+                            minWidth: '360px',
+                            paddingBottom: '12px',
+                        }}
+                    >
+                        <LinkControl
+                            searchInputPlaceholder={__(
+                                'Search or type URL',
+                                'sleak'
+                            )}
+                            value={
+                                link?.href || link?.url
+                                    ? {
+                                          url: link?.href || link?.url || '',
+                                          opensInNewTab: link?.target === '_blank',
+                                      }
+                                    : undefined
+                            }
+                            onChange={onChangeLink}
+                            onRemove={removeLink}
+                            hasRichPreviews={false}
+                            forceIsEditingLink={isLinkPickerVisible}
+                            settings={[
+                                {
+                                    id: 'opensInNewTab',
+                                    title: __('Open in new tab', 'sleak'),
+                                    onChange: (isChecked) =>
+                                        setAttributes({
+                                            link: {
+                                                ...attributes.link,
+                                                target: isChecked ? '_blank' : '',
+                                                rel: isChecked
+                                                    ? 'noopener noreferrer'
+                                                    : '',
+                                            },
+                                        }),
+                                    checked: link?.target === '_blank',
+                                },
+                            ]}
+                        />
+                        <div
+                            className="space-y-4"
+                            style={{
+                                marginTop: '12px',
+                                paddingLeft: '16px',
+                                paddingRight: '16px',
+                            }}
+                        >
+                            <TextControl
+                                label={__(
+                                    'Accessible name (aria-label)',
+                                    'sleak'
+                                )}
+                                value={link?.ariaLabel ?? ''}
+                                onChange={(value) =>
                                     setAttributes({
                                         link: {
-                                            ...attributes.link,
-                                            target: isChecked ? '_blank' : '',
-                                            rel: isChecked
-                                                ? 'noopener noreferrer'
-                                                : '',
+                                            ...link,
+                                            ariaLabel: value,
                                         },
-                                    }),
-                                checked: link?.target === '_blank',
-                            },
-                        ]}
-                    />
+                                    })
+                                }
+                                help={__(
+                                    'Describe the link for assistive technologies (recommended for icon-only links).',
+                                    'sleak'
+                                )}
+                            />
+                            <TextControl
+                                label={__('Title (tooltip)', 'sleak')}
+                                value={link?.title ?? ''}
+                                onChange={(value) =>
+                                    setAttributes({
+                                        link: {
+                                            ...link,
+                                            title: value,
+                                        },
+                                    })
+                                }
+                                help={__(
+                                    'Shown as a native tooltip on hover.',
+                                    'sleak'
+                                )}
+                            />
+                        </div>
+                    </div>
                 </Popover>
             )}
         </>

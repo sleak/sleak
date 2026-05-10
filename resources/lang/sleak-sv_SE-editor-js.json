@@ -55,8 +55,26 @@
       "Open in new tab": [
         "Öppna i ny flik"
       ],
+      "Accessible name (aria-label)": [
+        "Tillgängligt namn (aria-etikett)"
+      ],
+      "Describe the link for assistive technologies (recommended for icon-only links).": [
+        "Beskriv länken för hjälpmedelsteknik (rekommenderas för länkar med endast ikoner)."
+      ],
+      "Title (tooltip)": [
+        "Titel (tooltip)"
+      ],
+      "Shown as a native tooltip on hover.": [
+        "Visas som en tooltip när muspekaren hålls över."
+      ],
       "Gap": [
         "Mellanrum"
+      ],
+      "Row settings": [
+        "Radinställningar"
+      ],
+      "Wrap": [
+        "Bryt"
       ],
       "Gap Settings": [
         "Mellanrumsinställningar"
@@ -84,6 +102,78 @@
       ],
       "Wrap buttons": [
         "Radbryt knappar"
+      ],
+      "Stack settings": [
+        "Stackinställningar"
+      ],
+      "Title": [
+        "Titel"
+      ],
+      "Accessible name for the link (aria-label).": [
+        "Tillgängligt namn för länken (aria-label)."
+      ],
+      "Replace image": [
+        "Ersätt bild"
+      ],
+      "Remove image": [
+        "Ta bort bild"
+      ],
+      "Square": [
+        "Kvadrat"
+      ],
+      "Auto": [
+        "Auto"
+      ],
+      "Image": [
+        "Bild"
+      ],
+      "Layout": [
+        "Layout"
+      ],
+      "Text…": [
+        "Text…"
+      ],
+      "Select image": [
+        "Välj bild"
+      ],
+      "Image focal point": [
+        "Bildens fokuspunkt"
+      ],
+      "Set the focal point for the image. This controls which part is prioritized when the image is cropped.": [
+        "Ställ in fokuspunkten för bilden. Detta styr vilken del som prioriteras när bilden beskärs."
+      ],
+      "Tone": [
+        "Tona"
+      ],
+      "Optional. Uses palette 500 colors mapped to tone classes on the block.": [
+        "Valfritt. Använder paletten 500 färger mappade till tonklasser på blocket."
+      ],
+      "Aspect ratio": [
+        "Bildförhållande"
+      ],
+      "Landscape": [
+        "Landskap"
+      ],
+      "Portrait": [
+        "Porträtt"
+      ],
+      "Wide": [
+        "Bred"
+      ],
+      "Stretch height": [
+        "Stretcha höjd"
+      ],
+      "Rounded frame": [
+        "Rundad ram"
+      ],
+      "Adds rounded corners to the card. Turn off for a flush, edge-to-edge look.": [
+        "Lägger till rundade hörn på kortet. Stäng av för ett slätt, kant-till-kant-utseende."
+      ],
+      "Clickable (image zoom)": [
+        "Klickbar (bildzoom)"
+      ],
+      "Gradient overlay": [
+        "Gradientöverlägg"
       ],
       "Tabs": [
         "Flikar"
@@ -157,6 +247,78 @@
       "Accordion item title...": [
         "Titel på dragspelsartikel..."
       ],
+      "Theme": [
+        "Tema"
+      ],
+      "Type": [
+        "Typ"
+      ],
+      "Extra Small": [
+        "Extra liten"
+      ],
+      "Small": [
+        "Liten"
+      ],
+      "Large": [
+        "Stor"
+      ],
+      "Extra Large": [
+        "Extra stor"
+      ],
+      "Pill": [
+        "Pill"
+      ],
+      "Icon": [
+        "Ikon"
+      ],
+      "Medium": [
+        "Medium"
+      ],
+      "Appearance": [
+        "Utseende"
+      ],
+      "Default": [
+        "Standard"
+      ],
+      "Boxed": [
+        "Boxad"
+      ],
+      "Theme color": [
+        "Temafärg"
+      ],
+      "Clickable (hover scale)": [
+        "Klickbar (hoverskala)"
+      ],
+      "Left": [
+        "Vänster"
+      ],
+      "Right": [
+        "Höger"
+      ],
+      "Pick an icon": [
+        "Välj en ikon"
+      ],
+      "Media type": [
+        "Medietyp"
+      ],
+      "XS": [
+        "XS"
+      ],
+      "Image position": [
+        "Bildposition"
+      ],
+      "Stretch": [
+        "Stretch"
+      ],
+      "Arrow indicator": [
+        "Pil indikator"
+      ],
+      "Fill media column": [
+        "Fyll mediekolumnen"
+      ],
+      "Stretch the icon to the full width and height of the image area (default type only).": [
+        "Sträck ut ikonen till bildområdets fulla bredd och höjd (endast standardtyp)."
+      ],
       "Tab content...": [
         "Flikinhåll..."
       ],
@@ -184,23 +346,8 @@
       "Theme Color": [
         "Temafärg"
       ],
-      "Extra Small": [
-        "Extra liten"
-      ],
-      "Small": [
-        "Liten"
-      ],
       "Standard": [
         "Standard"
-      ],
-      "Large": [
-        "Stor"
-      ],
-      "Extra Large": [
-        "Extra stor"
-      ],
-      "Pill": [
-        "Pill"
       ],
       "Light": [
         "Ljus"
@@ -208,32 +355,23 @@
       "Arrow": [
         "Pil"
       ],
+      "Extra small": [
+        "Extra liten"
+      ],
+      "Boxed (rounded frame)": [
+        "Inramad (rundad ram)"
+      ],
+      "Rounded container and padding. Theme color fills the card when boxed. Turn off for a minimal layout.": [
+        "Rundad förpackning och utfyllnad. Temafärgen fyller kortet när det är inramat. Stäng av för en minimalistisk layout."
+      ],
       "Dark Mode": [
         "Mörkt läge"
-      ],
-      "Medium": [
-        "Medium"
-      ],
-      "Appearance": [
-        "Utseende"
       ],
       "Background Color": [
         "Bakgrundsfärg"
       ],
-      "Theme": [
-        "Tema"
-      ],
-      "Type": [
-        "Typ"
-      ],
       "Icon Settings": [
         "Ikoninställningar"
-      ],
-      "Default": [
-        "Standard"
-      ],
-      "Boxed": [
-        "Boxad"
       ],
       "Cursor": [
         "Markör"
@@ -319,11 +457,14 @@
       "Spacing": [
         "Mellanrum"
       ],
-      "Layout": [
-        "Layout"
-      ],
       "Position relative": [
         "Position relativ"
+      ],
+      "Link Settings": [
+        "Länkinställningar"
+      ],
+      "Underline": [
+        "Understräck"
       ],
       "Alert Settings": [
         "Varningsinställningar"
@@ -412,9 +553,6 @@
       "Tab settings": [
         "Flikinställningar"
       ],
-      "Theme color": [
-        "Temafärg"
-      ],
       "Color for the active tab.": [
         "Färg för den aktiva fliken."
       ],
@@ -441,12 +579,6 @@
       ],
       "Set background image": [
         "Ange bakgrundsbild"
-      ],
-      "Replace image": [
-        "Ersätt bild"
-      ],
-      "Remove image": [
-        "Ta bort bild"
       ],
       "Background Size": [
         "Bakgrundsstorlek"

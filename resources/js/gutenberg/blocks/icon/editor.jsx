@@ -182,7 +182,14 @@ export default function Edit({ attributes, setAttributes }) {
                             if (value === 'a' && !isLink) {
                                 setAttributes({ 
                                     element: value,
-                                    link: { href: '', title: '', target: '', rel: '', download: '' }
+                                    link: {
+                                        href: '',
+                                        title: '',
+                                        ariaLabel: '',
+                                        target: '',
+                                        rel: '',
+                                        download: ''
+                                    }
                                 });
                             } else {
                                 setAttributes({ element: value });

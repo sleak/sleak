@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Sleak 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sleak\n"
 "POT-Creation-Date: 2025-11-03T00:11:15+00:00\n"
-"PO-Revision-Date: 2026-05-10 22:11+0200\n"
+"PO-Revision-Date: 2026-05-10 22:47+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: sv_SE\n"
@@ -1284,11 +1284,11 @@ msgstr "Div"
 msgid "Link"
 msgstr "Länk"
 
-#: resources/js/gutenberg/blocks/icon/editor.jsx:195
+#: resources/js/gutenberg/blocks/icon/editor.jsx:202
 msgid "Custom Class"
 msgstr "Anpassad klass"
 
-#: resources/js/gutenberg/blocks/icon/editor.jsx:198
+#: resources/js/gutenberg/blocks/icon/editor.jsx:205
 msgid "Add custom CSS classes"
 msgstr "Lägg till anpassade CSS-klasser"
 
@@ -1299,7 +1299,7 @@ msgstr "Välj ikon"
 
 #: resources/js/gutenberg/blocks/button/toolbar.jsx:67
 #: resources/js/gutenberg/blocks/card/toolbar.jsx:60
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:65
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:70
 #: resources/js/gutenberg/blocks/link/toolbar.jsx:59
 #: resources/js/gutenberg/blocks/media/toolbar.jsx:87
 msgid "Edit Link"
@@ -1307,7 +1307,7 @@ msgstr "Redigera länk"
 
 #: resources/js/gutenberg/blocks/button/toolbar.jsx:68
 #: resources/js/gutenberg/blocks/card/toolbar.jsx:61
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:66
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:71
 #: resources/js/gutenberg/blocks/link/toolbar.jsx:60
 #: resources/js/gutenberg/blocks/media/toolbar.jsx:88
 msgid "Insert Link"
@@ -1315,7 +1315,7 @@ msgstr "Infoga länk"
 
 #: resources/js/gutenberg/blocks/button/toolbar.jsx:78
 #: resources/js/gutenberg/blocks/card/toolbar.jsx:69
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:76
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:81
 #: resources/js/gutenberg/blocks/link/toolbar.jsx:70
 #: resources/js/gutenberg/blocks/media/toolbar.jsx:96
 msgid "Remove Link"
@@ -1323,7 +1323,7 @@ msgstr "Ta bort länk"
 
 #: resources/js/gutenberg/blocks/button/toolbar.jsx:92
 #: resources/js/gutenberg/blocks/card/toolbar.jsx:89
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:92
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:103
 #: resources/js/gutenberg/blocks/link/toolbar.jsx:90
 #: resources/js/gutenberg/blocks/media/toolbar.jsx:116
 msgid "Search or type URL"
@@ -1331,7 +1331,7 @@ msgstr "Sök eller skriv URL"
 
 #: resources/js/gutenberg/blocks/button/toolbar.jsx:111
 #: resources/js/gutenberg/blocks/card/toolbar.jsx:110
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:111
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:122
 #: resources/js/gutenberg/blocks/link/toolbar.jsx:109
 #: resources/js/gutenberg/blocks/media/toolbar.jsx:137
 msgid "Open in new tab"
@@ -1346,11 +1346,6 @@ msgstr "Inga ikoner tillgängliga"
 #, php-format
 msgid "Nothing found for \"%s\""
 msgstr "Inget hittades för \"%s\""
-
-#: public/build/assets/theme.json
-msgctxt "Font family name"
-msgid "serif"
-msgstr "serif"
 
 #: app/Admin/IconAjax.php:54
 msgid "Icon identifier is required."
@@ -2463,3 +2458,23 @@ msgstr ""
 msgctxt "block description"
 msgid "Vertikal layout för innehållsblock."
 msgstr ""
+
+#: resources/views/components/navigation/breadcrumb.blade.php:12
+msgid "Breadcrumbs"
+msgstr "Brödsmulor"
+
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:146
+msgid "Accessible name (aria-label)"
+msgstr "Tillgängligt namn (aria-etikett)"
+
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:159
+msgid "Describe the link for assistive technologies (recommended for icon-only links)."
+msgstr "Beskriv länken för hjälpmedelsteknik (rekommenderas för länkar med endast ikoner)."
+
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:165
+msgid "Title (tooltip)"
+msgstr "Titel (tooltip)"
+
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:175
+msgid "Shown as a native tooltip on hover."
+msgstr "Visas som en tooltip när muspekaren hålls över."

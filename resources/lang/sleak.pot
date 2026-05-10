@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-10T19:54:32+00:00\n"
+"POT-Creation-Date: 2026-05-10T20:45:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sleak\n"
@@ -801,6 +801,10 @@ msgstr ""
 msgid "Main navigation"
 msgstr ""
 
+#: resources/views/components/navigation/breadcrumb.blade.php:12
+msgid "Breadcrumbs"
+msgstr ""
+
 #: resources/views/components/navigation/vertical-menu-item.blade.php:50
 msgid "Close submenu"
 msgstr ""
@@ -1115,7 +1119,7 @@ msgstr ""
 
 #: resources/js/gutenberg/blocks/button/toolbar.jsx:67
 #: resources/js/gutenberg/blocks/card/toolbar.jsx:60
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:65
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:70
 #: resources/js/gutenberg/blocks/link/toolbar.jsx:59
 #: resources/js/gutenberg/blocks/media/toolbar.jsx:87
 msgid "Edit Link"
@@ -1123,7 +1127,7 @@ msgstr ""
 
 #: resources/js/gutenberg/blocks/button/toolbar.jsx:68
 #: resources/js/gutenberg/blocks/card/toolbar.jsx:61
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:66
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:71
 #: resources/js/gutenberg/blocks/link/toolbar.jsx:60
 #: resources/js/gutenberg/blocks/media/toolbar.jsx:88
 msgid "Insert Link"
@@ -1131,7 +1135,7 @@ msgstr ""
 
 #: resources/js/gutenberg/blocks/button/toolbar.jsx:78
 #: resources/js/gutenberg/blocks/card/toolbar.jsx:69
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:76
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:81
 #: resources/js/gutenberg/blocks/link/toolbar.jsx:70
 #: resources/js/gutenberg/blocks/media/toolbar.jsx:96
 msgid "Remove Link"
@@ -1139,7 +1143,7 @@ msgstr ""
 
 #: resources/js/gutenberg/blocks/button/toolbar.jsx:92
 #: resources/js/gutenberg/blocks/card/toolbar.jsx:89
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:92
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:103
 #: resources/js/gutenberg/blocks/link/toolbar.jsx:90
 #: resources/js/gutenberg/blocks/media/toolbar.jsx:116
 msgid "Search or type URL"
@@ -1147,7 +1151,7 @@ msgstr ""
 
 #: resources/js/gutenberg/blocks/button/toolbar.jsx:111
 #: resources/js/gutenberg/blocks/card/toolbar.jsx:110
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:111
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:122
 #: resources/js/gutenberg/blocks/link/toolbar.jsx:109
 #: resources/js/gutenberg/blocks/media/toolbar.jsx:137
 msgid "Open in new tab"
@@ -1564,12 +1568,28 @@ msgstr ""
 msgid "Link"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/editor.jsx:195
+#: resources/js/gutenberg/blocks/icon/editor.jsx:202
 msgid "Custom Class"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/editor.jsx:198
+#: resources/js/gutenberg/blocks/icon/editor.jsx:205
 msgid "Add custom CSS classes"
+msgstr ""
+
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:146
+msgid "Accessible name (aria-label)"
+msgstr ""
+
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:159
+msgid "Describe the link for assistive technologies (recommended for icon-only links)."
+msgstr ""
+
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:165
+msgid "Title (tooltip)"
+msgstr ""
+
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:175
+msgid "Shown as a native tooltip on hover."
 msgstr ""
 
 #: resources/js/gutenberg/blocks/image-card/editor.jsx:294
@@ -2391,11 +2411,6 @@ msgstr ""
 #: public/build/assets/theme.json
 msgctxt "Font family name"
 msgid "sans"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Font family name"
-msgid "serif"
 msgstr ""
 
 #: public/build/assets/theme.json

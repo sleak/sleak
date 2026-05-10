@@ -52,6 +52,7 @@
             "default": {
                 "href": "",
                 "title": "",
+                "ariaLabel": "",
                 "target": "",
                 "rel": "",
                 "download": ""

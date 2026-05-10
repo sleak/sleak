@@ -62,6 +62,7 @@ class Icon extends BaseComponent
         public $link = [
             'href' => false,
             'title' => false,
+            'ariaLabel' => false,
             'target' => false,
             'rel' => false,
             'download' => false
@@ -169,6 +170,7 @@ class Icon extends BaseComponent
             // Dynamic attributes for link
             ->mapAttribute('href', 'link.href', 'string')
             ->mapAttribute('title', 'link.title', 'string')
+            ->mapAttribute('aria-label', 'link.ariaLabel', 'string')
             ->mapAttribute('target', 'link.target', 'string')
             ->mapAttribute('rel', 'link.rel', 'string')
             ->mapAttribute('download', 'link.download', 'string')
