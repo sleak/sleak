@@ -28,6 +28,7 @@
   },
   "require": {
     "php": ">=8.2",
+    "adamalexandersson/sprout": "@dev",
     "blade-ui-kit/blade-heroicons": "^2.6",
     "blade-ui-kit/blade-icons": "^1.8",
     "laravel/tinker": "^3.0",
@@ -58,6 +59,15 @@
       "php-http/discovery": true
     }
   },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "../../../../../../Packages/sprout",
+      "options": {
+        "symlink": true
+      }
+    }
+  ],
   "minimum-stability": "dev",
   "prefer-stable": true,
   "scripts": {

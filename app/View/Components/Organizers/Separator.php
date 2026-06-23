@@ -2,21 +2,32 @@
 
 namespace App\View\Components\Organizers;
 
-use App\Abstracts\BaseComponent;
-use App\Dsl\Component;
-use App\Dsl\Element;
+use Sprout\View\Component as SproutComponent;
+use Sprout\Component;
+use Sprout\Node;
 
-class Separator extends BaseComponent
+class Separator extends SproutComponent
 {
+    /**
+     * Whether the left line should render.
+     *
+     * @var bool
+     */
+    public bool $showLeftLine = true;
+
+    /**
+     * Whether the right line should render.
+     *
+     * @var bool
+     */
+    public bool $showRightLine = true;
+
     /**
      * Create the component instance.
      */
     public function __construct(
         /**
          * Alignment of slot relative to separator lines.
-         * - center: line – slot – line (default)
-         * - start:  slot – line
-         * - end:    line – slot
          *
          * @var string
          */
@@ -24,7 +35,6 @@ class Separator extends BaseComponent
 
         /**
          * Line color variant.
-         * Available: 100, 200, 300, 400, 500, 600, 700, 800, 900
          *
          * @var int|string
          */
@@ -41,71 +51,56 @@ class Separator extends BaseComponent
     }
 
     /**
-     * Compose component config (DSL configuration).
-     *
-     * @return array|null
+     * @return array<string, mixed>
      */
-    public static function compose(): ?array
+    public static function schema(): array
     {
+        $lineShadeMatch = fn (Node $node) => $node
+            ->match('colorShade')
+                ->case('100')->classes('bg-gray-100')->end()
+                ->case('200')->classes('bg-gray-200')->end()
+                ->case('300')->classes('bg-gray-300')->end()
+                ->case('400')->classes('bg-gray-400')->end()
+                ->case('500')->classes('bg-gray-500')->end()
+                ->case('600')->classes('bg-gray-600')->end()
+                ->case('700')->classes('bg-gray-700')->end()
+                ->case('800')->classes('bg-gray-800')->end()
+                ->case('900')->classes('bg-gray-900')->end()
+                ->default()->classes('bg-gray-200')->end()
+                ->end();
+
         return Component::make('separator')
-            ->meta(element: 'div', slot: 'content')
-            ->baseClasses('flex items-center gap-4')
-            ->structure(
-                Element::div('leftLine')
-                    ->classes('h-px flex-1')
-                    ->attribute('colorShade')
-                        ->variant(100, 'bg-gray-100')
-                        ->variant(200, 'bg-gray-200')
-                        ->variant(300, 'bg-gray-300')
-                        ->variant(400, 'bg-gray-400')
-                        ->variant(500, 'bg-gray-500')
-                        ->variant(600, 'bg-gray-600')
-                        ->variant(700, 'bg-gray-700')
-                        ->variant(800, 'bg-gray-800')
-                        ->variant(900, 'bg-gray-900')
-                        ->default('bg-gray-200')
-                        ->end()
-                    ->attrs(['aria-hidden' => 'true'])
-                    ->conditional('showLeftLine'),
-                
-                Element::div('content')
+            ->slot('content')
+            ->classes('flex items-center gap-4')
+            ->children([
+                $lineShadeMatch(
+                    Node::make('leftLine', tag: 'div')
+                        ->classes('h-px flex-1')
+                        ->visible('showLeftLine')
+                        ->attrs(['aria-hidden' => 'true'])
+                ),
+                Node::make('content', tag: 'div')
                     ->classes('flex-shrink-0')
-                    ->slot(),
-                
-                Element::div('rightLine')
-                    ->classes('h-px flex-1')
-                    ->attribute('colorShade')
-                        ->variant(100, 'bg-gray-100')
-                        ->variant(200, 'bg-gray-200')
-                        ->variant(300, 'bg-gray-300')
-                        ->variant(400, 'bg-gray-400')
-                        ->variant(500, 'bg-gray-500')
-                        ->variant(600, 'bg-gray-600')
-                        ->variant(700, 'bg-gray-700')
-                        ->variant(800, 'bg-gray-800')
-                        ->variant(900, 'bg-gray-900')
-                        ->default('bg-gray-200')
-                        ->end()
-                    ->attrs(['aria-hidden' => 'true'])
-                    ->conditional('showRightLine')
-            )
-            ->toConfigArray();
+                    ->holdsDefaultSlot(),
+                $lineShadeMatch(
+                    Node::make('rightLine', tag: 'div')
+                        ->classes('h-px flex-1')
+                        ->visible('showRightLine')
+                        ->attrs(['aria-hidden' => 'true'])
+                ),
+            ])
+            ->toSchema();
     }
 
     /**
-     * Get structure attributes including computed properties.
-     *
-     * @return array
+     * @param mixed ...$args
+     * @return void
      */
-    protected function getStructureAttributes(): array
+    protected function initialize(...$args): void
     {
-        $attributes = parent::getStructureAttributes();
-        
-        // Add computed properties for conditional rendering
-        $attributes['showLeftLine'] = ($this->align ?? 'center') !== 'start';
-        $attributes['showRightLine'] = ($this->align ?? 'center') !== 'end';
-        
-        return $attributes;
+        parent::initialize(...$args);
+
+        $this->showLeftLine = ($this->align ?? 'center') !== 'start';
+        $this->showRightLine = ($this->align ?? 'center') !== 'end';
     }
 }
-

@@ -2,7 +2,6 @@
 
 namespace App\Blocks;
 
-use App\Abstracts\BaseComponent;
 use App\Services\IconService;
 use Illuminate\Support\Facades\Vite;
 use Symfony\Component\Finder\Finder;
@@ -30,9 +29,9 @@ class Blocks
         }
 
         add_action('init', [$this, 'registerBlocks']);
-        add_filter('block_editor_settings_all', [$this, 'blockEditorSettings']);
+        add_filter('block_editor_settings_all', [$this, 'blockEditorSettings'], 30);
         add_action('admin_head', [$this, 'adminHead']);
-        add_action('admin_enqueue_scripts', [$this, 'enqueueScripts'], 100);
+        add_action('enqueue_block_editor_assets', [$this, 'enqueueScripts'], 25);
         add_action('block_categories_all', [$this, 'registerBlockCategory']);
         add_filter('allowed_block_types_all', [$this, 'filterAllowedBlocks'], 10, 2);
         
@@ -135,12 +134,10 @@ class Blocks
      *
      * @return void
      */
-    public function enqueueScripts()
+    public function enqueueScripts(): void
     {
-        wp_enqueue_script('editor-js', Vite::asset('resources/js/editor.js'), ['wp-i18n'], null, true);
+        wp_enqueue_script('editor-js', Vite::asset('resources/js/editor.js'), ['wp-i18n', 'sprout'], null, true);
         wp_set_script_translations('editor-js', 'sleak', get_stylesheet_directory() . '/resources/lang/');
-
-        wp_localize_script('editor-js', 'componentConfig', $this->getComponentConfig(false));
     }
 
     /**
@@ -151,27 +148,19 @@ class Blocks
      */
     protected function getComponentConfig(bool $withIconSvg = false): array
     {
-        $this->preRegisterComponentConfigs();
+        $config = apply_filters('sprout/editor/config', array_merge(
+            [
+                'schemaVersion' => config('sprout.schema_version', '1.0'),
+                'common' => config('sprout.common', []),
+            ],
+            app('sprout')->collector()->all()
+        ));
 
-        $icons = $withIconSvg
-            ? $this->iconService->getAllIconsWithSvg()
-            : $this->iconService->getAllIcons();
+        if ($withIconSvg) {
+            $config['icons'] = $this->iconService->getAllIconsWithSvg();
+        }
 
-        $componentConfigs = apply_filters('sleak/component_configs', []);
-        $legacyConfigs = [
-            'buttons' => config('components.buttons', []),
-            'accordion' => config('components.accordion', []),
-            'accordion-item' => config('components.accordion-item', []),
-            'tabs' => config('components.tabs', []),
-            'tab-item' => config('components.tab-item', []),
-        ];
-
-        return array_merge([
-            'common' => config('components.common', []),
-            'icons' => $icons,
-            'iconAjaxUrl' => admin_url('admin-ajax.php'),
-            'iconAjaxNonce' => wp_create_nonce('icon_ajax'),
-        ], $legacyConfigs, $componentConfigs);
+        return $config;
     }
 
     /**
@@ -273,57 +262,6 @@ class Blocks
             }
 
             app()->make($className);
-        }
-    }
-
-    /**
-     * Pre-register component configs.
-     *
-     * @return void
-     */
-    protected function preRegisterComponentConfigs()
-    {
-        $componentsPath = app_path('View/Components');
-        if (!is_dir($componentsPath)) {
-            return;
-        }
-
-        $namespace = app()->getNamespace();
-        $finder = (new Finder())->files()->in($componentsPath)->name('*.php');
-
-        foreach ($finder as $file) {
-            $className = $namespace . trim(str_replace(
-                [app_path(), DIRECTORY_SEPARATOR, '.php'],
-                ['', '\\', ''],
-                $file->getPathname()
-            ), '\\');
-
-            if (!class_exists($className)) {
-                continue;
-            }
-
-            $reflection = new \ReflectionClass($className);
-            if (!$reflection->isSubclassOf(BaseComponent::class) || $reflection->isAbstract()) {
-                continue;
-            }
-
-            try {
-                $constructor = $reflection->getConstructor();
-                
-                if ($constructor === null) {
-                    new $className();
-                } else {
-                    $args = [];
-
-                    foreach ($constructor->getParameters() as $param) {
-                        $args[] = $param->isDefaultValueAvailable() ? $param->getDefaultValue() : null;
-                    }
-
-                    new $className(...$args);
-                }
-            } catch (\Throwable $e) {
-                continue;
-            }
         }
     }
 }

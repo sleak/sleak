@@ -2,11 +2,12 @@
 
 namespace App\View\Components\Organizers;
 
-use App\Abstracts\BaseComponent;
-use App\Dsl\Component;
-use App\Dsl\Element;
+use Sprout\View\Component as SproutComponent;
+use Sprout\Builders\ConditionBuilder;
+use Sprout\Component;
+use Sprout\Node;
 
-class Container extends BaseComponent
+class Container extends SproutComponent
 {
     /**
      * Create the component instance.
@@ -86,45 +87,26 @@ class Container extends BaseComponent
     }
 
     /**
-     * Compose component config (DSL configuration).
-     * 
-     * @return array|null Component config array or null to use config file
+     * @return array<string, mixed>
      */
-    public static function compose(): ?array
+    public static function schema(): array
     {
         return Component::make('container')
-            ->meta(
-                element: 'div',
-                slot: 'content',
-            )
-            
-            ->baseClasses('w-full mx-auto')
-            
-            ->includeCommon('containerSize')
-                ->as('size')
-                ->conditional('fluid', '!=', true)
-                ->end()
-                
-            ->includeCommon('verticalSpacing')
-                ->conditional('noVerticalSpacing', '!=', true)
-                ->end()
-
+            ->slot('content')
+            ->classes('w-full mx-auto')
+            ->includeCommon('containerSize', 'size', ConditionBuilder::notEquals('fluid', true)->toArray())
+            ->includeCommon('verticalSpacing', condition: ConditionBuilder::notEquals('noVerticalSpacing', true)->toArray())
             ->includeCommon('textAlign')
             ->includeCommon('justify', 'justify')
             ->includeCommon('verticalAlign', 'align')
-            
-            ->when('justify', 'flex')
-            ->when('align', 'flex')
-            ->when('justify', 'gap-4')
-            ->when('align', 'gap-4')
-            
-            ->when()
-                ->conditional('noHorizontalPadding', '!=', true)
-                ->then('px-4 md:px-6 lg:px-8')
-            
-            ->structure(
-                Element::fragment('content')->slot()
-            )
-            ->toConfigArray();
+            ->classes('flex')->when('justify')
+            ->classes('flex')->when('align')
+            ->classes('gap-4')->when('justify')
+            ->classes('gap-4')->when('align')
+            ->classes('px-4 md:px-6 lg:px-8')->unless('noHorizontalPadding', true)
+            ->children([
+                Node::make('content')->fragment()->holdsDefaultSlot(),
+            ])
+            ->toSchema();
     }
 }

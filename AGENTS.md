@@ -509,6 +509,15 @@ npm run build
 - **SVG Icons**: `resources/svg/`
 - **Built Assets**: `public/build/`
 
+### Sprout components
+
+Schema-driven components use native `Sprout\View\Component` / `Sprout\Node` via `schema()` on classes extending `Sprout\View\Component`. Shared class maps: `config/sprout/common/`.
+
+```bash
+wp acorn sprout:doctor
+wp acorn sprout:cache
+```
+
 ## Summary
 
 This theme follows a structured, Laravel-inspired architecture within WordPress. Key principles:

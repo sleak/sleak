@@ -5,7 +5,7 @@ import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls, useSetting } from '@wordpress/block-editor';
 import { PanelBody, SelectControl, ToggleControl, ColorPalette } from '@wordpress/components';
 import ButtonToolbar from './toolbar';
-import { Button, Icon } from '@dsl/components';
+import { Button, Icon } from '@sprout/components';
 import { Icon as SvgIcon } from '@gutenberg/utilities/icons.jsx';
 
 
@@ -92,7 +92,6 @@ export default function Edit({ attributes, setAttributes }) {
                         value={themeType}
                         options={[
                             { label: __('Solid', 'sleak'), value: 'solid' },
-                            { label: __('Light', 'sleak'), value: 'light' },
                             { label: __('Outline', 'sleak'), value: 'outline' }
                         ]}
                         onChange={(value) => setAttributes({ themeType: value })}

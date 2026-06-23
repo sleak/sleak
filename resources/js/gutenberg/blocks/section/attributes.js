@@ -1,4 +1,5 @@
 import ClassFactory from '@utilities/classFactory';
+import applyVerticalSpacing from '@utilities/applyVerticalSpacing';
 
 /**
  * Map text align values for compatibility
@@ -65,11 +66,9 @@ export function getSectionContainerAttributes(attributes, config, commonConfig) 
         containerClasses.apply(commonConfig.containerSize[containerSize]);
     }
 
-    // Vertical spacing with space-nested-y- classes (for Gutenberg editor wrapper divs)
-    if (!noVerticalSpacing && verticalSpacing !== null) {
-        if (commonConfig.verticalSpacingNested && commonConfig.verticalSpacingNested[verticalSpacing] !== undefined) {
-            containerClasses.apply(commonConfig.verticalSpacingNested[verticalSpacing]);
-        }
+    // Vertical spacing: space-y-* for frontend parity + space-nested-y-* for editor wrappers
+    if (!noVerticalSpacing) {
+        applyVerticalSpacing(containerClasses, verticalSpacing, commonConfig);
     }
 
     // Text alignment

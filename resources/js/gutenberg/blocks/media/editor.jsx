@@ -24,7 +24,7 @@ import {
 import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
 
-import { Media, Icon as DslIcon } from '@dsl/components';
+import { Media, Icon as DslIcon } from '@sprout/components';
 import { Icon as SvgIcon, getIcon } from '@gutenberg/utilities/icons.jsx';
 import { preventInCardLinkNavigation } from '@gutenberg/utilities/preventInCardLinkNavigation';
 import CircleSwatchPicker from '@gutenberg/shared/CircleSwatchPicker';

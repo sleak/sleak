@@ -16,7 +16,7 @@ import {
     SelectControl,
     ToggleControl
 } from '@wordpress/components';
-import { GridColumn } from '@dsl/components';
+import { GridColumn } from '@sprout/components';
 
 /**
  * Edit function that renders in the admin

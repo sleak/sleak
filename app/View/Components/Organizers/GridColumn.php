@@ -2,11 +2,12 @@
 
 namespace App\View\Components\Organizers;
 
-use App\Abstracts\BaseComponent;
-use App\Dsl\Component;
-use App\Dsl\Element;
+use Sprout\View\Component as SproutComponent;
+use Sprout\Builders\ConditionBuilder;
+use Sprout\Component;
+use Sprout\Node;
 
-class GridColumn extends BaseComponent
+class GridColumn extends SproutComponent
 {
     /**
      * Create the component instance.
@@ -177,38 +178,25 @@ class GridColumn extends BaseComponent
     }
 
     /**
-     * Compose component config (DSL configuration).
-     * 
-     * @return array|null Component config array or null to use config file
+     * @return array<string, mixed>
      */
-    public static function compose(): ?array
+    public static function schema(): array
     {
         return Component::make('grid-column')
-            ->meta(element: 'div', slot: 'content')
-
-            ->includeCommon('gridSize')
-                ->as('size')
+            ->slot('content')
+            ->includeCommon('gridSize', 'size')
             ->includeCommon('start')
             ->includeCommon('order')
-            ->includeCommon('verticalAlign')
-                ->as('justify')
-            ->includeCommon('justify')
-                ->as('align')
+            ->includeCommon('verticalAlign', 'justify')
+            ->includeCommon('justify', 'align')
             ->includeCommon('textAlign')
-
-            ->when('align', 'flex flex-col')
-            ->when('justify', 'flex flex-col')
-            ->when('relative', 'relative')
-
-            ->includeCommon('verticalSpacing')
-                ->conditional('noVerticalSpacing', '!=', true)
-                ->end()
-            
-            ->structure(
-                Element::fragment('content')->slot()
-            )
-
-            ->toConfigArray();
+            ->classes('flex flex-col')->when('align')
+            ->classes('flex flex-col')->when('justify')
+            ->classes('relative')->when('relative', true)
+            ->includeCommon('verticalSpacing', condition: ConditionBuilder::notEquals('noVerticalSpacing', true)->toArray())
+            ->children([
+                Node::make('content')->fragment()->holdsDefaultSlot(),
+            ])
+            ->toSchema();
     }
 }
-

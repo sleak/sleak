@@ -2,11 +2,11 @@
 
 namespace App\View\Components\Ui;
 
-use App\Abstracts\BaseComponent;
-use App\Dsl\Component;
-use App\Dsl\Element;
+use Sprout\View\Component as SproutComponent;
+use Sprout\Component;
+use Sprout\Node;
 
-class Alert extends BaseComponent
+class Alert extends SproutComponent
 {
     /**
      * Create the component instance.
@@ -38,60 +38,52 @@ class Alert extends BaseComponent
     }
 
     /**
-     * Compose component config (DSL configuration).
-     * 
-     * @return array|null Component config array or null to use config file
+     * @return array<string, mixed>
      */
-    public static function compose(): ?array
+    public static function schema(): array
     {
         return Component::make('alert')
-            ->meta(
-                element: 'div',
-                slot: 'wrapper.content'
-            )
-            ->baseClasses('rounded-lg border p-4 contrast-more:ring-1 contrast-more:ring-black')
-            ->attribute('type')
-                ->variant('info', 'bg-blue-50 border-blue-200')
-                ->variant('success', 'bg-green-50 border-green-200')
-                ->variant('warning', 'bg-orange-50 border-orange-200')
-                ->variant('error', 'bg-red-50 border-red-200')
-                ->variant('current', 'bg-current-50 border-current-200')
+            ->slot('wrapper.content')
+            ->classes('rounded-lg border p-4 contrast-more:ring-1 contrast-more:ring-black')
+            ->match('type')
+                ->case('info')->classes('bg-blue-50 border-blue-200')->end()
+                ->case('success')->classes('bg-green-50 border-green-200')->end()
+                ->case('warning')->classes('bg-orange-50 border-orange-200')->end()
+                ->case('error')->classes('bg-red-50 border-red-200')->end()
+                ->case('current')->classes('bg-current-50 border-current-200')->end()
                 ->end()
-            ->structure(
-                Element::div('wrapper')
+            ->children([
+                Node::make('wrapper', tag: 'div')
                     ->classes('flex items-start gap-x-3')
-                    ->children(
-                        Element::div('icon')
+                    ->children([
+                        Node::make('icon', tag: 'div')
                             ->classes('leading-none')
-                            ->attribute('type')
-                                ->variant('info', 'text-blue-600')
-                                ->variant('success', 'text-green-600')
-                                ->variant('warning', 'text-orange-600')
-                                ->variant('error', 'text-red-600')
-                                ->variant('current', 'text-current-600')
+                            ->match('type')
+                                ->case('info')->classes('text-blue-600')->end()
+                                ->case('success')->classes('text-green-600')->end()
+                                ->case('warning')->classes('text-orange-600')->end()
+                                ->case('error')->classes('text-red-600')->end()
+                                ->case('current')->classes('text-current-600')->end()
                                 ->end()
-                            ->component('icon')
-                                ->map('type', [
-                                    'info' => 'heroicon-o-information-circle',
-                                    'success' => 'heroicon-o-check-circle',
-                                    'warning' => 'heroicon-o-exclamation-triangle',
-                                    'error' => 'heroicon-o-x-circle',
-                                    'current' => 'heroicon-o-information-circle',
-                                ])
-                                ->class('size-7')
-                                ->end(),
-                        Element::div('content')
+                            ->mappedComponent('ui.icon', 'type', [
+                                'info' => 'heroicon-o-information-circle',
+                                'success' => 'heroicon-o-check-circle',
+                                'warning' => 'heroicon-o-exclamation-triangle',
+                                'error' => 'heroicon-o-x-circle',
+                                'current' => 'heroicon-o-information-circle',
+                            ], 'size-7'),
+                        Node::make('content', tag: 'div')
                             ->classes('flex-1 space-nested-y-1 space-y-1')
-                            ->attribute('type')
-                                ->variant('info', 'text-blue-800')
-                                ->variant('success', 'text-green-800')
-                                ->variant('warning', 'text-orange-800')
-                                ->variant('error', 'text-red-800')
-                                ->variant('current', 'text-current-800')
+                            ->match('type')
+                                ->case('info')->classes('text-blue-800')->end()
+                                ->case('success')->classes('text-green-800')->end()
+                                ->case('warning')->classes('text-orange-800')->end()
+                                ->case('error')->classes('text-red-800')->end()
+                                ->case('current')->classes('text-current-800')->end()
                                 ->end()
-                            ->slot()
-                    )
-            )
-            ->toConfigArray();
+                            ->holdsDefaultSlot(),
+                    ]),
+            ])
+            ->toSchema();
     }
 }

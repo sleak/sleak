@@ -2,11 +2,11 @@
 
 namespace App\View\Components\Content;
 
-use App\Abstracts\BaseComponent;
-use App\Dsl\Component;
-use App\Dsl\Element;
+use Sprout\View\Component as SproutComponent;
+use Sprout\Component;
+use Sprout\Node;
 
-class Media extends BaseComponent
+class Media extends SproutComponent
 {
     /**
      * Classes for the after (stretched link) slot wrapper.
@@ -102,130 +102,116 @@ class Media extends BaseComponent
     }
 
     /**
-     * Compose DSL config for Blade + Gutenberg.
+     * @return array<string, mixed>
      */
-    public static function compose(): ?array
+    public static function schema(): array
     {
-        return Component::make('media')
-            ->meta(
-                element: 'div',
-                slot: 'inner',
-            )
-            ->baseClasses('flex flex-row relative')
-
-            ->attribute('themeColor')
-                ->variant('primary', 'bg-primary-100')
-                ->variant('secondary', 'bg-secondary-100')
-                ->variant('green', 'bg-green-100')
-                ->variant('orange', 'bg-orange-100')
-                ->variant('red', 'bg-red-100')
-                ->variant('blue', 'bg-blue-100')
-                ->variant('default', 'bg-gray-100')
-                ->conditional('boxed', '==', true)
+        return Component::make('media', tag: 'div')
+            ->slot('inner')
+            ->classes('flex flex-row relative')
+            ->match('themeColor')
+                ->onlyWhen('boxed', true)
+                ->case('primary')->classes('bg-primary-100')->end()
+                ->case('secondary')->classes('bg-secondary-100')->end()
+                ->case('green')->classes('bg-green-100')->end()
+                ->case('orange')->classes('bg-orange-100')->end()
+                ->case('red')->classes('bg-red-100')->end()
+                ->case('blue')->classes('bg-blue-100')->end()
+                ->case('default')->classes('bg-gray-100')->end()
                 ->end()
-
-            ->attribute('size')
-                ->variant('xs', 'p-2 md:p-4')
-                ->variant('sm', 'p-3 md:p-5')
-                ->variant('md', 'p-5 md:p-6')
-                ->variant('lg', 'p-6 md:p-7')
-                ->conditional('boxed', '==', true)
+            ->match('size')
+                ->onlyWhen('boxed', true)
+                ->case('xs')->classes('p-2 md:p-4')->end()
+                ->case('sm')->classes('p-3 md:p-5')->end()
+                ->case('md')->classes('p-5 md:p-6')->end()
+                ->case('lg')->classes('p-6 md:p-7')->end()
                 ->end()
-
-            ->attribute('size')
-                ->variant('xs', 'gap-2 md:gap-4')
-                ->variant('sm', 'gap-3 md:gap-5')
-                ->variant('md', 'gap-5 md:gap-6')
-                ->variant('lg', 'gap-6 md:gap-7')
+            ->match('size')
+                ->case('xs')->classes('gap-2 md:gap-4')->end()
+                ->case('sm')->classes('gap-3 md:gap-5')->end()
+                ->case('md')->classes('gap-5 md:gap-6')->end()
+                ->case('lg')->classes('gap-6 md:gap-7')->end()
                 ->end()
-
-            ->attribute('imageDirection')
-                ->variant('right', 'flex-row-reverse')
+            ->match('imageDirection')
+                ->case('right')->classes('flex-row-reverse')->end()
                 ->end()
-
-            ->attribute('align')
-                ->variant('top', 'items-start')
-                ->variant('center', 'items-center')
-                ->variant('bottom', 'items-end')
+            ->match('align')
+                ->case('top')->classes('items-start')->end()
+                ->case('center')->classes('items-center')->end()
+                ->case('bottom')->classes('items-end')->end()
                 ->end()
-
-            ->attribute('stretch')
-                ->variant('true', 'h-full')
+            ->match('stretch')
+                ->case(true)->classes('h-full')->end()
                 ->end()
-
-            ->attribute('clickable')
-                ->variant('true', 'transition-transform duration-200 ease-in-out hover:scale-102')
+            ->match('clickable')
+                ->case(true)->classes('transition-transform duration-200 ease-in-out hover:scale-102')->end()
                 ->end()
-
-            ->attribute('hasLink')
-                ->variant('true', 'group')
+            ->match('hasLink')
+                ->case(true)->classes('group')->end()
                 ->end()
-
-            ->when('boxed', 'items-stretch rounded-lg overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500')
-
-            ->structure(
-                Element::div('imageWrap')
+            ->classes('items-stretch rounded-lg overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500')->when('boxed')
+            ->children([
+                Node::make('imageWrap', tag: 'div')
                     ->classes('flex-shrink-0 relative z-10')
-                    ->attribute('size')
-                        ->variant('xs', 'w-18 sm:w-19 md:w-20 lg:w-22')
-                        ->variant('sm', 'w-18 sm:w-20 md:w-24 lg:w-28')
-                        ->variant('md', 'w-22 sm:w-24 md:w-28 lg:w-36')
-                        ->variant('lg', 'w-26 sm:w-28 md:w-40 lg:w-44')
+                    ->match('size')
+                        ->case('xs')->classes('w-18 sm:w-19 md:w-20 lg:w-22')->end()
+                        ->case('sm')->classes('w-18 sm:w-20 md:w-24 lg:w-28')->end()
+                        ->case('md')->classes('w-22 sm:w-24 md:w-28 lg:w-36')->end()
+                        ->case('lg')->classes('w-26 sm:w-28 md:w-40 lg:w-44')->end()
                         ->end()
-                    ->children(
-                        Element::div('imageInner')
+                    ->children([
+                        Node::make('imageInner', tag: 'div')
                             ->classes('w-full h-full rounded-lg overflow-hidden')
-                            ->propSlot('image')
-                    ),
-                Element::div('body')
+                            ->holdsNamedSlot('image'),
+                    ]),
+                Node::make('body', tag: 'div')
                     ->classes('flex-1 min-w-0 flex')
-                    ->children(
-                        Element::div('contentRow')
+                    ->children([
+                        Node::make('contentRow', tag: 'div')
                             ->classes('flex w-full min-w-0 flex-row items-start')
-                            ->attribute('boxed')
-                                ->variant('true', 'gap-3')
+                            ->match('boxed')
+                                ->case(true)->classes('gap-3')->end()
                                 ->end()
-                            ->children(
-                                Element::div('inner')
+                            ->children([
+                                Node::make('inner', tag: 'div')
                                     ->classes('flex-1 space-y-2 space-nested-y-2')
-                                    ->attribute('align')
-                                        ->variant('top', 'self-start')
-                                        ->variant('center', 'self-center')
-                                        ->variant('bottom', 'self-end')
-                                        ->conditional('boxed', 'equals', true)
+                                    ->match('align')
+                                        ->onlyWhen('boxed', true)
+                                        ->case('top')->classes('self-start')->end()
+                                        ->case('center')->classes('self-center')->end()
+                                        ->case('bottom')->classes('self-end')->end()
                                         ->end()
-                                    ->attribute('size')
-                                        ->variant('xs', 'text-sm')
-                                        ->variant('sm', 'text-sm')
-                                        ->variant('md', '')
-                                        ->variant('lg', 'text-lg')
-                                        ->default('')
+                                    ->match('size')
+                                        ->case('xs')->classes('text-sm')->end()
+                                        ->case('sm')->classes('text-sm')->end()
+                                        ->case('md')->classes('')->end()
+                                        ->case('lg')->classes('text-lg')->end()
+                                        ->default()->classes('')->end()
                                         ->end()
-                                    ->attribute('hasLink')
-                                        ->variant(
-                                            'true',
+                                    ->match('hasLink')
+                                        ->case(true)->classes(
                                             'pointer-events-none group-hover:[&_.wp-block-heading]:underline group-focus-within:[&_.wp-block-heading]:underline [&_.wp-block-heading]:underline-offset-3'
-                                        )
+                                        )->end()
                                         ->end()
-                                    ->slot(),
-                                Element::div('bodyTrail')
+                                    ->holdsDefaultSlot(),
+                                Node::make('bodyTrail', tag: 'div')
                                     ->classes('pointer-events-none shrink-0')
-                                    ->attribute('boxed')
-                                        ->variant('true', 'pt-1')
+                                    ->match('boxed')
+                                        ->case(true)->classes('pt-1')->end()
                                         ->end()
-                                    ->attribute('align')
-                                        ->variant('top', 'self-start')
-                                        ->variant('center', 'self-center')
-                                        ->variant('bottom', 'self-end')
-                                        ->conditional('boxed', 'equals', true)
+                                    ->match('align')
+                                        ->onlyWhen('boxed', true)
+                                        ->case('top')->classes('self-start')->end()
+                                        ->case('center')->classes('self-center')->end()
+                                        ->case('bottom')->classes('self-end')->end()
                                         ->end()
-                                    ->propSlot('bodyTrail')
-                            )
-                    ),
-                Element::div('after')
+                                    ->holdsNamedSlot('bodyTrail'),
+                            ]),
+                    ]),
+                Node::make('after', tag: 'div')
                     ->classes('absolute inset-0 z-20 pointer-events-none')
-                    ->propSlot('after')
-            )
-            ->toConfigArray();
+                    ->holdsNamedSlot('after'),
+            ])
+            ->toSchema();
     }
 }

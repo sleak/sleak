@@ -23,7 +23,7 @@ import {
 import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
 
-import { Card } from '@dsl/components';
+import { Card } from '@sprout/components';
 import { preventInCardLinkNavigation } from '@gutenberg/utilities/preventInCardLinkNavigation';
 import CircleSwatchPicker from '@gutenberg/shared/CircleSwatchPicker';
 import CardToolbar from './toolbar';

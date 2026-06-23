@@ -19,7 +19,7 @@ echo Blade::render('
         <x-ui.button
             :element="$attributes->element ?? \'button\'"
             :theme-type="$attributes->themeType ?? \'solid\'"
-            :theme-color="$attributes->themeColor ?? false"
+            :theme-color="$attributes->themeColor ?? null"
             :size="$attributes->size ?? \'md\'"
             :arrow="$attributes->arrow ?? false"
             :pill="$attributes->pill ?? false"

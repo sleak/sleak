@@ -2,11 +2,12 @@
 
 namespace App\View\Components\Organizers;
 
-use App\Abstracts\BaseComponent;
-use App\Dsl\Component;
-use App\Dsl\Element;
+use Sprout\View\Component as SproutComponent;
+use Sprout\Builders\ConditionBuilder;
+use Sprout\Component;
+use Sprout\Node;
 
-class HalfContainer extends BaseComponent
+class HalfContainer extends SproutComponent
 {
     /**
      * Create the component instance.
@@ -65,50 +66,37 @@ class HalfContainer extends BaseComponent
     }
 
     /**
-     * Compose component config (DSL configuration).
-     * 
-     * @return array|null Component config array or null to use config file
+     * @return array<string, mixed>
      */
-    public static function compose(): ?array
+    public static function schema(): array
     {
         return Component::make('half-container')
-            ->meta(
-                element: 'div',
-                slot: 'content',
-            )
-            
-            ->baseClasses('w-full px-4 md:px-6 lg:px-8 pt-7 pb-8 lg:pb-14 relative z-2')
-            
-            ->attribute('size')
-                ->variant('xs', 'lg:max-w-[var(--container-half-xs)]')
-                ->variant('sm', 'lg:max-w-[var(--container-half-sm)]')
-                ->variant('md', 'lg:max-w-[var(--container-half-md)]')
-                ->variant('lg', 'lg:max-w-[var(--container-half-lg)]')
-                ->variant('xl', 'lg:max-w-[var(--container-half-xl)]')
-                ->variant('2xl', 'lg:max-w-[var(--container-half-2xl)]')
-                ->variant('3xl', 'lg:max-w-[var(--container-half-3xl)]')
-                ->variant('4xl', 'lg:max-w-[var(--container-half-4xl)]')
-                ->variant('5xl', 'lg:max-w-[var(--container-half-5xl)]')
-                ->variant('6xl', 'lg:max-w-[var(--container-half-6xl)]')
-                ->variant('7xl', 'lg:max-w-[var(--container-half-7xl)]')
-                ->variant('8xl', 'lg:max-w-[var(--container-half-8xl)]')
-                ->variant('9xl', 'lg:max-w-[var(--container-half-9xl)]')
+            ->slot('content')
+            ->classes('w-full px-4 md:px-6 lg:px-8 pt-7 pb-8 lg:pb-14 relative z-2')
+            ->match('size')
+                ->case('xs')->classes('lg:max-w-[var(--container-half-xs)]')->end()
+                ->case('sm')->classes('lg:max-w-[var(--container-half-sm)]')->end()
+                ->case('md')->classes('lg:max-w-[var(--container-half-md)]')->end()
+                ->case('lg')->classes('lg:max-w-[var(--container-half-lg)]')->end()
+                ->case('xl')->classes('lg:max-w-[var(--container-half-xl)]')->end()
+                ->case('2xl')->classes('lg:max-w-[var(--container-half-2xl)]')->end()
+                ->case('3xl')->classes('lg:max-w-[var(--container-half-3xl)]')->end()
+                ->case('4xl')->classes('lg:max-w-[var(--container-half-4xl)]')->end()
+                ->case('5xl')->classes('lg:max-w-[var(--container-half-5xl)]')->end()
+                ->case('6xl')->classes('lg:max-w-[var(--container-half-6xl)]')->end()
+                ->case('7xl')->classes('lg:max-w-[var(--container-half-7xl)]')->end()
+                ->case('8xl')->classes('lg:max-w-[var(--container-half-8xl)]')->end()
+                ->case('9xl')->classes('lg:max-w-[var(--container-half-9xl)]')->end()
                 ->end()
-            
-            ->attribute('align')
-                ->variant('left', 'lg:pr-15 lg:ml-auto lg:mr-0')
-                ->variant('right', 'lg:pl-15 lg:mr-auto lg:ml-0')
+            ->match('align')
+                ->case('left')->classes('lg:pr-15 lg:ml-auto lg:mr-0')->end()
+                ->case('right')->classes('lg:pl-15 lg:mr-auto lg:ml-0')->end()
                 ->end()
-            
-            ->includeCommon('verticalSpacing')
-                ->conditional('noVerticalSpacing', '!=', true)
-                ->end()
-                
+            ->includeCommon('verticalSpacing', condition: ConditionBuilder::notEquals('noVerticalSpacing', true)->toArray())
             ->includeCommon('textAlign')
-            
-            ->structure(
-                Element::fragment('content')->slot()
-            )
-            ->toConfigArray();
+            ->children([
+                Node::make('content')->fragment()->holdsDefaultSlot(),
+            ])
+            ->toSchema();
     }
 }

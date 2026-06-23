@@ -54,6 +54,8 @@ class ThemeServiceProvider extends SageServiceProvider
         $this->app->singleton(RouteSeo::class);
 
         // Register other service providers
+        $this->app->register(SproutServiceProvider::class);
+
         // Taxonomies must be registered before post types (post types declare taxonomy support)
         $this->app->register(AdminServiceProvider::class);
         $this->app->register(TaxonomyServiceProvider::class);

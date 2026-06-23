@@ -30,7 +30,7 @@ import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
 import { InnerBlocks } from '@wordpress/block-editor';
 import { getSectionContainerAttributes } from './attributes';
-import { Section } from '@dsl/components';
+import { Section } from '@sprout/components';
 import CircleSwatchPicker from '@gutenberg/shared/CircleSwatchPicker';
 
 // Define the template for the section block

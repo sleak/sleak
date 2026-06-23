@@ -2,11 +2,11 @@
 
 namespace App\View\Components\Organizers;
 
-use App\Abstracts\BaseComponent;
-use App\Dsl\Component;
-use App\Dsl\Element;
+use Sprout\View\Component as SproutComponent;
+use Sprout\Component;
+use Sprout\Node;
 
-class Grid extends BaseComponent
+class Grid extends SproutComponent
 {
     /**
      * Create the component instance.
@@ -121,28 +121,21 @@ class Grid extends BaseComponent
     }
 
     /**
-     * Compose component config (DSL configuration).
-     * 
-     * @return array|null Component config array or null to use config file
+     * @return array<string, mixed>
      */
-    public static function compose(): ?array
+    public static function schema(): array
     {
         return Component::make('grid')
-            ->meta(element: 'div', slot: 'content')
-            
-            ->baseClasses('grid')
-
+            ->slot('content')
+            ->classes('grid')
             ->includeCommon('cols')
             ->includeCommon('gap')
             ->includeCommon('align')
-
-            ->when('list', 'list-none')
-
-            ->structure(
-                Element::fragment('content')->slot()
-            )
-            
-            ->toConfigArray();
+            ->classes('list-none')->when('list')
+            ->children([
+                Node::make('content')->fragment()->holdsDefaultSlot(),
+            ])
+            ->toSchema();
     }
 
     /**
@@ -151,11 +144,10 @@ class Grid extends BaseComponent
      * @param mixed ...$args
      * @return void
      */
-    protected function initialize(...$args)
+    protected function initialize(...$args): void
     {
         parent::initialize(...$args);
-        
+
         $this->list = $this->element === 'ul';
     }
 }
-

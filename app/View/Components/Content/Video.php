@@ -2,15 +2,11 @@
 
 namespace App\View\Components\Content;
 
-use App\Abstracts\BaseComponent;
-use App\Utilities\AttributeFactory;
-use App\Utilities\ClassFactory;
-use App\Dsl\Component;
-use App\Dsl\Element;
+use Sprout\View\Component as SproutComponent;
+use Sprout\Component;
+use Sprout\Node;
 
-use function App\getImageSrcFromId;
-
-class Video extends BaseComponent
+class Video extends SproutComponent
 {
     /**
      * Create the component instance.
@@ -18,7 +14,6 @@ class Video extends BaseComponent
     public function __construct(
         /**
          * Video source: WordPress media ID, MP4 URL, YouTube ID, or YouTube URL.
-         * Type is auto-detected from the value.
          *
          * @var string|int|null
          */
@@ -89,7 +84,6 @@ class Video extends BaseComponent
 
         /**
          * Background mode: video as background with overlay and slot.
-         * Primary mode: video as main content with native controls, no overlay, no slot.
          *
          * @var bool
          */
@@ -120,42 +114,36 @@ class Video extends BaseComponent
     }
 
     /**
-     * Compose component config (DSL configuration).
-     *
-     * @return array|null Component config array or null to use config file
+     * @return array<string, mixed>
      */
-    public static function compose(): ?array
+    public static function schema(): array
     {
         return Component::make('video')
-            ->meta(
-                element: 'div',
-                slot: 'content',
-            )
-            ->baseClasses('relative overflow-hidden flex flex-col items-center justify-center bg-black dark')
-            ->attribute('aspectRatio')
-                ->variant('video', 'aspect-video')
-                ->variant('square', 'aspect-square')
-                ->variant('4/3', 'aspect-[4/3]')
-                ->variant('2/1', 'aspect-[2/1]')
-                ->variant('auto', '')
+            ->slot('content')
+            ->classes('relative overflow-hidden flex flex-col items-center justify-center bg-black dark')
+            ->match('aspectRatio')
+                ->case('video')->classes('aspect-video')->end()
+                ->case('square')->classes('aspect-square')->end()
+                ->case('4/3')->classes('aspect-[4/3]')->end()
+                ->case('2/1')->classes('aspect-[2/1]')->end()
+                ->case('auto')->classes('')->end()
                 ->end()
-            ->attribute('rounded')
-                ->variant('true', 'rounded-xl')
-                ->variant('false', '')
+            ->match('rounded')
+                ->case(true)->classes('rounded-xl')->end()
+                ->case(false)->classes('')->end()
                 ->end()
-            ->attribute('overlay')
-                ->variant('default', 'before:bg-black/35 dark:before:bg-white/35')
-                ->variant('bottom', 'before:bg-gradient-to-t before:from-black/35 before:to-transparent dark:before:from-white/35')
-                ->variant('top', 'before:bg-gradient-to-b before:from-black/35 before:to-transparent dark:before:from-white/35')
-                ->variant('', '')
+            ->match('overlay')
+                ->case('default')->classes('before:bg-black/35 dark:before:bg-white/35')->end()
+                ->case('bottom')->classes('before:bg-gradient-to-t before:from-black/35 before:to-transparent dark:before:from-white/35')->end()
+                ->case('top')->classes('before:bg-gradient-to-b before:from-black/35 before:to-transparent dark:before:from-white/35')->end()
+                ->case('')->classes('')->end()
                 ->end()
-            ->when('overlay', 'before:absolute before:inset-0 before:z-10')
+            ->classes('before:absolute before:inset-0 before:z-10')->when('overlay')
             ->includeCommon('minHeight')
-                ->end()
-            ->structure(
-                Element::fragment('content')->slot()
-            )
-            ->toConfigArray();
+            ->children([
+                Node::make('content')->fragment()->holdsDefaultSlot(),
+            ])
+            ->toSchema();
     }
 
     /**
@@ -175,18 +163,15 @@ class Video extends BaseComponent
             return null;
         }
 
-        // Numeric = WordPress media ID = MP4
         if (is_numeric($this->src)) {
             return 'video';
         }
 
-        // URL contains YouTube
         if (preg_match('#youtube\.com|youtu\.be#i', $value)) {
             return 'youtube';
         }
 
-        // 11-char alphanumeric ID (YouTube IDs contain letters, media IDs are numeric)
-        if (strlen($value) === 11 && preg_match('/^[a-zA-Z0-9_-]+$/', $value) && !ctype_digit($value)) {
+        if (strlen($value) === 11 && preg_match('/^[a-zA-Z0-9_-]+$/', $value) && ! ctype_digit($value)) {
             return 'youtube';
         }
 
@@ -206,10 +191,11 @@ class Video extends BaseComponent
 
         if (is_numeric($this->src)) {
             $url = wp_get_attachment_url((int) $this->src);
+
             return $url ? esc_url($url) : null;
         }
 
-        if (is_string($this->src) && !empty(trim($this->src))) {
+        if (is_string($this->src) && ! empty(trim($this->src))) {
             return esc_url(trim($this->src));
         }
 
@@ -233,20 +219,16 @@ class Video extends BaseComponent
             return null;
         }
 
-        // Already an 11-character video ID
         if (strlen($value) === 11 && preg_match('/^[a-zA-Z0-9_-]+$/', $value)) {
             return $value;
         }
 
-        // Extract from URL
         $id = $this->extractYoutubeIdFromUrl($value);
 
         return ($id && strlen($id) === 11) ? $id : null;
     }
 
     /**
-     * Extract YouTube video ID from a URL.
-     *
      * @param string $url
      * @return string|null
      */
@@ -254,17 +236,14 @@ class Video extends BaseComponent
     {
         $url = trim($url);
 
-        // youtu.be/VIDEO_ID, youtube.com/embed/VIDEO_ID, youtube.com/shorts/VIDEO_ID
         if (preg_match('#(?:youtu\.be/|youtube\.com/(?:embed|shorts)/)([a-zA-Z0-9_-]{11})#', $url, $m)) {
             return $m[1];
         }
 
-        // youtube.com/watch?v=VIDEO_ID
         if (preg_match('#[?&]v=([a-zA-Z0-9_-]{11})#', $url, $m)) {
             return $m[1];
         }
 
-        // youtube.com/v/VIDEO_ID
         if (preg_match('#youtube\.com/v/([a-zA-Z0-9_-]{11})#', $url, $m)) {
             return $m[1];
         }
@@ -279,64 +258,45 @@ class Video extends BaseComponent
      */
     public function resolvePosterUrl(): ?string
     {
-        if (!$this->poster) {
+        if (! $this->poster) {
             return null;
         }
 
         if (is_numeric($this->poster)) {
-            return getImageSrcFromId((int) $this->poster, 'full') ?: null;
+            return \App\getImageSrcFromId((int) $this->poster, 'full') ?: null;
         }
 
-        if (is_string($this->poster) && !empty($this->poster)) {
+        if (is_string($this->poster) && ! empty($this->poster)) {
             return esc_url($this->poster);
         }
 
         return null;
     }
 
-    /**
-     * Cached YouTube container ID.
-     *
-     * @var string|null
-     */
     protected ?string $youtubeContainerId = null;
 
-    /**
-     * Whether the component has a valid video source.
-     *
-     * @return bool
-     */
     public function hasVideo(): bool
     {
         $type = $this->getVideoType();
+
         return ($type === 'video' && $this->resolveVideoUrl())
             || ($type === 'youtube' && $this->resolveYoutubeId());
     }
 
-    /**
-     * Get unique YouTube container ID.
-     *
-     * @return string
-     */
     public function getYoutubeContainerId(): string
     {
         if ($this->youtubeContainerId === null) {
             $this->youtubeContainerId = $this->hasVideo() && $this->getVideoType() === 'youtube'
-                ? 'yt-' . uniqid()
+                ? 'yt-'.uniqid()
                 : '';
         }
 
         return $this->youtubeContainerId;
     }
 
-    /**
-     * Get wrapper classes for the video/player container.
-     *
-     * @return string
-     */
     public function getVideoWrapperClasses(): string
     {
-        $classes = new ClassFactory();
+        $classes = new \App\Utilities\ClassFactory;
 
         $classes->apply($this->background
             ? 'absolute inset-0 z-0 overflow-hidden pointer-events-none'
@@ -345,15 +305,10 @@ class Video extends BaseComponent
         return $classes->get();
     }
 
-    /**
-     * Get attributes for the player element (video or YouTube container).
-     *
-     * @return string
-     */
     public function getPlayerAttributes(): string
     {
-        $attr = new AttributeFactory();
-        $classes = new ClassFactory();
+        $attr = new \App\Utilities\AttributeFactory;
+        $classes = new \App\Utilities\ClassFactory;
         $type = $this->getVideoType();
 
         if ($type === 'youtube') {
@@ -375,14 +330,17 @@ class Video extends BaseComponent
             $attr->add('muted', true);
             $attr->add('loop', true);
             $attr->add('x-ref', 'videoEl');
+
             if ($poster = $this->resolvePosterUrl()) {
                 $attr->add('poster', $poster);
             }
+
             if ($this->autoplay) {
                 $attr->add('autoplay', true);
             }
         } else {
             $attr->add('controls', true);
+
             if ($poster = $this->resolvePosterUrl()) {
                 $attr->add('poster', $poster);
             }
@@ -392,13 +350,11 @@ class Video extends BaseComponent
     }
 
     /**
-     * Get video config for Alpine.js.
-     *
-     * @return array
+     * @return array<string, mixed>
      */
     public function getVideoConfig(): array
     {
-        if (!$this->hasVideo()) {
+        if (! $this->hasVideo()) {
             return [];
         }
 
@@ -413,13 +369,8 @@ class Video extends BaseComponent
         ];
     }
 
-    /**
-     * Get the view / contents that represent the component.
-     *
-     * @return \Illuminate\View\View|\Closure|string
-     */
     public function render()
-    {        
+    {
         return $this->view('components.content.video', [
             'hasVideo' => $this->hasVideo(),
             'isBackground' => $this->background,

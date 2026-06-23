@@ -2737,7 +2737,7 @@
 
                     <div class="space-y-2">
                         <x-ui.heading :level="4" size="sm">Dark</x-ui.heading>
-                        <x-organizers.section theme-color="dark" class="dark" size="md">
+                        <x-organizers.section theme-color="dark-gray" class="dark" size="md">
                             <x-organizers.container size="6xl">
                                 <div class="border-2 border-dashed border-blue-400 rounded-xl p-8 text-center">
                                     <p class="text-gray-700">Section with dark theme color</p>
@@ -3843,7 +3843,7 @@
                             <p class="line-clamp-2">This image card has a stretched link via the after slot that covers the entire card.</p>
                             
                             <x-slot name="after">
-                                <a href="https://example.com" class="absolute inset-0" aria-label="View card"></a>
+                                <a href="https://example.com" class="pointer-events-auto rounded-lg absolute inset-0 z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-200" aria-label="View card"></a>
                             </x-slot>
                         </x-content.image-card>
                     </x-organizers.grid-column>
@@ -3859,7 +3859,7 @@
                             <p class="line-clamp-2">Another image card with stretched link overlay covering the entire component.</p>
                             
                             <x-slot name="after">
-                                <a href="https://example.com" class="absolute inset-0" aria-label="View card"></a>
+                                <a href="https://example.com" class="pointer-events-auto rounded-lg absolute inset-0 z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-200" aria-label="View card"></a>
                             </x-slot>
                         </x-content.image-card>
                     </x-organizers.grid-column>
@@ -3875,7 +3875,7 @@
                             <p class="line-clamp-2">Third example of image card with stretched link via after slot.</p>
                             
                             <x-slot name="after">
-                                <a href="https://example.com" class="absolute inset-0" aria-label="View card"></a>
+                                <a href="https://example.com" class="pointer-events-auto rounded-lg absolute inset-0 z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-200" aria-label="View card"></a>
                             </x-slot>
                         </x-content.image-card>
                     </x-organizers.grid-column>

@@ -14,7 +14,7 @@ import ClassFactory from '@utilities/classFactory';
 const getHeadingClasses = (attributes, existingClassName = '') => {
     const { fontSize, level } = attributes;
     
-    // Get config from window.componentConfig (DSL format)
+    // Get config from window.componentConfig (Sprout format)
     const config = window.componentConfig?.heading || {};
     const base = config.base || '';
     const sizes = config.attributes?.size || {};

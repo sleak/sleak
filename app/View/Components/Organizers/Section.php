@@ -2,12 +2,13 @@
 
 namespace App\View\Components\Organizers;
 
-use App\Abstracts\BaseComponent;
-use App\Dsl\Component;
-use App\Dsl\Element;
+use Sprout\View\Component as SproutComponent;
 use App\Integrations\FocalPointPicker\FocalPoint;
+use Sprout\Builders\ConditionBuilder;
+use Sprout\Component;
+use Sprout\Node;
 
-class Section extends BaseComponent
+class Section extends SproutComponent
 {
     /**
      * Create the component instance.
@@ -112,8 +113,7 @@ class Section extends BaseComponent
         public $backgroundPosition = null,
 
         /**
-         * Override focal point for background image. Use for static images (URL) or to override
-         * attachment focal point. Accepts array ['x' => 0.5, 'y' => 0.1] or CSS string "50% 10%".
+         * Override focal point for background image.
          *
          * @var array|string|null
          */
@@ -191,107 +191,78 @@ class Section extends BaseComponent
         } elseif (is_numeric($backgroundImage) && ($backgroundPosition === null || $backgroundPosition === '')) {
             $this->backgroundPosition = FocalPoint::getCssPosition((int) $backgroundImage) ?? 'center';
         }
-        
+
         parent::__construct(...func_get_args());
     }
 
     /**
-     * Compose component config (DSL configuration).
-     * 
-     * @return array|null Component config array or null to use config file
+     * @return array<string, mixed>
      */
-    public static function compose(): ?array
+    public static function schema(): array
     {
-        return Component::make('section')
-            ->meta(
-                element: 'section',
-                slot: 'content',
-            )
-            
-            ->baseClasses('relative overflow-x-clip')
-            
-            ->attribute('themeColor')
-                ->variant('primary', 'bg-primary-100')
-                ->variant('primary-dark', 'bg-primary-700 dark:bg-primary-200')
-                ->variant('secondary', 'bg-secondary-100')
-                ->variant('secondary-dark', 'bg-secondary-700 dark:bg-secondary-200')
-                ->variant('success', 'bg-success-100')
-                ->variant('success-dark', 'bg-success-700 dark:bg-success-200')
-                ->variant('warning', 'bg-warning-100')
-                ->variant('warning-dark', 'bg-warning-700 dark:bg-warning-200')
-                ->variant('danger', 'bg-danger-100')
-                ->variant('danger-dark', 'bg-danger-700 dark:bg-danger-200')
-                ->variant('dark-gray', 'bg-gray-100 dark')
-                ->variant('gray', 'bg-gray-100 dark:bg-gray-200')
-                ->end()
-            
-            ->attribute('size')
-                ->variant('none', '')
-                ->variant('xs', 'py-4')
-                ->variant('sm', 'py-6')
-                ->variant('md', 'py-10')
-                ->variant('lg', 'py-14')
-                ->variant('xl', 'py-16')
-                ->variant('2xl', 'py-20')
-                ->end()
-
-            // Full height matrix: fullHeight x fullHeightRespectHeader
-            ->matrix('fullHeight', 'fullHeightRespectHeader')
-                ->when(true)
-                    ->and(true, 'min-h-[calc(100vh-70px)]')
-                    ->and(false, 'min-h-screen')
-                ->end()
-            
-            ->attribute('overlay')
-                ->variant('default', 'before:bg-black/35 dark:before:bg-white/35')
-                ->variant('bottom', 'before:bg-gradient-to-t before:from-black/35 before:to-transparent dark:before:from-white/35')
-                ->variant('top', 'before:bg-gradient-to-b before:from-black/35 before:to-transparent dark:before:from-white/35')
-                ->end()
-
-            ->when('overlay', 'relative before:absolute before:inset-0 before:z-10 overflow-hidden')
-            
-            ->attribute('align')
-                ->variant('wide', 'max-w-7xl mx-auto')
-                ->variant('boxed', 'max-w-6xl mx-auto')
-                ->variant('full', '')
-                ->end()
-            
-            // Include justify and align from common config
-            ->includeCommon('justify', 'justify')
-            ->includeCommon('verticalAlign')
-
-            ->when('justify', 'flex')
-            ->when('verticalAlign', 'flex')
-            
-            // Min height (responsive attribute from common config)
-            ->includeCommon('minHeight')
-                ->conditional('fullHeight', '!=', true)
-                ->end()
-            
-            // Vertical spacing (from common config)
-            ->includeCommon('verticalSpacing')
-                ->conditional('noVerticalSpacing', '!=', true)
-                ->end()
-            
-            // Dynamic attributes
-            ->mapAttribute('id', 'id', 'string')
-            
-            // Style rules for background image
-            ->style('background-image', 'backgroundImage', 'imageUrl', null, 'backgroundImage')
-            ->style('background-position', 'backgroundPosition', 'focalPoint', 'center', 'backgroundImage')
-            ->style('background-size', 'backgroundSize', 'string', 'cover', 'backgroundImage')
-            ->style('background-repeat', 'backgroundRepeat', 'string', 'no-repeat', 'backgroundImage')
-
-            ->when('backgroundImage', 'bg-cover bg-center bg-no-repeat')
-            
-            ->structure(
-                Element::fragment('content')->slot()
-            )
-            ->toConfigArray() + [
-                // Container properties (used by container div, not the section itself)
+        return array_merge(
+            Component::make('section', tag: 'section')
+                ->slot('content')
+                ->classes('relative overflow-x-clip')
+                ->match('themeColor')
+                    ->case('primary')->classes('bg-primary-100')->end()
+                    ->case('primary-dark')->classes('bg-primary-700 dark:bg-primary-200')->end()
+                    ->case('secondary')->classes('bg-secondary-100')->end()
+                    ->case('secondary-dark')->classes('bg-secondary-700 dark:bg-secondary-200')->end()
+                    ->case('success')->classes('bg-success-100')->end()
+                    ->case('success-dark')->classes('bg-success-700 dark:bg-success-200')->end()
+                    ->case('warning')->classes('bg-warning-100')->end()
+                    ->case('warning-dark')->classes('bg-warning-700 dark:bg-warning-200')->end()
+                    ->case('danger')->classes('bg-danger-100')->end()
+                    ->case('danger-dark')->classes('bg-danger-700 dark:bg-danger-200')->end()
+                    ->case('dark-gray')->classes('bg-gray-100 dark')->end()
+                    ->case('gray')->classes('bg-gray-100 dark:bg-gray-200')->end()
+                    ->end()
+                ->match('size')
+                    ->case('none')->classes('')->end()
+                    ->case('xs')->classes('py-4')->end()
+                    ->case('sm')->classes('py-6')->end()
+                    ->case('md')->classes('py-10')->end()
+                    ->case('lg')->classes('py-14')->end()
+                    ->case('xl')->classes('py-16')->end()
+                    ->case('2xl')->classes('py-20')->end()
+                    ->end()
+                ->match('fullHeight', 'fullHeightRespectHeader')
+                    ->case(true, true)->classes('min-h-[calc(100vh-70px)]')->end()
+                    ->case(true, false)->classes('min-h-screen')->end()
+                    ->end()
+                ->match('overlay')
+                    ->case('default')->classes('before:bg-black/35 dark:before:bg-white/35')->end()
+                    ->case('bottom')->classes('before:bg-gradient-to-t before:from-black/35 before:to-transparent dark:before:from-white/35')->end()
+                    ->case('top')->classes('before:bg-gradient-to-b before:from-black/35 before:to-transparent dark:before:from-white/35')->end()
+                    ->end()
+                ->classes('relative before:absolute before:inset-0 before:z-10 overflow-hidden')->when('overlay')
+                ->match('align')
+                    ->case('wide')->classes('max-w-7xl mx-auto')->end()
+                    ->case('boxed')->classes('max-w-6xl mx-auto')->end()
+                    ->case('full')->classes('')->end()
+                    ->end()
+                ->includeCommon('justify', 'justify')
+                ->includeCommon('verticalAlign')
+                ->classes('flex')->when('justify')
+                ->classes('flex')->when('verticalAlign')
+                ->includeCommon('minHeight', condition: ConditionBuilder::notEquals('fullHeight', true)->toArray())
+                ->includeCommon('verticalSpacing', condition: ConditionBuilder::notEquals('noVerticalSpacing', true)->toArray())
+                ->attr('id')->from('id')->cast('string')->end()
+                ->style('background-image')->from('backgroundImage')->cast('imageUrl')->asCssUrl()->when('backgroundImage')->end()
+                ->style('background-position')->from('backgroundPosition')->cast('focalPoint')->default('center')->when('backgroundImage')->end()
+                ->style('background-size')->from('backgroundSize')->cast('string')->default('cover')->when('backgroundImage')->end()
+                ->style('background-repeat')->from('backgroundRepeat')->cast('string')->default('no-repeat')->when('backgroundImage')->end()
+                ->classes('bg-cover bg-center bg-no-repeat')->when('backgroundImage')
+                ->children([
+                    Node::make('content')->fragment()->holdsDefaultSlot(),
+                ])
+                ->toSchema(),
+            [
                 'containerBase' => 'w-full mx-auto',
                 'containerOverlay' => 'relative z-10',
                 'containerPadding' => 'px-4 md:px-6 lg:px-8',
-            ];
+            ]
+        );
     }
 }
