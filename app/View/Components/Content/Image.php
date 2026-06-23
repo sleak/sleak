@@ -8,6 +8,7 @@ use App\PostTypes\Attachment;
 use App\Utilities\AttributeFactory;
 use App\Utilities\ClassFactory;
 use App\Utilities\General;
+use App\Utilities\InlineStyleFactory;
 
 class Image extends Component
 {
@@ -47,18 +48,25 @@ class Image extends Component
     public $linkAttributes = '';
 
     /**
-     * Aspect ratio wrapper classes.
+     * Caption is rendered inside the image, bottom-left.
      *
-     * @var string|null
+     * @var bool
      */
-    public $aspectRatioWrapperClasses = null;
+    public bool $captionIsInsideLeft = false;
 
     /**
-     * Object fit: cover, contain, etc.
+     * Caption is rendered inside the image, bottom-right.
+     *
+     * @var bool
+     */
+    public bool $captionIsInsideRight = false;
+
+    /**
+     * Figcaption attributes for inside-left / inside-right (empty when not used).
      *
      * @var string
      */
-    public string $objectFit;
+    public string $captionFigcaptionAttributes = '';
 
     /**
      * Create the component instance.
@@ -114,11 +122,11 @@ class Image extends Component
         public string $loading = 'lazy',
 
         /**
-         * Object fit: cover, contain, etc. Null defaults to cover (e.g. core/image when scale is unset).
+         * Object fit: cover, contain, etc.
          *
-         * @var string|null
+         * @var string
          */
-        ?string $objectFit = null,
+        public ?string $objectFit = 'cover',
 
         /**
          * Additional CSS classes.
@@ -162,7 +170,7 @@ class Image extends Component
          */
         public bool $showCaption = true,
 
-        /**
+         /**
          * Stretch image and figure with w-full / h-full (fill aspect or full-width layout).
          * False when explicit dimensions should win (e.g. core/image with custom width/height).
          *
@@ -171,20 +179,77 @@ class Image extends Component
         public bool $fillContainer = false,
 
         /**
-         * From core/image saved HTML: preserve intrinsic width/height, layout styles, wp-image-{id}.
+         * Caption layout: null = below image; inside-left / inside-right = bottom corner over the image.
          *
-         * @var array{width?: string, height?: string, style?: string, class?: string}|null
+         * @var string|null
+         */
+        public ?string $captionPosition = null,
+
+        /**
+         * Serialized <img> attributes from core/image (width, height, style, class).
+         *
+         * @var array<string, string|null>|null
          */
         public ?array $serializedImgAttrs = null,
     ) {
-        $this->objectFit = $objectFit ?? 'cover';
+        $this->objectFit = $this->objectFit ?? 'cover';
         $this->link = $this->normalizeLink($this->link);
         $this->hasLink = $this->linkHasHref($this->link);
         $this->linkAttributes = $this->buildLinkAttributes($this->link);
+
         $this->imageMarkup = $this->buildImageMarkup();
-        $this->figureAttributes = $this->buildFigureAttributes();
-        $this->aspectRatioWrapperClasses = $this->buildAspectRatioWrapperClasses();
         $this->caption = $this->resolveCaption();
+
+        $normalizedCaptionPosition = $this->normalizedCaptionPosition();
+        $this->captionIsInsideLeft = (bool) ($this->caption && $normalizedCaptionPosition === 'inside-left');
+        $this->captionIsInsideRight = (bool) ($this->caption && $normalizedCaptionPosition === 'inside-right');
+        $this->captionFigcaptionAttributes = $this->buildCaptionFigcaptionAttributes();
+        $this->figureAttributes = $this->buildFigureAttributes();
+    }
+
+    /**
+     * Normalize caption position; unknown values behave as below the image.
+     *
+     * @return string|null inside-left, inside-right, or null
+     */
+    protected function normalizedCaptionPosition(): ?string
+    {
+        if ($this->captionPosition === null || $this->captionPosition === '') {
+            return null;
+        }
+
+        if (in_array($this->captionPosition, ['inside-left', 'inside-right'], true)) {
+            return $this->captionPosition;
+        }
+
+        return null;
+    }
+
+    /**
+     * Figcaption attributes for inside caption (class via ClassFactory).
+     *
+     * @return string
+     */
+    protected function buildCaptionFigcaptionAttributes(): string
+    {
+        if (!$this->caption || (!$this->captionIsInsideLeft && !$this->captionIsInsideRight)) {
+            return '';
+        }
+
+        $classes = new ClassFactory();
+        $classes->apply('absolute bottom-3 z-10 max-w-[min(85%,20rem)] rounded-lg bg-black/50 backdrop-blur-md text-white px-3 py-2 text-sm');
+        $classes->apply('[&_a]:text-white [&_a]:underline');
+
+        if ($this->captionIsInsideLeft) {
+            $classes->apply('left-3');
+        } elseif ($this->captionIsInsideRight) {
+            $classes->apply('right-3');
+        }
+
+        $attr = new AttributeFactory();
+        $attr->add('class', $classes->get());
+
+        return $attr->get() ?? '';
     }
 
     /**
@@ -291,10 +356,6 @@ class Image extends Component
             $attr->add('download', $link->download);
         }
 
-        if (!empty($link->class)) {
-            $attr->add('class', $link->class);
-        }
-
         $attachment = $this->getAttachment();
         if ($attachment) {
             $attr->add('aria-label', $attachment->alt());
@@ -328,31 +389,6 @@ class Image extends Component
     }
 
     /**
-     * Merge serialized block styles with focal-point object-position (focal wins for object-position).
-     */
-    protected function mergeImageInlineStyles(?string $fromSerialized, string $objectPosition): string
-    {
-        $rules = [];
-
-        if ($fromSerialized !== null && $fromSerialized !== '') {
-            foreach (explode(';', $fromSerialized) as $rule) {
-                $rule = trim($rule);
-                if ($rule === '') {
-                    continue;
-                }
-                if (stripos($rule, 'object-position:') === 0) {
-                    continue;
-                }
-                $rules[] = $rule;
-            }
-        }
-
-        $rules[] = 'object-position: ' . $objectPosition;
-
-        return implode('; ', $rules);
-    }
-
-    /**
      * Build the image markup.
      *
      * @return string
@@ -360,31 +396,18 @@ class Image extends Component
     protected function buildImageMarkup(): string
     {
         $objectPosition = $this->resolveObjectPosition();
-        $mergedStyle = $this->mergeImageInlineStyles(
-            ($this->serializedImgAttrs ?? [])['style'] ?? null,
-            $objectPosition,
-        );
+        $serializedAttrs = $this->buildSerializedImgAttributes();
 
         $attachment = $this->getAttachment();
         if ($attachment) {
             $classes = $this->buildImageClasses();
 
-            $attr = [
+            $attr = array_merge($serializedAttrs, [
                 'class' => $classes,
                 'alt' => $this->alt ?? $attachment->alt(),
                 'loading' => $this->loading,
-                'style' => $mergedStyle,
-            ];
-
-            $ser = $this->serializedImgAttrs ?? [];
-
-            if (!empty($ser['width'])) {
-                $attr['width'] = $ser['width'];
-            }
-
-            if (!empty($ser['height'])) {
-                $attr['height'] = $ser['height'];
-            }
+                'style' => $this->buildImageStyle($objectPosition),
+            ]);
 
             return $attachment->imageElement($this->size, $attr);
         }
@@ -392,33 +415,79 @@ class Image extends Component
         if ($this->url !== null && $this->url !== '') {
             $classes = $this->buildImageClasses();
             $resolvedAlt = $this->alt ?? '';
-            $ser = $this->serializedImgAttrs ?? [];
-            $w = $ser['width'] ?? '';
-            $h = $ser['height'] ?? '';
-            $dimAttrs = '';
-            if ($w !== '') {
-                $dimAttrs .= ' width="' . esc_attr($w) . '"';
-            }
-            if ($h !== '') {
-                $dimAttrs .= ' height="' . esc_attr($h) . '"';
-            }
-
-            $inlineStyle = trim(
-                'object-fit: ' . $this->objectFit . '; ' . $mergedStyle,
-            );
+            $style = $this->buildImageStyle($objectPosition, true);
+            $widthAttr = isset($serializedAttrs['width'])
+                ? sprintf(' width="%s"', esc_attr($serializedAttrs['width']))
+                : '';
+            $heightAttr = isset($serializedAttrs['height'])
+                ? sprintf(' height="%s"', esc_attr($serializedAttrs['height']))
+                : '';
 
             return sprintf(
-                '<img src="%s" alt="%s" loading="%s" class="%s" style="%s" decoding="async"%s />',
+                '<img src="%s" alt="%s" loading="%s" class="%s" style="%s"%s%s decoding="async" />',
                 esc_url($this->url),
                 esc_attr($resolvedAlt),
                 esc_attr($this->loading),
                 esc_attr($classes),
-                esc_attr($inlineStyle),
-                $dimAttrs,
+                esc_attr($style),
+                $widthAttr,
+                $heightAttr
             );
         }
 
         return '';
+    }
+
+    /**
+     * Build inline style for the <img>, including serialized core/image styles.
+     *
+     * @return string
+     */
+    protected function buildImageStyle(string $objectPosition, bool $includeObjectFit = false): string
+    {
+        $styles = new InlineStyleFactory();
+
+        if ($includeObjectFit) {
+            $styles->add('object-fit', $this->objectFit);
+        }
+
+        $styles->add('object-position', $objectPosition);
+
+        $styleString = $styles->get() ?? '';
+
+        $ser = $this->serializedImgAttrs ?? [];
+        if (!empty($ser['style'])) {
+            $serializedStyle = trim((string) $ser['style']);
+
+            if ($serializedStyle !== '' && !str_ends_with($serializedStyle, ';')) {
+                $serializedStyle .= ';';
+            }
+
+            $styleString = $styleString !== ''
+                ? $styleString . ' ' . $serializedStyle
+                : $serializedStyle;
+        }
+
+        return $styleString;
+    }
+
+    /**
+     * Width/height HTML attributes from serialized core/image markup.
+     *
+     * @return array<string, string>
+     */
+    protected function buildSerializedImgAttributes(): array
+    {
+        $ser = $this->serializedImgAttrs ?? [];
+        $attrs = [];
+
+        foreach (['width', 'height'] as $key) {
+            if (!empty($ser[$key])) {
+                $attrs[$key] = (string) $ser[$key];
+            }
+        }
+
+        return $attrs;
     }
 
     /**
@@ -430,14 +499,18 @@ class Image extends Component
     {
         $classes = new ClassFactory();
 
-        if ($this->fillContainer) {
-            $classes->apply('block w-full');
+        $aspectLayoutApplied = $this->applyAspectRatioImageLayout($classes);
 
-            if (!$this->class || !preg_match('/\bh-/', $this->class)) {
-                $classes->apply('h-full');
+        if (!$aspectLayoutApplied) {
+            if ($this->fillContainer) {
+                $classes->apply('block w-full');
+
+                if (!$this->class || !preg_match('/\bh-/', $this->class)) {
+                    $classes->apply('h-full');
+                }
+            } else {
+                $classes->apply('max-w-full');
             }
-        } else {
-            $classes->apply('max-w-full h-auto');
         }
 
         $classes->apply('object-' . $this->objectFit);
@@ -460,28 +533,17 @@ class Image extends Component
     }
 
     /**
-     * Build aspect ratio wrapper classes (when used).
+     * Map aspect ratio attribute to a Tailwind aspect-* utility.
      *
-     * Supports both preset names (square, landscape, portrait, wide, auto)
-     * and raw Gutenberg values (1, 4/3, 3/4, 3/2, 2/3, 16/9, 9/16, auto).
+     * Supports raw Gutenberg values (1, 4/3, 3/4, 3/2, 2/3, 16/9, 9/16, auto).
      *
      * @return string|null
      */
-    protected function buildAspectRatioWrapperClasses(): ?string
+    protected function resolveAspectRatioTailwindClass(): ?string
     {
         if (!$this->aspectRatio) {
             return null;
         }
-
-        $classes = new ClassFactory();
-
-        if ($this->fillContainer) {
-            $classes->apply('w-full h-full overflow-hidden');
-        } else {
-            $classes->apply('w-full overflow-hidden max-w-full');
-        }
-
-        $ratio = $this->aspectRatio;
 
         $map = [
             'auto' => 'aspect-auto',
@@ -495,13 +557,32 @@ class Image extends Component
             '9/16' => 'aspect-[9/16]',
         ];
 
-        if (isset($map[$ratio])) {
-            $classes->apply($map[$ratio]);
+        return $map[$this->aspectRatio] ?? null;
+    }
 
-            return $classes->get();
+    /**
+     * Apply aspect-ratio sizing on the image (same box model as the former wrapper div).
+     *
+     * @return bool Whether a mapped aspect ratio was applied.
+     */
+    protected function applyAspectRatioImageLayout(ClassFactory $classes): bool
+    {
+        $aspectUtility = $this->resolveAspectRatioTailwindClass();
+        if ($aspectUtility === null) {
+            return false;
         }
 
-        return null;
+        $classes->apply('block');
+
+        if ($this->fillContainer) {
+            $classes->apply('w-full h-full overflow-hidden');
+        } else {
+            $classes->apply('w-full overflow-hidden max-w-full');
+        }
+
+        $classes->apply($aspectUtility);
+
+        return true;
     }
 
     /**
@@ -519,6 +600,10 @@ class Image extends Component
 
         if ($this->fillContainer) {
             $classes->apply('w-full h-full');
+        }
+
+        if ($this->captionPosition === 'inside-right') {
+            $classes->apply('relative');
         }
 
         if ($this->figureClass) {

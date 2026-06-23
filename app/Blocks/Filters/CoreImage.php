@@ -39,6 +39,7 @@ class CoreImage
         $scale = $attrs['scale'] ?? null;
         $caption = $this->resolveCoreImageCaption($attrs, $content);
         $showCaption = $this->blockHtmlHasFigcaption($content);
+
         $sizeSlug = $attrs['sizeSlug'] ?? 'large';
         $align = $attrs['align'] ?? null;
         $className = $attrs['className'] ?? '';
@@ -53,7 +54,7 @@ class CoreImage
 
         $rounded = str_contains($figureClass, 'is-style-rounded');
 
-        $fillContainer = ! $this->coreImageHasCustomDimensions($attrs);
+        $fillContainer = !$this->coreImageHasCustomDimensions($attrs);
 
         $serializedImgAttrs = $this->parseCoreImageImgFromSavedContent($content);
         if (
@@ -63,6 +64,10 @@ class CoreImage
             && $this->coreImageHasCustomDimensions($attrs)
         ) {
             $serializedImgAttrs = $this->buildCoreImageSerializedImgFromAttrs($attrs, $id);
+        }
+
+        if (!empty($serializedImgAttrs['class'])) {
+            $serializedImgAttrs['class'] = $this->filterSerializedImgClass($serializedImgAttrs['class']);
         }
 
         $serializedImgAttrs = array_filter(
@@ -87,7 +92,8 @@ class CoreImage
                 :rounded="$rounded"
                 :fill-container="$fillContainer"
                 :serialized-img-attrs="$serializedImgAttrs"
-            />',
+            />
+            ',
             [
                 'id' => $id,
                 'url' => $url,
@@ -105,6 +111,39 @@ class CoreImage
                 'serializedImgAttrs' => $serializedImgAttrs,
             ]
         );
+    }
+
+    /**
+     * True when the block has explicit width and/or height from the editor (resize / dimensions).
+     */
+    private function coreImageHasCustomDimensions(array $attrs): bool
+    {
+        $width = $attrs['width'] ?? null;
+        $height = $attrs['height'] ?? null;
+
+        return $this->coreImageDimensionIsSet($width) || $this->coreImageDimensionIsSet($height);
+    }
+
+    /**
+     * @param mixed $value
+     */
+    private function coreImageDimensionIsSet($value): bool
+    {
+        if ($value === null || $value === '' || $value === false) {
+            return false;
+        }
+
+        if (is_numeric($value)) {
+            return (float) $value > 0;
+        }
+
+        if (is_string($value)) {
+            $trimmed = trim($value);
+
+            return $trimmed !== '' && $trimmed !== '0' && $trimmed !== '0px';
+        }
+
+        return true;
     }
 
     /**
@@ -205,13 +244,19 @@ class CoreImage
         return trim($this->getInnerHtml($nodes->item(0)));
     }
 
-    public static function blockHtmlHasFigcaption(string $content): bool
+    /**
+     * Check if the block HTML has a figcaption element.
+     *
+     * @param string $content Block HTML content
+     * @return bool
+     */
+    protected function blockHtmlHasFigcaption(string $content): bool
     {
         if ($content === '') {
             return false;
         }
 
-        $dom = self::loadHtmlFragment($content);
+        $dom = $this->loadHtmlFragment($content);
 
         return $dom->getElementsByTagName('figcaption')->length > 0;
     }
@@ -329,39 +374,6 @@ class CoreImage
     }
 
     /**
-     * True when the block has explicit width and/or height from the editor (resize / dimensions).
-     */
-    protected function coreImageHasCustomDimensions(array $attrs): bool
-    {
-        $width = $attrs['width'] ?? null;
-        $height = $attrs['height'] ?? null;
-
-        return $this->coreImageDimensionIsSet($width) || $this->coreImageDimensionIsSet($height);
-    }
-
-    /**
-     * @param mixed $value
-     */
-    protected function coreImageDimensionIsSet($value): bool
-    {
-        if ($value === null || $value === '' || $value === false) {
-            return false;
-        }
-
-        if (is_numeric($value)) {
-            return (float) $value > 0;
-        }
-
-        if (is_string($value)) {
-            $trimmed = trim($value);
-
-            return $trimmed !== '' && $trimmed !== '0' && $trimmed !== '0px';
-        }
-
-        return true;
-    }
-
-    /**
      * Read width, height, style, and class from the first <img> in core/image saved HTML.
      * Matches what WordPress serializes (aspect-ratio, width: Npx, height:auto, wp-image-{id}, etc.).
      *
@@ -424,8 +436,6 @@ class CoreImage
             $styleParts[] = 'height:auto';
         }
 
-        $class = $attachmentId ? 'wp-image-' . $attachmentId : null;
-
         $htmlW = ($mw && $mw > 0) ? (string) (int) $mw : $this->normalizeImgDimensionAttr($wAttr);
         $htmlH = ($mh && $mh > 0) ? (string) (int) $mh : $this->normalizeImgDimensionAttr($hAttr);
 
@@ -433,8 +443,25 @@ class CoreImage
             'width' => $htmlW,
             'height' => $htmlH,
             'style' => $styleParts !== [] ? implode(';', $styleParts) : null,
-            'class' => $class,
+            'class' => null,
         ];
+    }
+
+    /**
+     * Remove WordPress core image classes that should not be forwarded to the theme Image component.
+     */
+    protected function filterSerializedImgClass(?string $class): ?string
+    {
+        if ($class === null || $class === '') {
+            return null;
+        }
+
+        $filtered = array_values(array_filter(
+            preg_split('/\s+/', trim($class)) ?: [],
+            static fn (string $token) => !preg_match('/^wp-image-\d+$/', $token)
+        ));
+
+        return $filtered !== [] ? implode(' ', $filtered) : null;
     }
 
     /**

@@ -4,16 +4,10 @@
     @if($caption || $figureClass)
         <figure {!! $figureAttributes !!}>
     @endif
-        @if($aspectRatioWrapperClasses)
-            <div class="{{ $aspectRatioWrapperClasses }}">
-                {!! $imageMarkup !!}
-            </div>
-        @else
-            {!! $imageMarkup !!}
-        @endif
+        {!! $imageMarkup !!}
 
         @if($caption)
-            <figcaption>{!! $caption !!}</figcaption>
+            <figcaption {!! $captionFigcaptionAttributes !!}>{!! $caption !!}</figcaption>
         @endif
     @if($caption || $figureClass)
         </figure>
