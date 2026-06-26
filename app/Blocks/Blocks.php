@@ -2,28 +2,14 @@
 
 namespace App\Blocks;
 
-use App\Services\IconService;
 use Illuminate\Support\Facades\Vite;
 use Symfony\Component\Finder\Finder;
 
 class Blocks
 {
-    /**
-     * The icon service instance.
-     *
-     * @var IconService
-     */
-    protected IconService $iconService;
-
-    /**
-     * Create a new Blocks instance.
-     *
-     * @param IconService $iconService
-     */
-    public function __construct(IconService $iconService)
-    {
-        $this->iconService = $iconService;
-
+    public function __construct(
+        protected EditorConfig $editorConfig,
+    ) {
         if (! function_exists('add_action')) {
             return;
         }
@@ -34,7 +20,7 @@ class Blocks
         add_action('enqueue_block_editor_assets', [$this, 'enqueueScripts'], 25);
         add_action('block_categories_all', [$this, 'registerBlockCategory']);
         add_filter('allowed_block_types_all', [$this, 'filterAllowedBlocks'], 10, 2);
-        
+
         $this->autoloadFilters();
     }
 
@@ -81,13 +67,12 @@ class Blocks
             'css' => "@import url('{$overrides}')",
         ];
 
-        // Inject componentConfig + Alpine/carousel/slider into the iframed editor canvas.
+        // Inject window.sleak + Alpine/carousel/slider into the iframed editor canvas.
         // The iframe has no access to wp_localize_script data. We inject config with
         // icons that have SVG pre-loaded so the sprite populates without wp/React.
-        $iframeConfig = $this->getComponentConfig(true);
-        $iframeConfigJson = wp_json_encode($iframeConfig);
+        $iframeConfigJson = wp_json_encode($this->editorConfig->build(true));
         $inlineScript = sprintf(
-            '<script>window.componentConfig=%s;</script>',
+            '<script>window.sleak=%s;</script>',
             $iframeConfigJson
         );
 
@@ -114,17 +99,17 @@ class Blocks
         if (! get_current_screen()?->is_block_editor()) {
             return;
         }
-    
+
         if (! Vite::isRunningHot()) {
             $dependencies = json_decode(Vite::content('editor.deps.json'));
-    
+
             foreach ($dependencies as $dependency) {
                 if (! wp_script_is($dependency)) {
                     wp_enqueue_script($dependency);
                 }
             }
         }
-        
+
         // Output icon sprite container for Gutenberg editor
         echo '<svg hidden class="hidden" id="blade-icons-sprite"></svg>';
     }
@@ -137,30 +122,8 @@ class Blocks
     public function enqueueScripts(): void
     {
         wp_enqueue_script('editor-js', Vite::asset('resources/js/editor.js'), ['wp-i18n', 'sprout'], null, true);
+        wp_localize_script('editor-js', 'sleak', $this->editorConfig->build());
         wp_set_script_translations('editor-js', 'sleak', get_stylesheet_directory() . '/resources/lang/');
-    }
-
-    /**
-     * Build componentConfig for block editor (parent) and iframe.
-     *
-     * @param bool $withIconSvg Include SVG markup for all icons. Use true for iframe (no wp/React).
-     * @return array
-     */
-    protected function getComponentConfig(bool $withIconSvg = false): array
-    {
-        $config = apply_filters('sprout/editor/config', array_merge(
-            [
-                'schemaVersion' => config('sprout.schema_version', '1.0'),
-                'common' => config('sprout.common', []),
-            ],
-            app('sprout')->collector()->all()
-        ));
-
-        if ($withIconSvg) {
-            $config['icons'] = $this->iconService->getAllIconsWithSvg();
-        }
-
-        return $config;
     }
 
     /**

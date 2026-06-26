@@ -19,7 +19,7 @@ export function TabItem({
     clientId,
     children,
 }) {
-    const config = window.componentConfig?.['tab-item'] || {};
+    const config = window.sleak?.components?.['tab-item'] || {};
 
     const classes = new ClassFactory();
     const innerClasses = new ClassFactory();

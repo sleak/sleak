@@ -13,7 +13,7 @@ export function AccordionItem({
     triggerId,
     children,
 }) {
-    const config = window.componentConfig?.['accordion-item'] || {};
+    const config = window.sleak?.components?.['accordion-item'] || {};
     const boxedValue = boxed ? 'true' : 'false';
 
     const classes = new ClassFactory();

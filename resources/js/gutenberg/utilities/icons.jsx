@@ -180,18 +180,18 @@ function addIconToSprite(identifier, svgMarkup, iconSet = null) {
 }
 
 /**
- * Initialize icons from componentConfig
+ * Initialize icons from window.sleak
  * Populates the sprite container with all available icons
  * Only initializes icons that have SVG markup available
  *
  * @returns {void}
  */
 export function initializeIcons() {
-    if (!window.componentConfig?.icons) {
+    if (!window.sleak?.icons) {
         return;
     }
 
-    window.componentConfig.icons.forEach(icon => {
+    window.sleak.icons.forEach(icon => {
         // Only add to sprite if SVG markup is available
         if (icon.svg) {
             addIconToSprite(icon.name, icon.svg, icon.set);
@@ -206,10 +206,10 @@ export function initializeIcons() {
  * @returns {object|null} Icon data object or null if not found
  */
 export function getIcon(name) {
-    if (!window.componentConfig?.icons) {
+    if (!window.sleak?.icons) {
         return null;
     }
-    return window.componentConfig.icons.find(i => i.name === name) || null;
+    return window.sleak.icons.find(i => i.name === name) || null;
 }
 
 /**
@@ -218,7 +218,7 @@ export function getIcon(name) {
  * @returns {array} Array of all icon data objects
  */
 export function getAllIcons() {
-    return window.componentConfig?.icons || [];
+    return window.sleak?.icons || [];
 }
 
 /**
@@ -227,11 +227,11 @@ export function getAllIcons() {
  * @returns {array} Array of icon groups with icons array
  */
 export function getIconsByGroup() {
-    if (!window.componentConfig?.icons) {
+    if (!window.sleak?.icons) {
         return [];
     }
 
-    const icons = window.componentConfig.icons;
+    const icons = window.sleak.icons;
     const groups = {};
 
     // Group icons by set
@@ -285,25 +285,25 @@ function formatSetLabel(set) {
  * @returns {Promise<string|null>} Promise that resolves to SVG markup or null
  */
 function loadIconSvg(name) {
-    if (!window.componentConfig?.iconAjaxUrl || !window.componentConfig?.iconAjaxNonce) {
+    if (!window.sleak?.iconAjaxUrl || !window.sleak?.iconAjaxNonce) {
         return Promise.resolve(null);
     }
 
     const formData = new FormData();
     formData.append('action', 'get_icon_svg');
-    formData.append('nonce', window.componentConfig.iconAjaxNonce);
+    formData.append('nonce', window.sleak.iconAjaxNonce);
     formData.append('identifier', name);
 
-    return fetch(window.componentConfig.iconAjaxUrl, {
+    return fetch(window.sleak.iconAjaxUrl, {
         method: 'POST',
         body: formData
     })
     .then(response => response.json())
     .then(data => {
         if (data.success && data.data?.svg) {
-            // Update icon in componentConfig
-            if (window.componentConfig?.icons) {
-                const icon = window.componentConfig.icons.find(i => i.name === name);
+            // Update icon in window.sleak
+            if (window.sleak?.icons) {
+                const icon = window.sleak.icons.find(i => i.name === name);
                 if (icon) {
                     icon.svg = data.data.svg;
                 }
@@ -327,7 +327,7 @@ function loadIconSvg(name) {
 export function Icon({ name, className = '', ...props }) {
     const [loadState, setLoadState] = useState({ name: null, svg: null, loading: false });
 
-    const iconData = name && window.componentConfig?.icons ? getIcon(name) : null;
+    const iconData = name && window.sleak?.icons ? getIcon(name) : null;
     const configSvg = iconData?.svg ?? null;
     const resolvedSvg = configSvg || (loadState.name === name ? loadState.svg : null);
 
@@ -336,7 +336,7 @@ export function Icon({ name, className = '', ...props }) {
             return;
         }
 
-        if (!window.componentConfig?.iconAjaxUrl) {
+        if (!window.sleak?.iconAjaxUrl) {
             return;
         }
 

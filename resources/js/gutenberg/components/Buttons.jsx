@@ -9,8 +9,8 @@ export function Buttons({
     blockProps = {},
     children,
 }) {
-    const config = window.componentConfig?.buttons || {};
-    const commonConfig = window.componentConfig?.common || {};
+    const config = window.sleak?.components?.buttons || {};
+    const commonConfig = window.sprout?.config?.common || {};
 
     const classes = new ClassFactory();
     if (blockProps.className) classes.apply(blockProps.className);

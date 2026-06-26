@@ -1,7 +1,7 @@
 import ClassFactory from '@utilities/classFactory';
 
 export function Accordion({ single, faq = false, className, blockProps = {}, accordionId, children }) {
-    const config = window.componentConfig?.accordion || {};
+    const config = window.sleak?.components?.accordion || {};
 
     const classes = new ClassFactory();
     if (blockProps.className) classes.apply(blockProps.className);

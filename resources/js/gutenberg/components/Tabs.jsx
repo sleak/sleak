@@ -12,7 +12,7 @@ export function Tabs({
     addButton,
     children,
 }) {
-    const config = window.componentConfig?.tabs || {};
+    const config = window.sleak?.components?.tabs || {};
     const effectiveThemeColor = themeColor || 'primary';
 
     const wrapperCf = new ClassFactory();

@@ -85,8 +85,8 @@ export default function Edit({ attributes, setAttributes }) {
                 ? attachmentFocalPoint
                 : DEFAULT_FOCAL_POINT;
 
-    const commonConfig = window.componentConfig?.common || {};
-    const config = window.componentConfig?.section || {};
+    const commonConfig = window.sprout?.config?.common || {};
+    const config = window.sprout?.config?.section || {};
 
     // Normalize attributes: replace backgroundImage ID with URL for style resolution
     const normalizedAttributes = { ...attributes };

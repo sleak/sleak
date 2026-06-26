@@ -68,16 +68,16 @@ function addIconToSprite(identifier, svgMarkup) {
 }
 
 /**
- * Populate the sprite container from componentConfig.icons
+ * Populate the sprite container from window.sleak.icons
  *
  * @returns {void}
  */
 export function initializeIcons() {
-    if (!window.componentConfig?.icons) {
+    if (!window.sleak?.icons) {
         return;
     }
 
-    window.componentConfig.icons.forEach(icon => {
+    window.sleak.icons.forEach(icon => {
         if (icon.svg) {
             addIconToSprite(icon.name, icon.svg);
         }

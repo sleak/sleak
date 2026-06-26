@@ -511,11 +511,18 @@ npm run build
 
 ### Sprout components
 
+Install via `composer require adamalexandersson/sprout` and publish config with `wp acorn vendor:publish --tag=sprout`.
+
 Schema-driven components use native `Sprout\View\Component` / `Sprout\Node` via `schema()` on classes extending `Sprout\View\Component`. Shared class maps: `config/sprout/common/`.
+
+Theme-specific transforms live in `app/Integrations/Sprout/` (`Transforms.php`), auto-loaded by `IntegrationsServiceProvider`.
+
+Sprout editor schemas are injected as `window.sprout.config`. Legacy editor components, icons, and AJAX config are built by `App\Blocks\EditorConfig` and injected as `window.sleak` (filter: `sleak/editor/config`).
 
 ```bash
 wp acorn sprout:doctor
 wp acorn sprout:cache
+wp acorn sprout:generate-editor-exports
 ```
 
 ## Summary

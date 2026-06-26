@@ -18,10 +18,17 @@ import { initImageSliders } from '@components/content/imageSlider.js';
 import { initializeIcons } from '@gutenberg/utilities/iconsInit.js';
 
 export function initBlockPreview() {
-    // In iframe mode: componentConfig is injected via inline script (with icons+svg).
-    // In parent mode: componentConfig comes from wp_localize_script.
-    if (window.parent && window.parent !== window && !window.componentConfig) {
-        window.componentConfig = window.parent.componentConfig;
+    // In iframe mode: sleak is injected via inline script (with icons+svg).
+    // In parent mode: sleak comes from wp_localize_script on editor-js.
+    if (window.parent && window.parent !== window) {
+        if (!window.sleak) {
+            window.sleak = window.parent.sleak;
+        }
+
+        if (!window.sprout?.config && window.parent.sprout?.config) {
+            window.sprout = window.sprout || {};
+            window.sprout.config = window.parent.sprout.config;
+        }
     }
     initializeIcons();
 
