@@ -1,19 +1,11 @@
-import { useBlockProps, InnerBlocks } from '@wordpress/block-editor';
-import { Buttons } from '@gutenberg/components';
+/**
+ * WordPress dependencies
+ */
+import { InnerBlocks } from '@wordpress/block-editor';
 
-export default function Save({ attributes }) {
-    const { wrap, gap, verticalAlign, justify } = attributes;
-    const blockProps = useBlockProps.save();
-
-    return (
-        <Buttons
-            wrap={wrap}
-            gap={gap}
-            verticalAlign={verticalAlign}
-            justify={justify}
-            blockProps={blockProps}
-        >
-            <InnerBlocks.Content />
-        </Buttons>
-    );
+/**
+ * Dynamic block — frontend rendered via render.php.
+ */
+export default function Save() {
+    return <InnerBlocks.Content />;
 }

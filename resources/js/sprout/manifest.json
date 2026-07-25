@@ -1,0 +1,1303 @@
+{
+    "generatedAt": "2026-07-25T02:09:56+00:00",
+    "schemaVersion": "1.0",
+    "components": {
+        "accordion": {
+            "exportName": "Accordion",
+            "class": "App\\View\\Components\\Organizers\\Accordion",
+            "props": [
+                {
+                    "name": "single",
+                    "type": "bool",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "faq",
+                    "type": "bool",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "instanceId",
+                    "type": "string",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "string|false|null",
+                    "default": false,
+                    "required": false
+                }
+            ]
+        },
+        "accordion-item": {
+            "exportName": "AccordionItem",
+            "class": "App\\View\\Components\\Organizers\\AccordionItem",
+            "props": [
+                {
+                    "name": "title",
+                    "type": "string",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "id",
+                    "type": "string",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "instanceId",
+                    "type": "string",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "open",
+                    "type": "bool",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "faq",
+                    "type": "bool",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "boxed",
+                    "type": "bool",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "string|false|null",
+                    "default": false,
+                    "required": false
+                }
+            ]
+        },
+        "alert": {
+            "exportName": "Alert",
+            "class": "App\\View\\Components\\Ui\\Alert",
+            "props": [
+                {
+                    "name": "element",
+                    "type": "mixed",
+                    "default": "div",
+                    "required": false
+                },
+                {
+                    "name": "type",
+                    "type": "mixed",
+                    "default": "info",
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                }
+            ]
+        },
+        "badge": {
+            "exportName": "Badge",
+            "class": "App\\View\\Components\\Ui\\Badge",
+            "props": [
+                {
+                    "name": "element",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "size",
+                    "type": "mixed",
+                    "default": "md",
+                    "required": false
+                },
+                {
+                    "name": "themeColor",
+                    "type": "mixed",
+                    "default": "default",
+                    "required": false
+                },
+                {
+                    "name": "themeType",
+                    "type": "mixed",
+                    "default": "solid",
+                    "required": false
+                },
+                {
+                    "name": "pill",
+                    "type": "bool",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "equilateral",
+                    "type": "bool",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                }
+            ]
+        },
+        "button": {
+            "exportName": "Button",
+            "class": "App\\View\\Components\\Ui\\Button",
+            "props": [
+                {
+                    "name": "element",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "themeType",
+                    "type": "mixed",
+                    "default": "solid",
+                    "required": false
+                },
+                {
+                    "name": "themeColor",
+                    "type": "mixed",
+                    "default": "default",
+                    "required": false
+                },
+                {
+                    "name": "size",
+                    "type": "mixed",
+                    "default": "md",
+                    "required": false
+                },
+                {
+                    "name": "arrow",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "pill",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "type",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "link",
+                    "type": "mixed",
+                    "default": {
+                        "href": false,
+                        "title": false,
+                        "target": false,
+                        "rel": false,
+                        "download": false
+                    },
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                }
+            ]
+        },
+        "buttons": {
+            "exportName": "Buttons",
+            "class": "App\\View\\Components\\Organizers\\Buttons",
+            "props": [
+                {
+                    "name": "wrap",
+                    "type": "bool",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "name": "gap",
+                    "type": "string|int|null",
+                    "default": "3",
+                    "required": false
+                },
+                {
+                    "name": "verticalAlign",
+                    "type": "string",
+                    "default": "center",
+                    "required": false
+                },
+                {
+                    "name": "justify",
+                    "type": "string",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "string|false|null",
+                    "default": false,
+                    "required": false
+                }
+            ]
+        },
+        "card": {
+            "exportName": "Card",
+            "class": "App\\View\\Components\\Content\\Card",
+            "props": [
+                {
+                    "name": "element",
+                    "type": "mixed",
+                    "default": "div",
+                    "required": false
+                },
+                {
+                    "name": "themeColor",
+                    "type": "mixed",
+                    "default": "default",
+                    "required": false
+                },
+                {
+                    "name": "imageAspectRatio",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "size",
+                    "type": "mixed",
+                    "default": "md",
+                    "required": false
+                },
+                {
+                    "name": "stretch",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "clickable",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "hasLink",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "boxed",
+                    "type": "bool",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                }
+            ]
+        },
+        "container": {
+            "exportName": "Container",
+            "class": "App\\View\\Components\\Organizers\\Container",
+            "props": [
+                {
+                    "name": "element",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "size",
+                    "type": "mixed",
+                    "default": "6xl",
+                    "required": false
+                },
+                {
+                    "name": "verticalSpacing",
+                    "type": "mixed",
+                    "default": 4,
+                    "required": false
+                },
+                {
+                    "name": "noVerticalSpacing",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "noHorizontalPadding",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "fluid",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "textAlign",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "justify",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "align",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                }
+            ]
+        },
+        "grid": {
+            "exportName": "Grid",
+            "class": "App\\View\\Components\\Organizers\\Grid",
+            "props": [
+                {
+                    "name": "element",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "cols",
+                    "type": "mixed",
+                    "default": 12,
+                    "required": false
+                },
+                {
+                    "name": "colsSm",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "colsMd",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "colsLg",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "colsXl",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "gap",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "gapSm",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "gapMd",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "gapLg",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "gapXl",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "align",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "fluid",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "list",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                }
+            ]
+        },
+        "grid-column": {
+            "exportName": "GridColumn",
+            "class": "App\\View\\Components\\Organizers\\GridColumn",
+            "props": [
+                {
+                    "name": "element",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "size",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "sizeSm",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "sizeMd",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "sizeLg",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "sizeXl",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "start",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "startSm",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "startMd",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "startLg",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "startXl",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "order",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "orderSm",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "orderMd",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "orderLg",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "orderXl",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "verticalSpacing",
+                    "type": "mixed",
+                    "default": 4,
+                    "required": false
+                },
+                {
+                    "name": "noVerticalSpacing",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "align",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "justify",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "textAlign",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "relative",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                }
+            ]
+        },
+        "half-container": {
+            "exportName": "HalfContainer",
+            "class": "App\\View\\Components\\Organizers\\HalfContainer",
+            "props": [
+                {
+                    "name": "element",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "size",
+                    "type": "mixed",
+                    "default": "7xl",
+                    "required": false
+                },
+                {
+                    "name": "align",
+                    "type": "mixed",
+                    "default": "left",
+                    "required": false
+                },
+                {
+                    "name": "textAlign",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "verticalSpacing",
+                    "type": "mixed",
+                    "default": 6,
+                    "required": false
+                },
+                {
+                    "name": "noVerticalSpacing",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                }
+            ]
+        },
+        "heading": {
+            "exportName": "Heading",
+            "class": "App\\View\\Components\\Ui\\Heading",
+            "props": [
+                {
+                    "name": "element",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "level",
+                    "type": "mixed",
+                    "default": 2,
+                    "required": false
+                },
+                {
+                    "name": "size",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                }
+            ]
+        },
+        "icon": {
+            "exportName": "Icon",
+            "class": "App\\View\\Components\\Ui\\Icon",
+            "props": [
+                {
+                    "name": "size",
+                    "type": "mixed",
+                    "default": "md",
+                    "required": false
+                },
+                {
+                    "name": "cursor",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "element",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "type",
+                    "type": "mixed",
+                    "default": "default",
+                    "required": false
+                },
+                {
+                    "name": "theme",
+                    "type": "mixed",
+                    "default": "default",
+                    "required": false
+                },
+                {
+                    "name": "pill",
+                    "type": "bool",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "link",
+                    "type": "mixed",
+                    "default": {
+                        "href": false,
+                        "title": false,
+                        "ariaLabel": false,
+                        "target": false,
+                        "rel": false,
+                        "download": false
+                    },
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "style",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "isInteractive",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                }
+            ]
+        },
+        "image-card": {
+            "exportName": "ImageCard",
+            "class": "App\\View\\Components\\Content\\ImageCard",
+            "props": [
+                {
+                    "name": "element",
+                    "type": "mixed",
+                    "default": "div",
+                    "required": false
+                },
+                {
+                    "name": "aspectRatio",
+                    "type": "mixed",
+                    "default": "landscape",
+                    "required": false
+                },
+                {
+                    "name": "stretch",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "clickable",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "overlay",
+                    "type": "mixed",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "name": "boxed",
+                    "type": "bool",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "name": "hasLink",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                }
+            ]
+        },
+        "link": {
+            "exportName": "Link",
+            "class": "App\\View\\Components\\Ui\\Link",
+            "props": [
+                {
+                    "name": "element",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "size",
+                    "type": "string",
+                    "default": "md",
+                    "required": false
+                },
+                {
+                    "name": "arrow",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "themeColor",
+                    "type": "mixed",
+                    "default": "default",
+                    "required": false
+                },
+                {
+                    "name": "link",
+                    "type": "mixed",
+                    "default": {
+                        "href": false,
+                        "title": false,
+                        "target": false,
+                        "rel": false,
+                        "download": false
+                    },
+                    "required": false
+                },
+                {
+                    "name": "underline",
+                    "type": "mixed",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                }
+            ]
+        },
+        "media": {
+            "exportName": "Media",
+            "class": "App\\View\\Components\\Content\\Media",
+            "props": [
+                {
+                    "name": "element",
+                    "type": "mixed",
+                    "default": "div",
+                    "required": false
+                },
+                {
+                    "name": "themeColor",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "align",
+                    "type": "mixed",
+                    "default": "center",
+                    "required": false
+                },
+                {
+                    "name": "size",
+                    "type": "mixed",
+                    "default": "md",
+                    "required": false
+                },
+                {
+                    "name": "imageDirection",
+                    "type": "mixed",
+                    "default": "left",
+                    "required": false
+                },
+                {
+                    "name": "stretch",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "clickable",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "hasLink",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "boxed",
+                    "type": "bool",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                }
+            ]
+        },
+        "plain-card": {
+            "exportName": "PlainCard",
+            "class": "App\\View\\Components\\Ui\\PlainCard",
+            "props": [
+                {
+                    "name": "element",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "themeColor",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "dark",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "size",
+                    "type": "mixed",
+                    "default": "md",
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "relative",
+                    "type": "mixed",
+                    "default": true,
+                    "required": false
+                }
+            ]
+        },
+        "section": {
+            "exportName": "Section",
+            "class": "App\\View\\Components\\Organizers\\Section",
+            "props": [
+                {
+                    "name": "element",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "themeColor",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "size",
+                    "type": "mixed",
+                    "default": "md",
+                    "required": false
+                },
+                {
+                    "name": "fullHeight",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "fullHeightRespectHeader",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "minHeight",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "minHeightSm",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "minHeightMd",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "minHeightLg",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "minHeightXl",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "justify",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "verticalAlign",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "backgroundImage",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "backgroundPosition",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "backgroundFocalPoint",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "backgroundSize",
+                    "type": "mixed",
+                    "default": "cover",
+                    "required": false
+                },
+                {
+                    "name": "backgroundRepeat",
+                    "type": "mixed",
+                    "default": "no-repeat",
+                    "required": false
+                },
+                {
+                    "name": "overlay",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "verticalSpacing",
+                    "type": "mixed",
+                    "default": 4,
+                    "required": false
+                },
+                {
+                    "name": "noVerticalSpacing",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "id",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "align",
+                    "type": "mixed",
+                    "default": "full",
+                    "required": false
+                },
+                {
+                    "name": "style",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                }
+            ]
+        },
+        "separator": {
+            "exportName": "Separator",
+            "class": "App\\View\\Components\\Organizers\\Separator",
+            "props": [
+                {
+                    "name": "align",
+                    "type": "mixed",
+                    "default": "center",
+                    "required": false
+                },
+                {
+                    "name": "colorShade",
+                    "type": "mixed",
+                    "default": 200,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                }
+            ]
+        },
+        "tab-item": {
+            "exportName": "TabItem",
+            "class": "App\\View\\Components\\Organizers\\TabItem",
+            "props": [
+                {
+                    "name": "id",
+                    "type": "string",
+                    "default": "tab-item",
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "string|false|null",
+                    "default": false,
+                    "required": false
+                }
+            ]
+        },
+        "tabs": {
+            "exportName": "Tabs",
+            "class": "App\\View\\Components\\Organizers\\Tabs",
+            "props": [
+                {
+                    "name": "tabs",
+                    "type": "array",
+                    "default": [],
+                    "required": false
+                },
+                {
+                    "name": "defaultTab",
+                    "type": "string",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "themeColor",
+                    "type": "string",
+                    "default": "primary",
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "string|false|null",
+                    "default": false,
+                    "required": false
+                }
+            ]
+        },
+        "video": {
+            "exportName": "Video",
+            "class": "App\\View\\Components\\Content\\Video",
+            "props": [
+                {
+                    "name": "src",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "aspectRatio",
+                    "type": "mixed",
+                    "default": "video",
+                    "required": false
+                },
+                {
+                    "name": "minHeight",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "minHeightSm",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "minHeightMd",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "minHeightLg",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "minHeightXl",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "autoplay",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "mute",
+                    "type": "mixed",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "name": "rounded",
+                    "type": "mixed",
+                    "default": true,
+                    "required": false
+                },
+                {
+                    "name": "background",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "overlay",
+                    "type": "mixed",
+                    "default": "",
+                    "required": false
+                },
+                {
+                    "name": "poster",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                }
+            ]
+        }
+    }
+}

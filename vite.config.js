@@ -1,7 +1,11 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite';
 import laravel from 'laravel-vite-plugin'
 import { wordpressPlugin, wordpressThemeJson } from '@roots/vite-plugin';
+
+const themeDir = path.dirname(fileURLToPath(import.meta.url))
 
 // Set APP_URL if it doesn't exist for Laravel Vite plugin
 if (! process.env.APP_URL) {
@@ -46,8 +50,9 @@ export default defineConfig({
             '@images': '/resources/images',
             '@svg': '/resources/svg',
             '@utilities': '/resources/js/utilities',
-            '@sprout': '/resources/js/sprout',
-            '@sprout/components': '/resources/js/sprout/components.js',
+            // More specific @sprout/* aliases must win over any @sprout prefix.
+            '@sprout/runtime': path.resolve(themeDir, 'vendor/adamalexandersson/sprout/resources/js/editor/runtime.js'),
+            '@sprout/components': path.resolve(themeDir, 'resources/js/sprout/components.js'),
             '@gutenberg': '/resources/js/gutenberg',
             '@components': '/resources/js/components',
             '@layouts': '/resources/js/layouts',

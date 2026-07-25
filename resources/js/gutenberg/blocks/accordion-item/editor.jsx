@@ -1,18 +1,13 @@
 import { __ } from '@wordpress/i18n';
-import { useBlockProps, RichText, InnerBlocks, InspectorControls } from '@wordpress/block-editor';
+import { useBlockProps, InnerBlocks, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, ToggleControl } from '@wordpress/components';
 import { useInstanceId } from '@wordpress/compose';
-import { AccordionItem } from '@gutenberg/components';
+import { AccordionItem } from '@sprout/components';
 
 export default function Edit({ attributes, setAttributes, context }) {
     const { title, open, boxed } = attributes;
-
     const blockProps = useBlockProps();
-
     const instanceId = useInstanceId(Edit, 'accordion-item');
-    const baseId = `accordion-item-${instanceId}`;
-    const panelId = `accordion-panel-${baseId}`;
-    const triggerId = `accordion-trigger-${baseId}`;
 
     const template = [
         ['core/paragraph', { placeholder: 'Accordion item content...' }]
@@ -36,24 +31,16 @@ export default function Edit({ attributes, setAttributes, context }) {
                     />
                 </PanelBody>
             </InspectorControls>
-            
+
             <AccordionItem
                 title={title}
                 open={open}
                 boxed={boxed}
                 faq={context?.['sleak/accordionFaq'] ?? false}
+                instanceId={instanceId}
                 blockProps={blockProps}
-                panelId={panelId}
-                triggerId={triggerId}
-                renderTitle={() => (
-                    <RichText
-                        tagName="span"
-                        value={title}
-                        onChange={(value) => setAttributes({ title: value })}
-                        placeholder={__('Accordion item title...', 'sleak')}
-                        withoutInteractiveFormatting
-                    />
-                )}
+                editable
+                setAttributes={setAttributes}
             >
                 <InnerBlocks
                     template={template}

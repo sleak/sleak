@@ -6,7 +6,7 @@ import {
 import { __ } from '@wordpress/i18n';
 import { PanelBody, ToggleControl, TextControl } from '@wordpress/components';
 import { useInstanceId } from '@wordpress/compose';
-import { Accordion } from '@gutenberg/components';
+import { Accordion } from '@sprout/components';
 
 const ALLOWED_BLOCKS = ['sleak/accordion-item'];
 
@@ -17,7 +17,6 @@ const template = [
 export default function Edit({ attributes, setAttributes }) {
     const { single, className, faq } = attributes;
     const instanceId = useInstanceId(Edit, 'accordion');
-    const accordionId = `accordion-${instanceId}`;
     const blockProps = useBlockProps();
 
     return (
@@ -44,13 +43,13 @@ export default function Edit({ attributes, setAttributes }) {
                     />
                 </PanelBody>
             </InspectorControls>
-            
+
             <Accordion
                 single={single}
                 faq={faq}
+                instanceId={instanceId}
                 className={className}
                 blockProps={blockProps}
-                accordionId={accordionId}
             >
                 <InnerBlocks
                     allowedBlocks={ALLOWED_BLOCKS}

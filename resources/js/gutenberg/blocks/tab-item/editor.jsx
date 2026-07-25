@@ -5,7 +5,7 @@ import {
 } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
 import { PanelBody, TextControl } from '@wordpress/components';
-import { TabItem } from '@gutenberg/components';
+import { TabItem } from '@sprout/components';
 
 const template = [
     ['core/paragraph', { placeholder: __('Tab content...', 'sleak') }]
@@ -21,9 +21,8 @@ function slugify(str) {
         .replace(/^-+|-+$/g, '');
 }
 
-export default function Edit({ attributes, setAttributes, context, clientId }) {
+export default function Edit({ attributes, setAttributes }) {
     const { id, label } = attributes;
-    const activeTabId = context?.['sleak/activeTabId'] ?? null;
     const blockProps = useBlockProps();
 
     const handleIdChange = (value) => {
@@ -43,13 +42,10 @@ export default function Edit({ attributes, setAttributes, context, clientId }) {
                     />
                 </PanelBody>
             </InspectorControls>
-            
+
             <TabItem
-                id={id}
-                label={label}
+                id={id || slugify(label) || 'tab-item'}
                 blockProps={blockProps}
-                activeTabId={activeTabId}
-                clientId={clientId}
             >
                 <InnerBlocks
                     template={template}

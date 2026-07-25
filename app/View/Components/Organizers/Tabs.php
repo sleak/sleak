@@ -3,105 +3,68 @@
 namespace App\View\Components\Organizers;
 
 use Illuminate\Support\Facades\Blade;
-use Roots\Acorn\View\Component;
+use Sprout\View\Component as SproutComponent;
+use Sprout\Component;
+use Sprout\Node;
 use App\Utilities\ClassFactory;
-use App\Utilities\AttributeFactory;
 
-class Tabs extends Component
+class Tabs extends SproutComponent
 {
-    /**
-     * Component name.
-     *
-     * @var string
-     */
-    public $name = 'tabs';
-
-    /**
-     * The computed html attributes for the wrapper element.
-     *
-     * @var array
-     */
-    public $attr = [];
-
-    /**
-     * Tab IDs for Alpine.js.
-     *
-     * @var array
-     */
+    /** @var list<string> */
     public array $tabIds = [];
 
-    /**
-     * The active tab ID on load (resolved from defaultTab).
-     *
-     * @var string
-     */
     public string $activeTabId = '';
 
-    /**
-     * HTML attributes for the tablist container (role, aria-label, class).
-     *
-     * @var string
-     */
-    public string $tablistAttr = '';
+    public string $alpineData = '';
+
+    public string $activeClasses = '';
+
+    public string $inactiveClasses = '';
+
+    public string $tablistClasses = '';
 
     /**
-     * The tabs config.
-     *
-     * @var array
-     */
-    protected array $config = [];
-
-    /**
-     * Create the component instance.
+     * @param  list<array{id: string, label: string, icon?: string|null}>  $tabs
      */
     public function __construct(
-        /**
-         * The tab items. Format: [['id' => 'about', 'label' => 'About'], ...]
-         *
-         * @var array
-         */
         public array $tabs = [],
-
-        /**
-         * ID of tab to show on load. Default: first tab.
-         *
-         * @var string|null
-         */
         public ?string $defaultTab = null,
-
-        /**
-         * Theme color for active tab (primary, secondary, success, warning, danger, gray).
-         *
-         * @var string|null
-         */
         public ?string $themeColor = 'primary',
-
-        /**
-         * Additional wrapper classes.
-         *
-         * @var string|null
-         */
-        public ?string $class = null,
+        public string|false|null $class = false,
     ) {
-        // Load config once
-        $this->config = config('components.tabs', []);
+        parent::__construct(...func_get_args());
+    }
 
+    protected function initialize(...$args): void
+    {
         $this->tabs = $this->normaliseTabs($this->tabs);
-        $this->enrichTabsWithClasses();
         $this->tabIds = array_column($this->tabs, 'id');
 
-        if ($this->defaultTab === null && !empty($this->tabIds)) {
+        if ($this->defaultTab === null && $this->tabIds !== []) {
             $this->defaultTab = $this->tabIds[0];
         }
 
         $this->activeTabId = $this->defaultTab ?? '';
+        $this->activeClasses = $this->buildActiveClasses();
+        $this->inactiveClasses = $this->buildInactiveClasses();
+        $this->tablistClasses = 'flex items-center gap-6 py-3 overflow-x-auto';
 
-        $this->tablistAttr = $this->buildTablistAttributes();
-        $this->attr = $this->buildAttributes();
+        foreach ($this->tabs as &$tab) {
+            $tab['activeClasses'] = $this->activeClasses;
+            $tab['inactiveClasses'] = $this->inactiveClasses;
+            $tab['iconHtml'] = $this->resolveIcon($tab['icon'] ?? null);
+        }
+        unset($tab);
+
+        $this->alpineData = 'tabs('.json_encode([
+            'tabIds' => $this->tabIds,
+            'initial' => $this->activeTabId,
+        ], JSON_THROW_ON_ERROR).')';
     }
 
     /**
-     * Normalise tabs array.
+     * @param  list<mixed>  $tabs
+     * @return list<array{id: string, label: string, icon: string|null}>
      */
     protected function normaliseTabs(array $tabs): array
     {
@@ -110,9 +73,9 @@ class Tabs extends Component
         foreach ($tabs as $tab) {
             if (is_array($tab) && isset($tab['id'], $tab['label'])) {
                 $normalised[] = [
-                    'id' => $tab['id'],
-                    'label' => $tab['label'],
-                    'icon' => $tab['icon'] ?? null,
+                    'id' => (string) $tab['id'],
+                    'label' => (string) $tab['label'],
+                    'icon' => isset($tab['icon']) && is_string($tab['icon']) ? $tab['icon'] : null,
                 ];
             }
         }
@@ -120,27 +83,9 @@ class Tabs extends Component
         return $normalised;
     }
 
-    /**
-     * Add active and inactive classes to each tab.
-     */
-    protected function enrichTabsWithClasses(): void
-    {
-        $activeClasses = $this->buildActiveClasses();
-        $inactiveClasses = $this->buildInactiveClasses();
-
-        foreach ($this->tabs as &$tab) {
-            $tab['activeClasses'] = $activeClasses;
-            $tab['inactiveClasses'] = $inactiveClasses;
-            $tab['iconHtml'] = $this->resolveIcon($tab['icon'] ?? null);
-        }
-    }
-
-    /**
-     * Convert icon definitions into HTML string.
-     */
     protected function resolveIcon(mixed $icon): ?string
     {
-        if (empty($icon) || !is_string($icon)) {
+        if (empty($icon) || ! is_string($icon)) {
             return null;
         }
 
@@ -161,78 +106,51 @@ class Tabs extends Component
         return Blade::render(sprintf('@svg("%s", \'size-4 shrink-0\')', $trimmed));
     }
 
-    /**
-     * Build tab button classes for active state.
-     */
     protected function buildActiveClasses(): string
     {
-        $classes = new ClassFactory();
+        $classes = new ClassFactory;
+        $classes->apply('inline-flex shrink-0 items-center gap-2 px-5 py-3 rounded font-medium transition-colors duration-150 text-black cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0');
 
-        $classes->apply($this->config['active']['base'] ?? '');
+        $themeColors = [
+            'primary' => 'bg-primary-100 focus-visible:ring-primary-500',
+            'secondary' => 'bg-secondary-100 focus-visible:ring-secondary-500',
+            'success' => 'bg-green-100 focus-visible:ring-green-500',
+            'warning' => 'bg-orange-100 focus-visible:ring-orange-500',
+            'danger' => 'bg-red-100 focus-visible:ring-red-500',
+            'gray' => 'bg-gray-100 focus-visible:ring-gray-500',
+        ];
 
-        if ($this->themeColor && isset($this->config['themeColors'][$this->themeColor])) {
-            $classes->apply($this->config['themeColors'][$this->themeColor]);
+        if ($this->themeColor && isset($themeColors[$this->themeColor])) {
+            $classes->apply($themeColors[$this->themeColor]);
         } else {
-            $classes->apply($this->config['active']['default'] ?? 'bg-gray-100');
+            $classes->apply('bg-gray-100');
         }
 
         return $classes->get();
     }
 
-    /**
-     * Build tab button classes for inactive state.
-     */
     protected function buildInactiveClasses(): string
     {
-        $classes = new ClassFactory();
-        $classes->apply($this->config['inactive']['base'] ?? '');
+        $classes = new ClassFactory;
+        $classes->apply('inline-flex shrink-0 items-center gap-2 font-medium text-gray-900 cursor-pointer underline underline-offset-3 hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-0 py-3 rounded transition-colors duration-150');
+
         return $classes->get();
     }
 
-    /**
-     * Build tablist container attributes (role, aria-label, class).
-     */
-    protected function buildTablistAttributes(): string
+    /** @return array<string, mixed> */
+    public static function schema(): array
     {
-        $classes = new ClassFactory();
-        $classes->apply($this->config['base'] ?? '');
-
-        $attr = new AttributeFactory();
-        $attr->add('role', 'tablist');
-        $attr->add('aria-label', __('Tabs', 'sleak'));
-        $attr->add('class', $classes->get());
-
-        return $attr->get();
-    }
-
-    /**
-     * Build the wrapper attributes.
-     */
-    protected function buildAttributes(): array
-    {
-        $classes = new ClassFactory();
-
-        if ($this->class) {
-            $classes->add($this->class);
-        }
-
-        $attr = new AttributeFactory();
-        $attr->add('class', $classes->get());
-
-        if ($this->name) {
-            $attr->add('data-component', $this->name);
-        }
-
-        return $attr->toArray();
-    }
-
-    /**
-     * Get the view / contents that represent the component.
-     *
-     * @return \Illuminate\View\View|string
-     */
-    public function render()
-    {
-        return $this->view('components.organizers.tabs');
+        return Component::make('tabs', tag: 'nav')
+            ->slot('content')
+            ->attr('data-component', 'tabs')->end()
+            ->attr('x-data')->from('alpineData')->end()
+            ->xInit('init()')
+            ->children([
+                Node::make('tablist')->fragment()->holdsNamedSlot('tablist'),
+                Node::make('panels', tag: 'div')
+                    ->classes('mt-4')
+                    ->holdsDefaultSlot(),
+            ])
+            ->toSchema();
     }
 }
