@@ -4,7 +4,9 @@
     data-size="{{ $size }}"
     {!! $attributes->merge($attr) !!}
 >
-    {{ $trigger ?? '' }}
+    <div class="leading-normal">
+        {{ $trigger ?? '' }}
+    </div>
 
     <div
         x-ref="backdrop"
