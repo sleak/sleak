@@ -2,11 +2,11 @@
 
 namespace App\View\Components\Organizers;
 
-use Sprout\View\Component as SproutComponent;
-use Sprout\Component;
-use Sprout\Node;
+use Parity\View\Component as ParityComponent;
+use Parity\Component;
+use Parity\Node;
 
-class Accordion extends SproutComponent
+class Accordion extends ParityComponent
 {
     public function __construct(
         public bool $single = false,

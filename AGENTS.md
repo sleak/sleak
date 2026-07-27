@@ -509,15 +509,15 @@ npm run build
 - **SVG Icons**: `resources/svg/`
 - **Built Assets**: `public/build/`
 
-### Sprout components
+### Parity components
 
-Install via `composer require adamalexandersson/sprout` and publish config with `wp acorn vendor:publish --tag=sprout`.
+Install via `composer require adamalexandersson/parity` and publish config with `wp acorn vendor:publish --tag=parity`.
 
-Schema-driven components use native `Sprout\View\Component` / `Sprout\Node` via `compose()` on classes extending `Sprout\View\Component`. Shared class maps: `config/sprout/presets/`.
+Schema-driven components use native `Parity\View\Component` / `Parity\Node` via `compose()` on classes extending `Parity\View\Component`. Shared class maps: `config/parity/presets/`.
 
-Theme-specific transforms live in `app/Integrations/Sprout/` (`Transforms.php`), auto-loaded by `IntegrationsServiceProvider`.
+Theme-specific transforms live in `app/Integrations/Parity/` (`Transforms.php`), auto-loaded by `IntegrationsServiceProvider`.
 
-Sprout editor schemas are injected as `window.sprout.config`. Legacy editor components, icons, and AJAX config are built by `App\Blocks\EditorConfig` and injected as `window.sleak` (filter: `sleak/editor/config`).
+Parity editor schemas are injected as `window.parity.config`. Legacy editor components, icons, and AJAX config are built by `App\Blocks\EditorConfig` and injected as `window.sleak` (filter: `sleak/editor/config`).
 
 **Dual-driver interactivity:** the published frontend uses Alpine from the PHP schema. The Gutenberg canvas keeps `editor.alpine = suppress` — interactive state lives in block attributes and context, driven from `editor.jsx`. Never sync Alpine from the editor (`Alpine.$data`, mirroring clicks into `x-data`).
 
@@ -529,9 +529,9 @@ Recipe for future interactive organizers:
 4. Leave full Alpine bindings in the PHP schema for the published frontend.
 
 ```bash
-wp acorn sprout:doctor
-wp acorn sprout:cache
-wp acorn sprout:generate-editor-exports
+wp acorn parity:doctor
+wp acorn parity:cache
+wp acorn parity:generate-editor-exports
 ```
 
 ## Summary

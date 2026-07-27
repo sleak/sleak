@@ -121,7 +121,7 @@ class Blocks
      */
     public function enqueueScripts(): void
     {
-        wp_enqueue_script('editor-js', Vite::asset('resources/js/editor.js'), ['wp-i18n', 'sprout'], null, true);
+        wp_enqueue_script('editor-js', Vite::asset('resources/js/editor.js'), ['wp-i18n', 'parity'], null, true);
         wp_localize_script('editor-js', 'sleak', $this->editorConfig->build());
         wp_set_script_translations('editor-js', 'sleak', get_stylesheet_directory() . '/resources/lang/');
     }

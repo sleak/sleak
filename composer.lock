@@ -4,18 +4,17 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "40f26076770880bb03f7cfeb96f025ea",
+    "content-hash": "a0e2d0f38ca37e5e0e3c4cdd9364661e",
     "packages": [
         {
-            "name": "adamalexandersson/sprout",
+            "name": "adamalexandersson/parity",
             "version": "dev-main",
             "dist": {
                 "type": "path",
-                "url": "../../../../../../Packages/sprout",
-                "reference": "fe55a540bd86de13a26687cb39ba2c2fb6756cc6"
+                "url": "../../../../../../Packages/parity",
+                "reference": "16407d16607b9a2601beb2a9a7bbf328f47e8c5e"
             },
             "require": {
-                "gehrisandro/tailwind-merge-php": "^1.0",
                 "illuminate/console": "^11.0|^12.0|^13.0",
                 "illuminate/filesystem": "^11.0|^12.0|^13.0",
                 "illuminate/support": "^11.0|^12.0|^13.0",
@@ -24,6 +23,7 @@
                 "php": "^8.2"
             },
             "require-dev": {
+                "gehrisandro/tailwind-merge-php": "^1.0",
                 "larastan/larastan": "^3.0",
                 "laravel/pint": "^1.29",
                 "orchestra/testbench": "^10.0",
@@ -31,36 +31,37 @@
                 "pestphp/pest-plugin-laravel": "^3.0"
             },
             "suggest": {
-                "blade-ui-kit/blade-icons": "Required for mappedComponent nodes that render SVG icons via @svg().",
+                "blade-ui-kit/blade-icons": "Required for component() nodes that render SVG icons via @svg().",
+                "gehrisandro/tailwind-merge-php": "Required when parity.classes.strategy is \"tailwind\" (the default). Use \"passthrough\" otherwise.",
                 "roots/acorn": "Required for Sage/WordPress themes that use the Gutenberg editor adapter."
             },
             "type": "package",
             "extra": {
                 "acorn": {
                     "providers": [
-                        "Sprout\\Providers\\SproutServiceProvider"
+                        "Parity\\Providers\\ParityServiceProvider"
                     ],
                     "aliases": {
-                        "Sprout": "Sprout\\Facades\\Sprout"
+                        "Parity": "Parity\\Facades\\Parity"
                     }
                 },
                 "laravel": {
                     "providers": [
-                        "Sprout\\Providers\\SproutServiceProvider"
+                        "Parity\\Providers\\ParityServiceProvider"
                     ],
                     "aliases": {
-                        "Sprout": "Sprout\\Facades\\Sprout"
+                        "Parity": "Parity\\Facades\\Parity"
                     }
                 }
             },
             "autoload": {
                 "psr-4": {
-                    "Sprout\\": "src/"
+                    "Parity\\": "src/"
                 }
             },
             "autoload-dev": {
                 "psr-4": {
-                    "Sprout\\Tests\\": "tests/"
+                    "Parity\\Tests\\": "tests/"
                 }
             },
             "scripts": {
@@ -86,7 +87,7 @@
             "authors": [
                 {
                     "name": "Adam Alexandersson",
-                    "email": "adam@example.com"
+                    "email": "adam@alexandersson.email"
                 }
             ],
             "description": "Schema-driven cross-runtime components for Laravel Blade and WordPress Gutenberg",
@@ -8492,7 +8493,7 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
-        "adamalexandersson/sprout": 20,
+        "adamalexandersson/parity": 20,
         "log1x/pagi": 20
     },
     "prefer-stable": true,

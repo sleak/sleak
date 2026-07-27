@@ -3,12 +3,12 @@
 namespace App\View\Components\Organizers;
 
 use Illuminate\Support\Facades\Blade;
-use Sprout\View\Component as SproutComponent;
-use Sprout\Component;
-use Sprout\Node;
+use Parity\View\Component as ParityComponent;
+use Parity\Component;
+use Parity\Node;
 use App\Utilities\ClassFactory;
 
-class Tabs extends SproutComponent
+class Tabs extends ParityComponent
 {
     /** @var list<string> */
     public array $tabIds = [];

@@ -12,7 +12,7 @@ import {
 } from '@wordpress/components';
 import IconToolbar from './toolbar';
 import { Icon as SvgIcon, getIcon } from '@gutenberg/utilities/icons.jsx';
-import { Icon as DslIcon } from '@sprout/components';
+import { Icon as DslIcon } from '@parity/components';
 
 /**
  * Edit function that defines the editor interface

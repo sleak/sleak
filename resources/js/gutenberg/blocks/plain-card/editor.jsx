@@ -14,7 +14,7 @@ import {
     ToggleControl,
 } from '@wordpress/components';
 
-import { PlainCard } from '@sprout/components';
+import { PlainCard } from '@parity/components';
 import CircleSwatchPicker from '@gutenberg/shared/CircleSwatchPicker';
 
 export default function Edit({ attributes, setAttributes }) {

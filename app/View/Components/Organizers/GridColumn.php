@@ -2,12 +2,12 @@
 
 namespace App\View\Components\Organizers;
 
-use Sprout\View\Component as SproutComponent;
-use Sprout\Builders\ConditionBuilder;
-use Sprout\Component;
-use Sprout\Node;
+use Parity\View\Component as ParityComponent;
+use Parity\Builders\ConditionBuilder;
+use Parity\Component;
+use Parity\Node;
 
-class GridColumn extends SproutComponent
+class GridColumn extends ParityComponent
 {
     /**
      * Create the component instance.

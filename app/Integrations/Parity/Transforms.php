@@ -1,15 +1,15 @@
 <?php
 
-namespace App\Integrations\Sprout;
+namespace App\Integrations\Parity;
 
 use App\Integrations\FocalPointPicker\FocalPoint;
-use Sprout\Facades\Sprout;
+use Parity\Facades\Parity;
 
 class Transforms
 {
     public static function register(): void
     {
-        Sprout::transforms()->register('imageUrl', function ($value) {
+        Parity::transforms()->register('imageUrl', function ($value) {
             if (is_numeric($value) && function_exists('App\getImageSrcFromId')) {
                 return \App\getImageSrcFromId((int) $value, 'full');
             }
@@ -21,7 +21,7 @@ class Transforms
             return null;
         });
 
-        Sprout::transforms()->register('focalPoint', function ($value) {
+        Parity::transforms()->register('focalPoint', function ($value) {
             if (is_numeric($value) && class_exists(FocalPoint::class)) {
                 return FocalPoint::getCssPosition((int) $value);
             }

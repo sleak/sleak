@@ -16,7 +16,7 @@ import {
 } from '@wordpress/components';
 
 import { useDispatch } from '@wordpress/data';
-import { Grid } from '@sprout/components';
+import { Grid } from '@parity/components';
 import { __ } from '@wordpress/i18n';
 import { TEMPLATES, getColumnsTemplate, getColumnsTemplateLock } from './templates';
 

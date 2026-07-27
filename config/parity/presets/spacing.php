@@ -7,7 +7,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | Used via ->preset('verticalSpacing'). When verticalSpacingNested
-    | is also defined, Sprout applies both maps (frontend + Gutenberg editor).
+    | is also defined, Parity applies both maps (frontend + Gutenberg editor).
     |
     */
 

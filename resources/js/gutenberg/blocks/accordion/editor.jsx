@@ -6,7 +6,7 @@ import {
 import { __ } from '@wordpress/i18n';
 import { PanelBody, ToggleControl, TextControl } from '@wordpress/components';
 import { useInstanceId } from '@wordpress/compose';
-import { Accordion } from '@sprout/components';
+import { Accordion } from '@parity/components';
 
 const ALLOWED_BLOCKS = ['sleak/accordion-item'];
 

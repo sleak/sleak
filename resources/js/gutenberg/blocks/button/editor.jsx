@@ -5,7 +5,7 @@ import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls, useSetting } from '@wordpress/block-editor';
 import { PanelBody, SelectControl, ToggleControl, ColorPalette } from '@wordpress/components';
 import ButtonToolbar from './toolbar';
-import { Button, Icon } from '@sprout/components';
+import { Button, Icon } from '@parity/components';
 import { Icon as SvgIcon } from '@gutenberg/utilities/icons.jsx';
 
 

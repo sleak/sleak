@@ -50,9 +50,9 @@ export default defineConfig({
             '@images': '/resources/images',
             '@svg': '/resources/svg',
             '@utilities': '/resources/js/utilities',
-            // More specific @sprout/* aliases must win over any @sprout prefix.
-            '@sprout/runtime': path.resolve(themeDir, 'vendor/adamalexandersson/sprout/resources/js/editor/runtime.js'),
-            '@sprout/components': path.resolve(themeDir, 'resources/js/sprout/components.js'),
+            // More specific @parity/* aliases must win over any @parity prefix.
+            '@parity/runtime': path.resolve(themeDir, 'vendor/adamalexandersson/parity/resources/js/editor/runtime.js'),
+            '@parity/components': path.resolve(themeDir, 'resources/js/parity/components.js'),
             '@gutenberg': '/resources/js/gutenberg',
             '@components': '/resources/js/components',
             '@layouts': '/resources/js/layouts',

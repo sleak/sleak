@@ -30,7 +30,7 @@ import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
 import { InnerBlocks } from '@wordpress/block-editor';
 import { getSectionContainerAttributes } from './attributes';
-import { Section } from '@sprout/components';
+import { Section } from '@parity/components';
 import CircleSwatchPicker from '@gutenberg/shared/CircleSwatchPicker';
 
 // Define the template for the section block
@@ -85,8 +85,8 @@ export default function Edit({ attributes, setAttributes }) {
                 ? attachmentFocalPoint
                 : DEFAULT_FOCAL_POINT;
 
-    const commonConfig = window.sprout?.config?.common || {};
-    const config = window.sprout?.config?.section || {};
+    const commonConfig = window.parity?.config?.common || {};
+    const config = window.parity?.config?.section || {};
 
     // Normalize attributes: replace backgroundImage ID with URL for style resolution
     const normalizedAttributes = { ...attributes };

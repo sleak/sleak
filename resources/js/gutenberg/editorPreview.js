@@ -28,9 +28,9 @@ export function initBlockPreview() {
             window.sleak = window.parent.sleak;
         }
 
-        if (!window.sprout?.config && window.parent.sprout?.config) {
-            window.sprout = window.sprout || {};
-            window.sprout.config = window.parent.sprout.config;
+        if (!window.parity?.config && window.parent.parity?.config) {
+            window.parity = window.parity || {};
+            window.parity.config = window.parent.parity.config;
         }
     }
     initializeIcons();

@@ -10,7 +10,7 @@ import { useEffect, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { PanelBody, TextControl } from '@wordpress/components';
 import CircleSwatchPicker from '@gutenberg/shared/CircleSwatchPicker';
-import { Tabs } from '@sprout/components';
+import { Tabs } from '@parity/components';
 
 const ALLOWED_BLOCKS = ['sleak/tab-item'];
 const template = [

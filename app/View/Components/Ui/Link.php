@@ -2,11 +2,11 @@
 
 namespace App\View\Components\Ui;
 
-use Sprout\View\Component as SproutComponent;
-use Sprout\Component;
-use Sprout\Node;
+use Parity\View\Component as ParityComponent;
+use Parity\Component;
+use Parity\Node;
 
-class Link extends SproutComponent
+class Link extends ParityComponent
 {
     /**
      * Display arrow on the left side.
@@ -34,7 +34,7 @@ class Link extends SproutComponent
      */
     public function __construct(
         /**
-         * The root element (defaults from Sprout meta).
+         * The root element (defaults from Parity meta).
          *
          * @var string|null
          */

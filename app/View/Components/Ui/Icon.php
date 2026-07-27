@@ -2,11 +2,11 @@
 
 namespace App\View\Components\Ui;
 
-use Sprout\View\Component as SproutComponent;
-use Sprout\Component;
-use Sprout\Node;
+use Parity\View\Component as ParityComponent;
+use Parity\Component;
+use Parity\Node;
 
-class Icon extends SproutComponent
+class Icon extends ParityComponent
 {
     /**
      * Create the component instance.

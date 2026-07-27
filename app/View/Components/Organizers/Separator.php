@@ -2,11 +2,11 @@
 
 namespace App\View\Components\Organizers;
 
-use Sprout\View\Component as SproutComponent;
-use Sprout\Component;
-use Sprout\Node;
+use Parity\View\Component as ParityComponent;
+use Parity\Component;
+use Parity\Node;
 
-class Separator extends SproutComponent
+class Separator extends ParityComponent
 {
     /**
      * Whether the left line should render.

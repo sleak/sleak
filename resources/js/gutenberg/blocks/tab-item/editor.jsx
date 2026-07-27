@@ -5,7 +5,7 @@ import {
 } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
 import { PanelBody, TextControl } from '@wordpress/components';
-import { TabItem } from '@sprout/components';
+import { TabItem } from '@parity/components';
 
 const template = [
     ['core/paragraph', { placeholder: __('Tab content...', 'sleak') }]

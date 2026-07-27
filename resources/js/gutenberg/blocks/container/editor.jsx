@@ -15,7 +15,7 @@ import {
     RangeControl
 } from '@wordpress/components';
 
-import { Container } from '@sprout/components';
+import { Container } from '@parity/components';
 
 // Define the template for the container block
 const TEMPLATE = [

@@ -2,11 +2,11 @@
 
 namespace App\View\Components\Content;
 
-use Sprout\View\Component as SproutComponent;
-use Sprout\Component;
-use Sprout\Node;
+use Parity\View\Component as ParityComponent;
+use Parity\Component;
+use Parity\Node;
 
-class ImageCard extends SproutComponent
+class ImageCard extends ParityComponent
 {
     /**
      * When true, apply fixed min height for "no aspect ratio" layouts (matches legacy behavior).

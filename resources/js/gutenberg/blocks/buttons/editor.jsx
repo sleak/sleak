@@ -8,7 +8,7 @@ import {
 } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
 import { PanelBody, SelectControl, ToggleControl } from '@wordpress/components';
-import { Buttons } from '@sprout/components';
+import { Buttons } from '@parity/components';
 
 const template = [
     ['sleak/button'],

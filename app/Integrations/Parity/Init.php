@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Integrations\Sprout;
+namespace App\Integrations\Parity;
 
 use Illuminate\Support\ServiceProvider;
 

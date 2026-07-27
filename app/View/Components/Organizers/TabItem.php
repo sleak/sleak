@@ -3,11 +3,11 @@
 namespace App\View\Components\Organizers;
 
 use Illuminate\Support\Str;
-use Sprout\View\Component as SproutComponent;
-use Sprout\Component;
-use Sprout\Node;
+use Parity\View\Component as ParityComponent;
+use Parity\Component;
+use Parity\Node;
 
-class TabItem extends SproutComponent
+class TabItem extends ParityComponent
 {
     public string $panelId = '';
 

@@ -2,13 +2,13 @@
 
 namespace App\View\Components\Organizers;
 
-use Sprout\View\Component as SproutComponent;
+use Parity\View\Component as ParityComponent;
 use App\Integrations\FocalPointPicker\FocalPoint;
-use Sprout\Builders\ConditionBuilder;
-use Sprout\Component;
-use Sprout\Node;
+use Parity\Builders\ConditionBuilder;
+use Parity\Component;
+use Parity\Node;
 
-class Section extends SproutComponent
+class Section extends ParityComponent
 {
     /**
      * Create the component instance.

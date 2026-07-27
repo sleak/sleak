@@ -3,7 +3,7 @@ import { useBlockProps, InnerBlocks, InspectorControls, store as blockEditorStor
 import { PanelBody, ToggleControl } from '@wordpress/components';
 import { useInstanceId } from '@wordpress/compose';
 import { useDispatch, useSelect } from '@wordpress/data';
-import { AccordionItem } from '@sprout/components';
+import { AccordionItem } from '@parity/components';
 
 export default function Edit({ attributes, setAttributes, context, clientId }) {
     const { title, open, boxed } = attributes;
