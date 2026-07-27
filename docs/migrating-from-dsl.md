@@ -204,7 +204,7 @@ See `app/View/Components/Organizers/AccordionItem.php` and `resources/js/gutenbe
 
 ## 4. Deletion checklist
 
-After every component is on Parity, delete:
+On a site still upgrading from Sleak 2.x, delete these after every consumer is migrated. The Sleak 3.0 reference theme has already removed them.
 
 ```
 app/Abstracts/BaseComponent.php

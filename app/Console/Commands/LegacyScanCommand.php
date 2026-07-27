@@ -31,6 +31,11 @@ class LegacyScanCommand extends Command
         '@dsl/components' => '@parity/components',
         'sleak/component_configs' => 'Parity auto-discovery',
         'dsl.component-structure' => 'Parity shell_view / structure',
+        'config.attributes?.' => 'Parity schema matches via window.parity.SchemaRenderer',
+        'config.base ||' => 'Parity schema classRules via window.parity.SchemaRenderer',
+        "pill: value ? 'true' : 'false'" => "pill: Boolean(value) with block.json type boolean",
+        "iconPill: value ? 'true' : 'false'" => "iconPill: Boolean(value) with block.json type boolean",
+        'Icon as DslIcon' => 'Icon from @parity/components',
     ];
 
     /**

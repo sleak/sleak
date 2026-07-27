@@ -17,7 +17,7 @@ WordPress starter theme with Laravel Blade components, templates and a modern de
 
 Make sure all dependencies have been installed before moving on:
 
-- [Acorn](https://docs.roots.io/acorn/2.x/installation/) v2
+- [Acorn](https://docs.roots.io/acorn/docs/installation/) v6
 - [WordPress](https://wordpress.org/) >= 5.9
 - [PHP](https://secure.php.net/manual/en/install.php) >= 8.2 (with [`php-mbstring`](https://secure.php.net/manual/en/book.mbstring.php) enabled)
 - [Composer](https://getcomposer.org/download/)
