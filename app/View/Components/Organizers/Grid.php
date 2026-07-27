@@ -2,11 +2,11 @@
 
 namespace App\View\Components\Organizers;
 
-use App\Abstracts\BaseComponent;
-use App\Dsl\Component;
-use App\Dsl\Element;
+use Parity\View\Component as ParityComponent;
+use Parity\Component;
+use Parity\Node;
 
-class Grid extends BaseComponent
+class Grid extends ParityComponent
 {
     /**
      * Create the component instance.
@@ -116,46 +116,27 @@ class Grid extends BaseComponent
          * @var string|false
          */
         public $class = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
-     * Compose component config (DSL configuration).
-     * 
-     * @return array|null Component config array or null to use config file
+     * @return array<string, mixed>
      */
-    public static function compose(): ?array
+    public static function compose(): array
     {
         return Component::make('grid')
-            ->meta(element: 'div', slot: 'content')
-            
-            ->baseClasses('grid')
-
-            ->includeCommon('cols')
-            ->includeCommon('gap')
-            ->includeCommon('align')
-
-            ->when('list', 'list-none')
-
-            ->structure(
-                Element::fragment('content')->slot()
-            )
-            
-            ->toConfigArray();
+            ->classes('grid')
+            ->preset('cols')
+            ->preset('gap')
+            ->preset('align')
+            ->classes('list-none')->when('list')
+            ->children([
+                Node::make('content')->fragment()->slot(),
+            ])
+            ->toSchema();
     }
 
-    /**
-     * Initialize the component.
-     *
-     * @param mixed ...$args
-     * @return void
-     */
-    protected function initialize(...$args)
+    protected function prepare(): void
     {
-        parent::initialize(...$args);
-        
         $this->list = $this->element === 'ul';
     }
 }
-

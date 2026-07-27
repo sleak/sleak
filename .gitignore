@@ -4,3 +4,5 @@
 !/public/.gitkeep
 .env
 npm-debug.log
+/resources/js/parity/components.js
+/resources/js/parity/components.d.ts

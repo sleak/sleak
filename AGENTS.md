@@ -486,6 +486,11 @@ wp acorn acf:options {Name}
 # Native Blocks
 wp acorn sage-native-block:create sleak/{name}
 
+# Parity / DSL migration
+wp acorn parity:doctor
+wp acorn parity:manifest
+wp acorn sleak:legacy
+
 # Testing
 wp acorn tinker
 
@@ -498,7 +503,6 @@ npm run translate:js
 npm run dev
 npm run build
 ```
-
 ### File Locations
 
 - **PHP Classes**: `app/{Namespace}/`
@@ -509,6 +513,44 @@ npm run build
 - **SVG Icons**: `resources/svg/`
 - **Built Assets**: `public/build/`
 
+### Parity components
+
+Install via Packagist: `composer require adamalexandersson/parity:^1.0`. Optional: publish root config with `wp acorn vendor:publish --tag=parity`, and additive presets with `--tag=parity-presets`.
+
+For local Parity package development, temporarily add a path repository pointing at your checkout and require `@dev`; keep the shipped constraint as `^1.0`.
+
+Wire the editor with one Vite plugin line:
+
+```js
+import parity from './vendor/adamalexandersson/parity/vite.js';
+// plugins: [parity(), ...]
+```
+
+Regenerate the committed manifest before builds: `npm run parity:manifest` (hooked via `predev` / `prebuild`).
+
+Schema-driven components use native `Parity\View\Component` / `Parity\Node` via `compose()` on classes extending `Parity\View\Component`. Shared class maps: `config/parity/presets/`.
+
+Theme-specific transforms live in `app/Integrations/Parity/` (`Transforms.php`), auto-loaded by `IntegrationsServiceProvider`.
+
+Parity editor schemas are injected as `window.parity.config`. Import blocks from `@parity/components` (virtual module from the Vite plugin). Canvas helpers: `bridgeCanvasConfig` / `bootAlpine` from `@parity/canvas`. Icon and AJAX config for the editor are built by `App\Blocks\EditorConfig` and injected as `window.sleak` (filter: `sleak/editor/config`).
+
+**Dual-driver interactivity:** the published frontend uses Alpine from the PHP schema. The Gutenberg canvas keeps `editor.alpine = suppress` — interactive state lives in block attributes and context, driven from `editor.jsx`. Never sync Alpine from the editor (`Alpine.$data`, mirroring clicks into `x-data`).
+
+Recipe for future interactive organizers:
+
+1. Persist editor-visible state in block attributes and/or parent context.
+2. Drive visibility/ARIA from those values in `editor.jsx` (`blockProps`, editor CSS, or React props).
+3. Wire controls with React `onClick` / event delegation — never Alpine.
+4. Leave full Alpine bindings in the PHP schema for the published frontend.
+
+```bash
+wp acorn parity:doctor
+wp acorn parity:cache
+wp acorn parity:manifest
+wp acorn sleak:legacy          # scan for remaining BaseComponent / app/Dsl markers
+```
+
+Upgrading a Sleak 2.x site off the old DSL: [docs/migrating-from-dsl.md](docs/migrating-from-dsl.md).
 ## Summary
 
 This theme follows a structured, Laravel-inspired architecture within WordPress. Key principles:

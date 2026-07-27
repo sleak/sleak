@@ -2,40 +2,25 @@
 
 namespace App\Blocks;
 
-use App\Abstracts\BaseComponent;
-use App\Services\IconService;
 use Illuminate\Support\Facades\Vite;
 use Symfony\Component\Finder\Finder;
 
 class Blocks
 {
-    /**
-     * The icon service instance.
-     *
-     * @var IconService
-     */
-    protected IconService $iconService;
-
-    /**
-     * Create a new Blocks instance.
-     *
-     * @param IconService $iconService
-     */
-    public function __construct(IconService $iconService)
-    {
-        $this->iconService = $iconService;
-
+    public function __construct(
+        protected EditorConfig $editorConfig,
+    ) {
         if (! function_exists('add_action')) {
             return;
         }
 
         add_action('init', [$this, 'registerBlocks']);
-        add_filter('block_editor_settings_all', [$this, 'blockEditorSettings']);
+        add_filter('block_editor_settings_all', [$this, 'blockEditorSettings'], 30);
         add_action('admin_head', [$this, 'adminHead']);
-        add_action('admin_enqueue_scripts', [$this, 'enqueueScripts'], 100);
+        add_action('enqueue_block_editor_assets', [$this, 'enqueueScripts'], 25);
         add_action('block_categories_all', [$this, 'registerBlockCategory']);
         add_filter('allowed_block_types_all', [$this, 'filterAllowedBlocks'], 10, 2);
-        
+
         $this->autoloadFilters();
     }
 
@@ -82,13 +67,12 @@ class Blocks
             'css' => "@import url('{$overrides}')",
         ];
 
-        // Inject componentConfig + Alpine/carousel/slider into the iframed editor canvas.
+        // Inject window.sleak + Alpine/carousel/slider into the iframed editor canvas.
         // The iframe has no access to wp_localize_script data. We inject config with
         // icons that have SVG pre-loaded so the sprite populates without wp/React.
-        $iframeConfig = $this->getComponentConfig(true);
-        $iframeConfigJson = wp_json_encode($iframeConfig);
+        $iframeConfigJson = wp_json_encode($this->editorConfig->build(true));
         $inlineScript = sprintf(
-            '<script>window.componentConfig=%s;</script>',
+            '<script>window.sleak=%s;</script>',
             $iframeConfigJson
         );
 
@@ -115,17 +99,17 @@ class Blocks
         if (! get_current_screen()?->is_block_editor()) {
             return;
         }
-    
+
         if (! Vite::isRunningHot()) {
             $dependencies = json_decode(Vite::content('editor.deps.json'));
-    
+
             foreach ($dependencies as $dependency) {
                 if (! wp_script_is($dependency)) {
                     wp_enqueue_script($dependency);
                 }
             }
         }
-        
+
         // Output icon sprite container for Gutenberg editor
         echo '<svg hidden class="hidden" id="blade-icons-sprite"></svg>';
     }
@@ -135,43 +119,11 @@ class Blocks
      *
      * @return void
      */
-    public function enqueueScripts()
+    public function enqueueScripts(): void
     {
-        wp_enqueue_script('editor-js', Vite::asset('resources/js/editor.js'), ['wp-i18n'], null, true);
+        wp_enqueue_script('editor-js', Vite::asset('resources/js/editor.js'), ['wp-i18n', 'parity'], null, true);
+        wp_localize_script('editor-js', 'sleak', $this->editorConfig->build());
         wp_set_script_translations('editor-js', 'sleak', get_stylesheet_directory() . '/resources/lang/');
-
-        wp_localize_script('editor-js', 'componentConfig', $this->getComponentConfig(false));
-    }
-
-    /**
-     * Build componentConfig for block editor (parent) and iframe.
-     *
-     * @param bool $withIconSvg Include SVG markup for all icons. Use true for iframe (no wp/React).
-     * @return array
-     */
-    protected function getComponentConfig(bool $withIconSvg = false): array
-    {
-        $this->preRegisterComponentConfigs();
-
-        $icons = $withIconSvg
-            ? $this->iconService->getAllIconsWithSvg()
-            : $this->iconService->getAllIcons();
-
-        $componentConfigs = apply_filters('sleak/component_configs', []);
-        $legacyConfigs = [
-            'buttons' => config('components.buttons', []),
-            'accordion' => config('components.accordion', []),
-            'accordion-item' => config('components.accordion-item', []),
-            'tabs' => config('components.tabs', []),
-            'tab-item' => config('components.tab-item', []),
-        ];
-
-        return array_merge([
-            'common' => config('components.common', []),
-            'icons' => $icons,
-            'iconAjaxUrl' => admin_url('admin-ajax.php'),
-            'iconAjaxNonce' => wp_create_nonce('icon_ajax'),
-        ], $legacyConfigs, $componentConfigs);
     }
 
     /**
@@ -273,57 +225,6 @@ class Blocks
             }
 
             app()->make($className);
-        }
-    }
-
-    /**
-     * Pre-register component configs.
-     *
-     * @return void
-     */
-    protected function preRegisterComponentConfigs()
-    {
-        $componentsPath = app_path('View/Components');
-        if (!is_dir($componentsPath)) {
-            return;
-        }
-
-        $namespace = app()->getNamespace();
-        $finder = (new Finder())->files()->in($componentsPath)->name('*.php');
-
-        foreach ($finder as $file) {
-            $className = $namespace . trim(str_replace(
-                [app_path(), DIRECTORY_SEPARATOR, '.php'],
-                ['', '\\', ''],
-                $file->getPathname()
-            ), '\\');
-
-            if (!class_exists($className)) {
-                continue;
-            }
-
-            $reflection = new \ReflectionClass($className);
-            if (!$reflection->isSubclassOf(BaseComponent::class) || $reflection->isAbstract()) {
-                continue;
-            }
-
-            try {
-                $constructor = $reflection->getConstructor();
-                
-                if ($constructor === null) {
-                    new $className();
-                } else {
-                    $args = [];
-
-                    foreach ($constructor->getParameters() as $param) {
-                        $args[] = $param->isDefaultValueAvailable() ? $param->getDefaultValue() : null;
-                    }
-
-                    new $className(...$args);
-                }
-            } catch (\Throwable $e) {
-                continue;
-            }
         }
     }
 }

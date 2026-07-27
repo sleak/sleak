@@ -30,7 +30,7 @@ $iconName = $attrs['iconName'] ?? '';
 $iconSize = $attrs['iconSize'] ?? 'md';
 $iconType = $attrs['iconType'] ?? 'default';
 $iconTheme = $attrs['iconTheme'] ?? 'default';
-$iconPill = $attrs['iconPill'] ?? 'false';
+$iconPill = !empty($attrs['iconPill']);
 $iconFillSlot = !empty($attrs['iconFillSlot']);
 $iconFillActive = $mediaType === 'icon' && $iconFillSlot && $iconType === 'default';
 

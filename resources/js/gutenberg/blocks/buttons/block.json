@@ -13,6 +13,7 @@
     },
     "textdomain": "sleak",
     "editorStyle": "file:./editor.css",
+    "render": "file:./render.php",
     "attributes": {
         "className": {
             "type": "string",

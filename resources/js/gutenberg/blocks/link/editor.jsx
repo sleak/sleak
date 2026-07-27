@@ -5,7 +5,7 @@ import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls, useSetting } from '@wordpress/block-editor';
 import { PanelBody, SelectControl, ToggleControl, ColorPalette } from '@wordpress/components';
 import LinkToolbar from './toolbar';
-import { Link } from '@dsl/components';
+import { Link } from '@parity/components';
 
 /**
  * Map block textAlign to Tailwind classes on the block wrapper.

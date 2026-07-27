@@ -5,7 +5,7 @@ import {
 } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
 import { PanelBody, TextControl } from '@wordpress/components';
-import { TabItem } from '@gutenberg/components';
+import { TabItem } from '@parity/components';
 
 const template = [
     ['core/paragraph', { placeholder: __('Tab content...', 'sleak') }]
@@ -21,14 +21,21 @@ function slugify(str) {
         .replace(/^-+|-+$/g, '');
 }
 
-export default function Edit({ attributes, setAttributes, context, clientId }) {
+export default function Edit({ attributes, setAttributes, context }) {
     const { id, label } = attributes;
-    const activeTabId = context?.['sleak/activeTabId'] ?? null;
-    const blockProps = useBlockProps();
+    const resolvedId = id || slugify(label) || 'tab-item';
+    const baseId = slugify(resolvedId) || 'tab-item';
+    const activeTabId = context?.['sleak/activeTabId'] || '';
+    const isActive = ! activeTabId || activeTabId === resolvedId;
 
     const handleIdChange = (value) => {
         setAttributes({ id: value || slugify(label) || 'tab-item' });
     };
+
+    const blockProps = useBlockProps({
+        style: isActive ? undefined : { display: 'none' },
+        'aria-hidden': isActive ? undefined : true,
+    });
 
     return (
         <>
@@ -43,13 +50,12 @@ export default function Edit({ attributes, setAttributes, context, clientId }) {
                     />
                 </PanelBody>
             </InspectorControls>
-            
+
             <TabItem
-                id={id}
-                label={label}
+                id={resolvedId}
+                panelId={`tab-panel-${baseId}`}
+                tabId={`tab-${baseId}`}
                 blockProps={blockProps}
-                activeTabId={activeTabId}
-                clientId={clientId}
             >
                 <InnerBlocks
                     template={template}

@@ -2,306 +2,113 @@
 
 namespace App\View\Components\Organizers;
 
-use Illuminate\Support\Str;
-use Roots\Acorn\View\Component;
-use App\Utilities\ClassFactory;
-use App\Utilities\AttributeFactory;
+use Parity\View\Component as ParityComponent;
+use Parity\Component;
+use Parity\Node;
 
-class AccordionItem extends Component
+class AccordionItem extends ParityComponent
 {
-    /**
-     * Name.
-     *
-     * @var string
-     */
-    public $name = 'accordion-item';
-
-    /**
-     * The accordion item computed html attributes.
-     *
-     * @var array
-     */
-    public $attr = [];
-
-    /**
-     * Panel and trigger IDs.
-     */
-    public string $panelId;
-    public string $triggerId;
-
-    /**
-     * Trigger classes (base and active).
-     */
-    public string $triggerClasses = '';
-    public string $triggerActiveClasses = '';
-    public string $iconClasses = '';
-    public string $contentClasses = '';
-    public string $contentInnerClasses = '';
-
-    /**
-     * Attribute strings built by dedicated methods (includes class + FAQ schema when applicable).
-     */
-    public string $triggerAttr = '';
-    public string $panelAttr = '';
-    public string $contentInnerAttr = '';
-
-    /**
-     * The accordion item config.
-     *
-     * @var array
-     */
-    protected array $config = [];
-
-    /**
-     * Create the component instance.
-     */
     public function __construct(
-        /**
-         * The accordion item title used when no trigger slot is provided.
-         *
-         * @var string|null
-         */
         public ?string $title = null,
-
-        /**
-         * Unique id for this item. When omitted one will be generated.
-         *
-         * @var string|null
-         */
         public ?string $id = null,
-
-        /**
-         * Whether the item is expanded by default.
-         *
-         * @var bool
-         */
+        public ?string $instanceId = null,
         public bool $open = false,
-
-        /**
-         * Add FAQ schema markup (Question/Answer).
-         * Only enable when used within an accordion displaying Q&A content.
-         *
-         * @var bool
-         */
         public bool $faq = false,
-
-        /**
-         * Render item with boxed styling.
-         *
-         * @var bool
-         */
         public bool $boxed = true,
+        public string|false|null $class = false,
+    ) {}
 
-        /**
-         * Custom item wrapper class.
-         *
-         * @var string|null
-         */
-        public ?string $class = null,
-    ) {
-        // Load config once
-        $this->config = config('components.accordion-item', []);
-
-        $baseId = Str::slug($this->id ?: Str::uuid()->toString());
-        $this->panelId = 'accordion-panel-' . $baseId;
-        $this->triggerId = 'accordion-trigger-' . $baseId;
-
-        $this->triggerClasses = $this->buildTriggerClasses();
-        $this->triggerActiveClasses = $this->buildTriggerActiveClasses();
-        $this->iconClasses = $this->buildIconClasses();
-        $this->contentClasses = $this->buildContentClasses();
-        $this->contentInnerClasses = $this->buildContentInnerClasses();
-
-        $this->triggerAttr = $this->buildTriggerAttributes();
-        $this->panelAttr = $this->buildPanelAttributes();
-        $this->contentInnerAttr = $this->buildContentInnerAttributes();
-
-        $this->attr = $this->buildAttributes();
+    protected function prepare(): void
+    {
+        if ($this->instanceId === null || $this->instanceId === '') {
+            $this->instanceId = $this->id ?: null;
+        }
     }
 
-    protected function buildTriggerClasses(): string
+    /** @return array<string, mixed> */
+    public static function compose(): array
     {
-        $classes = new ClassFactory();
+        $triggerBase = 'flex w-full items-center justify-between gap-4 text-left font-semibold transition-colors duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-inset focus-visible:ring-offset-0';
+        $iconClasses = 'size-5 shrink-0 transition-transform duration-200 motion-reduce:transition-none text-current/70';
 
-        // Base trigger classes from config
-        if (isset($this->config['trigger']['base'])) {
-            $classes->apply($this->config['trigger']['base']);
-        }
-
-        // Boxed variant trigger classes
-        if (isset($this->config['trigger']['boxed'])) {
-            $boxedValue = $this->boxed ? 'true' : 'false';
-            if (isset($this->config['trigger']['boxed'][$boxedValue])) {
-                $classes->apply($this->config['trigger']['boxed'][$boxedValue]);
-            }
-        }
-
-        return $classes->get();
-    }
-
-    protected function buildTriggerActiveClasses(): string
-    {
-        $classes = new ClassFactory();
-
-        // Base trigger active classes from config
-        if (isset($this->config['triggerActive']['base'])) {
-            $classes->apply($this->config['triggerActive']['base']);
-        }
-
-        // Boxed variant trigger active classes
-        if (isset($this->config['triggerActive']['boxed'])) {
-            $boxedValue = $this->boxed ? 'true' : 'false';
-            if (isset($this->config['triggerActive']['boxed'][$boxedValue])) {
-                $classes->apply($this->config['triggerActive']['boxed'][$boxedValue]);
-            }
-        }
-
-        return $classes->get();
-    }
-
-    protected function buildIconClasses(): string
-    {
-        $classes = new ClassFactory();
-
-        // Icon classes from config
-        if (isset($this->config['icon'])) {
-            $classes->apply($this->config['icon']);
-        }
-
-        return $classes->get();
-    }
-
-    protected function buildContentClasses(): string
-    {
-        $classes = new ClassFactory();
-
-        // Base content classes from config
-        if (isset($this->config['content']['base'])) {
-            $classes->apply($this->config['content']['base']);
-        }
-
-        // Boxed variant content classes
-        if (isset($this->config['content']['boxed'])) {
-            $boxedValue = $this->boxed ? 'true' : 'false';
-            if (isset($this->config['content']['boxed'][$boxedValue])) {
-                $classes->apply($this->config['content']['boxed'][$boxedValue]);
-            }
-        }
-
-        return $classes->get();
-    }
-
-    protected function buildContentInnerClasses(): string
-    {
-        $classes = new ClassFactory();
-
-        // Base content inner classes from config
-        if (isset($this->config['contentInner']['base'])) {
-            $classes->apply($this->config['contentInner']['base']);
-        }
-
-        // Boxed variant content inner classes
-        if (isset($this->config['contentInner']['boxed'])) {
-            $boxedValue = $this->boxed ? 'true' : 'false';
-            if (isset($this->config['contentInner']['boxed'][$boxedValue])) {
-                $classes->apply($this->config['contentInner']['boxed'][$boxedValue]);
-            }
-        }
-
-        return $classes->get();
-    }
-
-    protected function buildTriggerAttributes(): string
-    {
-        $attr = new AttributeFactory();
-        $attr->add('class', 'flex-1 text-left');
-
-        if ($this->faq) {
-            $attr->add('itemprop', 'name');
-        }
-
-        return $attr->get();
-    }
-
-    protected function buildPanelAttributes(): string
-    {
-        $attr = new AttributeFactory();
-        $attr->add('id', $this->panelId);
-        $attr->add('role', 'region');
-        $attr->add('aria-labelledby', $this->triggerId);
-
-        if ($this->faq) {
-            $attr->add('itemprop', 'acceptedAnswer');
-            $attr->add('itemscope', null);
-            $attr->add('itemtype', 'https://schema.org/Answer');
-        }
-
-        $attr->add('x-cloak', null);
-        $attr->add('x-show', "isOpen('{$this->panelId}')");
-        $attr->add('x-collapse', null);
-        $attr->add('class', 'accordion-panel ' . $this->contentClasses);
-
-        return $attr->get();
-    }
-
-    protected function buildContentInnerAttributes(): string
-    {
-        $attr = new AttributeFactory();
-        $attr->add('class', $this->contentInnerClasses);
-
-        if ($this->faq) {
-            $attr->add('itemprop', 'text');
-        }
-        
-        return $attr->get();
-    }
-
-    public function buildAttributes()
-    {
-        $classes = new ClassFactory();
-
-        // Base accordion item classes from config
-        if (isset($this->config['base'])) {
-            $classes->apply($this->config['base']);
-        }
-
-        // Boxed variant classes
-        if (isset($this->config['boxed'])) {
-            $boxedValue = $this->boxed ? 'true' : 'false';
-            if (isset($this->config['boxed'][$boxedValue])) {
-                $classes->apply($this->config['boxed'][$boxedValue]);
-            }
-        }
-
-        if ($this->class) {
-            $classes->add($this->class);
-        }
-
-        $attr = new AttributeFactory();
-        $attr->add('class', $classes->get());
-
-        if ($this->name) {
-            $attr->add('data-component', $this->name);
-        }
-
-        if ($this->faq) {
-            $attr->add('itemprop', 'mainEntity');
-            $attr->add('itemscope', null);
-            $attr->add('itemtype', 'https://schema.org/Question');
-        }
-
-        return $attr->toArray();
-    }
-
-    /**
-     * Get the view / contents that represent the component.
-     *
-     * @return \Illuminate\View\View|string
-     */
-    public function render()
-    {
-        return $this->view('components.organizers.accordion-item');
+        return Component::make('accordion-item', tag: 'div')
+            ->classes('relative')
+            ->attrs([
+                'data-accordion-item' => '',
+                'data-component' => 'accordion-item',
+            ])
+            ->match('boxed')
+                ->case(true)->classes('overflow-hidden border border-gray-200 bg-white text-gray-900 first:rounded-t-xl last:rounded-b-xl first:border-t last:border-b -mt-px first:mt-0 contrast-more:border-black')->end()
+                ->case(false)->classes('bg-transparent text-gray-900')->end()
+                ->end()
+            ->match('faq')
+                ->case(true)
+                    ->attr('itemprop', 'mainEntity')
+                    ->attr('itemscope', true)
+                    ->attr('itemtype', 'https://schema.org/Question')
+                    ->end()
+                ->end()
+            ->attr('x-init', "registerItem('{panel}', true)")->when('open')->end()
+            ->attr('x-init', "registerItem('{panel}', false)")->unless('open')->end()
+            ->children([
+                Node::make('trigger', tag: 'button')
+                    ->uniqueId('trigger')
+                    ->attrs(['type' => 'button'])
+                    ->classes($triggerBase)
+                    ->match('boxed')
+                        ->case(true)->classes('px-5 py-4 text-gray-800 bg-white hover:bg-gray-100/70 focus-visible:ring-2')->end()
+                        ->case(false)->classes('px-0 py-3 text-gray-800 hover:text-gray-900 focus-visible:ring-offset-0')->end()
+                        ->end()
+                    ->attr('aria-controls')->idRef('panel')->end()
+                    ->attr('aria-expanded', 'true')->when('open')->end()
+                    ->attr('aria-expanded', 'false')->unless('open')->end()
+                    ->xOn('click', "toggle('{panel}')")
+                    ->xBind('aria-expanded', "isOpen('{panel}') ? 'true' : 'false'")
+                    ->match('boxed')
+                        ->case(true)->attr('x-bind:class', "{ 'font-bold text-gray-900 !bg-gray-100/70': isOpen('{panel}') }")->end()
+                        ->case(false)->attr('x-bind:class', "{ 'font-bold text-gray-900': isOpen('{panel}') }")->end()
+                        ->end()
+                    ->children([
+                        Node::make('title', tag: 'span')
+                            ->classes('flex-1 text-left')
+                            ->attr('itemprop', 'name')->when('faq')->end()
+                            ->richText('title', __('Accordion item title...', 'sleak'), []),
+                        Node::make('icon', tag: 'span')
+                            ->classes($iconClasses)
+                            ->attrs(['aria-hidden' => 'true'])
+                            ->xBind('class', "{ 'rotate-180': isOpen('{panel}') }")
+                            ->component('heroicon-o-chevron-down')->end(),
+                    ]),
+                Node::make('panel', tag: 'div')
+                    ->uniqueId('panel')
+                    ->attrs(['role' => 'region'])
+                    ->attr('aria-labelledby')->idRef('trigger')->end()
+                    ->classes('accordion-panel w-full')
+                    ->match('boxed')
+                        ->case(true)->classes('px-5 pt-0')->end()
+                        ->case(false)->classes('px-0 pt-0')->end()
+                        ->end()
+                    ->match('faq')
+                        ->case(true)
+                            ->attr('itemprop', 'acceptedAnswer')
+                            ->attr('itemscope', true)
+                            ->attr('itemtype', 'https://schema.org/Answer')
+                            ->end()
+                        ->end()
+                    ->xCloak()
+                    ->xShow("isOpen('{panel}')")
+                    ->attrs(['x-collapse' => true])
+                    ->children([
+                        Node::make('inner', tag: 'div')
+                            ->classes('leading-relaxed space-y-3 space-nested-y-3')
+                            ->match('boxed')
+                                ->case(true)->classes('py-5')->end()
+                                ->case(false)->classes('pb-4')->end()
+                                ->end()
+                            ->attr('itemprop', 'text')->when('faq')->end()
+                            ->slot(),
+                    ]),
+            ])
+            ->toSchema();
     }
 }
-
-

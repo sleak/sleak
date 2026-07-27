@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Integrations\Parity;
+
+use App\Integrations\FocalPointPicker\FocalPoint;
+use Parity\Facades\Parity;
+
+class Transforms
+{
+    public static function register(): void
+    {
+        Parity::transforms()->register('imageUrl', function ($value) {
+            if (is_numeric($value) && function_exists('App\getImageSrcFromId')) {
+                return \App\getImageSrcFromId((int) $value, 'full');
+            }
+
+            if (is_string($value) && $value !== '') {
+                return esc_url($value);
+            }
+
+            return null;
+        });
+
+        Parity::transforms()->register('focalPoint', function ($value) {
+            if (is_numeric($value) && class_exists(FocalPoint::class)) {
+                return FocalPoint::getCssPosition((int) $value);
+            }
+
+            if (is_string($value) && $value !== '') {
+                return $value;
+            }
+
+            return null;
+        });
+    }
+}

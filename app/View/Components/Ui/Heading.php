@@ -2,10 +2,10 @@
 
 namespace App\View\Components\Ui;
 
-use App\Abstracts\BaseComponent;
-use App\Dsl\Component;
+use Parity\View\Component as ParityComponent;
+use Parity\Component;
 
-class Heading extends BaseComponent
+class Heading extends ParityComponent
 {
     /**
      * Create the component instance.
@@ -38,67 +38,46 @@ class Heading extends BaseComponent
          * @var string|false
          */
         public $class = false,
-    ) {
-        // Ensure level is between 1 and 6
-        $this->level = max(1, min(6, (int) $this->level));
-        
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
-     * Compose component config (DSL configuration).
-     * 
-     * @return array|null Component config array or null to use config file
+     * @return array<string, mixed>
      */
-    public static function compose(): ?array
-    {   
-        return Component::make('heading')
-            ->meta(
-                element: 'div',
-            )
-            ->baseClasses('font-semibold tracking-tight text-balance')
-
-            ->attribute('level')
-                ->conditional('size', '==', false)
-                ->variant(1, 'text-6xl')
-                ->variant(2, 'text-4xl')
-                ->variant(3, 'text-3xl')
-                ->variant(4, 'text-xl')
-                ->variant(5, 'text-lg')
-                ->variant(6, 'text-base')
-                ->end()
-            
-            ->attribute('size')
-                ->variant('xs', 'text-xs')
-                ->variant('sm', 'text-sm')
-                ->variant('md', 'text-base')
-                ->variant('lg', 'text-lg')
-                ->variant('xl', 'text-xl')
-                ->variant('2xl', 'text-2xl')
-                ->variant('3xl', 'text-3xl')
-                ->variant('4xl', 'text-4xl')
-                ->variant('5xl', 'text-5xl')
-                ->variant('6xl', 'text-6xl')
-                ->variant('7xl', 'text-7xl')
-                ->variant('8xl', 'text-8xl')
-                ->variant('9xl', 'text-9xl')
-                ->end()
-
-            ->toConfigArray();
-    }
-
-    /**
-     * Initialize the component (called after config loading).
-     * Set element dynamically based on level only if element is null.
-     * This allows passing div or span for SEO-neutral headings.
-     *
-     * @param mixed ...$args
-     * @return void
-     */
-    protected function initialize(...$args)
+    public static function compose(): array
     {
-        parent::initialize(...$args);
-        
+        return Component::make('heading', tag: 'div')
+            ->classes('font-semibold tracking-tight text-balance')
+            ->match('level')
+                ->unless('size')
+                ->case(1)->classes('text-6xl')->end()
+                ->case(2)->classes('text-4xl')->end()
+                ->case(3)->classes('text-3xl')->end()
+                ->case(4)->classes('text-xl')->end()
+                ->case(5)->classes('text-lg')->end()
+                ->case(6)->classes('text-base')->end()
+                ->end()
+            ->match('size')
+                ->case('xs')->classes('text-xs')->end()
+                ->case('sm')->classes('text-sm')->end()
+                ->case('md')->classes('text-base')->end()
+                ->case('lg')->classes('text-lg')->end()
+                ->case('xl')->classes('text-xl')->end()
+                ->case('2xl')->classes('text-2xl')->end()
+                ->case('3xl')->classes('text-3xl')->end()
+                ->case('4xl')->classes('text-4xl')->end()
+                ->case('5xl')->classes('text-5xl')->end()
+                ->case('6xl')->classes('text-6xl')->end()
+                ->case('7xl')->classes('text-7xl')->end()
+                ->case('8xl')->classes('text-8xl')->end()
+                ->case('9xl')->classes('text-9xl')->end()
+                ->end()
+            ->toSchema();
+    }
+
+    protected function prepare(): void
+    {
+        $this->level = max(1, min(6, (int) $this->level));
+
         if ($this->element === null) {
             $this->element = "h{$this->level}";
         }

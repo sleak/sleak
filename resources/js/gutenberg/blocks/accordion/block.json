@@ -29,7 +29,8 @@
         }
     },
     "providesContext": {
-        "sleak/accordionFaq": "faq"
+        "sleak/accordionFaq": "faq",
+        "sleak/accordionSingle": "single"
     },
     "allowedBlocks": ["sleak/accordion-item"]
 }

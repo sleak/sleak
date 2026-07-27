@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Console\Commands\LegacyScanCommand;
 use App\Core\Theme;
 use App\Blocks\Blocks;
 use App\Core\Widgets;
@@ -53,7 +54,6 @@ class ThemeServiceProvider extends SageServiceProvider
         // Register route SEO service
         $this->app->singleton(RouteSeo::class);
 
-        // Register other service providers
         // Taxonomies must be registered before post types (post types declare taxonomy support)
         $this->app->register(AdminServiceProvider::class);
         $this->app->register(TaxonomyServiceProvider::class);
@@ -77,6 +77,12 @@ class ThemeServiceProvider extends SageServiceProvider
     public function boot()
     {
         parent::boot();
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([
+                LegacyScanCommand::class,
+            ]);
+        }
 
         // Initialize theme setup
         $this->app->make(Theme::class);

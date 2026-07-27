@@ -8,10 +8,10 @@ import {
 } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
 import { PanelBody, SelectControl, ToggleControl } from '@wordpress/components';
-import { Buttons } from '@gutenberg/components';
+import { Buttons } from '@parity/components';
 
 const template = [
-    ['sleak/button']
+    ['sleak/button'],
 ];
 
 export default function Edit({ attributes, setAttributes }) {
@@ -23,11 +23,11 @@ export default function Edit({ attributes, setAttributes }) {
             <BlockControls>
                 <BlockVerticalAlignmentToolbar
                     value={verticalAlign}
-                    onChange={(verticalAlign) => setAttributes({ verticalAlign })}
+                    onChange={(value) => setAttributes({ verticalAlign: value })}
                 />
                 <JustifyContentControl
                     value={justify}
-                    onChange={(justify) => setAttributes({ justify })}
+                    onChange={(value) => setAttributes({ justify: value })}
                 />
             </BlockControls>
             <InspectorControls>

@@ -24,7 +24,7 @@ import {
 import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
 
-import { Media, Icon as DslIcon } from '@dsl/components';
+import { Media, Icon } from '@parity/components';
 import { Icon as SvgIcon, getIcon } from '@gutenberg/utilities/icons.jsx';
 import { preventInCardLinkNavigation } from '@gutenberg/utilities/preventInCardLinkNavigation';
 import CircleSwatchPicker from '@gutenberg/shared/CircleSwatchPicker';
@@ -74,7 +74,7 @@ export default function Edit({ attributes, setAttributes }) {
         iconSize = 'md',
         iconType = 'default',
         iconTheme = 'default',
-        iconPill = 'false',
+        iconPill = false,
         iconFillSlot = false,
     } = attributes;
     
@@ -170,7 +170,7 @@ export default function Edit({ attributes, setAttributes }) {
         size: iconSize || 'md',
         type: iconType || 'default',
         theme: iconTheme || 'default',
-        pill: iconPill === true || iconPill === 'true' ? 'true' : 'false',
+        pill: Boolean(iconPill),
         element: 'div',
     };
 
@@ -195,19 +195,19 @@ export default function Edit({ attributes, setAttributes }) {
 
     const iconSlotPreview = iconFillActive && selectedIcon ? (
         <div className="h-full min-h-[80px] w-full min-w-0">
-            <DslIcon
+            <Icon
                 {...normalizedIconPreview}
                 className={ICON_FILL_SLOT_CLASSNAME}
             >
                 <SvgIcon name={selectedIcon.name} className="h-full w-full" />
-            </DslIcon>
+            </Icon>
         </div>
     ) : (
         <div className="flex h-full min-h-[80px] w-full items-center justify-center">
             {selectedIcon ? (
-                <DslIcon {...normalizedIconPreview}>
+                <Icon {...normalizedIconPreview}>
                     <SvgIcon name={selectedIcon.name} className="h-full w-full" />
-                </DslIcon>
+                </Icon>
             ) : (
                 <span className="bg-gray-100 h-full w-full flex items-center justify-center px-3 py-2 text-center text-sm text-gray-500">
                     {__('Pick an icon', 'sleak')}
@@ -518,10 +518,10 @@ export default function Edit({ attributes, setAttributes }) {
 
                                 <ToggleControl
                                     label={__('Pill', 'sleak')}
-                                    checked={iconPill === 'true' || iconPill === true}
+                                    checked={Boolean(iconPill)}
                                     onChange={(value) =>
                                         setAttributes({
-                                            iconPill: value ? 'true' : 'false',
+                                            iconPill: Boolean(value),
                                         })
                                     }
                                 />

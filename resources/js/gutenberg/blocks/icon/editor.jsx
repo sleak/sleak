@@ -12,7 +12,7 @@ import {
 } from '@wordpress/components';
 import IconToolbar from './toolbar';
 import { Icon as SvgIcon, getIcon } from '@gutenberg/utilities/icons.jsx';
-import { Icon as DslIcon } from '@dsl/components';
+import { Icon } from '@parity/components';
 
 /**
  * Edit function that defines the editor interface
@@ -23,7 +23,7 @@ export default function Edit({ attributes, setAttributes }) {
         size = 'md',
         type = 'default',
         theme = 'default',
-        pill = 'false',
+        pill = false,
         cursor = '',
         element = 'div',
         link = {},
@@ -41,7 +41,7 @@ export default function Edit({ attributes, setAttributes }) {
         ...attributes,
         type: type || 'default',
         theme: theme || 'default',
-        pill: pill === true || pill === 'true' ? 'true' : 'false',
+        pill: Boolean(pill),
         element: actualElement,
     };
 
@@ -151,8 +151,8 @@ export default function Edit({ attributes, setAttributes }) {
 
                             <ToggleControl
                                 label={__('Pill', 'sleak')}
-                                checked={pill === 'true' || pill === true}
-                                onChange={(value) => setAttributes({ pill: value ? 'true' : 'false' })}
+                                checked={Boolean(pill)}
+                                onChange={(value) => setAttributes({ pill: Boolean(value) })}
                             />
                         </>
                     )}
@@ -207,7 +207,7 @@ export default function Edit({ attributes, setAttributes }) {
                 </PanelBody>
             </InspectorControls>
 
-            <DslIcon {...normalizedAttributes} blockProps={blockProps} className={customClass || undefined}>
+            <Icon {...normalizedAttributes} blockProps={blockProps} className={customClass || undefined}>
                 {selectedIcon ? (
                     <SvgIcon name={selectedIcon.name} className="w-full h-full" />
                 ) : (
@@ -224,7 +224,7 @@ export default function Edit({ attributes, setAttributes }) {
                         <span style={{ fontSize: '1.2em' }}>?</span>
                     </div>
                 )}
-            </DslIcon>
+            </Icon>
         </>
     );
 }

@@ -27,7 +27,7 @@ $wrapperClass = trim(implode(' ', $wrapperParts));
 echo Blade::render('
     <div class="{{ $wrapperClass }}">
         <x-ui.link
-            :theme-color="$attributes->themeColor ?? false"
+            :theme-color="$attributes->themeColor ?? null"
             :size="$attributes->size ?? \'md\'"
             :arrow="$arrow"
             :underline="$attributes->underline ?? true"

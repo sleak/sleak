@@ -2,11 +2,11 @@
 
 namespace App\View\Components\Ui;
 
-use App\Abstracts\BaseComponent;
-use App\Dsl\Component;
-use App\Dsl\Element;
+use Parity\View\Component as ParityComponent;
+use Parity\Component;
+use Parity\Node;
 
-class Badge extends BaseComponent
+class Badge extends ParityComponent
 {
     /**
      * Create the component instance.
@@ -43,16 +43,16 @@ class Badge extends BaseComponent
         /**
          * The badge pill style.
          *
-         * @var string
+         * @var bool
          */
-        public $pill = 'false',
+        public bool $pill = false,
 
         /**
          * Whether the badge should be equilateral (same width and height).
          *
-         * @var string
+         * @var bool
          */
-        public $equilateral = 'false',
+        public bool $equilateral = false,
 
         /**
          * The badge class.
@@ -60,95 +60,53 @@ class Badge extends BaseComponent
          * @var string|false
          */
         public $class = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
-     * Initialize the component.
-     *
-     * @param mixed ...$args
-     * @return void
+     * @return array<string, mixed>
      */
-    protected function initialize(...$args)
+    public static function compose(): array
     {
-        parent::initialize(...$args);
-
-        // Backward compat: normalize themeColor false/null to 'default'
-        if ($this->themeColor === false || $this->themeColor === null) {
-            $this->themeColor = 'default';
-        }
-    }
-
-    /**
-     * Compose component config (DSL configuration).
-     *
-     * @return array|null Component config array or null to use config file
-     */
-    public static function compose(): ?array
-    {
-        return Component::make('badge')
-            ->meta(
-                element: 'span',
-                slot: 'content',
-            )
-
-            ->baseClasses(
-                'inline-flex items-center justify-center font-medium'
-            )
-
-            ->attribute('pill')
-                ->variant('true', 'rounded-full')
-                ->variant('false', 'rounded-md')
+        return Component::make('badge', tag: 'span')
+            ->classes('inline-flex items-center justify-center font-medium')
+            ->match('pill')
+                ->case(true)->classes('rounded-full')->end()
+                ->case(false)->classes('rounded-md')->end()
                 ->end()
-
-            // Size x equilateral matrix (equilateral changes padding vs dimensions)
-            ->matrix('equilateral', 'size')
-                ->when('true')
-                    ->and('xs', 'w-4 h-4 text-xs')
-                    ->and('sm', 'w-5 h-5 text-xs')
-                    ->and('md', 'w-6 h-6 text-sm')
-                    ->and('lg', 'w-7 h-7 text-base')
-                    ->and('xl', 'w-8 h-8 text-lg')
-                ->when('false')
-                    ->and('xs', 'px-1.5 py-0.3 text-xs')
-                    ->and('sm', 'px-2 py-0.5 text-xs')
-                    ->and('md', 'px-2.5 py-1 text-sm')
-                    ->and('lg', 'px-3 py-1.5 text-base')
-                    ->and('xl', 'px-3.5 py-2 text-lg')
+            ->match('equilateral', 'size')
+                ->case(true, 'xs')->classes('w-4 h-4 text-xs')->end()
+                ->case(true, 'sm')->classes('w-5 h-5 text-xs')->end()
+                ->case(true, 'md')->classes('w-6 h-6 text-sm')->end()
+                ->case(true, 'lg')->classes('w-7 h-7 text-base')->end()
+                ->case(true, 'xl')->classes('w-8 h-8 text-lg')->end()
+                ->case(false, 'xs')->classes('px-1.5 py-0.3 text-xs')->end()
+                ->case(false, 'sm')->classes('px-2 py-0.5 text-xs')->end()
+                ->case(false, 'md')->classes('px-2.5 py-1 text-sm')->end()
+                ->case(false, 'lg')->classes('px-3 py-1.5 text-base')->end()
+                ->case(false, 'xl')->classes('px-3.5 py-2 text-lg')->end()
                 ->end()
-
-            ->matrix('themeColor', 'themeType')
-                ->when('primary')
-                    ->and('solid', 'bg-primary-500 text-white')
-                    ->and('light', 'bg-primary-100 text-black')
-                ->when('secondary')
-                    ->and('solid', 'bg-secondary-500 text-white')
-                    ->and('light', 'bg-secondary-100 text-black')
-                ->when('warning')
-                    ->and('solid', 'bg-orange-500 text-white')
-                    ->and('light', 'bg-orange-100 text-black')
-                ->when('success')
-                    ->and('solid', 'bg-green-500 text-white')
-                    ->and('light', 'bg-green-100 text-black')
-                ->when('danger')
-                    ->and('solid', 'bg-red-500 text-white')
-                    ->and('light', 'bg-red-100 text-black')
-                ->when('gray')
-                    ->and('solid', 'bg-gray-50 text-gray-900')
-                    ->and('light', 'bg-gray-50 text-gray-900')
-                ->when('current')
-                    ->and('solid', 'bg-current-500 text-white')
-                    ->and('light', 'bg-current-100 text-black')
-                ->when('default')
-                    ->and('solid', 'bg-gray-800 text-white')
-                    ->and('light', 'bg-gray-100 text-black')
+            ->match('themeColor', 'themeType')
+                ->case('primary', 'solid')->classes('bg-primary-500 text-white')->end()
+                ->case('primary', 'light')->classes('bg-primary-100 text-black')->end()
+                ->case('secondary', 'solid')->classes('bg-secondary-500 text-white')->end()
+                ->case('secondary', 'light')->classes('bg-secondary-100 text-black')->end()
+                ->case('warning', 'solid')->classes('bg-orange-500 text-white')->end()
+                ->case('warning', 'light')->classes('bg-orange-100 text-black')->end()
+                ->case('success', 'solid')->classes('bg-green-500 text-white')->end()
+                ->case('success', 'light')->classes('bg-green-100 text-black')->end()
+                ->case('danger', 'solid')->classes('bg-red-500 text-white')->end()
+                ->case('danger', 'light')->classes('bg-red-100 text-black')->end()
+                ->case('gray', 'solid')->classes('bg-gray-50 text-gray-900')->end()
+                ->case('gray', 'light')->classes('bg-gray-50 text-gray-900')->end()
+                ->case('current', 'solid')->classes('bg-current-500 text-white')->end()
+                ->case('current', 'light')->classes('bg-current-100 text-black')->end()
+                ->case('default', 'solid')->classes('bg-gray-800 text-white')->end()
+                ->case('default', 'light')->classes('bg-gray-100 text-black')->end()
                 ->end()
-
-            ->structure(
-                Element::fragment('content')
-                    ->slot()
-            )
-            ->toConfigArray();
+            ->children([
+                Node::make('content')->fragment()->slot(),
+            ])
+            ->toSchema();
     }
 }
+

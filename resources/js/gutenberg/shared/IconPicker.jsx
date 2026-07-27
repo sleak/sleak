@@ -64,15 +64,15 @@ function IconPickerTabContent({
             .slice(loadedCount, nextCount)
             .filter((icon) => !icon.svg && !iconSvgs[icon.name]);
 
-        if (iconsToLoad.length > 0 && window.componentConfig?.iconAjaxUrl) {
+        if (iconsToLoad.length > 0 && window.sleak?.iconAjaxUrl) {
             const formData = new FormData();
             formData.append('action', 'get_icons_svg');
-            formData.append('nonce', window.componentConfig.iconAjaxNonce);
+            formData.append('nonce', window.sleak.iconAjaxNonce);
             iconsToLoad.forEach((icon) => {
                 formData.append('identifiers[]', icon.name);
             });
 
-            fetch(window.componentConfig.iconAjaxUrl, {
+            fetch(window.sleak.iconAjaxUrl, {
                 method: 'POST',
                 body: formData,
             })
@@ -80,8 +80,8 @@ function IconPickerTabContent({
                 .then((data) => {
                     if (data.success && data.data?.svgs) {
                         setIconSvgs((prev) => ({ ...prev, ...data.data.svgs }));
-                        if (window.componentConfig?.icons) {
-                            window.componentConfig.icons.forEach(
+                        if (window.sleak?.icons) {
+                            window.sleak.icons.forEach(
                                 (configIcon) => {
                                     if (data.data.svgs[configIcon.name]) {
                                         configIcon.svg =
@@ -135,16 +135,16 @@ function IconPickerTabContent({
 
         if (
             iconsNeedingSvg.length > 0 &&
-            window.componentConfig?.iconAjaxUrl
+            window.sleak?.iconAjaxUrl
         ) {
             const formData = new FormData();
             formData.append('action', 'get_icons_svg');
-            formData.append('nonce', window.componentConfig.iconAjaxNonce);
+            formData.append('nonce', window.sleak.iconAjaxNonce);
             iconsNeedingSvg.forEach((icon) => {
                 formData.append('identifiers[]', icon.name);
             });
 
-            fetch(window.componentConfig.iconAjaxUrl, {
+            fetch(window.sleak.iconAjaxUrl, {
                 method: 'POST',
                 body: formData,
             })
@@ -155,8 +155,8 @@ function IconPickerTabContent({
                             ...prev,
                             ...data.data.svgs,
                         }));
-                        if (window.componentConfig?.icons) {
-                            window.componentConfig.icons.forEach(
+                        if (window.sleak?.icons) {
+                            window.sleak.icons.forEach(
                                 (configIcon) => {
                                     if (data.data.svgs[configIcon.name]) {
                                         configIcon.svg =
@@ -286,7 +286,7 @@ function IconPickerTabContent({
                             >
                                 {icon.svg ||
                                 iconSvgs[icon.name] ||
-                                window.componentConfig?.icons?.find(
+                                window.sleak?.icons?.find(
                                     (i) => i.name === icon.name
                                 )?.svg ? (
                                     <Icon
@@ -374,14 +374,14 @@ export function IconPickerToolbarButton({
         if (
             selectedIconData &&
             !selectedIconData.svg &&
-            window.componentConfig?.iconAjaxUrl
+            window.sleak?.iconAjaxUrl
         ) {
             const formData = new FormData();
             formData.append('action', 'get_icon_svg');
-            formData.append('nonce', window.componentConfig.iconAjaxNonce);
+            formData.append('nonce', window.sleak.iconAjaxNonce);
             formData.append('identifier', selectedIconData.name);
 
-            fetch(window.componentConfig.iconAjaxUrl, {
+            fetch(window.sleak.iconAjaxUrl, {
                 method: 'POST',
                 body: formData,
             })
@@ -389,9 +389,9 @@ export function IconPickerToolbarButton({
                 .then((data) => {
                     if (data.success && data.data?.svg) {
                         setSelectedIconSvg(data.data.svg);
-                        if (window.componentConfig?.icons) {
+                        if (window.sleak?.icons) {
                             const configIcon =
-                                window.componentConfig.icons.find(
+                                window.sleak.icons.find(
                                     (i) => i.name === selectedIconData.name
                                 );
                             if (configIcon) {

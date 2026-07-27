@@ -2,11 +2,12 @@
 
 namespace App\View\Components\Organizers;
 
-use App\Abstracts\BaseComponent;
-use App\Dsl\Component;
-use App\Dsl\Element;
+use Parity\View\Component as ParityComponent;
+use Parity\Builders\ConditionBuilder;
+use Parity\Component;
+use Parity\Node;
 
-class GridColumn extends BaseComponent
+class GridColumn extends ParityComponent
 {
     /**
      * Create the component instance.
@@ -172,43 +173,27 @@ class GridColumn extends BaseComponent
          * @var bool
          */
         public $relative = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
-     * Compose component config (DSL configuration).
-     * 
-     * @return array|null Component config array or null to use config file
+     * @return array<string, mixed>
      */
-    public static function compose(): ?array
+    public static function compose(): array
     {
         return Component::make('grid-column')
-            ->meta(element: 'div', slot: 'content')
-
-            ->includeCommon('gridSize')
-                ->as('size')
-            ->includeCommon('start')
-            ->includeCommon('order')
-            ->includeCommon('verticalAlign')
-                ->as('justify')
-            ->includeCommon('justify')
-                ->as('align')
-            ->includeCommon('textAlign')
-
-            ->when('align', 'flex flex-col')
-            ->when('justify', 'flex flex-col')
-            ->when('relative', 'relative')
-
-            ->includeCommon('verticalSpacing')
-                ->conditional('noVerticalSpacing', '!=', true)
-                ->end()
-            
-            ->structure(
-                Element::fragment('content')->slot()
-            )
-
-            ->toConfigArray();
+            ->preset('gridSize', 'size')
+            ->preset('start')
+            ->preset('order')
+            ->preset('verticalAlign', 'justify')
+            ->preset('justify', 'align')
+            ->preset('textAlign')
+            ->classes('flex flex-col')->when('align')
+            ->classes('flex flex-col')->when('justify')
+            ->classes('relative')->when('relative', true)
+            ->preset('verticalSpacing', condition: ConditionBuilder::notEquals('noVerticalSpacing', true)->toArray())
+            ->children([
+                Node::make('content')->fragment()->slot(),
+            ])
+            ->toSchema();
     }
 }
-

@@ -14,7 +14,7 @@ echo Blade::render('
         :size="$attributes->size ?? \'md\'"
         :type="$attributes->type ?? \'default\'"
         :theme="$attributes->theme ?? \'default\'"
-        :pill="$attributes->pill ?? \'false\'"
+        :pill="$attributes->pill ?? false"
         :cursor="$attributes->cursor ?? false"
         :element="$element"
         :link="$link"

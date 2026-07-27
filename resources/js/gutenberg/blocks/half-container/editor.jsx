@@ -15,7 +15,7 @@ import {
     RangeControl
 } from '@wordpress/components';
 
-import { HalfContainer } from '@dsl/components';
+import { HalfContainer } from '@parity/components';
 
 // Define the template for the half container block
 const TEMPLATE = [

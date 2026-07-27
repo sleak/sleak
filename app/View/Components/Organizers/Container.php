@@ -2,11 +2,12 @@
 
 namespace App\View\Components\Organizers;
 
-use App\Abstracts\BaseComponent;
-use App\Dsl\Component;
-use App\Dsl\Element;
+use Parity\View\Component as ParityComponent;
+use Parity\Builders\ConditionBuilder;
+use Parity\Component;
+use Parity\Node;
 
-class Container extends BaseComponent
+class Container extends ParityComponent
 {
     /**
      * Create the component instance.
@@ -81,50 +82,28 @@ class Container extends BaseComponent
          * @var string
          */
         public $class = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
-     * Compose component config (DSL configuration).
-     * 
-     * @return array|null Component config array or null to use config file
+     * @return array<string, mixed>
      */
-    public static function compose(): ?array
+    public static function compose(): array
     {
         return Component::make('container')
-            ->meta(
-                element: 'div',
-                slot: 'content',
-            )
-            
-            ->baseClasses('w-full mx-auto')
-            
-            ->includeCommon('containerSize')
-                ->as('size')
-                ->conditional('fluid', '!=', true)
-                ->end()
-                
-            ->includeCommon('verticalSpacing')
-                ->conditional('noVerticalSpacing', '!=', true)
-                ->end()
-
-            ->includeCommon('textAlign')
-            ->includeCommon('justify', 'justify')
-            ->includeCommon('verticalAlign', 'align')
-            
-            ->when('justify', 'flex')
-            ->when('align', 'flex')
-            ->when('justify', 'gap-4')
-            ->when('align', 'gap-4')
-            
-            ->when()
-                ->conditional('noHorizontalPadding', '!=', true)
-                ->then('px-4 md:px-6 lg:px-8')
-            
-            ->structure(
-                Element::fragment('content')->slot()
-            )
-            ->toConfigArray();
+            ->classes('w-full mx-auto')
+            ->preset('containerSize', 'size', ConditionBuilder::notEquals('fluid', true)->toArray())
+            ->preset('verticalSpacing', condition: ConditionBuilder::notEquals('noVerticalSpacing', true)->toArray())
+            ->preset('textAlign')
+            ->preset('justify', 'justify')
+            ->preset('verticalAlign', 'align')
+            ->classes('flex')->when('justify')
+            ->classes('flex')->when('align')
+            ->classes('gap-4')->when('justify')
+            ->classes('gap-4')->when('align')
+            ->classes('px-4 md:px-6 lg:px-8')->unless('noHorizontalPadding', true)
+            ->children([
+                Node::make('content')->fragment()->slot(),
+            ])
+            ->toSchema();
     }
 }

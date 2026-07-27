@@ -1,17 +1,17 @@
 @if (!empty($tabs))
-    <nav
-        x-data="tabs({
-            tabIds: {{ json_encode($tabIds) }},
-            initial: {{ json_encode($activeTabId) }}
-        })"
-        x-init="init()"
-        {!! $attributes->merge($attr) !!}
-    >
-        <ul {!! $tablistAttr !!} x-on:keydown="handleKeydown($event)">
+    <nav {!! $attributes->merge($attr) !!}>
+        <ul
+            role="tablist"
+            aria-label="{{ __('Tabs', 'sleak') }}"
+            class="{{ $tablistClasses }}"
+            x-on:keydown="handleKeydown($event)"
+        >
             @foreach ($tabs as $tab)
-                @set($tabSlug, sanitize_title($tab['id']))
-                @set($tabButtonId, 'tab-' . $tabSlug)
-                @set($panelId, 'tab-panel-' . $tabSlug)
+                @php
+                    $tabSlug = sanitize_title($tab['id']);
+                    $tabButtonId = 'tab-' . $tabSlug;
+                    $panelId = 'tab-panel-' . $tabSlug;
+                @endphp
 
                 <li
                     role="tab"
@@ -40,10 +40,6 @@
             @endforeach
         </ul>
 
-        @if($slot->isNotEmpty())
-            <div class="mt-4">
-                {!! $slot !!}
-            </div>
-        @endif
+        {!! $content ?? $slot !!}
     </nav>
 @endif

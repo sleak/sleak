@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite';
 import laravel from 'laravel-vite-plugin'
 import { wordpressPlugin, wordpressThemeJson } from '@roots/vite-plugin';
+import parity from './vendor/adamalexandersson/parity/vite.js';
 
 // Set APP_URL if it doesn't exist for Laravel Vite plugin
 if (! process.env.APP_URL) {
@@ -11,6 +12,7 @@ if (! process.env.APP_URL) {
 export default defineConfig({
     base: '/app/themes/sleak/public/build/',
     plugins: [
+        parity(),
         tailwindcss(),
         laravel({
             input: [
@@ -46,7 +48,6 @@ export default defineConfig({
             '@images': '/resources/images',
             '@svg': '/resources/svg',
             '@utilities': '/resources/js/utilities',
-            '@dsl': '/resources/js/gutenberg/dsl',
             '@gutenberg': '/resources/js/gutenberg',
             '@components': '/resources/js/components',
             '@layouts': '/resources/js/layouts',

@@ -2,11 +2,11 @@
 
 namespace App\View\Components\Ui;
 
-use App\Abstracts\BaseComponent;
-use App\Dsl\Component;
-use App\Dsl\Element;
+use Parity\View\Component as ParityComponent;
+use Parity\Component;
+use Parity\Node;
 
-class PlainCard extends BaseComponent
+class PlainCard extends ParityComponent
 {
     /**
      * Create the component instance.
@@ -48,57 +48,52 @@ class PlainCard extends BaseComponent
         public $class = null,
 
         /**
-         * Whether to apply relative positioning. Set to false when using stretched links
-         * that should reach outside the card to a parent container.
+         * Whether to apply relative positioning.
          *
          * @var bool
          */
         public $relative = true,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
-     * Compose component config (DSL).
+     * @return array<string, mixed>
      */
-    public static function compose(): ?array
+    public static function compose(): array
     {
         return Component::make('plain-card')
-            ->meta(
-                element: 'div',
-                slot: 'inner',
-            )
-
-            ->baseClasses('rounded-xl overflow-hidden')
-
-            ->attribute('relative')
-                ->variant('true', 'relative')
+            ->classes('rounded-xl overflow-hidden')
+            ->match('relative')
+                ->case(true)->classes('relative')->end()
                 ->end()
-
-            ->attribute('themeColor')
-                ->variant('primary', 'bg-primary-100')
-                ->variant('secondary', 'bg-secondary-100')
-                ->variant('success', 'bg-green-100')
-                ->variant('warning', 'bg-orange-100')
-                ->variant('danger', 'bg-red-100')
-                ->variant('info', 'bg-blue-100')
-                ->variant('dark-gray', 'bg-gray-100 dark')
-                ->variant('gray', 'bg-gray-100 dark:bg-gray-200')
+            ->match('themeColor')
+                ->case('primary')->classes('bg-primary-100')->end()
+                ->case('secondary')->classes('bg-secondary-100')->end()
+                ->case('success')->classes('bg-green-100')->end()
+                ->case('warning')->classes('bg-orange-100')->end()
+                ->case('danger')->classes('bg-red-100')->end()
+                ->case('info')->classes('bg-blue-100')->end()
+                ->case('dark-gray')->classes('bg-gray-100 dark')->end()
+                ->case('gray')->classes('bg-gray-100 dark:bg-gray-200')->end()
                 ->end()
-
-            ->attribute('size')
-                ->variant('sm', 'p-6 lg:p-8')
-                ->variant('md', 'p-8 lg:p-12')
-                ->variant('lg', 'p-10 lg:p-14')
+            ->match('size')
+                ->case('sm')->classes('p-6 lg:p-8')->end()
+                ->case('md')->classes('p-8 lg:p-12')->end()
+                ->case('lg')->classes('p-10 lg:p-14')->end()
                 ->end()
-
-            ->structure(
-                Element::div('inner')
+            ->children([
+                Node::make('inner', tag: 'div')
                     ->classes('space-y-4 space-nested-y-4')
-                    ->mapClasses('relative', [true => 'relative', false => ''])
-                    ->dark()
-                    ->slot()
-            )
-            ->toConfigArray();
+                    ->match('relative')
+                        ->case(true)->classes('relative')->end()
+                        ->case(false)->classes('')->end()
+                        ->end()
+                    ->match('dark')
+                        ->case(true)->classes('dark')->end()
+                        ->end()
+                    ->slot(),
+                Node::make('after', tag: 'div')
+                    ->slot('after'),
+            ])
+            ->toSchema();
     }
 }

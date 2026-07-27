@@ -10,7 +10,7 @@ import { useEffect, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { PanelBody, TextControl } from '@wordpress/components';
 import CircleSwatchPicker from '@gutenberg/shared/CircleSwatchPicker';
-import { Tabs } from '@gutenberg/components';
+import { Tabs } from '@parity/components';
 
 const ALLOWED_BLOCKS = ['sleak/tab-item'];
 const template = [
@@ -25,6 +25,19 @@ const colorSlugMapping = {
     'red-100': 'danger',
     'gray-100': 'gray',
 };
+
+const themeColorClasses = {
+    primary: 'bg-primary-100 focus-visible:ring-primary-500',
+    secondary: 'bg-secondary-100 focus-visible:ring-secondary-500',
+    success: 'bg-green-100 focus-visible:ring-green-500',
+    warning: 'bg-orange-100 focus-visible:ring-orange-500',
+    danger: 'bg-red-100 focus-visible:ring-red-500',
+    gray: 'bg-gray-100 focus-visible:ring-gray-500',
+};
+
+const activeBase = 'inline-flex shrink-0 items-center gap-2 px-5 py-3 rounded font-medium transition-colors duration-150 text-black cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0';
+const inactiveBase = 'inline-flex shrink-0 items-center gap-2 font-medium text-gray-900 cursor-pointer underline underline-offset-3 hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-0 py-3 rounded transition-colors duration-150';
+const tablistBase = 'flex items-center gap-6 py-3 overflow-x-auto';
 
 export default function Edit({ attributes, setAttributes, clientId }) {
     const { themeColor, className, defaultTab } = attributes;
@@ -91,6 +104,46 @@ export default function Edit({ attributes, setAttributes, clientId }) {
     };
 
     const blockProps = useBlockProps();
+    const activeClasses = `${activeBase} ${themeColorClasses[themeColor] || themeColorClasses.primary}`;
+
+    const tablist = (
+        <div
+            role={tabList.length > 0 ? 'tablist' : undefined}
+            aria-label={tabList.length > 0 ? __('Tabs', 'sleak') : undefined}
+            className={tablistBase}
+        >
+            {tabList.map((tab) => {
+                const tabSlug = String(tab.id).replace(/\s+/g, '-').toLowerCase();
+                const isActive = tab.id === activeTabId;
+                return (
+                    <button
+                        key={tab.id}
+                        type="button"
+                        id={`tab-${tabSlug}`}
+                        role="tab"
+                        aria-selected={isActive ? 'true' : 'false'}
+                        aria-controls={`tab-panel-${tabSlug}`}
+                        tabIndex={isActive ? 0 : -1}
+                        className={isActive ? activeClasses : inactiveBase}
+                        onClick={() => setActiveTab(tab.id)}
+                        onFocus={() => setActiveTab(tab.id)}
+                    >
+                        <RichText
+                            tagName="span"
+                            value={tab.label}
+                            onChange={(value) => updateTabLabel(tab.clientId, value)}
+                            placeholder={__('Tab label...', 'sleak')}
+                            withoutInteractiveFormatting
+                            onSplit={() => {}}
+                        />
+                    </button>
+                );
+            })}
+            <div className="shrink-0 ml-2 flex items-center">
+                <InnerBlocks.ButtonBlockAppender />
+            </div>
+        </div>
+    );
 
     return (
         <>
@@ -117,25 +170,13 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                     />
                 </PanelBody>
             </InspectorControls>
-            
+
             <Tabs
                 themeColor={themeColor}
                 className={className}
+                defaultTab={activeTabId}
                 blockProps={blockProps}
-                tabList={tabList}
-                activeTabId={activeTabId}
-                onTabClick={setActiveTab}
-                addButton={<InnerBlocks.ButtonBlockAppender />}
-                renderTabLabel={(tab) => (
-                    <RichText
-                        tagName="span"
-                        value={tab.label}
-                        onChange={(value) => updateTabLabel(tab.clientId, value)}
-                        placeholder={__('Tab label...', 'sleak')}
-                        withoutInteractiveFormatting
-                        onSplit={() => {}}
-                    />
-                )}
+                tablist={tablist}
             >
                 <InnerBlocks
                     allowedBlocks={ALLOWED_BLOCKS}

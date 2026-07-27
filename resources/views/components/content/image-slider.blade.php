@@ -42,11 +42,11 @@
             @if($showArrows)
                 <div class="flex gap-2">
                     <x-ui.icon size="sm" element="button" theme="primary" type="boxed" pill class="disabled:opacity-50 disabled:cursor-not-allowed" data-embla-prev="{{ $uniqueId }}" :aria-label="__('Previous slide', 'sleak')">
-                        <x-heroicon-o-chevron-left class="size-4" />
+                        <x-heroicon-o-chevron-left />
                     </x-ui.icon>
 
-                    <x-ui.icon size="sm" element="button" theme="gray" type="boxed" pill class="disabled:opacity-50 disabled:cursor-not-allowed" data-embla-next="{{ $uniqueId }}" :aria-label="__('Next slide', 'sleak')">
-                        <x-heroicon-o-chevron-right class="size-4" />
+                    <x-ui.icon size="sm" element="button" theme="default" type="boxed" pill class="disabled:opacity-50 disabled:cursor-not-allowed" data-embla-next="{{ $uniqueId }}" :aria-label="__('Next slide', 'sleak')">
+                        <x-heroicon-o-chevron-right />
                     </x-ui.icon>
                 </div>
             @endif

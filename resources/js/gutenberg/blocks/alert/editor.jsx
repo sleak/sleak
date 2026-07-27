@@ -4,7 +4,7 @@
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, SelectControl } from '@wordpress/components';
-import { Alert } from '@dsl/components';
+import { Alert } from '@parity/components';
 
 /**
  * Edit function that defines the editor interface

@@ -2,11 +2,11 @@
 
 namespace App\View\Components\Content;
 
-use App\Abstracts\BaseComponent;
-use App\Dsl\Component;
-use App\Dsl\Element;
+use Parity\View\Component as ParityComponent;
+use Parity\Component;
+use Parity\Node;
 
-class ImageCard extends BaseComponent
+class ImageCard extends ParityComponent
 {
     /**
      * When true, apply fixed min height for "no aspect ratio" layouts (matches legacy behavior).
@@ -27,98 +27,91 @@ class ImageCard extends BaseComponent
         public bool $boxed = true,
         public $hasLink = false,
         public $class = null,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
      * {@inheritdoc}
      */
-    protected function initialize(...$args): void
+    protected function prepare(): void
     {
         $ratio = is_string($this->aspectRatio) ? trim($this->aspectRatio) : '';
         $this->fillHeight = !$this->stretch && $ratio === '';
     }
 
     /**
-     * DSL config — structure is fully declared here (Gutenberg reads the same config).
+     * @return array<string, mixed>
      */
-    public static function compose(): ?array
+    public static function compose(): array
     {
-        return Component::make('image-card')
-            ->meta(
-                element: 'div',
-                slot: 'inner',
-            )
-            ->baseClasses('overflow-hidden relative contrast-more:ring-1 contrast-more:ring-black @container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500')
-            ->attribute('stretch')
-                ->variant('true', 'h-full flex flex-col')
+        return Component::make('image-card', tag: 'div')
+            ->classes('overflow-hidden relative contrast-more:ring-1 contrast-more:ring-black @container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500')
+            ->match('stretch')
+                ->case(true)->classes('h-full flex flex-col')->end()
                 ->end()
-            ->attribute('clickable')
-                ->variant('true', 'group')
+            ->match('clickable')
+                ->case(true)->classes('group')->end()
                 ->end()
-            ->attribute('hasLink')
-                ->variant('true', 'group')
+            ->match('hasLink')
+                ->case(true)->classes('group')->end()
                 ->end()
-            ->when('boxed', 'rounded-lg')
-            ->structure(
-                Element::div('aspectOuter')
+            ->classes('rounded-lg')->when('boxed')
+            ->children([
+                Node::make('aspectOuter', tag: 'div')
                     ->classes('w-full relative')
-                    ->attribute('stretch')
-                        ->variant('true', 'h-full')
+                    ->match('stretch')
+                        ->case(true)->classes('h-full')->end()
                         ->end()
-                    ->attribute('fillHeight')
-                        ->variant('true', 'h-90')
+                    ->match('fillHeight')
+                        ->case(true)->classes('h-90')->end()
                         ->end()
-                    ->attribute('aspectRatio')
-                        ->variant('square', 'aspect-square')
-                        ->variant('landscape', 'aspect-3/2')
-                        ->variant('portrait', 'aspect-3/4')
-                        ->variant('wide', 'aspect-16/9')
-                        ->variant('auto', 'aspect-auto')
+                    ->match('aspectRatio')
+                        ->case('square')->classes('aspect-square')->end()
+                        ->case('landscape')->classes('aspect-3/2')->end()
+                        ->case('portrait')->classes('aspect-3/4')->end()
+                        ->case('wide')->classes('aspect-16/9')->end()
+                        ->case('auto')->classes('aspect-auto')->end()
                         ->end()
-                    ->children(
-                        Element::div('imageWrap')
+                    ->children([
+                        Node::make('imageWrap', tag: 'div')
                             ->classes('absolute inset-0 z-0 overflow-hidden')
-                            ->attribute('clickable')
-                                ->variant('true', 'transition-transform duration-300 ease-in-out group-hover:scale-105')
+                            ->match('clickable')
+                                ->case(true)->classes('transition-transform duration-300 ease-in-out group-hover:scale-105')->end()
                                 ->end()
-                            ->children(
-                                Element::div('imageInner')
+                            ->children([
+                                Node::make('imageInner', tag: 'div')
                                     ->classes('h-full w-full')
-                                    ->propSlot('image'),
-                                Element::div('overlay')
+                                    ->slot('image'),
+                                Node::make('overlay', tag: 'div')
                                     ->classes('absolute inset-0 z-5 bg-gradient-to-t from-black/90 via-black/30 dark:via-white/30 dark:from-white/90 to-transparent pointer-events-none')
-                                    ->conditional('overlay')
-                            ),
-                        Element::div('body')
+                                    ->visible('overlay'),
+                            ]),
+                        Node::make('body', tag: 'div')
                             ->classes('absolute bottom-0 left-0 right-0 z-10 px-6 py-5 space-y-3')
-                            ->attribute('hasLink')
-                                ->variant('true', 'pointer-events-none')
+                            ->match('hasLink')
+                                ->case(true)->classes('pointer-events-none')->end()
                                 ->end()
-                            ->children(
-                                Element::div('contentRow')
+                            ->children([
+                                Node::make('contentRow', tag: 'div')
                                     ->classes('flex w-full min-w-0 flex-row items-start gap-3')
-                                    ->children(
-                                        Element::div('inner')
+                                    ->children([
+                                        Node::make('inner', tag: 'div')
                                             ->classes('dark min-w-0 flex-1 space-y-1 space-nested-y-1')
-                                            ->attribute('hasLink')
-                                                ->variant(
-                                                    'true',
+                                            ->match('hasLink')
+                                                ->case(true)->classes(
                                                     'linked-card-headings linked-card-headings--arrow-end group-hover:[&_.wp-block-heading]:underline group-focus-within:[&_.wp-block-heading]:underline [&_.wp-block-heading]:underline-offset-3'
-                                                )
+                                                )->end()
                                                 ->end()
                                             ->slot(),
-                                        Element::div('bodyTrail')
+                                        Node::make('bodyTrail', tag: 'div')
                                             ->classes('pointer-events-none shrink-0 self-start pt-1')
-                                            ->propSlot('bodyTrail')
-                                    )
-                            ),
-                        Element::div('after')
+                                            ->slot('bodyTrail'),
+                                    ]),
+                            ]),
+                        Node::make('after', tag: 'div')
                             ->classes('absolute inset-0 z-20 pointer-events-none')
-                            ->propSlot('after')
-                    )
-            )
-            ->toConfigArray();
+                            ->slot('after'),
+                    ]),
+            ])
+            ->toSchema();
     }
 }

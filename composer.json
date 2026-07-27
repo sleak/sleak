@@ -28,8 +28,10 @@
   },
   "require": {
     "php": ">=8.2",
+    "adamalexandersson/parity": "^1.0",
     "blade-ui-kit/blade-heroicons": "^2.6",
     "blade-ui-kit/blade-icons": "^1.8",
+    "gehrisandro/tailwind-merge-php": "^1.0",
     "laravel/tinker": "^3.0",
     "livewire/livewire": "^4.0",
     "log1x/acf-composer": "^3.0",
@@ -38,9 +40,9 @@
     "log1x/pagi": "dev-master",
     "log1x/sage-directives": "^2.0",
     "log1x/sage-html-forms": "^1.1",
+    "php-http/curl-client": "^2.0",
     "roots/acorn": "^6.0",
     "roots/acorn-prettify": "^1.0",
-    "php-http/curl-client": "^2.0",
     "typesense/typesense-php": "^6.0"
   },
   "require-dev": {

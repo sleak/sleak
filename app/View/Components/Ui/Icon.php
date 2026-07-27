@@ -2,11 +2,11 @@
 
 namespace App\View\Components\Ui;
 
-use App\Abstracts\BaseComponent;
-use App\Dsl\Component;
-use App\Dsl\Element;
+use Parity\View\Component as ParityComponent;
+use Parity\Component;
+use Parity\Node;
 
-class Icon extends BaseComponent
+class Icon extends ParityComponent
 {
     /**
      * Create the component instance.
@@ -50,9 +50,9 @@ class Icon extends BaseComponent
         /**
          * The icon pill style.
          *
-         * @var string
+         * @var bool
          */
-        public $pill = 'false',
+        public bool $pill = false,
 
         /**
          * The icon link.
@@ -88,128 +88,92 @@ class Icon extends BaseComponent
          * @var bool
          */
         public $isInteractive = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
-     * Compose component config (DSL configuration).
-     * 
-     * @return array|null Component config array or null to use config file
+     * @return array<string, mixed>
      */
-    public static function compose(): ?array
+    public static function compose(): array
     {
-        return Component::make('icon')
-            ->meta(
-                element: 'div',
-                slot: 'content',
-            )
-            
-            ->link()
-            
-            ->baseClasses(
+        return Component::make('icon', tag: 'div')
+            ->linkable('link')
+            ->classes(
                 'inline-flex items-center justify-center relative ' .
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:underline focus-visible:underline-offset-4 ' .
                 'contrast-more:ring-1 contrast-more:ring-black'
             )
-            
-            // Cursor attribute (manual cursor still supported)
-            ->attribute('cursor')
-                ->variant('pointer', 'cursor-pointer')
-                ->variant('not-allowed', 'cursor-not-allowed')
-                ->variant('wait', 'cursor-wait')
-                ->variant('grab', 'cursor-grab')
-                ->variant('grabbing', 'cursor-grabbing')
+            ->match('cursor')
+                ->case('pointer')->classes('cursor-pointer')->end()
+                ->case('not-allowed')->classes('cursor-not-allowed')->end()
+                ->case('wait')->classes('cursor-wait')->end()
+                ->case('grab')->classes('cursor-grab')->end()
+                ->case('grabbing')->classes('cursor-grabbing')->end()
                 ->end()
-            
-            // Type x Size matrix for padding (boxed and boxed-outline get padding)
-            ->matrix('type', 'size')
-                ->when('boxed')
-                    ->and('2xs', 'p-1.5')
-                    ->and('xs', 'p-2')
-                    ->and('sm', 'p-2.5')
-                    ->and('md', 'p-3')
-                    ->and('lg', 'p-4')
-                    ->and('xl', 'p-7')
-                ->when('boxed-outline')
-                    ->and('2xs', 'p-1')
-                    ->and('xs', 'p-2')
-                    ->and('sm', 'p-2.5')
-                    ->and('md', 'p-3')
-                    ->and('lg', 'p-4')
-                    ->and('xl', 'p-7')
+            ->match('type', 'size')
+                ->case('boxed', '2xs')->classes('p-1.5')->end()
+                ->case('boxed', 'xs')->classes('p-2')->end()
+                ->case('boxed', 'sm')->classes('p-2.5')->end()
+                ->case('boxed', 'md')->classes('p-3')->end()
+                ->case('boxed', 'lg')->classes('p-4')->end()
+                ->case('boxed', 'xl')->classes('p-7')->end()
+                ->case('boxed-outline', '2xs')->classes('p-1')->end()
+                ->case('boxed-outline', 'xs')->classes('p-2')->end()
+                ->case('boxed-outline', 'sm')->classes('p-2.5')->end()
+                ->case('boxed-outline', 'md')->classes('p-3')->end()
+                ->case('boxed-outline', 'lg')->classes('p-4')->end()
+                ->case('boxed-outline', 'xl')->classes('p-7')->end()
                 ->end()
-            
-            // Pill attribute (rounded corners)
-            ->attribute('pill')
-                ->variant('true', 'rounded-full')
-                ->variant('false', 'rounded-lg')
+            ->match('pill')
+                ->case(true)->classes('rounded-full')->end()
+                ->case(false)->classes('rounded-lg')->end()
                 ->end()
-            
-            // Type x Theme matrix for colors
-            ->matrix('type', 'theme')
-                ->when('boxed')
-                    ->and('primary', 'bg-primary-100 text-primary-700 fill-primary-700 focus-visible:outline-primary-600')
-                    ->and('secondary', 'bg-secondary-100 text-secondary-700 fill-secondary-700 focus-visible:outline-secondary-600')
-                    ->and('success', 'bg-green-100 text-green-700 fill-green-700 focus-visible:ring-green-500')
-                    ->and('warning', 'bg-orange-100 text-orange-700 fill-orange-700 focus-visible:outline-orange-600')
-                    ->and('danger', 'bg-red-100 text-red-700 fill-red-700 focus-visible:outline-red-600')
-                    ->and('default', 'bg-gray-100 text-gray-900 fill-gray-900 focus-visible:outline-gray-700')
-                    ->and('white', 'bg-white text-gray-900 fill-gray-900 focus-visible:outline-gray-600')
-                ->when('boxed-outline')
-                    ->and('default', 'border-2 border-black bg-transparent text-black fill-black focus-visible:ring-black ring-offset-white contrast-more:ring-2 contrast-more:ring-black')
-                ->when('default')
-                    ->and('primary', 'text-primary-800 fill-primary-500 focus-visible:outline-primary-600')
-                    ->and('secondary', 'text-secondary-800 fill-secondary-500 focus-visible:outline-secondary-600')
-                    ->and('success', 'text-green-800 fill-green-500 focus-visible:outline-green-600')
-                    ->and('warning', 'text-orange-800 fill-orange-500 focus-visible:outline-orange-600')
-                    ->and('danger', 'text-red-800 fill-red-500 focus-visible:outline-red-600')
-                    ->and('default', 'text-current fill-current focus-visible:outline-gray-700')
+            ->match('type', 'theme')
+                ->case('boxed', 'primary')->classes('bg-primary-100 text-primary-700 fill-primary-700 focus-visible:outline-primary-600')->end()
+                ->case('boxed', 'secondary')->classes('bg-secondary-100 text-secondary-700 fill-secondary-700 focus-visible:outline-secondary-600')->end()
+                ->case('boxed', 'success')->classes('bg-green-100 text-green-700 fill-green-700 focus-visible:ring-green-500')->end()
+                ->case('boxed', 'warning')->classes('bg-orange-100 text-orange-700 fill-orange-700 focus-visible:outline-orange-600')->end()
+                ->case('boxed', 'danger')->classes('bg-red-100 text-red-700 fill-red-700 focus-visible:outline-red-600')->end()
+                ->case('boxed', 'default')->classes('bg-gray-100 text-gray-900 fill-gray-900 focus-visible:outline-gray-700')->end()
+                ->case('boxed', 'white')->classes('bg-white text-gray-900 fill-gray-900 focus-visible:outline-gray-600')->end()
+                ->case('boxed-outline', 'default')->classes('border-2 border-black bg-transparent text-black fill-black focus-visible:ring-black ring-offset-white contrast-more:ring-2 contrast-more:ring-black')->end()
+                ->case('default', 'primary')->classes('text-primary-800 fill-primary-500 focus-visible:outline-primary-600')->end()
+                ->case('default', 'secondary')->classes('text-secondary-800 fill-secondary-500 focus-visible:outline-secondary-600')->end()
+                ->case('default', 'success')->classes('text-green-800 fill-green-500 focus-visible:outline-green-600')->end()
+                ->case('default', 'warning')->classes('text-orange-800 fill-orange-500 focus-visible:outline-orange-600')->end()
+                ->case('default', 'danger')->classes('text-red-800 fill-red-500 focus-visible:outline-red-600')->end()
+                ->case('default', 'default')->classes('text-current fill-current focus-visible:outline-gray-700')->end()
                 ->end()
-            
-            // Dynamic attributes for link
-            ->mapAttribute('href', 'link.href', 'string')
-            ->mapAttribute('title', 'link.title', 'string')
-            ->mapAttribute('aria-label', 'link.ariaLabel', 'string')
-            ->mapAttribute('target', 'link.target', 'string')
-            ->mapAttribute('rel', 'link.rel', 'string')
-            ->mapAttribute('download', 'link.download', 'string')
-
-            // Interactive classes when link exists OR element is explicitly button/a
-            ->when('isInteractive', 'transition-colors transition-transform duration-200 hover:scale-105 hover:underline hover:underline-offset-4 cursor-pointer')
-            
-            ->structure(
-                Element::span('wrapper')
-                    ->attribute('size')
-                        ->variant('3xs', 'size-4')
-                        ->variant('2xs', 'size-4.5')
-                        ->variant('xs', 'size-5')
-                        ->variant('sm', 'size-6')
-                        ->variant('md', 'size-7')
-                        ->variant('lg', 'size-10')
-                        ->variant('xl', 'size-14')
+            ->attr('href')->from('link.href')->cast('string')->end()
+            ->attr('title')->from('link.title')->cast('string')->end()
+            ->attr('aria-label')->from('link.ariaLabel')->cast('string')->end()
+            ->attr('target')->from('link.target')->cast('string')->end()
+            ->attr('rel')->from('link.rel')->cast('string')->end()
+            ->attr('download')->from('link.download')->cast('string')->end()
+            ->classes('transition-colors transition-transform duration-200 hover:scale-105 hover:underline hover:underline-offset-4 cursor-pointer')->when('isInteractive')
+            ->children([
+                Node::make('wrapper', tag: 'span')
+                    ->match('size')
+                        ->case('3xs')->classes('size-4')->end()
+                        ->case('2xs')->classes('size-4.5')->end()
+                        ->case('xs')->classes('size-5')->end()
+                        ->case('sm')->classes('size-6')->end()
+                        ->case('md')->classes('size-7')->end()
+                        ->case('lg')->classes('size-10')->end()
+                        ->case('xl')->classes('size-14')->end()
                         ->end()
                     ->classes('flex items-center justify-center [&>svg]:w-full [&>svg]:h-full')
-                    ->children(
-                        Element::fragment('content')->slot()
-                    ),
-                Element::div('badge')
+                    ->children([
+                        Node::make('content')->fragment()->slot(),
+                    ]),
+                Node::make('badge', tag: 'div')
                     ->classes('absolute -top-2 -right-2 z-10 leading-0')
-                    ->propSlot('badge')
-            )
-            ->toConfigArray();
+                    ->slot('badge'),
+            ])
+            ->toSchema();
     }
 
-    /**
-     * Initialize the component.
-     *
-     * @param mixed ...$args
-     * @return void
-     */
-    protected function initialize(...$args)
+    protected function prepare(): void
     {
-        parent::initialize(...$args);
-        
         $this->isInteractive = $this->element === 'button' || $this->element === 'a';
     }
 }
