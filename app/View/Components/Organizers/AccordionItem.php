@@ -60,6 +60,8 @@ class AccordionItem extends ParityComponent
                         ->case(false)->classes('px-0 py-3 text-gray-800 hover:text-gray-900 focus-visible:ring-offset-0')->end()
                         ->end()
                     ->attr('aria-controls')->idRef('panel')->end()
+                    ->attr('aria-expanded', 'true')->when('open')->end()
+                    ->attr('aria-expanded', 'false')->unless('open')->end()
                     ->xOn('click', "toggle('{panel}')")
                     ->xBind('aria-expanded', "isOpen('{panel}') ? 'true' : 'false'")
                     ->match('boxed')
