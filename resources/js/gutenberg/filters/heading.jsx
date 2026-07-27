@@ -1,75 +1,61 @@
 /**
- * Modify core heading block
+ * Apply Parity heading schema classes to core/heading.
  */
 import { addFilter } from '@wordpress/hooks';
 import { createHigherOrderComponent } from '@wordpress/compose';
-import ClassFactory from '@utilities/classFactory';
 
 /**
- * Get heading classes based on attributes and config
- * @param {Object} attributes - Block attributes
- * @param {string} existingClassName - Existing className string
- * @returns {string} Combined className string
+ * Strip WordPress font-size utilities that conflict with theme heading sizes.
+ *
+ * @param {string} className
+ * @returns {string}
  */
-const getHeadingClasses = (attributes, existingClassName = '') => {
-    const { fontSize, level } = attributes;
-    
-    const config = window.parity?.config?.heading || {};
-    const base = config.base || '';
-    const sizes = config.attributes?.size || {};
-    const levelMapping = config.attributes?.level || {}; // Read from attributes.level
-    
-    // Initialize ClassFactory with existing classes
-    const classes = new ClassFactory();
-    
-    // Add existing classes first
-    if (existingClassName) {
-        classes.apply(existingClassName);
-    }
-    
-    // Remove conflicting WordPress and Tailwind classes
-    // Collect classes to remove first (to avoid modifying array during iteration)
-    const classesToRemove = classes.classes.filter(cls => {
-        // WordPress default font size classes
-        if (cls.startsWith('has-') && cls.includes('-font-size')) {
+const stripConflictingClasses = (className = '') => {
+    return className
+        .split(/\s+/)
+        .filter(Boolean)
+        .filter((cls) => {
+            if (cls.startsWith('has-') && cls.includes('-font-size')) {
+                return false;
+            }
+
+            if (/^text-(xs|sm|base|lg|xl|2xl|3xl|4xl|5xl|6xl|7xl|8xl|9xl)$/.test(cls)) {
+                return false;
+            }
+
             return true;
-        }
-        // Tailwind text size classes
-        if (/^text-(xs|sm|base|lg|xl|2xl|3xl|4xl|5xl|6xl)$/.test(cls)) {
-            return true;
-        }
-        // Font weight classes that might conflict
-        if (cls === 'font-bold' || cls === 'font-bold') {
-            return true;
-        }
-        return false;
-    });
-    
-    // Remove conflicting classes
-    classesToRemove.forEach(cls => classes.remove(cls));
-    
-    // Determine size class from config
-    // Priority: fontSize > level-based default (when fontSize is not set)
-    if (fontSize && sizes[fontSize]) {
-        classes.apply(sizes[fontSize]);
-    } else if (!fontSize && level && levelMapping[level]) {
-        classes.apply(levelMapping[level]);
-    }
-    
-    // Always add base heading utilities
-    if (base) {
-        classes.apply(base);
-    }
-    
-    return classes.get();
+        })
+        .join(' ');
 };
 
 /**
- * Higher-order component to add heading classes in editor
+ * Resolve heading classes from the Parity heading schema.
+ *
+ * @param {Object} attributes
+ * @param {string} existingClassName
+ * @returns {string}
  */
+const getHeadingClasses = (attributes, existingClassName = '') => {
+    const { fontSize, level } = attributes;
+    const cleaned = stripConflictingClasses(existingClassName);
+    const SchemaRenderer = window.parity?.SchemaRenderer;
+    const schema = window.parity?.config?.heading;
+
+    if (!SchemaRenderer || !schema?.schemaVersion) {
+        return cleaned;
+    }
+
+    const renderer = new SchemaRenderer('heading', {
+        level: Math.max(1, Math.min(6, Number(level) || 2)),
+        size: fontSize || false,
+        className: cleaned || undefined,
+    });
+
+    return renderer.renderComponentAttributes().className || cleaned;
+};
+
 const withHeadingClasses = createHigherOrderComponent((BlockListBlock) => {
     return (props) => {
-        // Only modify heading blocks
         if (props.name !== 'core/heading') {
             return <BlockListBlock {...props} />;
         }
@@ -80,11 +66,7 @@ const withHeadingClasses = createHigherOrderComponent((BlockListBlock) => {
     };
 }, 'withHeadingClasses');
 
-/**
- * Filter to modify saved content
- */
 const withHeadingClassesSave = (props, blockType, attributes) => {
-    // Only modify heading blocks
     if (blockType.name !== 'core/heading') {
         return props;
     }
@@ -93,20 +75,18 @@ const withHeadingClassesSave = (props, blockType, attributes) => {
 
     return {
         ...props,
-        className
+        className,
     };
 };
 
-// Apply editor modifications
 addFilter(
     'editor.BlockListBlock',
     'sleak/with-heading-classes',
     withHeadingClasses
 );
 
-// Apply saved content modifications
 addFilter(
     'blocks.getSaveContent.extraProps',
     'sleak/with-heading-classes-save',
     withHeadingClassesSave
-); 
+);
