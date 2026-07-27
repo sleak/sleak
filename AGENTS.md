@@ -515,7 +515,9 @@ npm run build
 
 ### Parity components
 
-Install via `composer require adamalexandersson/parity`. Optional: publish root config with `wp acorn vendor:publish --tag=parity`, and additive presets with `--tag=parity-presets`.
+Install via Packagist: `composer require adamalexandersson/parity:^1.0`. Optional: publish root config with `wp acorn vendor:publish --tag=parity`, and additive presets with `--tag=parity-presets`.
+
+For local Parity package development, temporarily add a path repository pointing at your checkout and require `@dev`; keep the shipped constraint as `^1.0`.
 
 Wire the editor with one Vite plugin line:
 
