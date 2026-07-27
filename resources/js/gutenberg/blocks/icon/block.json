@@ -44,8 +44,8 @@
             "default": "default"
         },
         "pill": {
-            "type": "string",
-            "default": "false"
+            "type": "boolean",
+            "default": false
         },
         "link": {
             "type": "object",

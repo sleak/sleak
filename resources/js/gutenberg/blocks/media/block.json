@@ -66,8 +66,8 @@
             "default": "default"
         },
         "iconPill": {
-            "type": "string",
-            "default": "false"
+            "type": "boolean",
+            "default": false
         },
         "iconFillSlot": {
             "type": "boolean",
