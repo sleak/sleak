@@ -304,6 +304,10 @@ wp acorn make:integration PaymentGateway
 
 # Create a Livewire component
 wp acorn make:livewire Search
+
+# Scan for remaining BaseComponent / app/Dsl markers (Sleak 2.x → 3.0)
+wp acorn sleak:legacy
+wp acorn sleak:legacy --emit-json
 ```
 
 ### ACF Composer Commands
@@ -701,6 +705,8 @@ npm run build
 
 ## Documentation
 
+- [Migrating from the Sleak DSL to Parity 1.0](docs/migrating-from-dsl.md) — Sleak 2.x → 3.0 upgrade (`BaseComponent` / `app/Dsl` → Parity)
+- [AGENTS.md](AGENTS.md) — AI agent / contributor guide
 - [Sage documentation](https://roots.io/sage/docs/)
 - [Acorn](https://roots.io/acorn/docs/installation/)
 - [Tinker](https://github.com/laravel/tinker)
