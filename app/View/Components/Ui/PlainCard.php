@@ -53,17 +53,14 @@ class PlainCard extends SproutComponent
          * @var bool
          */
         public $relative = true,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
      * @return array<string, mixed>
      */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('plain-card')
-            ->slot('inner')
             ->classes('rounded-xl overflow-hidden')
             ->match('relative')
                 ->case(true)->classes('relative')->end()
@@ -93,9 +90,9 @@ class PlainCard extends SproutComponent
                     ->match('dark')
                         ->case(true)->classes('dark')->end()
                         ->end()
-                    ->holdsDefaultSlot(),
+                    ->slot(),
                 Node::make('after', tag: 'div')
-                    ->holdsNamedSlot('after'),
+                    ->slot('after'),
             ])
             ->toSchema();
     }

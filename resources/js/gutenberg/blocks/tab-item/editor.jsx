@@ -21,13 +21,21 @@ function slugify(str) {
         .replace(/^-+|-+$/g, '');
 }
 
-export default function Edit({ attributes, setAttributes }) {
+export default function Edit({ attributes, setAttributes, context }) {
     const { id, label } = attributes;
-    const blockProps = useBlockProps();
+    const resolvedId = id || slugify(label) || 'tab-item';
+    const baseId = slugify(resolvedId) || 'tab-item';
+    const activeTabId = context?.['sleak/activeTabId'] || '';
+    const isActive = ! activeTabId || activeTabId === resolvedId;
 
     const handleIdChange = (value) => {
         setAttributes({ id: value || slugify(label) || 'tab-item' });
     };
+
+    const blockProps = useBlockProps({
+        style: isActive ? undefined : { display: 'none' },
+        'aria-hidden': isActive ? undefined : true,
+    });
 
     return (
         <>
@@ -44,7 +52,9 @@ export default function Edit({ attributes, setAttributes }) {
             </InspectorControls>
 
             <TabItem
-                id={id || slugify(label) || 'tab-item'}
+                id={resolvedId}
+                panelId={`tab-panel-${baseId}`}
+                tabId={`tab-${baseId}`}
                 blockProps={blockProps}
             >
                 <InnerBlocks

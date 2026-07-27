@@ -31,11 +31,9 @@ class Tabs extends SproutComponent
         public ?string $defaultTab = null,
         public ?string $themeColor = 'primary',
         public string|false|null $class = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
-    protected function initialize(...$args): void
+    protected function prepare(): void
     {
         $this->tabs = $this->normaliseTabs($this->tabs);
         $this->tabIds = array_column($this->tabs, 'id');
@@ -109,7 +107,7 @@ class Tabs extends SproutComponent
     protected function buildActiveClasses(): string
     {
         $classes = new ClassFactory;
-        $classes->apply('inline-flex shrink-0 items-center gap-2 px-5 py-3 rounded font-medium transition-colors duration-150 text-black cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0');
+        $classes->add('inline-flex shrink-0 items-center gap-2 px-5 py-3 rounded font-medium transition-colors duration-150 text-black cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0');
 
         $themeColors = [
             'primary' => 'bg-primary-100 focus-visible:ring-primary-500',
@@ -121,9 +119,9 @@ class Tabs extends SproutComponent
         ];
 
         if ($this->themeColor && isset($themeColors[$this->themeColor])) {
-            $classes->apply($themeColors[$this->themeColor]);
+            $classes->add($themeColors[$this->themeColor]);
         } else {
-            $classes->apply('bg-gray-100');
+            $classes->add('bg-gray-100');
         }
 
         return $classes->get();
@@ -132,24 +130,22 @@ class Tabs extends SproutComponent
     protected function buildInactiveClasses(): string
     {
         $classes = new ClassFactory;
-        $classes->apply('inline-flex shrink-0 items-center gap-2 font-medium text-gray-900 cursor-pointer underline underline-offset-3 hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-0 py-3 rounded transition-colors duration-150');
+        $classes->add('inline-flex shrink-0 items-center gap-2 font-medium text-gray-900 cursor-pointer underline underline-offset-3 hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-0 py-3 rounded transition-colors duration-150');
 
         return $classes->get();
     }
 
     /** @return array<string, mixed> */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('tabs', tag: 'nav')
-            ->slot('content')
             ->attr('data-component', 'tabs')->end()
             ->attr('x-data')->from('alpineData')->end()
-            ->xInit('init()')
             ->children([
-                Node::make('tablist')->fragment()->holdsNamedSlot('tablist'),
+                Node::make('tablist')->fragment()->slot('tablist'),
                 Node::make('panels', tag: 'div')
                     ->classes('mt-4')
-                    ->holdsDefaultSlot(),
+                    ->slot(),
             ])
             ->toSchema();
     }

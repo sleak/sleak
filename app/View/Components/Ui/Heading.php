@@ -38,21 +38,17 @@ class Heading extends SproutComponent
          * @var string|false
          */
         public $class = false,
-    ) {
-        $this->level = max(1, min(6, (int) $this->level));
-
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
      * @return array<string, mixed>
      */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('heading', tag: 'div')
             ->classes('font-semibold tracking-tight text-balance')
             ->match('level')
-                ->unlessProp('size')
+                ->unless('size')
                 ->case(1)->classes('text-6xl')->end()
                 ->case(2)->classes('text-4xl')->end()
                 ->case(3)->classes('text-3xl')->end()
@@ -78,13 +74,9 @@ class Heading extends SproutComponent
             ->toSchema();
     }
 
-    /**
-     * @param mixed ...$args
-     * @return void
-     */
-    protected function initialize(...$args): void
+    protected function prepare(): void
     {
-        parent::initialize(...$args);
+        $this->level = max(1, min(6, (int) $this->level));
 
         if ($this->element === null) {
             $this->element = "h{$this->level}";

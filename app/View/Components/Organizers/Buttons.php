@@ -14,15 +14,12 @@ class Buttons extends SproutComponent
         public ?string $verticalAlign = 'center',
         public ?string $justify = null,
         public string|false|null $class = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /** @return array<string, mixed> */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('buttons', tag: 'div')
-            ->slot('content')
             ->classes('flex')
             ->classes('flex-wrap')->when('wrap', true)
             ->match('gap')
@@ -32,10 +29,10 @@ class Buttons extends SproutComponent
                 ->case('4')->classes('gap-4')->end()
                 ->case('5')->classes('gap-5')->end()
                 ->end()
-            ->includeCommon('justify')
-            ->includeCommon('verticalAlign')
+            ->preset('justify')
+            ->preset('verticalAlign')
             ->children([
-                Node::make('content')->fragment()->holdsDefaultSlot(),
+                Node::make('content')->fragment()->slot(),
             ])
             ->toSchema();
     }

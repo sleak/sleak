@@ -12,7 +12,7 @@
         "html": false
     },
     "parent": ["sleak/accordion"],
-    "usesContext": ["sleak/accordionFaq"],
+    "usesContext": ["sleak/accordionFaq", "sleak/accordionSingle"],
     "textdomain": "sleak",
     "editorStyle": "file:./editor.css",
     "render": "file:./render.php",

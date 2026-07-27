@@ -27,14 +27,12 @@ class ImageCard extends SproutComponent
         public bool $boxed = true,
         public $hasLink = false,
         public $class = null,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
      * {@inheritdoc}
      */
-    protected function initialize(...$args): void
+    protected function prepare(): void
     {
         $ratio = is_string($this->aspectRatio) ? trim($this->aspectRatio) : '';
         $this->fillHeight = !$this->stretch && $ratio === '';
@@ -43,10 +41,9 @@ class ImageCard extends SproutComponent
     /**
      * @return array<string, mixed>
      */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('image-card', tag: 'div')
-            ->slot('inner')
             ->classes('overflow-hidden relative contrast-more:ring-1 contrast-more:ring-black @container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500')
             ->match('stretch')
                 ->case(true)->classes('h-full flex flex-col')->end()
@@ -83,7 +80,7 @@ class ImageCard extends SproutComponent
                             ->children([
                                 Node::make('imageInner', tag: 'div')
                                     ->classes('h-full w-full')
-                                    ->holdsNamedSlot('image'),
+                                    ->slot('image'),
                                 Node::make('overlay', tag: 'div')
                                     ->classes('absolute inset-0 z-5 bg-gradient-to-t from-black/90 via-black/30 dark:via-white/30 dark:from-white/90 to-transparent pointer-events-none')
                                     ->visible('overlay'),
@@ -104,15 +101,15 @@ class ImageCard extends SproutComponent
                                                     'linked-card-headings linked-card-headings--arrow-end group-hover:[&_.wp-block-heading]:underline group-focus-within:[&_.wp-block-heading]:underline [&_.wp-block-heading]:underline-offset-3'
                                                 )->end()
                                                 ->end()
-                                            ->holdsDefaultSlot(),
+                                            ->slot(),
                                         Node::make('bodyTrail', tag: 'div')
                                             ->classes('pointer-events-none shrink-0 self-start pt-1')
-                                            ->holdsNamedSlot('bodyTrail'),
+                                            ->slot('bodyTrail'),
                                     ]),
                             ]),
                         Node::make('after', tag: 'div')
                             ->classes('absolute inset-0 z-20 pointer-events-none')
-                            ->holdsNamedSlot('after'),
+                            ->slot('after'),
                     ]),
             ])
             ->toSchema();

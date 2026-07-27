@@ -33,17 +33,14 @@ class Alert extends SproutComponent
          */
         public $class = false,
 
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
      * @return array<string, mixed>
      */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('alert')
-            ->slot('wrapper.content')
             ->classes('rounded-lg border p-4 contrast-more:ring-1 contrast-more:ring-black')
             ->match('type')
                 ->case('info')->classes('bg-blue-50 border-blue-200')->end()
@@ -65,13 +62,17 @@ class Alert extends SproutComponent
                                 ->case('error')->classes('text-red-600')->end()
                                 ->case('current')->classes('text-current-600')->end()
                                 ->end()
-                            ->mappedComponent('ui.icon', 'type', [
-                                'info' => 'heroicon-o-information-circle',
-                                'success' => 'heroicon-o-check-circle',
-                                'warning' => 'heroicon-o-exclamation-triangle',
-                                'error' => 'heroicon-o-x-circle',
-                                'current' => 'heroicon-o-information-circle',
-                            ], 'size-7'),
+                            ->component('ui.icon')
+                                ->from('type')
+                                ->map([
+                                    'info' => 'heroicon-o-information-circle',
+                                    'success' => 'heroicon-o-check-circle',
+                                    'warning' => 'heroicon-o-exclamation-triangle',
+                                    'error' => 'heroicon-o-x-circle',
+                                    'current' => 'heroicon-o-information-circle',
+                                ])
+                                ->class('size-7')
+                                ->end(),
                         Node::make('content', tag: 'div')
                             ->classes('flex-1 space-nested-y-1 space-y-1')
                             ->match('type')
@@ -81,7 +82,7 @@ class Alert extends SproutComponent
                                 ->case('error')->classes('text-red-800')->end()
                                 ->case('current')->classes('text-current-800')->end()
                                 ->end()
-                            ->holdsDefaultSlot(),
+                            ->slot(),
                     ]),
             ])
             ->toSchema();

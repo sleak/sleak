@@ -174,6 +174,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
             <Tabs
                 themeColor={themeColor}
                 className={className}
+                defaultTab={activeTabId}
                 blockProps={blockProps}
                 tablist={tablist}
             >

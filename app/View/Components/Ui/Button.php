@@ -80,17 +80,14 @@ class Button extends SproutComponent
          * @var string
          */
         public $class = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
      * @return array<string, mixed>
      */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('button', tag: 'button')
-            ->slot('content')
             ->linkable('link')
             ->classes(
                 'inline-flex items-center justify-center gap-x-1 cursor-pointer font-semibold leading-normal transition-colors duration-200 ' .
@@ -133,8 +130,8 @@ class Button extends SproutComponent
             ->attr('download')->from('link.download')->cast('string')->end()
             ->attr('data-arrow')->from('arrow')->cast('bool')->end()
             ->children([
-                Node::make('content')->fragment()->holdsDefaultSlot()->children([
-                    Node::make('iconSlot')->fragment()->holdsNamedSlot('icon'),
+                Node::make('content')->fragment()->slot()->children([
+                    Node::make('iconSlot')->fragment()->slot('icon'),
                     Node::make('label')->fragment()->richText('label', __('Button text...', 'sleak'), []),
                 ]),
             ])

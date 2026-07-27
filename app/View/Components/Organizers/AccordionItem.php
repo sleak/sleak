@@ -16,11 +16,9 @@ class AccordionItem extends SproutComponent
         public bool $faq = false,
         public bool $boxed = true,
         public string|false|null $class = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
-    protected function initialize(...$args): void
+    protected function prepare(): void
     {
         if ($this->instanceId === null || $this->instanceId === '') {
             $this->instanceId = $this->id ?: null;
@@ -28,13 +26,12 @@ class AccordionItem extends SproutComponent
     }
 
     /** @return array<string, mixed> */
-    public static function schema(): array
+    public static function compose(): array
     {
         $triggerBase = 'flex w-full items-center justify-between gap-4 text-left font-semibold transition-colors duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-inset focus-visible:ring-offset-0';
         $iconClasses = 'size-5 shrink-0 transition-transform duration-200 motion-reduce:transition-none text-current/70';
 
         return Component::make('accordion-item', tag: 'div')
-            ->slot('content')
             ->classes('relative')
             ->attrs([
                 'data-accordion-item' => '',
@@ -78,7 +75,7 @@ class AccordionItem extends SproutComponent
                             ->classes($iconClasses)
                             ->attrs(['aria-hidden' => 'true'])
                             ->xBind('class', "{ 'rotate-180': isOpen('{panel}') }")
-                            ->component('heroicon-o-chevron-down'),
+                            ->component('heroicon-o-chevron-down')->end(),
                     ]),
                 Node::make('panel', tag: 'div')
                     ->uniqueId('panel')
@@ -107,7 +104,7 @@ class AccordionItem extends SproutComponent
                                 ->case(false)->classes('pb-4')->end()
                                 ->end()
                             ->attr('itemprop', 'text')->when('faq')->end()
-                            ->holdsDefaultSlot(),
+                            ->slot(),
                     ]),
             ])
             ->toSchema();

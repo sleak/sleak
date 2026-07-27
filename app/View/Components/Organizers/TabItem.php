@@ -18,11 +18,9 @@ class TabItem extends SproutComponent
     public function __construct(
         public string $id = 'tab-item',
         public string|false|null $class = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
-    protected function initialize(...$args): void
+    protected function prepare(): void
     {
         $baseId = Str::slug($this->id) ?: 'tab-item';
         $this->panelId = 'tab-panel-'.$baseId;
@@ -31,10 +29,9 @@ class TabItem extends SproutComponent
     }
 
     /** @return array<string, mixed> */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('tab-item', tag: 'div')
-            ->slot('content')
             ->attrs([
                 'role' => 'tabpanel',
                 'tabindex' => '0',
@@ -48,7 +45,7 @@ class TabItem extends SproutComponent
             ->children([
                 Node::make('inner', tag: 'div')
                     ->classes('space-y-4 space-nested-y-4')
-                    ->holdsDefaultSlot(),
+                    ->slot(),
             ])
             ->toSchema();
     }

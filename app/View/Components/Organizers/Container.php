@@ -82,30 +82,27 @@ class Container extends SproutComponent
          * @var string
          */
         public $class = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
      * @return array<string, mixed>
      */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('container')
-            ->slot('content')
             ->classes('w-full mx-auto')
-            ->includeCommon('containerSize', 'size', ConditionBuilder::notEquals('fluid', true)->toArray())
-            ->includeCommon('verticalSpacing', condition: ConditionBuilder::notEquals('noVerticalSpacing', true)->toArray())
-            ->includeCommon('textAlign')
-            ->includeCommon('justify', 'justify')
-            ->includeCommon('verticalAlign', 'align')
+            ->preset('containerSize', 'size', ConditionBuilder::notEquals('fluid', true)->toArray())
+            ->preset('verticalSpacing', condition: ConditionBuilder::notEquals('noVerticalSpacing', true)->toArray())
+            ->preset('textAlign')
+            ->preset('justify', 'justify')
+            ->preset('verticalAlign', 'align')
             ->classes('flex')->when('justify')
             ->classes('flex')->when('align')
             ->classes('gap-4')->when('justify')
             ->classes('gap-4')->when('align')
             ->classes('px-4 md:px-6 lg:px-8')->unless('noHorizontalPadding', true)
             ->children([
-                Node::make('content')->fragment()->holdsDefaultSlot(),
+                Node::make('content')->fragment()->slot(),
             ])
             ->toSchema();
     }

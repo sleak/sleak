@@ -173,29 +173,26 @@ class GridColumn extends SproutComponent
          * @var bool
          */
         public $relative = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
      * @return array<string, mixed>
      */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('grid-column')
-            ->slot('content')
-            ->includeCommon('gridSize', 'size')
-            ->includeCommon('start')
-            ->includeCommon('order')
-            ->includeCommon('verticalAlign', 'justify')
-            ->includeCommon('justify', 'align')
-            ->includeCommon('textAlign')
+            ->preset('gridSize', 'size')
+            ->preset('start')
+            ->preset('order')
+            ->preset('verticalAlign', 'justify')
+            ->preset('justify', 'align')
+            ->preset('textAlign')
             ->classes('flex flex-col')->when('align')
             ->classes('flex flex-col')->when('justify')
             ->classes('relative')->when('relative', true)
-            ->includeCommon('verticalSpacing', condition: ConditionBuilder::notEquals('noVerticalSpacing', true)->toArray())
+            ->preset('verticalSpacing', condition: ConditionBuilder::notEquals('noVerticalSpacing', true)->toArray())
             ->children([
-                Node::make('content')->fragment()->holdsDefaultSlot(),
+                Node::make('content')->fragment()->slot(),
             ])
             ->toSchema();
     }

@@ -88,17 +88,14 @@ class Icon extends SproutComponent
          * @var bool
          */
         public $isInteractive = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
      * @return array<string, mixed>
      */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('icon', tag: 'div')
-            ->slot('content')
             ->linkable('link')
             ->classes(
                 'inline-flex items-center justify-center relative ' .
@@ -166,25 +163,17 @@ class Icon extends SproutComponent
                         ->end()
                     ->classes('flex items-center justify-center [&>svg]:w-full [&>svg]:h-full')
                     ->children([
-                        Node::make('content')->fragment()->holdsDefaultSlot(),
+                        Node::make('content')->fragment()->slot(),
                     ]),
                 Node::make('badge', tag: 'div')
                     ->classes('absolute -top-2 -right-2 z-10 leading-0')
-                    ->holdsNamedSlot('badge'),
+                    ->slot('badge'),
             ])
             ->toSchema();
     }
 
-    /**
-     * Initialize the component.
-     *
-     * @param mixed ...$args
-     * @return void
-     */
-    protected function initialize(...$args): void
+    protected function prepare(): void
     {
-        parent::initialize(...$args);
-
         $this->isInteractive = $this->element === 'button' || $this->element === 'a';
     }
 }

@@ -13,15 +13,12 @@ class Accordion extends SproutComponent
         public bool $faq = false,
         public ?string $instanceId = null,
         public string|false|null $class = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /** @return array<string, mixed> */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('accordion', tag: 'div')
-            ->slot('content')
             ->classes('w-full divide-y divide-gray-200 contrast-more:divide-black')
             ->uniqueId('root')
             ->attr('data-accordion-id')->idRef('root')->end()
@@ -44,7 +41,7 @@ class Accordion extends SproutComponent
                     ->end()
                 ->end()
             ->children([
-                Node::make('content')->fragment()->holdsDefaultSlot(),
+                Node::make('content')->fragment()->slot(),
             ])
             ->toSchema();
     }

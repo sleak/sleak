@@ -60,17 +60,14 @@ class Badge extends SproutComponent
          * @var string|false
          */
         public $class = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
      * @return array<string, mixed>
      */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('badge', tag: 'span')
-            ->slot('content')
             ->classes('inline-flex items-center justify-center font-medium')
             ->match('pill')
                 ->case(true)->classes('rounded-full')->end()
@@ -107,8 +104,9 @@ class Badge extends SproutComponent
                 ->case('default', 'light')->classes('bg-gray-100 text-black')->end()
                 ->end()
             ->children([
-                Node::make('content')->fragment()->holdsDefaultSlot(),
+                Node::make('content')->fragment()->slot(),
             ])
             ->toSchema();
     }
 }
+

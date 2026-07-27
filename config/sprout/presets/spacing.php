@@ -6,7 +6,7 @@ return [
     | Vertical spacing (space-y-*)
     |--------------------------------------------------------------------------
     |
-    | Used via ->includeCommon('verticalSpacing'). When verticalSpacingNested
+    | Used via ->preset('verticalSpacing'). When verticalSpacingNested
     | is also defined, Sprout applies both maps (frontend + Gutenberg editor).
     |
     */

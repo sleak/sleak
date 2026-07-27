@@ -513,11 +513,20 @@ npm run build
 
 Install via `composer require adamalexandersson/sprout` and publish config with `wp acorn vendor:publish --tag=sprout`.
 
-Schema-driven components use native `Sprout\View\Component` / `Sprout\Node` via `schema()` on classes extending `Sprout\View\Component`. Shared class maps: `config/sprout/common/`.
+Schema-driven components use native `Sprout\View\Component` / `Sprout\Node` via `compose()` on classes extending `Sprout\View\Component`. Shared class maps: `config/sprout/presets/`.
 
 Theme-specific transforms live in `app/Integrations/Sprout/` (`Transforms.php`), auto-loaded by `IntegrationsServiceProvider`.
 
 Sprout editor schemas are injected as `window.sprout.config`. Legacy editor components, icons, and AJAX config are built by `App\Blocks\EditorConfig` and injected as `window.sleak` (filter: `sleak/editor/config`).
+
+**Dual-driver interactivity:** the published frontend uses Alpine from the PHP schema. The Gutenberg canvas keeps `editor.alpine = suppress` — interactive state lives in block attributes and context, driven from `editor.jsx`. Never sync Alpine from the editor (`Alpine.$data`, mirroring clicks into `x-data`).
+
+Recipe for future interactive organizers:
+
+1. Persist editor-visible state in block attributes and/or parent context.
+2. Drive visibility/ARIA from those values in `editor.jsx` (`blockProps`, editor CSS, or React props).
+3. Wire controls with React `onClick` / event delegation — never Alpine.
+4. Leave full Alpine bindings in the PHP schema for the published frontend.
 
 ```bash
 wp acorn sprout:doctor

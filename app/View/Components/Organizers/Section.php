@@ -192,17 +192,15 @@ class Section extends SproutComponent
             $this->backgroundPosition = FocalPoint::getCssPosition((int) $backgroundImage) ?? 'center';
         }
 
-        parent::__construct(...func_get_args());
     }
 
     /**
      * @return array<string, mixed>
      */
-    public static function schema(): array
+    public static function compose(): array
     {
         return array_merge(
             Component::make('section', tag: 'section')
-                ->slot('content')
                 ->classes('relative overflow-x-clip')
                 ->match('themeColor')
                     ->case('primary')->classes('bg-primary-100')->end()
@@ -242,12 +240,12 @@ class Section extends SproutComponent
                     ->case('boxed')->classes('max-w-6xl mx-auto')->end()
                     ->case('full')->classes('')->end()
                     ->end()
-                ->includeCommon('justify', 'justify')
-                ->includeCommon('verticalAlign')
+                ->preset('justify', 'justify')
+                ->preset('verticalAlign')
                 ->classes('flex')->when('justify')
                 ->classes('flex')->when('verticalAlign')
-                ->includeCommon('minHeight', condition: ConditionBuilder::notEquals('fullHeight', true)->toArray())
-                ->includeCommon('verticalSpacing', condition: ConditionBuilder::notEquals('noVerticalSpacing', true)->toArray())
+                ->preset('minHeight', condition: ConditionBuilder::notEquals('fullHeight', true)->toArray())
+                ->preset('verticalSpacing', condition: ConditionBuilder::notEquals('noVerticalSpacing', true)->toArray())
                 ->attr('id')->from('id')->cast('string')->end()
                 ->style('background-image')->from('backgroundImage')->cast('imageUrl')->asCssUrl()->when('backgroundImage')->end()
                 ->style('background-position')->from('backgroundPosition')->cast('focalPoint')->default('center')->when('backgroundImage')->end()
@@ -255,7 +253,7 @@ class Section extends SproutComponent
                 ->style('background-repeat')->from('backgroundRepeat')->cast('string')->default('no-repeat')->when('backgroundImage')->end()
                 ->classes('bg-cover bg-center bg-no-repeat')->when('backgroundImage')
                 ->children([
-                    Node::make('content')->fragment()->holdsDefaultSlot(),
+                    Node::make('content')->fragment()->slot(),
                 ])
                 ->toSchema(),
             [

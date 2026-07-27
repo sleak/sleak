@@ -1,0 +1,12 @@
+/* Dual-driver: React/block attrs own open state; Alpine x-show is suppressed. */
+.wp-block-sleak-accordion-item:not(.is-open) .accordion-panel {
+    display: none;
+}
+
+.wp-block-sleak-accordion-item.is-open button[aria-controls] {
+    font-weight: 700;
+}
+
+.wp-block-sleak-accordion-item.is-open button[aria-controls] [aria-hidden='true'] {
+    transform: rotate(180deg);
+}

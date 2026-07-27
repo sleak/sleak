@@ -34,7 +34,7 @@ class Media extends SproutComponent
         public $themeColor = null,
 
         /**
-         * Cross-axis alignment (top|center|bottom), same prop name as grid. False when unset until initialize.
+         * Cross-axis alignment (top|center|bottom), same prop name as grid. False when unset until prepare.
          *
          * @var string|false|null
          */
@@ -88,14 +88,12 @@ class Media extends SproutComponent
          * @var string|null
          */
         public $class = null,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
      * {@inheritdoc}
      */
-    protected function initialize(...$args): void
+    protected function prepare(): void
     {
         $this->boxed = $this->themeColor !== null && $this->themeColor !== '';
         $this->align = $this->align ?: 'center';
@@ -104,13 +102,12 @@ class Media extends SproutComponent
     /**
      * @return array<string, mixed>
      */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('media', tag: 'div')
-            ->slot('inner')
             ->classes('flex flex-row relative')
             ->match('themeColor')
-                ->onlyWhen('boxed', true)
+                ->when('boxed', true)
                 ->case('primary')->classes('bg-primary-100')->end()
                 ->case('secondary')->classes('bg-secondary-100')->end()
                 ->case('green')->classes('bg-green-100')->end()
@@ -120,7 +117,7 @@ class Media extends SproutComponent
                 ->case('default')->classes('bg-gray-100')->end()
                 ->end()
             ->match('size')
-                ->onlyWhen('boxed', true)
+                ->when('boxed', true)
                 ->case('xs')->classes('p-2 md:p-4')->end()
                 ->case('sm')->classes('p-3 md:p-5')->end()
                 ->case('md')->classes('p-5 md:p-6')->end()
@@ -162,7 +159,7 @@ class Media extends SproutComponent
                     ->children([
                         Node::make('imageInner', tag: 'div')
                             ->classes('w-full h-full rounded-lg overflow-hidden')
-                            ->holdsNamedSlot('image'),
+                            ->slot('image'),
                     ]),
                 Node::make('body', tag: 'div')
                     ->classes('flex-1 min-w-0 flex')
@@ -176,7 +173,7 @@ class Media extends SproutComponent
                                 Node::make('inner', tag: 'div')
                                     ->classes('flex-1 space-y-2 space-nested-y-2')
                                     ->match('align')
-                                        ->onlyWhen('boxed', true)
+                                        ->when('boxed', true)
                                         ->case('top')->classes('self-start')->end()
                                         ->case('center')->classes('self-center')->end()
                                         ->case('bottom')->classes('self-end')->end()
@@ -193,24 +190,24 @@ class Media extends SproutComponent
                                             'pointer-events-none group-hover:[&_.wp-block-heading]:underline group-focus-within:[&_.wp-block-heading]:underline [&_.wp-block-heading]:underline-offset-3'
                                         )->end()
                                         ->end()
-                                    ->holdsDefaultSlot(),
+                                    ->slot(),
                                 Node::make('bodyTrail', tag: 'div')
                                     ->classes('pointer-events-none shrink-0')
                                     ->match('boxed')
                                         ->case(true)->classes('pt-1')->end()
                                         ->end()
                                     ->match('align')
-                                        ->onlyWhen('boxed', true)
+                                        ->when('boxed', true)
                                         ->case('top')->classes('self-start')->end()
                                         ->case('center')->classes('self-center')->end()
                                         ->case('bottom')->classes('self-end')->end()
                                         ->end()
-                                    ->holdsNamedSlot('bodyTrail'),
+                                    ->slot('bodyTrail'),
                             ]),
                     ]),
                 Node::make('after', tag: 'div')
                     ->classes('absolute inset-0 z-20 pointer-events-none')
-                    ->holdsNamedSlot('after'),
+                    ->slot('after'),
             ])
             ->toSchema();
     }

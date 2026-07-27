@@ -116,38 +116,27 @@ class Grid extends SproutComponent
          * @var string|false
          */
         public $class = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
      * @return array<string, mixed>
      */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('grid')
-            ->slot('content')
             ->classes('grid')
-            ->includeCommon('cols')
-            ->includeCommon('gap')
-            ->includeCommon('align')
+            ->preset('cols')
+            ->preset('gap')
+            ->preset('align')
             ->classes('list-none')->when('list')
             ->children([
-                Node::make('content')->fragment()->holdsDefaultSlot(),
+                Node::make('content')->fragment()->slot(),
             ])
             ->toSchema();
     }
 
-    /**
-     * Initialize the component.
-     *
-     * @param mixed ...$args
-     * @return void
-     */
-    protected function initialize(...$args): void
+    protected function prepare(): void
     {
-        parent::initialize(...$args);
-
         $this->list = $this->element === 'ul';
     }
 }

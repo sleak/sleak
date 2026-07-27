@@ -46,14 +46,12 @@ class Separator extends SproutComponent
          * @var string|false
          */
         public $class = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
      * @return array<string, mixed>
      */
-    public static function schema(): array
+    public static function compose(): array
     {
         $lineShadeMatch = fn (Node $node) => $node
             ->match('colorShade')
@@ -70,7 +68,6 @@ class Separator extends SproutComponent
                 ->end();
 
         return Component::make('separator')
-            ->slot('content')
             ->classes('flex items-center gap-4')
             ->children([
                 $lineShadeMatch(
@@ -81,7 +78,7 @@ class Separator extends SproutComponent
                 ),
                 Node::make('content', tag: 'div')
                     ->classes('flex-shrink-0')
-                    ->holdsDefaultSlot(),
+                    ->slot(),
                 $lineShadeMatch(
                     Node::make('rightLine', tag: 'div')
                         ->classes('h-px flex-1')
@@ -92,14 +89,8 @@ class Separator extends SproutComponent
             ->toSchema();
     }
 
-    /**
-     * @param mixed ...$args
-     * @return void
-     */
-    protected function initialize(...$args): void
+    protected function prepare(): void
     {
-        parent::initialize(...$args);
-
         $this->showLeftLine = ($this->align ?? 'center') !== 'start';
         $this->showRightLine = ($this->align ?? 'center') !== 'end';
     }

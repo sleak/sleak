@@ -9,8 +9,10 @@ import.meta.glob('./gutenberg/blocks/**/index.js', { eager: true });
 import.meta.glob('./gutenberg/filters/**/*.jsx', { eager: true });
 import domReady from '@wordpress/dom-ready';
 import { initBlockPreview, observeBlockPreviewUpdates } from '@gutenberg/editorPreview.js';
+import { registerSproutIconResolver } from '@gutenberg/sproutIconResolver.js';
 
 domReady(() => {
+    registerSproutIconResolver();
     initBlockPreview();
     observeBlockPreviewUpdates();
 });

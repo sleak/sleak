@@ -4,6 +4,9 @@
  * Alpine.js, carousels, image sliders, and icons for server-rendered block previews.
  * Used by both editor.js (parent window, non-iframe mode) and editor-iframe.js
  * (inside iframe, all-v3 mode). Single source of truth for what to register.
+ *
+ * Keep this module free of @wordpress/* imports — the iframe canvas does not
+ * provide the `wp` global that Vite's WordPress plugin expects.
  */
 import Alpine from 'alpinejs';
 import { accordion } from '@components/organizers/accordion.js';

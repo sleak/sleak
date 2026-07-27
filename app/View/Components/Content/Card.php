@@ -26,17 +26,14 @@ class Card extends SproutComponent
         public bool $boxed = true,
 
         public $class = null,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
      * @return array<string, mixed>
      */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('card', tag: 'div')
-            ->slot('body.inner.content')
             ->classes('relative flex flex-col gap-4 contrast-more:ring-1 contrast-more:ring-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500')
             ->match('stretch')
                 ->case(true)->classes('h-full')->end()
@@ -73,7 +70,7 @@ class Card extends SproutComponent
                         ->case('wide')->classes('aspect-[21/9]')->end()
                         ->default()->classes('')->end()
                         ->end()
-                    ->holdsNamedSlot('image'),
+                    ->slot('image'),
                 Node::make('body', tag: 'div')
                     ->classes('flex flex-col min-h-0 px-2')
                     ->match('stretch')
@@ -94,16 +91,16 @@ class Card extends SproutComponent
                                 )->end()
                                 ->end()
                             ->children([
-                                Node::make('header', tag: 'div')->holdsNamedSlot('header'),
-                                Node::make('content', tag: 'div')->holdsDefaultSlot(),
-                                Node::make('footer', tag: 'div')->holdsNamedSlot('footer'),
+                                Node::make('header', tag: 'div')->slot('header'),
+                                Node::make('content', tag: 'div')->slot(),
+                                Node::make('footer', tag: 'div')->slot('footer'),
                             ]),
                     ]),
                 Node::make('after', tag: 'div')
                     ->match('hasLink')
                         ->case(true)->classes('absolute inset-0 z-20 pointer-events-none')->end()
                         ->end()
-                    ->holdsNamedSlot('after'),
+                    ->slot('after'),
             ])
             ->toSchema();
     }

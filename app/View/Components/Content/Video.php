@@ -109,17 +109,14 @@ class Video extends SproutComponent
          * @var string|null
          */
         public $class = null,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
      * @return array<string, mixed>
      */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('video')
-            ->slot('content')
             ->classes('relative overflow-hidden flex flex-col items-center justify-center bg-black dark')
             ->match('aspectRatio')
                 ->case('video')->classes('aspect-video')->end()
@@ -139,9 +136,9 @@ class Video extends SproutComponent
                 ->case('')->classes('')->end()
                 ->end()
             ->classes('before:absolute before:inset-0 before:z-10')->when('overlay')
-            ->includeCommon('minHeight')
+            ->preset('minHeight')
             ->children([
-                Node::make('content')->fragment()->holdsDefaultSlot(),
+                Node::make('content')->fragment()->slot(),
             ])
             ->toSchema();
     }
@@ -298,7 +295,7 @@ class Video extends SproutComponent
     {
         $classes = new \App\Utilities\ClassFactory;
 
-        $classes->apply($this->background
+        $classes->add($this->background
             ? 'absolute inset-0 z-0 overflow-hidden pointer-events-none'
             : 'relative z-0 w-full h-full overflow-hidden');
 
@@ -312,14 +309,14 @@ class Video extends SproutComponent
         $type = $this->getVideoType();
 
         if ($type === 'youtube') {
-            $classes->apply($this->background ? 'absolute inset-0 w-full h-full' : 'w-full h-full');
+            $classes->add($this->background ? 'absolute inset-0 w-full h-full' : 'w-full h-full');
             $attr->add('id', $this->getYoutubeContainerId());
             $attr->add('class', $classes->get());
 
             return $attr->get();
         }
 
-        $classes->apply($this->background
+        $classes->add($this->background
             ? 'absolute inset-0 w-full !h-full object-cover'
             : 'w-full !h-full object-contain');
         $attr->add('class', $classes->get());

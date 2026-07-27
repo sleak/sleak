@@ -61,17 +61,14 @@ class HalfContainer extends SproutComponent
          * @var string
          */
         public $class = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
      * @return array<string, mixed>
      */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('half-container')
-            ->slot('content')
             ->classes('w-full px-4 md:px-6 lg:px-8 pt-7 pb-8 lg:pb-14 relative z-2')
             ->match('size')
                 ->case('xs')->classes('lg:max-w-[var(--container-half-xs)]')->end()
@@ -92,10 +89,10 @@ class HalfContainer extends SproutComponent
                 ->case('left')->classes('lg:pr-15 lg:ml-auto lg:mr-0')->end()
                 ->case('right')->classes('lg:pl-15 lg:mr-auto lg:ml-0')->end()
                 ->end()
-            ->includeCommon('verticalSpacing', condition: ConditionBuilder::notEquals('noVerticalSpacing', true)->toArray())
-            ->includeCommon('textAlign')
+            ->preset('verticalSpacing', condition: ConditionBuilder::notEquals('noVerticalSpacing', true)->toArray())
+            ->preset('textAlign')
             ->children([
-                Node::make('content')->fragment()->holdsDefaultSlot(),
+                Node::make('content')->fragment()->slot(),
             ])
             ->toSchema();
     }

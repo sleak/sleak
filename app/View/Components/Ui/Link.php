@@ -87,17 +87,14 @@ class Link extends SproutComponent
          * @var string|bool
          */
         public $class = false,
-    ) {
-        parent::__construct(...func_get_args());
-    }
+    ) {}
 
     /**
      * @return array<string, mixed>
      */
-    public static function schema(): array
+    public static function compose(): array
     {
         return Component::make('link', tag: 'a')
-            ->slot('content')
             ->linkable('link')
             ->classes('inline-flex items-center font-bold focus:outline-none focus-visible:outline-none')
             ->match('themeColor')
@@ -132,20 +129,15 @@ class Link extends SproutComponent
             ->attr('data-arrow-left')->from('arrowLeft')->cast('bool')->end()
             ->attr('data-arrow-right')->from('arrowRight')->cast('bool')->end()
             ->children([
-                Node::make('content')->fragment()->holdsDefaultSlot()->children([
+                Node::make('content')->fragment()->slot()->children([
                     Node::make('label')->fragment()->richText('label', __('Link text...', 'sleak'), []),
                 ]),
             ])
             ->toSchema();
     }
 
-    /**
-     * {@inheritdoc}
-     */
-    protected function initialize(...$args): void
+    protected function prepare(): void
     {
-        parent::initialize(...$args);
-
         $this->normalizeArrow();
         $this->hasArrow = $this->arrowLeft || $this->arrowRight;
     }
