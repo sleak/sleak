@@ -29,8 +29,7 @@ import {
 import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
 import { InnerBlocks } from '@wordpress/block-editor';
-import { getSectionContainerAttributes } from './attributes';
-import { Section } from '@parity/components';
+import { Section, Container } from '@parity/components';
 import CircleSwatchPicker from '@gutenberg/shared/CircleSwatchPicker';
 
 // Define the template for the section block
@@ -85,8 +84,7 @@ export default function Edit({ attributes, setAttributes }) {
                 ? attachmentFocalPoint
                 : DEFAULT_FOCAL_POINT;
 
-    const commonConfig = window.parity?.config?.common || {};
-    const config = window.parity?.config?.section || {};
+    const presets = window.parity?.config?.presets || {};
 
     // Normalize attributes: replace backgroundImage ID with URL for style resolution
     const normalizedAttributes = { ...attributes };
@@ -98,8 +96,16 @@ export default function Edit({ attributes, setAttributes }) {
         normalizedAttributes.backgroundPosition = `${Math.round((fp.x ?? 0.5) * 100)}% ${Math.round((fp.y ?? 0.5) * 100)}%`;
     }
 
-    // Get container attributes for inner container div
-    const containerAttributes = getSectionContainerAttributes(attributes, config, commonConfig);
+    // Container-only block props — match render.php (Section wraps Container).
+    const {
+        containerSize: sectionContainerSize,
+        noHorizontalPadding: sectionNoHorizontalPadding,
+        textAlign: sectionTextAlign,
+        verticalSpacing: sectionVerticalSpacing,
+        noVerticalSpacing: sectionNoVerticalSpacing,
+        dark: sectionDark,
+        ...sectionProps
+    } = normalizedAttributes;
 
     // Get Gutenberg's theme color palette
     const wpColorPalette = useSetting('color.palette') || [];
@@ -253,7 +259,7 @@ export default function Edit({ attributes, setAttributes }) {
                                 value={minHeight || ''}
                                 options={[
                                     { label: __('None', 'sleak'), value: '' },
-                                    ...Object.keys(commonConfig.minHeight?.base || {}).map((key) => ({
+                                    ...Object.keys(presets.minHeight?.base || {}).map((key) => ({
                                         label: key,
                                         value: key
                                     }))
@@ -267,7 +273,7 @@ export default function Edit({ attributes, setAttributes }) {
                                 value={minHeightSm || ''}
                                 options={[
                                     { label: __('None', 'sleak'), value: '' },
-                                    ...Object.keys(commonConfig.minHeight?.base || {}).map((key) => ({
+                                    ...Object.keys(presets.minHeight?.base || {}).map((key) => ({
                                         label: key,
                                         value: key
                                     }))
@@ -281,7 +287,7 @@ export default function Edit({ attributes, setAttributes }) {
                                 value={minHeightMd || ''}
                                 options={[
                                     { label: __('None', 'sleak'), value: '' },
-                                    ...Object.keys(commonConfig.minHeight?.base || {}).map((key) => ({
+                                    ...Object.keys(presets.minHeight?.base || {}).map((key) => ({
                                         label: key,
                                         value: key
                                     }))
@@ -295,7 +301,7 @@ export default function Edit({ attributes, setAttributes }) {
                                 value={minHeightLg || ''}
                                 options={[
                                     { label: __('None', 'sleak'), value: '' },
-                                    ...Object.keys(commonConfig.minHeight?.base || {}).map((key) => ({
+                                    ...Object.keys(presets.minHeight?.base || {}).map((key) => ({
                                         label: key,
                                         value: key
                                     }))
@@ -309,7 +315,7 @@ export default function Edit({ attributes, setAttributes }) {
                                 value={minHeightXl || ''}
                                 options={[
                                     { label: __('None', 'sleak'), value: '' },
-                                    ...Object.keys(commonConfig.minHeight?.base || {}).map((key) => ({
+                                    ...Object.keys(presets.minHeight?.base || {}).map((key) => ({
                                         label: key,
                                         value: key
                                     }))
@@ -468,10 +474,17 @@ export default function Edit({ attributes, setAttributes }) {
                 </PanelBody>
             </InspectorControls>
 
-            <Section {...normalizedAttributes} blockProps={blockProps}>
-                <div {...containerAttributes}>
+            <Section {...sectionProps} blockProps={blockProps}>
+                <Container
+                    size={sectionContainerSize}
+                    verticalSpacing={sectionVerticalSpacing}
+                    noVerticalSpacing={sectionNoVerticalSpacing}
+                    noHorizontalPadding={sectionNoHorizontalPadding}
+                    textAlign={sectionTextAlign}
+                    className={['relative z-10', sectionDark ? 'dark' : null].filter(Boolean).join(' ')}
+                >
                     <InnerBlocks template={TEMPLATE} templateLock={false} />
-                </div>
+                </Container>
             </Section>
         </>
     );

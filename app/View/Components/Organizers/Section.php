@@ -199,8 +199,7 @@ class Section extends ParityComponent
      */
     public static function compose(): array
     {
-        return array_merge(
-            Component::make('section', tag: 'section')
+        return Component::make('section', tag: 'section')
                 ->classes('relative overflow-x-clip')
                 ->match('themeColor')
                     ->case('primary')->classes('bg-primary-100')->end()
@@ -255,12 +254,6 @@ class Section extends ParityComponent
                 ->children([
                     Node::make('content')->fragment()->slot(),
                 ])
-                ->toSchema(),
-            [
-                'containerBase' => 'w-full mx-auto',
-                'containerOverlay' => 'relative z-10',
-                'containerPadding' => 'px-4 md:px-6 lg:px-8',
-            ]
-        );
+                ->toSchema();
     }
 }
