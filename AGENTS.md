@@ -511,13 +511,22 @@ npm run build
 
 ### Parity components
 
-Install via `composer require adamalexandersson/parity` and publish config with `wp acorn vendor:publish --tag=parity`.
+Install via `composer require adamalexandersson/parity`. Optional: publish root config with `wp acorn vendor:publish --tag=parity`, and additive presets with `--tag=parity-presets`.
+
+Wire the editor with one Vite plugin line:
+
+```js
+import parity from './vendor/adamalexandersson/parity/vite.js';
+// plugins: [parity(), ...]
+```
+
+Regenerate the committed manifest before builds: `npm run parity:manifest` (hooked via `predev` / `prebuild`).
 
 Schema-driven components use native `Parity\View\Component` / `Parity\Node` via `compose()` on classes extending `Parity\View\Component`. Shared class maps: `config/parity/presets/`.
 
 Theme-specific transforms live in `app/Integrations/Parity/` (`Transforms.php`), auto-loaded by `IntegrationsServiceProvider`.
 
-Parity editor schemas are injected as `window.parity.config`. Legacy editor components, icons, and AJAX config are built by `App\Blocks\EditorConfig` and injected as `window.sleak` (filter: `sleak/editor/config`).
+Parity editor schemas are injected as `window.parity.config`. Import blocks from `@parity/components` (virtual module from the Vite plugin). Canvas helpers: `bridgeCanvasConfig` / `bootAlpine` from `@parity/canvas`. Legacy icons and AJAX config are built by `App\Blocks\EditorConfig` and injected as `window.sleak` (filter: `sleak/editor/config`).
 
 **Dual-driver interactivity:** the published frontend uses Alpine from the PHP schema. The Gutenberg canvas keeps `editor.alpine = suppress` — interactive state lives in block attributes and context, driven from `editor.jsx`. Never sync Alpine from the editor (`Alpine.$data`, mirroring clicks into `x-data`).
 
@@ -531,7 +540,7 @@ Recipe for future interactive organizers:
 ```bash
 wp acorn parity:doctor
 wp acorn parity:cache
-wp acorn parity:generate-editor-exports
+wp acorn parity:manifest
 ```
 
 ## Summary

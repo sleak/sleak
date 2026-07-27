@@ -19,33 +19,27 @@ import collapse from '@alpinejs/collapse';
 import { initCarousels } from '@components/organizers/carousel.js';
 import { initImageSliders } from '@components/content/imageSlider.js';
 import { initializeIcons } from '@gutenberg/utilities/iconsInit.js';
+import { bridgeCanvasConfig, bootAlpine } from '@parity/canvas';
 
 export function initBlockPreview() {
     // In iframe mode: sleak is injected via inline script (with icons+svg).
     // In parent mode: sleak comes from wp_localize_script on editor-js.
-    if (window.parent && window.parent !== window) {
-        if (!window.sleak) {
-            window.sleak = window.parent.sleak;
-        }
-
-        if (!window.parity?.config && window.parent.parity?.config) {
-            window.parity = window.parity || {};
-            window.parity.config = window.parent.parity.config;
-        }
+    if (window.parent && window.parent !== window && ! window.sleak) {
+        window.sleak = window.parent.sleak;
     }
+
+    bridgeCanvasConfig();
     initializeIcons();
 
-    Alpine.data('accordion', accordion);
-    Alpine.data('tabs', tabs);
-    Alpine.data('video', video);
-    Alpine.data('segment', segment);
-
-    Alpine.plugin(focus);
-    Alpine.plugin(mask);
-    Alpine.plugin(collapse);
-
-    window.Alpine = Alpine;
-    Alpine.start();
+    bootAlpine(Alpine, {
+        data: {
+            accordion,
+            tabs,
+            video,
+            segment,
+        },
+        plugins: [focus, mask, collapse],
+    });
 
     initCarousels();
     initImageSliders();

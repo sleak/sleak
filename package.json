@@ -7,10 +7,8 @@
     "type": "module",
     "scripts": {
         "parity:manifest": "wp acorn parity:manifest",
-        "parity:exports": "wp acorn parity:generate-editor-exports",
-        "parity:sync": "npm run parity:manifest && npm run parity:exports",
-        "predev": "npm run parity:sync",
-        "prebuild": "npm run parity:sync",
+        "predev": "npm run parity:manifest",
+        "prebuild": "npm run parity:manifest",
         "dev": "vite",
         "build": "vite build",
         "translate": "npm run translate:pot && npm run translate:update",

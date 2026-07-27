@@ -1,11 +1,8 @@
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite';
 import laravel from 'laravel-vite-plugin'
 import { wordpressPlugin, wordpressThemeJson } from '@roots/vite-plugin';
-
-const themeDir = path.dirname(fileURLToPath(import.meta.url))
+import parity from './vendor/adamalexandersson/parity/vite.js';
 
 // Set APP_URL if it doesn't exist for Laravel Vite plugin
 if (! process.env.APP_URL) {
@@ -15,6 +12,7 @@ if (! process.env.APP_URL) {
 export default defineConfig({
     base: '/app/themes/sleak/public/build/',
     plugins: [
+        parity(),
         tailwindcss(),
         laravel({
             input: [
@@ -50,9 +48,6 @@ export default defineConfig({
             '@images': '/resources/images',
             '@svg': '/resources/svg',
             '@utilities': '/resources/js/utilities',
-            // More specific @parity/* aliases must win over any @parity prefix.
-            '@parity/runtime': path.resolve(themeDir, 'vendor/adamalexandersson/parity/resources/js/editor/runtime.js'),
-            '@parity/components': path.resolve(themeDir, 'resources/js/parity/components.js'),
             '@gutenberg': '/resources/js/gutenberg',
             '@components': '/resources/js/components',
             '@layouts': '/resources/js/layouts',
