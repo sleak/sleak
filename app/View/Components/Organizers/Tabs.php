@@ -2,7 +2,6 @@
 
 namespace App\View\Components\Organizers;
 
-use Illuminate\Support\Facades\Blade;
 use Parity\View\Component as ParityComponent;
 use Parity\Component;
 use Parity\Node;
@@ -97,11 +96,11 @@ class Tabs extends ParityComponent
             return $trimmed;
         }
 
-        if (str_starts_with($trimmed, 'far-') || str_starts_with($trimmed, 'fas-') || str_starts_with($trimmed, 'fab-')) {
-            return Blade::render(sprintf('<x-%s class="size-4 shrink-0" />', $trimmed));
+        try {
+            return svg($trimmed, 'size-4 shrink-0')->toHtml();
+        } catch (\Throwable) {
+            return null;
         }
-
-        return Blade::render(sprintf('@svg("%s", \'size-4 shrink-0\')', $trimmed));
     }
 
     protected function buildActiveClasses(): string
