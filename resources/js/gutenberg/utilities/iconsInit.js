@@ -1,8 +1,8 @@
 /**
  * Icon sprite initialization for block preview (no React/WordPress deps)
  *
- * Used by editorPreview.js in both parent and iframe. The main icons.jsx
- * has React dependencies that require the wp global — this file does not.
+ * Used by editorPreview.js inside the canvas iframe. Sprite helpers take a
+ * Document so symbols live in the same document as <use href="#id">.
  */
 
 function iconHash(identifier) {
@@ -16,20 +16,20 @@ function iconHash(identifier) {
     return `icon-${Math.abs(hash)}-${sanitized}`;
 }
 
-function ensureSpriteContainer() {
-    let sprite = document.getElementById('blade-icons-sprite');
+function ensureSpriteContainer(doc = document) {
+    let sprite = doc.getElementById('blade-icons-sprite');
     if (!sprite) {
-        sprite = document.createElement('svg');
+        sprite = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
         sprite.setAttribute('hidden', '');
         sprite.setAttribute('class', 'hidden');
         sprite.setAttribute('id', 'blade-icons-sprite');
-        document.body.appendChild(sprite);
+        (doc.body || doc.documentElement).appendChild(sprite);
     }
     return sprite;
 }
 
-function addIconToSprite(identifier, svgMarkup) {
-    const sprite = ensureSpriteContainer();
+function addIconToSprite(identifier, svgMarkup, doc = document) {
+    const sprite = ensureSpriteContainer(doc);
     const hash = iconHash(identifier);
 
     if (sprite.querySelector(`#${hash}`)) {
@@ -44,7 +44,7 @@ function addIconToSprite(identifier, svgMarkup) {
         return null;
     }
 
-    const symbol = document.createElementNS('http://www.w3.org/2000/svg', 'symbol');
+    const symbol = doc.createElementNS('http://www.w3.org/2000/svg', 'symbol');
     symbol.setAttribute('id', hash);
 
     if (svgElement.getAttribute('viewBox')) {
@@ -60,7 +60,7 @@ function addIconToSprite(identifier, svgMarkup) {
     });
 
     Array.from(svgElement.children).forEach(child => {
-        symbol.appendChild(child.cloneNode(true));
+        symbol.appendChild(doc.importNode(child, true));
     });
 
     sprite.appendChild(symbol);
@@ -70,16 +70,17 @@ function addIconToSprite(identifier, svgMarkup) {
 /**
  * Populate the sprite container from window.sleak.icons
  *
+ * @param {Document} [doc=document]
  * @returns {void}
  */
-export function initializeIcons() {
+export function initializeIcons(doc = document) {
     if (!window.sleak?.icons) {
         return;
     }
 
     window.sleak.icons.forEach(icon => {
         if (icon.svg) {
-            addIconToSprite(icon.name, icon.svg);
+            addIconToSprite(icon.name, icon.svg, doc);
         }
     });
 }

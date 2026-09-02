@@ -1,10 +1,16 @@
 /**
  * Editor iframe script
  *
- * Loaded inside the block editor's iframed canvas (block API v3+).
- * Uses shared init from editorPreview.js.
+ * Loaded inside the block editor's iframed canvas (WordPress 7.1+).
+ * Waits for the canvas body before Alpine / sprite / preview init.
  */
-import { initBlockPreview, observeBlockPreviewUpdates } from '@gutenberg/editorPreview.js';
+import {
+    whenCanvasBodyReady,
+    initBlockPreview,
+    observeBlockPreviewUpdates,
+} from '@gutenberg/editorPreview.js';
 
-initBlockPreview();
-observeBlockPreviewUpdates();
+whenCanvasBodyReady(() => {
+    initBlockPreview();
+    observeBlockPreviewUpdates();
+});

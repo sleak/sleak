@@ -2,91 +2,8 @@
  * Icon utility for Gutenberg blocks
  */
 
-import { useState, useEffect, createElement } from '@wordpress/element';
-
-/**
- * Convert SVG attribute names to React DOM property names.
- *
- * @param {string} name
- * @returns {string}
- */
-function svgAttrName(name) {
-    if (name === 'class') {
-        return 'className';
-    }
-
-    if (name.startsWith('aria-') || name.startsWith('data-')) {
-        return name;
-    }
-
-    if (!name.includes('-')) {
-        return name;
-    }
-
-    return name.replace(/-([a-z])/g, (_, char) => char.toUpperCase());
-}
-
-/**
- * Parse SVG markup into React-friendly svg props and inner HTML.
- *
- * @param {string} svgMarkup
- * @returns {{ attributes: Record<string, string>, innerHtml: string }|null}
- */
-function parseSvgMarkup(svgMarkup) {
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(svgMarkup, 'image/svg+xml');
-    const svg = doc.querySelector('svg');
-
-    if (!svg || doc.querySelector('parsererror')) {
-        return null;
-    }
-
-    const attributes = {};
-
-    Array.from(svg.attributes).forEach((attr) => {
-        if (['xmlns', 'xmlns:xlink', 'width', 'height'].includes(attr.name)) {
-            return;
-        }
-
-        attributes[svgAttrName(attr.name)] = attr.value;
-    });
-
-    if (!attributes.viewBox) {
-        attributes.viewBox = '0 0 24 24';
-    }
-
-    return {
-        attributes,
-        innerHtml: svg.innerHTML,
-    };
-}
-
-/**
- * Render icon SVG inline (avoids cross-document sprite issues in the editor iframe).
- *
- * @param {string} svgMarkup
- * @param {string} className
- * @param {Record<string, unknown>} props
- * @returns {import('react').ReactElement|null}
- */
-export function renderInlineIcon(svgMarkup, className = '', props = {}) {
-    const parsed = parseSvgMarkup(svgMarkup);
-
-    if (!parsed) {
-        return null;
-    }
-
-    const { class: svgClass, className: svgClassName, ...svgAttributes } = parsed.attributes;
-    const mergedClassName = [className, svgClassName, svgClass].filter(Boolean).join(' ');
-
-    return createElement('svg', {
-        ...svgAttributes,
-        ...props,
-        className: mergedClassName || undefined,
-        xmlns: 'http://www.w3.org/2000/svg',
-        dangerouslySetInnerHTML: { __html: parsed.innerHtml },
-    });
-}
+import { useState, useEffect } from '@wordpress/element';
+import { useRefEffect } from '@wordpress/compose';
 
 /**
  * Generate a unique hash for an icon identifier
@@ -95,31 +12,30 @@ export function renderInlineIcon(svgMarkup, className = '', props = {}) {
  * @returns {string} Unique hash ID
  */
 function iconHash(identifier) {
-    // Simple hash function - creates a consistent hash from the identifier
     let hash = 0;
     for (let i = 0; i < identifier.length; i++) {
         const char = identifier.charCodeAt(i);
         hash = ((hash << 5) - hash) + char;
-        hash = hash & hash; // Convert to 32bit integer
+        hash = hash & hash;
     }
-    // Create a safe ID by sanitizing the identifier
     const sanitized = identifier.replace(/[^a-z0-9]/gi, '-').toLowerCase();
     return `icon-${Math.abs(hash)}-${sanitized}`;
 }
 
 /**
- * Ensure icon sprite container exists in DOM
+ * Ensure icon sprite container exists in the given document
  *
- * @returns {HTMLElement} Sprite container element
+ * @param {Document} [doc=document]
+ * @returns {SVGSVGElement} Sprite container element
  */
-function ensureSpriteContainer() {
-    let sprite = document.getElementById('blade-icons-sprite');
+function ensureSpriteContainer(doc = document) {
+    let sprite = doc.getElementById('blade-icons-sprite');
     if (!sprite) {
-        sprite = document.createElement('svg');
+        sprite = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
         sprite.setAttribute('hidden', '');
         sprite.setAttribute('class', 'hidden');
         sprite.setAttribute('id', 'blade-icons-sprite');
-        document.body.appendChild(sprite);
+        (doc.body || doc.documentElement).appendChild(sprite);
     }
     return sprite;
 }
@@ -129,19 +45,18 @@ function ensureSpriteContainer() {
  *
  * @param {string} identifier Icon identifier
  * @param {string} svgMarkup SVG markup string
- * @param {string} iconSet Icon set name (e.g., 'icons', 'default')
+ * @param {string|null} iconSet Icon set name (e.g., 'icons', 'default')
+ * @param {Document} [doc=document]
  * @returns {string|null} Hash ID of the icon symbol, or null if failed
  */
-function addIconToSprite(identifier, svgMarkup, iconSet = null) {
-    const sprite = ensureSpriteContainer();
+function addIconToSprite(identifier, svgMarkup, iconSet = null, doc = document) {
+    const sprite = ensureSpriteContainer(doc);
     const hash = iconHash(identifier);
 
-    // Check if symbol already exists
     if (sprite.querySelector(`#${hash}`)) {
         return hash;
     }
 
-    // Parse SVG and extract content
     const parser = new DOMParser();
     const svgDoc = parser.parseFromString(svgMarkup, 'image/svg+xml');
     const svgElement = svgDoc.querySelector('svg');
@@ -150,29 +65,23 @@ function addIconToSprite(identifier, svgMarkup, iconSet = null) {
         return null;
     }
 
-    // Create symbol element
-    const symbol = document.createElementNS('http://www.w3.org/2000/svg', 'symbol');
+    const symbol = doc.createElementNS('http://www.w3.org/2000/svg', 'symbol');
     symbol.setAttribute('id', hash);
 
-    // Copy viewBox and other attributes from original SVG
     if (svgElement.getAttribute('viewBox')) {
         symbol.setAttribute('viewBox', svgElement.getAttribute('viewBox'));
     } else {
-        // Default viewBox if not present
         symbol.setAttribute('viewBox', '0 0 24 24');
     }
 
-    // Copy all other attributes from the original SVG element
     Array.from(svgElement.attributes).forEach(attr => {
         if (attr.name !== 'viewBox' && attr.name !== 'xmlns' && attr.name !== 'xmlns:xlink') {
             symbol.setAttribute(attr.name, attr.value);
         }
     });
 
-    // Copy all children and preserve their attributes
     Array.from(svgElement.children).forEach(child => {
-        const clonedChild = child.cloneNode(true);
-        symbol.appendChild(clonedChild);
+        symbol.appendChild(doc.importNode(child, true));
     });
 
     sprite.appendChild(symbol);
@@ -181,20 +90,18 @@ function addIconToSprite(identifier, svgMarkup, iconSet = null) {
 
 /**
  * Initialize icons from window.sleak
- * Populates the sprite container with all available icons
- * Only initializes icons that have SVG markup available
  *
+ * @param {Document} [doc=document]
  * @returns {void}
  */
-export function initializeIcons() {
+export function initializeIcons(doc = document) {
     if (!window.sleak?.icons) {
         return;
     }
 
     window.sleak.icons.forEach(icon => {
-        // Only add to sprite if SVG markup is available
         if (icon.svg) {
-            addIconToSprite(icon.name, icon.svg, icon.set);
+            addIconToSprite(icon.name, icon.svg, icon.set, doc);
         }
     });
 }
@@ -234,7 +141,6 @@ export function getIconsByGroup() {
     const icons = window.sleak.icons;
     const groups = {};
 
-    // Group icons by set
     icons.forEach(icon => {
         const set = icon.set || 'default';
         if (!groups[set]) {
@@ -247,12 +153,11 @@ export function getIconsByGroup() {
         groups[set].icons.push(icon);
     });
 
-    // Convert to array and sort so custom icons (icons, default) are last
     const groupArray = Object.values(groups);
     groupArray.sort((a, b) => {
         const aIsCustom = ['icons', 'default'].includes(a.id);
         const bIsCustom = ['icons', 'default'].includes(b.id);
-        
+
         if (aIsCustom && !bIsCustom) return 1;
         if (!aIsCustom && bIsCustom) return -1;
 
@@ -272,7 +177,6 @@ function formatSetLabel(set) {
     if (set === 'default' || set === 'icons') {
         return 'Custom Icons';
     }
-    // Convert kebab-case to Title Case
     return set
         .replace(/[-_]/g, ' ')
         .replace(/\b\w/g, l => l.toUpperCase());
@@ -301,7 +205,6 @@ function loadIconSvg(name) {
     .then(response => response.json())
     .then(data => {
         if (data.success && data.data?.svg) {
-            // Update icon in window.sleak
             if (window.sleak?.icons) {
                 const icon = window.sleak.icons.find(i => i.name === name);
                 if (icon) {
@@ -321,7 +224,6 @@ function loadIconSvg(name) {
  * @param {object} props Component props
  * @param {string} props.name Icon identifier (required)
  * @param {string} props.className Additional CSS classes
- * @param {object} props.props Additional props to pass to SVG element
  * @returns {JSX.Element|null} Icon SVG element or null if icon not found
  */
 export function Icon({ name, className = '', ...props }) {
@@ -330,6 +232,7 @@ export function Icon({ name, className = '', ...props }) {
     const iconData = name && window.sleak?.icons ? getIcon(name) : null;
     const configSvg = iconData?.svg ?? null;
     const resolvedSvg = configSvg || (loadState.name === name ? loadState.svg : null);
+    const hash = name ? iconHash(name) : '';
 
     useEffect(() => {
         if (!name || !iconData || configSvg) {
@@ -355,9 +258,27 @@ export function Icon({ name, className = '', ...props }) {
         };
     }, [name, iconData, configSvg]);
 
+    const ref = useRefEffect((element) => {
+        if (!resolvedSvg) {
+            return;
+        }
+
+        addIconToSprite(name, resolvedSvg, iconData?.set, element.ownerDocument);
+    }, [name, resolvedSvg, iconData?.set]);
+
     if (!iconData || !resolvedSvg) {
         return null;
     }
 
-    return renderInlineIcon(resolvedSvg, className, props);
+    return (
+        <svg
+            ref={ref}
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            {...props}
+            className={className || undefined}
+        >
+            <use href={`#${hash}`} />
+        </svg>
+    );
 }

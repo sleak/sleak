@@ -109,9 +109,6 @@ class Blocks
                 }
             }
         }
-
-        // Output icon sprite container for Gutenberg editor
-        echo '<svg hidden class="hidden" id="blade-icons-sprite"></svg>';
     }
 
     /**
