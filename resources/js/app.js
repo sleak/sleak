@@ -17,11 +17,6 @@ import focus from '@alpinejs/focus';
 import mask from '@alpinejs/mask';
 import collapse from '@alpinejs/collapse';
 
-import.meta.glob([
-    '../images/**',
-    '../fonts/**',
-]);
-
 // Initialize theme manager
 window.themeManager = new ThemeManager();
 
