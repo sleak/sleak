@@ -27,6 +27,7 @@ export default defineConfig({
                 'resources/css/_admin/color-profiles/sleak/sleak.scss',
             ],
             refresh: true,
+            assets: ['resources/images/**', 'resources/fonts/**'],
         }),
 
         wordpressPlugin(),
