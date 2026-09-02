@@ -2,7 +2,7 @@
  * WordPress dependencies
  */
 import { __ } from '@wordpress/i18n';
-import { useBlockProps, InspectorControls, useSetting } from '@wordpress/block-editor';
+import { useBlockProps, InspectorControls, useSettings } from '@wordpress/block-editor';
 import { 
     PanelBody, 
     SelectControl, 
@@ -46,7 +46,7 @@ export default function Edit({ attributes, setAttributes }) {
     };
 
     // Get Gutenberg's theme color palette
-    const wpColorPalette = useSetting('color.palette') || [];
+    const [wpColorPalette = []] = useSettings('color.palette');
     
     // Map WordPress color slugs to icon theme values (sync with Laravel Icon component)
     // primary, secondary, success, warning, danger, default

@@ -2,7 +2,7 @@
  * WordPress dependencies
  */
 import { __ } from '@wordpress/i18n';
-import { useBlockProps, InspectorControls, useSetting } from '@wordpress/block-editor';
+import { useBlockProps, InspectorControls, useSettings } from '@wordpress/block-editor';
 import { PanelBody, SelectControl, ToggleControl, ColorPalette } from '@wordpress/components';
 import LinkToolbar from './toolbar';
 import { Link } from '@parity/components';
@@ -45,7 +45,7 @@ export default function Edit({ attributes, setAttributes }) {
         alignWrapperClasses ? { className: alignWrapperClasses } : {}
     );
 
-    const wpColorPalette = useSetting('color.palette') || [];
+    const [wpColorPalette = []] = useSettings('color.palette');
 
     const colorSlugMapping = {
         'primary-500': 'primary',

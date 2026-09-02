@@ -5,7 +5,7 @@ import { __ } from '@wordpress/i18n';
 import {
     useBlockProps,
     InspectorControls,
-    useSetting,
+    useSettings,
 } from '@wordpress/block-editor';
 
 import {
@@ -22,7 +22,7 @@ export default function Edit({ attributes, setAttributes }) {
     const { themeColor, theme, size, dark } = attributes;
 
     // Get Gutenberg's theme color palette
-    const wpColorPalette = useSetting('color.palette') || [];
+    const [wpColorPalette = []] = useSettings('color.palette');
 
     // Map WordPress color slugs to plain card themeColor values (sync with Laravel PlainCard component)
     const colorSlugMapping = {

@@ -62,7 +62,7 @@ const withFocalPointPicker = createHigherOrderComponent((BlockEdit) => {
                 let mediaUrl = null;
                 let attFocal = null;
                 if (id) {
-                    const media = select(coreStore).getMedia(parseInt(id, 10));
+                    const media = select(coreStore).getEntityRecord('postType', 'attachment', parseInt(id, 10));
                     if (media) {
                         mediaUrl = media.source_url || null;
                         attFocal = media.sleak_focal_point || null;
@@ -125,7 +125,7 @@ const withFocalPointPreview = createHigherOrderComponent((BlockListBlock) => {
             (select) => {
                 let attFocal = null;
                 if (id) {
-                    const media = select(coreStore).getMedia(parseInt(id, 10));
+                    const media = select(coreStore).getEntityRecord('postType', 'attachment', parseInt(id, 10));
                     attFocal = media?.sleak_focal_point || null;
                 }
                 const fp = resolveFocalPoint(focalPoint, attFocal);

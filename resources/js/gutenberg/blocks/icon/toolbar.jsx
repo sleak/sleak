@@ -1,5 +1,5 @@
 import { ToolbarGroup, ToolbarButton, Popover, TextControl } from '@wordpress/components';
-import { BlockControls, __experimentalLinkControl as LinkControl } from '@wordpress/block-editor';
+import { BlockControls, LinkControl } from '@wordpress/block-editor';
 import { useState, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { IconPickerToolbarButton } from '@gutenberg/shared/IconPicker.jsx';
@@ -89,7 +89,7 @@ const IconToolbar = ({ attributes, setAttributes }) => {
 
             {isLinkPickerVisible && (
                 <Popover
-                    anchorRef={linkButtonRef.current}
+                    anchor={linkButtonRef.current}
                     position="bottom center"
                     onClose={() => setIsLinkPickerVisible(false)}
                 >

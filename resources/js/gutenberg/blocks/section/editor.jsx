@@ -10,7 +10,7 @@ import {
     AlignmentToolbar,
     MediaUpload,
     MediaUploadCheck,
-    useSetting
+    useSettings
 } from '@wordpress/block-editor';
 
 import { __ } from '@wordpress/i18n';
@@ -72,7 +72,7 @@ export default function Edit({ attributes, setAttributes }) {
 
     const imageObject = useSelect((select) => {
         if (!backgroundImage) return null;
-        return select(coreStore).getMedia(parseInt(backgroundImage));
+        return select(coreStore).getEntityRecord('postType', 'attachment', parseInt(backgroundImage));
     }, [backgroundImage]);
 
     const DEFAULT_FOCAL_POINT = { x: 0.5, y: 0.5 };
@@ -108,7 +108,7 @@ export default function Edit({ attributes, setAttributes }) {
     } = normalizedAttributes;
 
     // Get Gutenberg's theme color palette
-    const wpColorPalette = useSetting('color.palette') || [];
+    const [wpColorPalette = []] = useSettings('color.palette');
 
     // Map WordPress color slugs to section themeColor values (sync with Laravel Section component)
     // One WP slug per section value to avoid duplicate React keys

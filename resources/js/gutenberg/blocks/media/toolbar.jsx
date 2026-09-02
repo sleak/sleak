@@ -2,7 +2,7 @@ import { ToolbarGroup, ToolbarButton, Popover, TextControl } from '@wordpress/co
 import {
     BlockControls,
     BlockVerticalAlignmentToolbar,
-    __experimentalLinkControl as LinkControl,
+    LinkControl,
 } from '@wordpress/block-editor';
 import { useState, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
@@ -102,7 +102,7 @@ const MediaToolbar = ({ attributes, setAttributes }) => {
 
             {isLinkPickerVisible && (
                 <Popover
-                    anchorRef={linkButtonRef.current}
+                    anchor={linkButtonRef.current}
                     position="bottom center"
                     onClose={() => setIsLinkPickerVisible(false)}
                 >

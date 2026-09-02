@@ -3,7 +3,7 @@ import {
     InnerBlocks,
     InspectorControls,
     RichText,
-    useSetting,
+    useSettings,
 } from '@wordpress/block-editor';
 import { useSelect, useDispatch } from '@wordpress/data';
 import { useEffect, useRef } from '@wordpress/element';
@@ -44,7 +44,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
     const { updateBlock } = useDispatch('core/block-editor');
 
-    const wpColorPalette = useSetting('color.palette') || [];
+    const [wpColorPalette = []] = useSettings('color.palette');
     const tabsColorPalette = Object.keys(colorSlugMapping)
         .map((wpSlug) => {
             const wpColor = wpColorPalette.find((c) => c.slug === wpSlug);
@@ -134,7 +134,6 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             onChange={(value) => updateTabLabel(tab.clientId, value)}
                             placeholder={__('Tab label...', 'sleak')}
                             withoutInteractiveFormatting
-                            onSplit={() => {}}
                         />
                     </button>
                 );

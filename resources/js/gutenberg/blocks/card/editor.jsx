@@ -5,7 +5,7 @@ import { __ } from '@wordpress/i18n';
 import {
     useBlockProps,
     InspectorControls,
-    useSetting,
+    useSettings,
     InnerBlocks,
     MediaUpload,
     MediaUploadCheck,
@@ -63,7 +63,7 @@ const INNER_BLOCKS_TEMPLATE = [
 
 export default function Edit({ attributes, setAttributes }) {
     const baseBlockProps = useBlockProps();
-    const wpColorPalette = useSetting('color.palette') || [];
+    const [wpColorPalette = []] = useSettings('color.palette');
 
     const {
         aspectRatio,
@@ -84,7 +84,7 @@ export default function Edit({ attributes, setAttributes }) {
             if (!imageId) {
                 return null;
             }
-            return select(coreStore).getMedia(parseInt(imageId, 10));
+            return select(coreStore).getEntityRecord('postType', 'attachment', parseInt(imageId, 10));
         },
         [imageId],
     );

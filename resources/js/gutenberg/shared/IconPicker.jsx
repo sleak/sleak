@@ -458,7 +458,7 @@ export function IconPickerToolbarButton({
 
             {isOpen && (
                 <Popover
-                    anchorRef={buttonRef.current}
+                    anchor={buttonRef.current}
                     position="bottom center"
                     offset={5}
                     onClose={handleClose}

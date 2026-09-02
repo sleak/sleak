@@ -9,7 +9,8 @@
     "description": "Ett block för att visa flikar med innehåll.",
     "example": [],
     "supports": {
-        "html": false
+        "html": false,
+        "splitting": false
     },
     "textdomain": "sleak",
     "editorStyle": "file:./editor.css",
