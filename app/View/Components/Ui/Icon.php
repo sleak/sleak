@@ -161,7 +161,7 @@ class Icon extends ParityComponent
                         ->case('lg')->classes('size-10')->end()
                         ->case('xl')->classes('size-14')->end()
                         ->end()
-                    ->classes('flex items-center justify-center [&>svg]:w-full [&>svg]:h-full')
+                    ->classes('block shrink-0 [&>svg]:block [&>svg]:size-full')
                     ->children([
                         Node::make('content')->fragment()->slot(),
                     ]),
