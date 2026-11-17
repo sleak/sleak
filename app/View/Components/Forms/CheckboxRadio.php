@@ -123,7 +123,7 @@ class CheckboxRadio extends Component
 
         // Custom checkbox/radio container classes
         $customClasses = new ClassFactory();
-        $customClasses->apply('relative flex-shrink-0 border-2 rounded transition-colors duration-200 peer-focus:ring-1 peer-focus:ring-offset-1');
+        $customClasses->apply('relative flex-shrink-0 border-2 rounded-subtle transition-colors duration-200 peer-focus:ring-1 peer-focus:ring-offset-1');
 
         // Size variants for custom checkbox/radio
         switch ($this->size) {
@@ -146,28 +146,28 @@ class CheckboxRadio extends Component
 
         // Radio specific styling (circular)
         if ($this->type === 'radio') {
-            $customClasses->apply('rounded-full');
+            $customClasses->apply('rounded-pill');
         }
 
         // State variants
         switch ($this->state) {
             case 'error':
-                $customClasses->apply('border-red-500 peer-focus:ring-red-500 peer-checked:bg-red-500 peer-checked:border-red-500');
+                $customClasses->apply('border-brand-error peer-focus:ring-brand-error peer-checked:bg-brand-error peer-checked:border-brand-error');
                 break;
             case 'success':
-                $customClasses->apply('border-green-500 peer-focus:ring-green-500 peer-checked:bg-green-500 peer-checked:border-green-500');
+                $customClasses->apply('border-brand-success peer-focus:ring-brand-success peer-checked:bg-brand-success peer-checked:border-brand-success');
                 break;
             case 'disabled':
-                $customClasses->apply('border-gray-700 opacity-50 cursor-not-allowed');
+                $customClasses->apply('border-border-strong opacity-50 cursor-not-allowed');
                 $classes->apply('cursor-not-allowed');
                 break;
             default:
-                $customClasses->apply('border-gray-700 peer-focus:ring-primary-500 peer-checked:bg-primary-500 peer-checked:border-primary-500 contrast-more:border-black');
+                $customClasses->apply('border-border-strong peer-focus:ring-accent peer-checked:bg-brand-primary peer-checked:border-brand-primary contrast-more:border-contrast');
                 break;
         }
 
         // Default background
-        $customClasses->apply('bg-white');
+        $customClasses->apply('bg-page');
 
         if ($this->class) {
             $classes->add($this->class);
@@ -213,19 +213,19 @@ class CheckboxRadio extends Component
 
         switch ($this->size) {
             case 'xs':
-                $wrapperClasses->apply('gap-1.5');
+                $wrapperClasses->apply('gap-compact');
                 break;
             case 'sm':
-                $wrapperClasses->apply('gap-2');
+                $wrapperClasses->apply('gap-compact');
                 break;
             case 'md':
-                $wrapperClasses->apply('gap-2.5');
+                $wrapperClasses->apply('gap-compact');
                 break;
             case 'lg':
-                $wrapperClasses->apply('gap-3');
+                $wrapperClasses->apply('gap-default');
                 break;
             case 'xl':
-                $wrapperClasses->apply('gap-3.5');
+                $wrapperClasses->apply('gap-default');
                 break;
         }
 

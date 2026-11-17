@@ -20,7 +20,7 @@ class Segment extends Component
     public string $ariaLabel;
 
     /**
-     * Pill shape (rounded-full) when true; rounded-lg track and rounded-md thumb when false.
+     * Pill shape (rounded-pill) when true; rounded-default track and rounded-subtle thumb when false.
      */
     public bool $pill;
 
@@ -163,11 +163,11 @@ class Segment extends Component
     protected function buildTrackAttributesHtml(): string
     {
         $classes = new ClassFactory();
-        $classes->apply('relative inline-flex max-w-full border-2 border-gray-800 bg-white p-0.5');
-        $classes->apply($this->pill ? 'rounded-full' : 'rounded-lg');
+        $classes->apply('relative inline-flex max-w-full border-2 border-border-strong bg-page p-0.5');
+        $classes->apply($this->pill ? 'rounded-pill' : 'rounded-default');
         $classes->apply(
-            'focus-within:outline-none focus-within:ring-2 focus-within:ring-primary-400 ' .
-            'focus-within:ring-offset-2 ring-offset-white'
+            'focus-within:outline-none focus-within:ring-2 focus-within:ring-brand-primary ' .
+            'focus-within:ring-offset-2 ring-offset-page'
         );
 
         $attr = new AttributeFactory();
@@ -179,8 +179,8 @@ class Segment extends Component
     protected function buildThumbAttributesHtml(): string
     {
         $classes = new ClassFactory();
-        $classes->apply('pointer-events-none absolute inset-y-0.5 left-0.5 bg-gray-800');
-        $classes->apply($this->pill ? 'rounded-full' : 'rounded-md');
+        $classes->apply('pointer-events-none absolute inset-y-0.5 left-0.5 bg-inverse');
+        $classes->apply($this->pill ? 'rounded-pill' : 'rounded-subtle');
         $classes->apply('transition-transform duration-200 ease-out motion-reduce:transition-none');
 
         $attr = new AttributeFactory();

@@ -39,23 +39,23 @@
             "default": null
         },
         "gap": {
-            "type": "number",
-            "default": 6
+            "type": "string",
+            "default": "relaxed"
         },
         "gapSm": {
-            "type": "number",
+            "type": "string",
             "default": null
         },
         "gapMd": {
-            "type": "number",
+            "type": "string",
             "default": null
         },
         "gapLg": {
-            "type": "number",
+            "type": "string",
             "default": null
         },
         "gapXl": {
-            "type": "number",
+            "type": "string",
             "default": null
         },
         "verticalAlign": {

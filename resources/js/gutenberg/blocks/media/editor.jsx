@@ -31,13 +31,13 @@ import CircleSwatchPicker from '@gutenberg/shared/CircleSwatchPicker';
 import MediaToolbar from './toolbar';
 
 const COLOR_SLUG_MAP = {
-    'primary-100': 'primary',
-    'secondary-100': 'secondary',
-    'green-100': 'green',
-    'orange-100': 'orange',
-    'red-100': 'red',
-    'blue-100': 'blue',
-    'gray-100': 'default',
+    'brand-primary-subtle': 'primary',
+    'brand-secondary-subtle': 'secondary',
+    'brand-success-subtle': 'green',
+    'brand-warning-subtle': 'orange',
+    'brand-error-subtle': 'red',
+    'brand-info-subtle': 'blue',
+    'bg-subtle': 'default',
 };
 
 /** Default (non-boxed) icon: stretch to fill the media column (matches render.php). */
@@ -45,12 +45,12 @@ const ICON_FILL_SLOT_CLASSNAME =
     '!flex h-full w-full min-h-0 max-h-full [&>span]:!h-full [&>span]:!w-full [&>span]:!max-h-full [&_svg]:h-full [&_svg]:w-full';
 
 const colorSlugMappingIcon = {
-    'primary-500': 'primary',
-    'secondary-500': 'secondary',
-    'green-500': 'success',
-    'orange-500': 'warning',
-    'red-500': 'danger',
-    'gray-900': null,
+    'brand-primary': 'primary',
+    'brand-secondary': 'secondary',
+    'brand-success': 'success',
+    'brand-warning': 'warning',
+    'brand-error': 'danger',
+    'text-primary': null,
 };
 
 export default function Edit({ attributes, setAttributes }) {
@@ -135,8 +135,8 @@ export default function Edit({ attributes, setAttributes }) {
 
     const getIconThemeColorHex = (value) => {
         if (!value || value === 'default') {
-            const gray900 = iconColorPalette.find((c) => c.wpSlug === 'gray-900');
-            return gray900 ? gray900.color : null;
+            const text = iconColorPalette.find((c) => c.wpSlug === 'text-primary');
+            return text ? text.color : null;
         }
         const colorObj = iconColorPalette.find((c) => c.slug === value);
         return colorObj ? colorObj.color : null;
@@ -188,7 +188,7 @@ export default function Edit({ attributes, setAttributes }) {
                 style={objectPosition ? { objectPosition } : undefined}
             />
         ) : (
-            <div className="flex items-center justify-center w-full h-full min-h-[80px] bg-gray-100 text-sm text-gray-500">
+            <div className="flex items-center justify-center w-full h-full min-h-[80px] bg-subtle text-interface text-muted">
                 {__('Select image', 'sleak')}
             </div>
         );
@@ -209,7 +209,7 @@ export default function Edit({ attributes, setAttributes }) {
                     <SvgIcon name={selectedIcon.name} className="h-full w-full" />
                 </Icon>
             ) : (
-                <span className="bg-gray-100 h-full w-full flex items-center justify-center px-3 py-2 text-center text-sm text-gray-500">
+                <span className="bg-subtle h-full w-full flex items-center justify-center px-3 py-2 text-center text-interface text-muted">
                     {__('Pick an icon', 'sleak')}
                 </span>
             )}

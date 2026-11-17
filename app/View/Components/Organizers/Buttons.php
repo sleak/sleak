@@ -10,7 +10,7 @@ class Buttons extends ParityComponent
 {
     public function __construct(
         public bool $wrap = true,
-        public string|int|null $gap = '3',
+        public string|int|null $gap = 'default',
         public ?string $verticalAlign = 'center',
         public ?string $justify = null,
         public string|false|null $class = false,
@@ -23,11 +23,12 @@ class Buttons extends ParityComponent
             ->classes('flex')
             ->classes('flex-wrap')->when('wrap', true)
             ->match('gap')
-                ->case('1')->classes('gap-1')->end()
-                ->case('2')->classes('gap-2')->end()
-                ->case('3')->classes('gap-3')->end()
-                ->case('4')->classes('gap-4')->end()
-                ->case('5')->classes('gap-5')->end()
+                ->case('none')->classes('gap-none')->end()
+                ->case('subtle')->classes('gap-subtle')->end()
+                ->case('compact')->classes('gap-compact')->end()
+                ->case('default')->classes('gap-default')->end()
+                ->case('relaxed')->classes('gap-relaxed')->end()
+                ->case('large')->classes('gap-large')->end()
                 ->end()
             ->preset('justify')
             ->preset('verticalAlign')

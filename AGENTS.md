@@ -551,6 +551,16 @@ wp acorn sleak:legacy          # scan for remaining BaseComponent / app/Dsl mark
 ```
 
 Upgrading a Sleak 2.x site off the old DSL: [docs/migrating-from-dsl.md](docs/migrating-from-dsl.md).
+
+Product direction for 3.2+: [docs/roadmap.md](docs/roadmap.md).
+## Design tokens
+
+Markup uses semantic roles (`bg-page`, `text-primary`, `bg-brand-primary`, `ring-accent`, `rounded-default`), not raw palette utilities. Do not add `dark:` color utilities. Dark mode rebinds color roles in `resources/css/_theme/semantic.css`.
+
+Primitives live in `resources/css/_theme/primitives.css`: palette, containers, `--text-xs` through `--text-9xl`, and the radius scale. Semantic roles point at those. Radius roles are `rounded-subtle`, `rounded-default`, `rounded-large`, and `rounded-pill`. `accent` is brand primary and is the focus ring. Component roles (`button`, `icon`, `alert`, `input`, `modal`) alias the color roles. The editor palette comes from `theme.json`.
+
+See `docs/design-tokens.md`.
+
 ## Summary
 
 This theme follows a structured, Laravel-inspired architecture within WordPress. Key principles:

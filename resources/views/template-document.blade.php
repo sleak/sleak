@@ -21,8 +21,8 @@
 
     <x-organizers.section size="lg">
         <x-organizers.container>
-            <x-organizers.grid :gap="3" :gap-sm="4" :gap-md="8" :gap-lg="12">
-                <x-organizers.grid-column size="12" size-lg="8" vertical-spacing="3">
+            <x-organizers.grid gap="default" gap-sm="default" gap-md="large" gap-lg="large">
+                <x-organizers.grid-column size="12" size-lg="8" vertical-spacing="default">
                     @noposts
                         <x-ui.alert>
                             {{ __('No content was found', 'sleak') }}

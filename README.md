@@ -706,6 +706,8 @@ npm run build
 ## Documentation
 
 - [Migrating from the Sleak DSL to Parity 1.0](docs/migrating-from-dsl.md) — Sleak 2.x → 3.0 upgrade (`BaseComponent` / `app/Dsl` → Parity)
+- [Roadmap](docs/roadmap.md) — 3.1 semantic tokens; 3.2+ packaging, Features, Alpine, and public starter direction
+- [Design tokens](docs/design-tokens.md) — semantic color, type, and container roles
 - [AGENTS.md](AGENTS.md) — AI agent / contributor guide
 - [Sage documentation](https://roots.io/sage/docs/)
 - [Acorn](https://roots.io/acorn/docs/installation/)

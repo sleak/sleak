@@ -130,7 +130,7 @@ class GridColumn extends ParityComponent
          *
          * @var int
          */
-        public $verticalSpacing = 4,
+        public $verticalSpacing = 'default',
 
         /**
          * The grid column no vertical spacing

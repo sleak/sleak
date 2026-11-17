@@ -130,7 +130,7 @@ class Posts extends Block
      * @var array
      */
     public $template = [
-        'core/heading' => ['placeholder' => 'Posts heading', 'level' => 2, 'fontSize' => '4xl'],
+        'core/heading' => ['placeholder' => 'Posts heading', 'level' => 2, 'fontSize' => 'heading-xl'],
         'core/paragraph' => ['placeholder' => 'Posts paragraph'],
     ];
 

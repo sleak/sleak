@@ -1,7 +1,7 @@
-<x-organizers.container size="7xl">
-    <x-organizers.section element="footer" size="lg" theme-color="gray" class="rounded-xl my-6" content-width="">
-        <x-organizers.container size="6xl">
-            <x-organizers.grid gap="8">
+<x-organizers.container size="page">
+    <x-organizers.section element="footer" size="lg" theme-color="gray" class="rounded-large my-6" content-width="">
+        <x-organizers.container size="content">
+            <x-organizers.grid gap="large">
                 <x-organizers.grid-column size="12" size-lg="3">
                     @if ($siteName)
                         <a href="{{ home_url('/') }}" class="inline-block" aria-label="{!! $siteName !!}">
@@ -10,7 +10,7 @@
                     @endif
 
                     @if ($siteDescription)
-                        <p class="mt-4 text-sm leading-6 text-gray-600">
+                        <p class="mt-4 text-interface leading-6 text-muted">
                             {!! $siteDescription !!}
                         </p>
                     @endif
@@ -33,8 +33,8 @@
                 </x-organizers.grid-column>
             </x-organizers.grid>
 
-            <div class="mt-12 border-t border-gray-200 contrast-more:border-black pt-8">
-                <p class="text-xs leading-5 text-gray-500 text-center">
+            <div class="mt-12 border-t border-border-subtle contrast-more:border-contrast pt-8">
+                <p class="text-caption leading-5 text-muted text-center">
                     &copy; {{ date('Y') }} {!! $siteName !!}. {!! __('All rights reserved.', 'sleak') !!}
                 </p>
             </div>

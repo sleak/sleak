@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-09-02T08:57:08+00:00",
+    "generatedAt": "2026-11-17T04:53:43+00:00",
     "schemaVersion": "1.0",
     "components": {
         "accordion": {
@@ -231,7 +231,7 @@
                 {
                     "name": "gap",
                     "type": "string|int|null",
-                    "default": "3",
+                    "default": "default",
                     "required": false
                 },
                 {
@@ -327,13 +327,13 @@
                 {
                     "name": "size",
                     "type": "mixed",
-                    "default": "6xl",
+                    "default": "page",
                     "required": false
                 },
                 {
                     "name": "verticalSpacing",
                     "type": "mixed",
-                    "default": 4,
+                    "default": "default",
                     "required": false
                 },
                 {
@@ -579,7 +579,7 @@
                 {
                     "name": "verticalSpacing",
                     "type": "mixed",
-                    "default": 4,
+                    "default": "default",
                     "required": false
                 },
                 {
@@ -633,7 +633,7 @@
                 {
                     "name": "size",
                     "type": "mixed",
-                    "default": "7xl",
+                    "default": "page",
                     "required": false
                 },
                 {
@@ -651,7 +651,7 @@
                 {
                     "name": "verticalSpacing",
                     "type": "mixed",
-                    "default": 6,
+                    "default": "relaxed",
                     "required": false
                 },
                 {
@@ -1102,7 +1102,7 @@
                 {
                     "name": "verticalSpacing",
                     "type": "mixed",
-                    "default": 4,
+                    "default": "default",
                     "required": false
                 },
                 {

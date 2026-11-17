@@ -7,7 +7,7 @@ $align = $attributes['verticalAlign'] ?? null;
 
 echo Blade::render('
     <x-organizers.grid
-        :gap="$attributes->gap ?? 6"
+        :gap="$attributes->gap ?? \'relaxed\'"
         :gap-sm="$attributes->gapSm ?? false"
         :gap-md="$attributes->gapMd ?? false"
         :gap-lg="$attributes->gapLg ?? false"

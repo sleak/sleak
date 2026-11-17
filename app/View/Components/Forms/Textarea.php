@@ -97,40 +97,40 @@ class Textarea extends Component
         $classes = new ClassFactory();
 
         // Base textarea classes
-        $classes->apply('block w-full border text-[16px] rounded-md transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 ring-offset-white');
+        $classes->apply('block w-full border text-[16px] rounded-subtle transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 ring-offset-page');
 
         // Size variants matching Button sizes
         switch ($this->size) {
             case 'xs':
-                $classes->apply('px-2 py-1.5 sm:text-xs');
+                $classes->apply('px-2 py-1.5 sm:text-caption');
                 break;
             case 'sm':
-                $classes->apply('px-3 py-2.5 sm:text-sm');
+                $classes->apply('px-3 py-2.5 sm:text-interface');
                 break;
             case 'md':
-                $classes->apply('px-4 py-3 sm:text-sm');
+                $classes->apply('px-4 py-3 sm:text-interface');
                 break;
             case 'lg':
-                $classes->apply('px-5 py-3.5 sm:text-base');
+                $classes->apply('px-5 py-3.5 sm:text-body');
                 break;
             case 'xl':
-                $classes->apply('px-7 py-4 sm:text-lg');
+                $classes->apply('px-7 py-4 sm:text-preamble');
                 break;
         }
 
         // State variants
         switch ($this->state) {
             case 'error':
-                $classes->apply('border-red-500 text-red-600 contrast-more:placeholder-red-400 focus:ring-red-500');
+                $classes->apply('border-brand-error text-brand-error-deep contrast-more:placeholder-brand-error focus:ring-accent');
                 break;
             case 'success':
-                $classes->apply('border-green-500 text-green-600 contrast-more:placeholder-green-400 focus:ring-green-500');
+                $classes->apply('border-brand-success text-brand-success-deep contrast-more:placeholder-brand-success focus:ring-accent');
                 break;
             case 'disabled':
-                $classes->apply('opacity-50 cursor-not-allowed bg-gray-100');
+                $classes->apply('opacity-50 cursor-not-allowed bg-subtle');
                 break;
             default:
-                $classes->apply('border-gray-300 text-gray-900 contrast-more:placeholder-gray-700 focus:ring-primary-500 contrast-more:border-black');
+                $classes->apply('border-border-default text-primary contrast-more:placeholder:text-secondary focus:ring-accent contrast-more:border-contrast');
                 break;
         }
 

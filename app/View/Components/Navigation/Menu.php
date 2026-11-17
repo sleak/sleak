@@ -50,7 +50,7 @@ class Menu extends Component
     {
         $classes = new ClassFactory();
 
-        $classes->apply('hidden lg:flex lg:gap-x-4');
+        $classes->apply('hidden lg:flex lg:gap-x-default');
 
         if ($this->class) {
             $classes->add($this->class);
@@ -103,7 +103,7 @@ class Menu extends Component
             if ($depth === 0 && $hasChildren) {
                 $defaultWrapperClasses = 'relative flex';
             } elseif ($depth > 0) {
-                $defaultWrapperClasses = 'group relative flex items-center gap-x-6 rounded-lg p-3 text-sm/6 hover:bg-gray-100';
+                $defaultWrapperClasses = 'group relative flex items-center gap-x-relaxed rounded-default p-3 text-sm/6 hover:bg-subtle';
             }
 
             $item->wrapperClasses = $this->mergeClasses(
@@ -112,8 +112,8 @@ class Menu extends Component
             );
 
             $defaultTriggerClasses = $depth === 0
-                ? 'flex items-center gap-x-2 text-sm/6 font-semibold cursor-pointer'
-                : 'block text-md font-semibold flex items-center gap-x-3';
+                ? 'flex items-center gap-x-compact text-sm/6 font-semibold cursor-pointer'
+                : 'block text-md font-semibold flex items-center gap-x-default';
 
             $item->triggerClasses = $this->mergeClasses(
                 $defaultTriggerClasses,
@@ -141,7 +141,7 @@ class Menu extends Component
                 $item->indicatorIconClasses ?? ''
             );
 
-            $defaultDropdownClasses = 'absolute top-full -right-8 z-50 mt-3 w-screen max-w-2xs overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-gray-900/5 contrast-more:ring-black';
+            $defaultDropdownClasses = 'absolute top-full -right-8 z-50 mt-3 w-screen max-w-2xs overflow-hidden rounded-large bg-page shadow-md ring-1 ring-border-subtle contrast-more:ring-contrast';
 
             $item->dropdownClasses = $hasChildren
                 ? $this->mergeClasses(

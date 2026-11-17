@@ -99,7 +99,7 @@ class VerticalMenu extends Component
     {
         $classes = new ClassFactory();
         $classes->apply('flex flex-col w-auto');
-        $classes->apply($this->size === 'sm' ? 'space-y-2' : 'space-y-3');
+        $classes->apply($this->size === 'sm' ? 'space-y-compact' : 'space-y-default');
 
         $attr = new AttributeFactory();
         $attr->add('role', 'list');
@@ -209,9 +209,9 @@ class VerticalMenu extends Component
         if ($item->size === 'sm') {
             if ($item->active) {
                 $classes->apply('underline');
-                $classes->apply($this->config['toggle']['activeSm'] ?? 'text-gray-900');
+                $classes->apply($this->config['toggle']['activeSm'] ?? 'text-primary');
             } else {
-                $classes->apply('text-gray-600');
+                $classes->apply('text-muted');
             }
 
             return $classes->get();
@@ -226,7 +226,7 @@ class VerticalMenu extends Component
 
         if ($item->active) {
             $classes->apply($colorClasses['active']);
-            $classes->apply('text-white');
+            $classes->apply('text-on-inverse');
         }
 
         return $classes->get();
@@ -267,8 +267,8 @@ class VerticalMenu extends Component
 
         if ($item->size === 'sm') {
             $classes->apply($item->active
-                ? ($this->config['toggle']['activeSm'] ?? 'text-gray-900')
-                : ($this->config['link']['arrowSm'] ?? 'text-gray-400'));
+                ? ($this->config['toggle']['activeSm'] ?? 'text-primary')
+                : ($this->config['link']['arrowSm'] ?? 'text-muted'));
         }
 
         if (!empty($item->target)) {
@@ -319,7 +319,7 @@ class VerticalMenu extends Component
      */
     protected function getToggleInactiveClasses(): string
     {
-        return $this->config['toggle']['inactive'] ?? 'text-gray-900';
+        return $this->config['toggle']['inactive'] ?? 'text-primary';
     }
 
     /**
@@ -328,10 +328,10 @@ class VerticalMenu extends Component
     protected function getToggleActiveClasses($item): string
     {
         if ($item->size === 'sm') {
-            return $this->config['toggle']['activeSm'] ?? 'text-gray-900';
+            return $this->config['toggle']['activeSm'] ?? 'text-primary';
         }
 
-        return $this->config['toggle']['active'] ?? 'text-white';
+        return $this->config['toggle']['active'] ?? 'text-on-inverse';
     }
 
     public function render()

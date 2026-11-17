@@ -21,7 +21,7 @@ if (! is_array($imageFocalPoint) || $imageFocalPoint === []) {
 
 $stretchBool = !empty($attrs['stretch']);
 $boxed = array_key_exists('boxed', $attrs) ? !empty($attrs['boxed']) : true;
-$linkRoundedClass = $boxed ? 'rounded-lg' : '';
+$linkRoundedClass = $boxed ? 'rounded-default' : '';
 
 echo Blade::render(
     <<<'BLADE'
@@ -49,7 +49,7 @@ echo Blade::render(
                     @if($linkTarget) target="{{ $linkTarget }}" @endif
                     @if($linkRel) rel="{{ $linkRel }}" @endif
                     @if($linkTitle) aria-label="{{ $linkTitle }}" @endif
-                    class="pointer-events-auto absolute inset-0 z-20 {{ $linkRoundedClass }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-200"
+                    class="pointer-events-auto absolute inset-0 z-20 {{ $linkRoundedClass }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
                 ></a>
             </x-slot>
         @endif

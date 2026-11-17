@@ -12,7 +12,7 @@
             @if($category->imageId())
                 <x-content.image :id="$category->imageId()" size="large" aspect-ratio="2/1" figure-class="w-full h-55 overflow-hidden" show-caption="false" />
             @else
-                <div class="w-full aspect-2/1 bg-gray-200 flex items-center justify-center">
+                <div class="w-full aspect-2/1 bg-muted flex items-center justify-center">
                     <x-ui.icon size="xl">
                         <x-heroicon-o-photo/>
                     </x-ui.icon>
@@ -20,12 +20,12 @@
             @endif
         </x-slot>
 
-        <div class="space-y-3">
-            <p class="text-sm font-medium">
+        <div class="space-y-default">
+            <p class="text-interface font-medium">
                 {!! __('Category', 'sleak') !!}
             </p>
 
-            <x-ui.heading :level="3" size="md" class="entry-title">
+            <x-ui.heading :level="3" size="body" class="entry-title">
                 <a href="{{ $category->permalink() }}" class="after:absolute after:inset-0 after:z-30">
                     {!! ($custom_title ?? null) ?: $category->name !!}
                 </a>

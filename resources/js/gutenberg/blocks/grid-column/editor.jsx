@@ -17,6 +17,7 @@ import {
     ToggleControl
 } from '@wordpress/components';
 import { GridColumn } from '@parity/components';
+import { SPACE_OPTIONS, gapValue } from '@utilities/gapClasses';
 
 /**
  * Edit function that renders in the admin
@@ -239,12 +240,11 @@ export default function Edit({ attributes, setAttributes }) {
                         onChange={(value) => setAttributes({ noVerticalSpacing: value })}
                     />
                     {!noVerticalSpacing && (
-                        <RangeControl
+                        <SelectControl
                             label={__('Vertical Spacing', 'sleak')}
-                            value={verticalSpacing}
+                            value={gapValue(verticalSpacing)}
+                            options={SPACE_OPTIONS}
                             onChange={(value) => setAttributes({ verticalSpacing: value })}
-                            min={0}
-                            max={6}
                         />
                     )}
                 </PanelBody>

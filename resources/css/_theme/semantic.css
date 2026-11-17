@@ -1,0 +1,780 @@
+/* Semantic roles.
+   Color roles rebind in .dark. Accent, type, radius, and component roles
+   point at those colors or at primitives and follow automatically. */
+
+:root {
+    /* Accent is brand primary, and it is the focus ring. */
+    --accent: var(--brand-primary);
+    --focus-ring: var(--accent);
+    --link: var(--brand-primary-deep);
+    --link-hover: var(--brand-primary-darker);
+    --link-decoration: var(--brand-primary);
+
+    /* Dark veil on photos and video. It does not rebind in .dark. */
+    --overlay: color-mix(in oklch, var(--palette-black) 35%, transparent);
+
+    /* Type roles, each bound to one primitive step. */
+    --text-caption: var(--text-xs);
+    --text-caption--line-height: var(--text-xs--line-height);
+    --text-interface: var(--text-sm);
+    --text-interface--line-height: var(--text-sm--line-height);
+    --text-body: var(--text-base);
+    --text-body--line-height: var(--text-base--line-height);
+    --text-preamble: var(--text-lg);
+    --text-preamble--line-height: var(--text-lg--line-height);
+
+    --text-heading-sm: var(--text-xl);
+    --text-heading-sm--line-height: var(--text-xl--line-height);
+    --text-heading-md: var(--text-2xl);
+    --text-heading-md--line-height: var(--text-2xl--line-height);
+    --text-heading-lg: var(--text-3xl);
+    --text-heading-lg--line-height: var(--text-3xl--line-height);
+    --text-heading-xl: var(--text-4xl);
+    --text-heading-xl--line-height: var(--text-4xl--line-height);
+    --text-display-sm: var(--text-5xl);
+    --text-display-sm--line-height: var(--text-5xl--line-height);
+    --text-display-md: var(--text-6xl);
+    --text-display-md--line-height: var(--text-6xl--line-height);
+    --text-display-lg: var(--text-7xl);
+    --text-display-lg--line-height: var(--text-7xl--line-height);
+    --text-display-xl: var(--text-8xl);
+    --text-display-xl--line-height: var(--text-8xl--line-height);
+    --text-display-2xl: var(--text-9xl);
+    --text-display-2xl--line-height: var(--text-9xl--line-height);
+
+    /* Radius roles. Three sizes, plus the pill. */
+    --radius-subtle: var(--radius-md);
+    --radius-default: var(--radius-lg);
+    --radius-large: var(--radius-xl);
+    --radius-pill: var(--radius-full);
+
+    /* Container roles. Four widths, and the same four at half width. */
+    --container-prose: var(--container-3xl);
+    --container-content: var(--container-5xl);
+    --container-page: var(--container-7xl);
+    --container-wide: var(--container-8xl);
+    --container-half-prose: calc(var(--container-prose) / 2);
+    --container-half-content: calc(var(--container-content) / 2);
+    --container-half-page: calc(var(--container-page) / 2);
+    --container-half-wide: calc(var(--container-wide) / 2);
+
+    /* Button fill, text, border, hover, and ring. */
+    --button-primary-solid-bg: var(--brand-primary);
+    --button-primary-solid-text: var(--on-brand);
+    --button-primary-solid-border: var(--brand-primary);
+    --button-primary-solid-hover-bg: var(--brand-primary-deep);
+    --button-primary-solid-ring: var(--brand-primary-deep);
+    --button-primary-outline-bg: transparent;
+    --button-primary-outline-text: var(--brand-primary-deep);
+    --button-primary-outline-border: var(--brand-primary);
+    --button-primary-outline-hover-bg: color-mix(in oklch, var(--brand-primary) 20%, transparent);
+    --button-primary-outline-ring: var(--brand-primary-deep);
+    --button-secondary-solid-bg: var(--brand-secondary);
+    --button-secondary-solid-text: var(--on-brand);
+    --button-secondary-solid-border: var(--brand-secondary);
+    --button-secondary-solid-hover-bg: var(--brand-secondary-deep);
+    --button-secondary-solid-ring: var(--brand-secondary-deep);
+    --button-secondary-outline-bg: transparent;
+    --button-secondary-outline-text: var(--brand-secondary-deep);
+    --button-secondary-outline-border: var(--brand-secondary);
+    --button-secondary-outline-hover-bg: color-mix(in oklch, var(--brand-secondary) 20%, transparent);
+    --button-secondary-outline-ring: var(--brand-secondary-deep);
+    --button-success-solid-bg: var(--brand-success);
+    --button-success-solid-text: var(--on-brand);
+    --button-success-solid-border: var(--brand-success);
+    --button-success-solid-hover-bg: var(--brand-success-deep);
+    --button-success-solid-ring: var(--brand-success-deep);
+    --button-success-outline-bg: transparent;
+    --button-success-outline-text: var(--brand-success-deep);
+    --button-success-outline-border: var(--brand-success);
+    --button-success-outline-hover-bg: color-mix(in oklch, var(--brand-success) 20%, transparent);
+    --button-success-outline-ring: var(--brand-success-deep);
+    --button-warning-solid-bg: var(--brand-warning);
+    --button-warning-solid-text: var(--on-brand);
+    --button-warning-solid-border: var(--brand-warning);
+    --button-warning-solid-hover-bg: var(--brand-warning-deep);
+    --button-warning-solid-ring: var(--brand-warning-deep);
+    --button-warning-outline-bg: transparent;
+    --button-warning-outline-text: var(--brand-warning-deep);
+    --button-warning-outline-border: var(--brand-warning);
+    --button-warning-outline-hover-bg: color-mix(in oklch, var(--brand-warning) 20%, transparent);
+    --button-warning-outline-ring: var(--brand-warning-deep);
+    --button-danger-solid-bg: var(--brand-error);
+    --button-danger-solid-text: var(--on-brand);
+    --button-danger-solid-border: var(--brand-error);
+    --button-danger-solid-hover-bg: var(--brand-error-deep);
+    --button-danger-solid-ring: var(--brand-error-deep);
+    --button-danger-outline-bg: transparent;
+    --button-danger-outline-text: var(--brand-error-deep);
+    --button-danger-outline-border: var(--brand-error);
+    --button-danger-outline-hover-bg: color-mix(in oklch, var(--brand-error) 20%, transparent);
+    --button-danger-outline-ring: var(--brand-error-deep);
+    --button-default-solid-bg: var(--inverse);
+    --button-default-solid-text: var(--on-inverse);
+    --button-default-solid-border: var(--inverse);
+    --button-default-solid-hover-bg: var(--text-secondary);
+    --button-default-solid-ring: var(--focus-ring);
+    --button-default-outline-bg: transparent;
+    --button-default-outline-text: var(--text-secondary);
+    --button-default-outline-border: var(--text-secondary);
+    --button-default-outline-hover-bg: color-mix(in oklch, var(--text-secondary) 20%, transparent);
+    --button-default-outline-ring: var(--focus-ring);
+
+    /* Icon fill, glyph, and ring. */
+    --icon-primary-fill: var(--brand-primary);
+    --icon-primary-text: var(--brand-primary-deep);
+    --icon-primary-ring: var(--brand-primary-deep);
+    --icon-secondary-fill: var(--brand-secondary);
+    --icon-secondary-text: var(--brand-secondary-deep);
+    --icon-secondary-ring: var(--brand-secondary-deep);
+    --icon-success-fill: var(--brand-success);
+    --icon-success-text: var(--brand-success-deep);
+    --icon-success-ring: var(--brand-success-deep);
+    --icon-warning-fill: var(--brand-warning);
+    --icon-warning-text: var(--brand-warning-deep);
+    --icon-warning-ring: var(--brand-warning-deep);
+    --icon-danger-fill: var(--brand-error);
+    --icon-danger-text: var(--brand-error-deep);
+    --icon-danger-ring: var(--brand-error-deep);
+    --icon-default-fill: currentcolor;
+    --icon-default-text: currentcolor;
+    --icon-default-ring: var(--text-secondary);
+
+    /* Alert surface, border, icon, and text. */
+    --alert-info-bg: var(--brand-info-faint);
+    --alert-info-border: var(--brand-info-subtle);
+    --alert-info-icon: var(--brand-info-deep);
+    --alert-info-text: var(--brand-info-deep);
+    --alert-success-bg: var(--brand-success-faint);
+    --alert-success-border: var(--brand-success-subtle);
+    --alert-success-icon: var(--brand-success-deep);
+    --alert-success-text: var(--brand-success-deep);
+    --alert-warning-bg: var(--brand-warning-faint);
+    --alert-warning-border: var(--brand-warning-subtle);
+    --alert-warning-icon: var(--brand-warning-deep);
+    --alert-warning-text: var(--brand-warning-deep);
+    --alert-error-bg: var(--brand-error-faint);
+    --alert-error-border: var(--brand-error-subtle);
+    --alert-error-icon: var(--brand-error-deep);
+    --alert-error-text: var(--brand-error-deep);
+
+    /* Input field, including the accent focus ring. */
+    --input-bg: transparent;
+    --input-text: var(--text-primary);
+    --input-placeholder: var(--text-faint);
+    --input-border: var(--border-default);
+    --input-border-focus: var(--accent);
+    --input-ring: var(--accent);
+    --input-error-border: var(--brand-error);
+    --input-error-text: var(--brand-error-deep);
+    --input-error-ring: var(--brand-error-deep);
+    --input-error-placeholder: var(--brand-error);
+    --input-success-border: var(--brand-success);
+    --input-success-text: var(--brand-success-deep);
+    --input-success-ring: var(--brand-success-deep);
+    --input-success-placeholder: var(--brand-success);
+    --input-disabled-bg: var(--disabled-bg);
+    --input-disabled-border: var(--border-subtle);
+
+    /* Modal panel, type, and overlay. */
+    --modal-bg: var(--page);
+    --modal-border: var(--border-subtle);
+    --modal-title: var(--text-primary);
+    --modal-body: var(--text-primary);
+    --modal-overlay: var(--scrim);
+
+    /* Surface colors for the page, panels, and fills. */
+    --page: var(--palette-white);
+    --surface: var(--palette-zinc-50);
+    --subtle: var(--palette-zinc-100);
+    --muted: var(--palette-zinc-200);
+    --inverse: var(--palette-zinc-900);
+    
+    /* Text colors, including ink on brand and inverse fills. */
+    --text-primary: var(--palette-zinc-900);
+    --text-secondary: var(--palette-zinc-700);
+    --text-muted: var(--palette-zinc-500);
+    --text-faint: var(--palette-zinc-300);
+    --text-inverse: var(--palette-white);
+    --on-brand: var(--palette-white);
+    --on-inverse: var(--palette-white);
+    --contrast: var(--palette-black);
+    
+    /* Border, disabled state, shadow, and scrim. */
+    --border-subtle: var(--palette-zinc-200);
+    --border-default: var(--palette-zinc-300);
+    --border-strong: var(--palette-zinc-400);
+    --disabled-bg: var(--palette-zinc-100);
+    --disabled-text: var(--palette-zinc-400);
+    --shadow-color: var(--palette-zinc-900);
+    --scrim: color-mix(in oklch, var(--palette-black) 35%, transparent);
+
+    /* Brand primary. */
+    --brand-primary-faint: var(--palette-fuchsia-50);
+    --brand-primary-subtle: var(--palette-fuchsia-100);
+    --brand-primary: var(--palette-fuchsia-500);
+    --brand-primary-deep: var(--palette-fuchsia-800);
+    --brand-primary-darker: var(--palette-fuchsia-900);
+    
+    /* Brand secondary. */
+    --brand-secondary-faint: var(--palette-sky-50);
+    --brand-secondary-subtle: var(--palette-sky-100);
+    --brand-secondary: var(--palette-sky-500);
+    --brand-secondary-deep: var(--palette-sky-800);
+    --brand-secondary-darker: var(--palette-sky-900);
+    
+    /* Brand success. */
+    --brand-success-faint: var(--palette-green-50);
+    --brand-success-subtle: var(--palette-green-100);
+    --brand-success: var(--palette-green-500);
+    --brand-success-deep: var(--palette-green-800);
+    --brand-success-darker: var(--palette-green-900);
+    
+    /* Brand warning. */
+    --brand-warning-faint: var(--palette-orange-50);
+    --brand-warning-subtle: var(--palette-orange-100);
+    --brand-warning: var(--palette-orange-500);
+    --brand-warning-deep: var(--palette-orange-800);
+    --brand-warning-darker: var(--palette-orange-900);
+    
+    /* Brand info. */
+    --brand-info-faint: var(--palette-blue-50);
+    --brand-info-subtle: var(--palette-blue-100);
+    --brand-info: var(--palette-blue-500);
+    --brand-info-deep: var(--palette-blue-800);
+    --brand-info-darker: var(--palette-blue-900);
+    
+    /* Brand error. */
+    --brand-error-faint: var(--palette-red-50);
+    --brand-error-subtle: var(--palette-red-100);
+    --brand-error: var(--palette-red-500);
+    --brand-error-deep: var(--palette-red-800);
+    --brand-error-darker: var(--palette-red-900);
+
+    color: var(--text-primary);
+    background-color: var(--page);
+    color-scheme: light;
+}
+
+.dark {
+    /* Surface colors for the page, panels, and fills. */
+    --page: var(--palette-zinc-950);
+    --surface: var(--palette-zinc-900);
+    --subtle: var(--palette-zinc-800);
+    --muted: var(--palette-zinc-700);
+    --inverse: var(--palette-zinc-100);
+
+    /* Text colors, including ink on brand and inverse fills. */
+    --text-primary: var(--palette-zinc-100);
+    --text-secondary: var(--palette-zinc-300);
+    --text-muted: var(--palette-zinc-400);
+    --text-faint: var(--palette-zinc-600);
+    --text-inverse: var(--palette-zinc-950);
+    --on-brand: var(--palette-white);
+    --on-inverse: var(--palette-black);
+    --contrast: var(--palette-white);
+
+    /* Border, disabled state, shadow, and scrim. */
+    --border-subtle: var(--palette-zinc-200);
+    --border-default: var(--palette-zinc-300);
+    --border-strong: var(--palette-zinc-400);
+    --disabled-bg: var(--palette-zinc-800);
+    --disabled-text: var(--palette-zinc-500);
+    --shadow-color: var(--palette-black);
+    --scrim: color-mix(in oklch, var(--palette-white) 35%, transparent);
+
+    /* Brand primary. */
+    --brand-primary-faint: var(--palette-fuchsia-950);
+    --brand-primary-subtle: var(--palette-fuchsia-900);
+    --brand-primary: var(--palette-fuchsia-300);
+    --brand-primary-deep: var(--palette-fuchsia-100);
+    --brand-primary-darker: var(--palette-fuchsia-50);
+
+    /* Brand secondary. */
+    --brand-secondary-faint: var(--palette-sky-950);
+    --brand-secondary-subtle: var(--palette-sky-950);
+    --brand-secondary: var(--palette-sky-300);
+    --brand-secondary-deep: var(--palette-sky-100);
+    --brand-secondary-darker: var(--palette-sky-50);
+
+    /* Brand success. */
+    --brand-success-faint: var(--palette-green-950);
+    --brand-success-subtle: var(--palette-green-950);
+    --brand-success: var(--palette-green-400);
+    --brand-success-deep: var(--palette-green-100);
+    --brand-success-darker: var(--palette-green-100);
+
+    /* Brand warning. */
+    --brand-warning-faint: var(--palette-orange-950);
+    --brand-warning-subtle: var(--palette-orange-950);
+    --brand-warning: var(--palette-orange-300);
+    --brand-warning-deep: var(--palette-orange-100);
+    --brand-warning-darker: var(--palette-orange-100);
+
+    /* Brand info. */
+    --brand-info-faint: var(--palette-blue-950);
+    --brand-info-subtle: var(--palette-blue-950);
+    --brand-info: var(--palette-blue-300);
+    --brand-info-deep: var(--palette-blue-100);
+    --brand-info-darker: var(--palette-blue-50);
+
+    /* Brand error. */
+    --brand-error-faint: var(--palette-red-950);
+    --brand-error-subtle: var(--palette-red-950);
+    --brand-error: var(--palette-red-300);
+    --brand-error-deep: var(--palette-red-100);
+    --brand-error-darker: var(--palette-red-50);
+
+    /* Default button. */
+    --button-default-solid-bg: var(--inverse);
+    --button-default-solid-text: var(--on-inverse);
+    --button-default-solid-border: var(--inverse);
+    --button-default-solid-hover-bg: var(--text-secondary);
+    --button-default-outline-text: var(--text-secondary);
+    --button-default-outline-border: var(--text-secondary);
+    --button-default-outline-hover-bg: color-mix(in oklch, var(--text-secondary) 20%, transparent);
+
+    color: var(--text-primary);
+    color-scheme: dark;
+}
+
+/* A .default panel inside a dark region uses the light palette.
+   html.dark .default is more specific, so the panel stays dark with the page. */
+.dark .default {
+    --page: var(--palette-white);
+    --surface: var(--palette-zinc-50);
+    --subtle: var(--palette-zinc-100);
+    --muted: var(--palette-zinc-200);
+    --inverse: var(--palette-zinc-900);
+
+    --text-primary: var(--palette-zinc-900);
+    --text-secondary: var(--palette-zinc-700);
+    --text-muted: var(--palette-zinc-500);
+    --text-faint: var(--palette-zinc-300);
+    --text-inverse: var(--palette-white);
+    --on-brand: var(--palette-white);
+    --on-inverse: var(--palette-white);
+    --contrast: var(--palette-black);
+
+    --border-subtle: var(--palette-zinc-200);
+    --border-default: var(--palette-zinc-300);
+    --border-strong: var(--palette-zinc-400);
+    --disabled-bg: var(--palette-zinc-100);
+    --disabled-text: var(--palette-zinc-400);
+    --shadow-color: var(--palette-zinc-900);
+    --scrim: color-mix(in oklch, var(--palette-black) 35%, transparent);
+
+    --brand-primary-faint: var(--palette-fuchsia-50);
+    --brand-primary-subtle: var(--palette-fuchsia-100);
+    --brand-primary: var(--palette-fuchsia-500);
+    --brand-primary-deep: var(--palette-fuchsia-800);
+    --brand-primary-darker: var(--palette-fuchsia-900);
+
+    --brand-secondary-faint: var(--palette-sky-50);
+    --brand-secondary-subtle: var(--palette-sky-100);
+    --brand-secondary: var(--palette-sky-500);
+    --brand-secondary-deep: var(--palette-sky-800);
+    --brand-secondary-darker: var(--palette-sky-900);
+
+    --brand-success-faint: var(--palette-green-50);
+    --brand-success-subtle: var(--palette-green-100);
+    --brand-success: var(--palette-green-500);
+    --brand-success-deep: var(--palette-green-800);
+    --brand-success-darker: var(--palette-green-900);
+
+    --brand-warning-faint: var(--palette-orange-50);
+    --brand-warning-subtle: var(--palette-orange-100);
+    --brand-warning: var(--palette-orange-500);
+    --brand-warning-deep: var(--palette-orange-800);
+    --brand-warning-darker: var(--palette-orange-900);
+
+    --brand-info-faint: var(--palette-blue-50);
+    --brand-info-subtle: var(--palette-blue-100);
+    --brand-info: var(--palette-blue-500);
+    --brand-info-deep: var(--palette-blue-800);
+    --brand-info-darker: var(--palette-blue-900);
+
+    --brand-error-faint: var(--palette-red-50);
+    --brand-error-subtle: var(--palette-red-100);
+    --brand-error: var(--palette-red-500);
+    --brand-error-deep: var(--palette-red-800);
+    --brand-error-darker: var(--palette-red-900);
+
+    --button-default-solid-bg: var(--inverse);
+    --button-default-solid-text: var(--on-inverse);
+    --button-default-solid-border: var(--inverse);
+    --button-default-solid-hover-bg: var(--text-secondary);
+    --button-default-outline-text: var(--text-secondary);
+    --button-default-outline-border: var(--text-secondary);
+    --button-default-outline-hover-bg: color-mix(in oklch, var(--text-secondary) 20%, transparent);
+
+    color: var(--text-primary);
+    color-scheme: light;
+}
+
+html.dark .default {
+    --page: var(--palette-zinc-950);
+    --surface: var(--palette-zinc-900);
+    --subtle: var(--palette-zinc-800);
+    --muted: var(--palette-zinc-700);
+    --inverse: var(--palette-zinc-100);
+
+    --text-primary: var(--palette-zinc-100);
+    --text-secondary: var(--palette-zinc-300);
+    --text-muted: var(--palette-zinc-400);
+    --text-faint: var(--palette-zinc-600);
+    --text-inverse: var(--palette-zinc-950);
+    --on-brand: var(--palette-white);
+    --on-inverse: var(--palette-black);
+    --contrast: var(--palette-white);
+
+    --border-subtle: var(--palette-zinc-200);
+    --border-default: var(--palette-zinc-300);
+    --border-strong: var(--palette-zinc-400);
+    --disabled-bg: var(--palette-zinc-800);
+    --disabled-text: var(--palette-zinc-500);
+    --shadow-color: var(--palette-black);
+    --scrim: color-mix(in oklch, var(--palette-white) 35%, transparent);
+
+    --brand-primary-faint: var(--palette-fuchsia-950);
+    --brand-primary-subtle: var(--palette-fuchsia-900);
+    --brand-primary: var(--palette-fuchsia-300);
+    --brand-primary-deep: var(--palette-fuchsia-100);
+    --brand-primary-darker: var(--palette-fuchsia-50);
+
+    --brand-secondary-faint: var(--palette-sky-950);
+    --brand-secondary-subtle: var(--palette-sky-950);
+    --brand-secondary: var(--palette-sky-300);
+    --brand-secondary-deep: var(--palette-sky-100);
+    --brand-secondary-darker: var(--palette-sky-50);
+
+    --brand-success-faint: var(--palette-green-950);
+    --brand-success-subtle: var(--palette-green-950);
+    --brand-success: var(--palette-green-400);
+    --brand-success-deep: var(--palette-green-100);
+    --brand-success-darker: var(--palette-green-100);
+
+    --brand-warning-faint: var(--palette-orange-950);
+    --brand-warning-subtle: var(--palette-orange-950);
+    --brand-warning: var(--palette-orange-300);
+    --brand-warning-deep: var(--palette-orange-100);
+    --brand-warning-darker: var(--palette-orange-100);
+
+    --brand-info-faint: var(--palette-blue-950);
+    --brand-info-subtle: var(--palette-blue-950);
+    --brand-info: var(--palette-blue-300);
+    --brand-info-deep: var(--palette-blue-100);
+    --brand-info-darker: var(--palette-blue-50);
+
+    --brand-error-faint: var(--palette-red-950);
+    --brand-error-subtle: var(--palette-red-950);
+    --brand-error: var(--palette-red-300);
+    --brand-error-deep: var(--palette-red-100);
+    --brand-error-darker: var(--palette-red-50);
+
+    --button-default-solid-bg: var(--inverse);
+    --button-default-solid-text: var(--on-inverse);
+    --button-default-solid-border: var(--inverse);
+    --button-default-solid-hover-bg: var(--text-secondary);
+    --button-default-outline-text: var(--text-secondary);
+    --button-default-outline-border: var(--text-secondary);
+    --button-default-outline-hover-bg: color-mix(in oklch, var(--text-secondary) 20%, transparent);
+
+    color: var(--text-primary);
+    color-scheme: dark;
+}
+
+/* Drops Tailwind's palette and radius scale, then keeps the semantic radii, space, and container roles. */
+@theme {
+    --color-*: initial;
+    --color-transparent: transparent;
+    --color-current: currentcolor;
+    --color-inherit: inherit;
+    --black: var(--palette-black);
+    --white: var(--palette-white);
+    --color-black: var(--black);
+    --color-white: var(--white);
+
+    --radius-*: initial;
+    --radius-none: 0px;
+    --radius-subtle: var(--radius-md);
+    --radius-default: var(--radius-lg);
+    --radius-large: var(--radius-xl);
+    --radius-pill: var(--radius-full);
+
+    /* Space roles. Six steps on the primitive spacing unit. */
+    --spacing-none: 0px;
+    --spacing-subtle: calc(var(--spacing) * 1);
+    --spacing-compact: calc(var(--spacing) * 2);
+    --spacing-default: calc(var(--spacing) * 4);
+    --spacing-relaxed: calc(var(--spacing) * 8);
+    --spacing-large: calc(var(--spacing) * 12);
+
+    --max-width-prose: var(--container-prose);
+    --container-prose: var(--container-3xl);
+    --container-content: var(--container-5xl);
+    --container-page: var(--container-7xl);
+    --container-wide: var(--container-8xl);
+    --container-half-prose: calc(var(--container-prose) / 2);
+    --container-half-content: calc(var(--container-content) / 2);
+    --container-half-page: calc(var(--container-page) / 2);
+    --container-half-wide: calc(var(--container-wide) / 2);
+}
+
+/* Utilities. Each one reads a role so .dark can rebind it. */
+@theme inline {
+    /* Accent and links. */
+    --color-accent: var(--accent);
+    --color-focus-ring: var(--focus-ring);
+    --color-link: var(--link);
+    --color-link-hover: var(--link-hover);
+    --color-link-decoration: var(--link-decoration);
+
+    /* Surface. Muted and inverse are background utilities so they do not steal text-muted and text-inverse. */
+    --color-page: var(--page);
+    --color-surface: var(--surface);
+    --color-subtle: var(--subtle);
+
+    /* Ink on brand and inverse fills. */
+    --color-on-brand: var(--on-brand);
+    --color-on-inverse: var(--on-inverse);
+    --color-contrast: var(--contrast);
+
+    /* Border, disabled state, shadow, and scrim. */
+    --color-border-subtle: var(--border-subtle);
+    --color-border-default: var(--border-default);
+    --color-border-strong: var(--border-strong);
+    --color-disabled-bg: var(--disabled-bg);
+    --color-disabled-text: var(--disabled-text);
+    --color-shadow-color: var(--shadow-color);
+    --color-scrim: var(--scrim);
+    --color-overlay: var(--overlay);
+
+    /* Brand primary. */
+    --color-brand-primary-faint: var(--brand-primary-faint);
+    --color-brand-primary-subtle: var(--brand-primary-subtle);
+    --color-brand-primary: var(--brand-primary);
+    --color-brand-primary-deep: var(--brand-primary-deep);
+    --color-brand-primary-darker: var(--brand-primary-darker);
+
+    /* Brand secondary. */
+    --color-brand-secondary-faint: var(--brand-secondary-faint);
+    --color-brand-secondary-subtle: var(--brand-secondary-subtle);
+    --color-brand-secondary: var(--brand-secondary);
+    --color-brand-secondary-deep: var(--brand-secondary-deep);
+    --color-brand-secondary-darker: var(--brand-secondary-darker);
+
+    /* Brand success. */
+    --color-brand-success-faint: var(--brand-success-faint);
+    --color-brand-success-subtle: var(--brand-success-subtle);
+    --color-brand-success: var(--brand-success);
+    --color-brand-success-deep: var(--brand-success-deep);
+    --color-brand-success-darker: var(--brand-success-darker);
+
+    /* Brand warning. */
+    --color-brand-warning-faint: var(--brand-warning-faint);
+    --color-brand-warning-subtle: var(--brand-warning-subtle);
+    --color-brand-warning: var(--brand-warning);
+    --color-brand-warning-deep: var(--brand-warning-deep);
+    --color-brand-warning-darker: var(--brand-warning-darker);
+
+    /* Brand info. */
+    --color-brand-info-faint: var(--brand-info-faint);
+    --color-brand-info-subtle: var(--brand-info-subtle);
+    --color-brand-info: var(--brand-info);
+    --color-brand-info-deep: var(--brand-info-deep);
+    --color-brand-info-darker: var(--brand-info-darker);
+
+    /* Brand error. */
+    --color-brand-error-faint: var(--brand-error-faint);
+    --color-brand-error-subtle: var(--brand-error-subtle);
+    --color-brand-error: var(--brand-error);
+    --color-brand-error-deep: var(--brand-error-deep);
+    --color-brand-error-darker: var(--brand-error-darker);
+
+    /* Button. */
+    --color-button-primary-solid-bg: var(--button-primary-solid-bg);
+    --color-button-primary-solid-text: var(--button-primary-solid-text);
+    --color-button-primary-solid-border: var(--button-primary-solid-border);
+    --color-button-primary-solid-hover-bg: var(--button-primary-solid-hover-bg);
+    --color-button-primary-solid-ring: var(--button-primary-solid-ring);
+    --color-button-primary-outline-bg: var(--button-primary-outline-bg);
+    --color-button-primary-outline-text: var(--button-primary-outline-text);
+    --color-button-primary-outline-border: var(--button-primary-outline-border);
+    --color-button-primary-outline-hover-bg: var(--button-primary-outline-hover-bg);
+    --color-button-primary-outline-ring: var(--button-primary-outline-ring);
+    --color-button-secondary-solid-bg: var(--button-secondary-solid-bg);
+    --color-button-secondary-solid-text: var(--button-secondary-solid-text);
+    --color-button-secondary-solid-border: var(--button-secondary-solid-border);
+    --color-button-secondary-solid-hover-bg: var(--button-secondary-solid-hover-bg);
+    --color-button-secondary-solid-ring: var(--button-secondary-solid-ring);
+    --color-button-secondary-outline-bg: var(--button-secondary-outline-bg);
+    --color-button-secondary-outline-text: var(--button-secondary-outline-text);
+    --color-button-secondary-outline-border: var(--button-secondary-outline-border);
+    --color-button-secondary-outline-hover-bg: var(--button-secondary-outline-hover-bg);
+    --color-button-secondary-outline-ring: var(--button-secondary-outline-ring);
+    --color-button-success-solid-bg: var(--button-success-solid-bg);
+    --color-button-success-solid-text: var(--button-success-solid-text);
+    --color-button-success-solid-border: var(--button-success-solid-border);
+    --color-button-success-solid-hover-bg: var(--button-success-solid-hover-bg);
+    --color-button-success-solid-ring: var(--button-success-solid-ring);
+    --color-button-success-outline-bg: var(--button-success-outline-bg);
+    --color-button-success-outline-text: var(--button-success-outline-text);
+    --color-button-success-outline-border: var(--button-success-outline-border);
+    --color-button-success-outline-hover-bg: var(--button-success-outline-hover-bg);
+    --color-button-success-outline-ring: var(--button-success-outline-ring);
+    --color-button-warning-solid-bg: var(--button-warning-solid-bg);
+    --color-button-warning-solid-text: var(--button-warning-solid-text);
+    --color-button-warning-solid-border: var(--button-warning-solid-border);
+    --color-button-warning-solid-hover-bg: var(--button-warning-solid-hover-bg);
+    --color-button-warning-solid-ring: var(--button-warning-solid-ring);
+    --color-button-warning-outline-bg: var(--button-warning-outline-bg);
+    --color-button-warning-outline-text: var(--button-warning-outline-text);
+    --color-button-warning-outline-border: var(--button-warning-outline-border);
+    --color-button-warning-outline-hover-bg: var(--button-warning-outline-hover-bg);
+    --color-button-warning-outline-ring: var(--button-warning-outline-ring);
+    --color-button-danger-solid-bg: var(--button-danger-solid-bg);
+    --color-button-danger-solid-text: var(--button-danger-solid-text);
+    --color-button-danger-solid-border: var(--button-danger-solid-border);
+    --color-button-danger-solid-hover-bg: var(--button-danger-solid-hover-bg);
+    --color-button-danger-solid-ring: var(--button-danger-solid-ring);
+    --color-button-danger-outline-bg: var(--button-danger-outline-bg);
+    --color-button-danger-outline-text: var(--button-danger-outline-text);
+    --color-button-danger-outline-border: var(--button-danger-outline-border);
+    --color-button-danger-outline-hover-bg: var(--button-danger-outline-hover-bg);
+    --color-button-danger-outline-ring: var(--button-danger-outline-ring);
+    --color-button-default-solid-bg: var(--button-default-solid-bg);
+    --color-button-default-solid-text: var(--button-default-solid-text);
+    --color-button-default-solid-border: var(--button-default-solid-border);
+    --color-button-default-solid-hover-bg: var(--button-default-solid-hover-bg);
+    --color-button-default-solid-ring: var(--button-default-solid-ring);
+    --color-button-default-outline-bg: var(--button-default-outline-bg);
+    --color-button-default-outline-text: var(--button-default-outline-text);
+    --color-button-default-outline-border: var(--button-default-outline-border);
+    --color-button-default-outline-hover-bg: var(--button-default-outline-hover-bg);
+    --color-button-default-outline-ring: var(--button-default-outline-ring);
+    
+    /* Icon. */
+    --color-icon-primary-fill: var(--icon-primary-fill);
+    --color-icon-primary-text: var(--icon-primary-text);
+    --color-icon-primary-ring: var(--icon-primary-ring);
+    --color-icon-secondary-fill: var(--icon-secondary-fill);
+    --color-icon-secondary-text: var(--icon-secondary-text);
+    --color-icon-secondary-ring: var(--icon-secondary-ring);
+    --color-icon-success-fill: var(--icon-success-fill);
+    --color-icon-success-text: var(--icon-success-text);
+    --color-icon-success-ring: var(--icon-success-ring);
+    --color-icon-warning-fill: var(--icon-warning-fill);
+    --color-icon-warning-text: var(--icon-warning-text);
+    --color-icon-warning-ring: var(--icon-warning-ring);
+    --color-icon-danger-fill: var(--icon-danger-fill);
+    --color-icon-danger-text: var(--icon-danger-text);
+    --color-icon-danger-ring: var(--icon-danger-ring);
+    --color-icon-default-fill: var(--icon-default-fill);
+    --color-icon-default-text: var(--icon-default-text);
+    --color-icon-default-ring: var(--icon-default-ring);
+
+    /* Alert. */
+    --color-alert-info-bg: var(--alert-info-bg);
+    --color-alert-info-border: var(--alert-info-border);
+    --color-alert-info-icon: var(--alert-info-icon);
+    --color-alert-info-text: var(--alert-info-text);
+    --color-alert-success-bg: var(--alert-success-bg);
+    --color-alert-success-border: var(--alert-success-border);
+    --color-alert-success-icon: var(--alert-success-icon);
+    --color-alert-success-text: var(--alert-success-text);
+    --color-alert-warning-bg: var(--alert-warning-bg);
+    --color-alert-warning-border: var(--alert-warning-border);
+    --color-alert-warning-icon: var(--alert-warning-icon);
+    --color-alert-warning-text: var(--alert-warning-text);
+    --color-alert-error-bg: var(--alert-error-bg);
+    --color-alert-error-border: var(--alert-error-border);
+    --color-alert-error-icon: var(--alert-error-icon);
+    --color-alert-error-text: var(--alert-error-text);
+
+    /* Input. */
+    --color-input-bg: var(--input-bg);
+    --color-input-text: var(--input-text);
+    --color-input-placeholder: var(--input-placeholder);
+    --color-input-border: var(--input-border);
+    --color-input-border-focus: var(--input-border-focus);
+    --color-input-ring: var(--input-ring);
+    --color-input-error-border: var(--input-error-border);
+    --color-input-error-text: var(--input-error-text);
+    --color-input-error-ring: var(--input-error-ring);
+    --color-input-error-placeholder: var(--input-error-placeholder);
+    --color-input-success-border: var(--input-success-border);
+    --color-input-success-text: var(--input-success-text);
+    --color-input-success-ring: var(--input-success-ring);
+    --color-input-success-placeholder: var(--input-success-placeholder);
+    --color-input-disabled-bg: var(--input-disabled-bg);
+    --color-input-disabled-border: var(--input-disabled-border);
+
+    /* Modal. */
+    --color-modal-bg: var(--modal-bg);
+    --color-modal-border: var(--modal-border);
+    --color-modal-title: var(--modal-title);
+    --color-modal-body: var(--modal-body);
+    --color-modal-overlay: var(--modal-overlay);
+
+    /* Type. */
+    --text-caption: var(--text-xs);
+    --text-caption--line-height: var(--text-xs--line-height);
+    --text-interface: var(--text-sm);
+    --text-interface--line-height: var(--text-sm--line-height);
+    --text-body: var(--text-base);
+    --text-body--line-height: var(--text-base--line-height);
+    --text-preamble: var(--text-lg);
+    --text-preamble--line-height: var(--text-lg--line-height);
+    --text-heading-sm: var(--text-xl);
+    --text-heading-sm--line-height: var(--text-xl--line-height);
+    --text-heading-md: var(--text-2xl);
+    --text-heading-md--line-height: var(--text-2xl--line-height);
+    --text-heading-lg: var(--text-3xl);
+    --text-heading-lg--line-height: var(--text-3xl--line-height);
+    --text-heading-xl: var(--text-4xl);
+    --text-heading-xl--line-height: var(--text-4xl--line-height);
+    --text-display-sm: var(--text-5xl);
+    --text-display-sm--line-height: var(--text-5xl--line-height);
+    --text-display-md: var(--text-6xl);
+    --text-display-md--line-height: var(--text-6xl--line-height);
+    --text-display-lg: var(--text-7xl);
+    --text-display-lg--line-height: var(--text-7xl--line-height);
+    --text-display-xl: var(--text-8xl);
+    --text-display-xl--line-height: var(--text-8xl--line-height);
+    --text-display-2xl: var(--text-9xl);
+    --text-display-2xl--line-height: var(--text-9xl--line-height);
+}
+
+/* Text color utilities. The class is text-primary, not text-text-primary. */
+@utility text-primary {
+    color: var(--text-primary);
+}
+
+@utility text-secondary {
+    color: var(--text-secondary);
+}
+
+@utility text-muted {
+    color: var(--text-muted);
+}
+
+@utility text-faint {
+    color: var(--text-faint);
+}
+
+@utility text-inverse {
+    color: var(--text-inverse);
+}
+
+@utility bg-muted {
+    background-color: var(--muted);
+}
+
+@utility bg-inverse {
+    background-color: var(--inverse);
+}
+
+@utility fill-primary {
+    fill: var(--text-primary);
+}

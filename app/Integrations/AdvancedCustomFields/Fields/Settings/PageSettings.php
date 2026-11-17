@@ -43,10 +43,10 @@ class PageSettings extends Field
                 ->setInstructions(__('Select content width for the page', 'sleak'))
                 ->setDefaultValue('full')
                 ->setChoices([
-                    '2xl' => __('Extra small', 'sleak'),
-                    '3xl' => __('Small', 'sleak'),
-                    '4xl' => __('Medium (Standard)', 'sleak'),
-                    '5xl' => __('Large', 'sleak'),
+                    'prose' => __('Prose', 'sleak'),
+                    'content' => __('Content', 'sleak'),
+                    'page' => __('Page', 'sleak'),
+                    'wide' => __('Wide', 'sleak'),
                     'full' => __('Full width', 'sleak'),
                 ])
 

@@ -29,7 +29,7 @@ echo Blade::render('
         :order-md="$orderMd ?? null"
         :order-lg="$orderLg ?? null"
         :order-xl="$orderXl ?? null"
-        :vertical-spacing="$attributes->verticalSpacing ?? 4"
+        :vertical-spacing="$attributes->verticalSpacing ?? \'default\'"
         :no-vertical-spacing="$attributes->noVerticalSpacing ?? false"
         :align="$align ?? false"
         :justify="$attributes->justify ?? false"

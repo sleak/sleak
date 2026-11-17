@@ -55,20 +55,20 @@ class Separator extends ParityComponent
     {
         $lineShadeMatch = fn (Node $node) => $node
             ->match('colorShade')
-                ->case('100')->classes('bg-gray-100')->end()
-                ->case('200')->classes('bg-gray-200')->end()
-                ->case('300')->classes('bg-gray-300')->end()
-                ->case('400')->classes('bg-gray-400')->end()
-                ->case('500')->classes('bg-gray-500')->end()
-                ->case('600')->classes('bg-gray-600')->end()
-                ->case('700')->classes('bg-gray-700')->end()
-                ->case('800')->classes('bg-gray-800')->end()
-                ->case('900')->classes('bg-gray-900')->end()
-                ->default()->classes('bg-gray-200')->end()
+                ->case('100')->classes('bg-subtle')->end()
+                ->case('200')->classes('bg-muted')->end()
+                ->case('300')->classes('bg-muted')->end()
+                ->case('400')->classes('bg-muted')->end()
+                ->case('500')->classes('bg-inverse')->end()
+                ->case('600')->classes('bg-inverse')->end()
+                ->case('700')->classes('bg-inverse')->end()
+                ->case('800')->classes('bg-inverse')->end()
+                ->case('900')->classes('bg-inverse')->end()
+                ->default()->classes('bg-muted')->end()
                 ->end();
 
         return Component::make('separator')
-            ->classes('flex items-center gap-4')
+            ->classes('flex items-center gap-default')
             ->children([
                 $lineShadeMatch(
                     Node::make('leftLine', tag: 'div')

@@ -18,26 +18,26 @@ const template = [
 ];
 
 const colorSlugMapping = {
-    'primary-100': 'primary',
-    'secondary-100': 'secondary',
-    'green-100': 'success',
-    'orange-100': 'warning',
-    'red-100': 'danger',
-    'gray-100': 'gray',
+    'brand-primary-subtle': 'primary',
+    'brand-secondary-subtle': 'secondary',
+    'brand-success-subtle': 'success',
+    'brand-warning-subtle': 'warning',
+    'brand-error-subtle': 'danger',
+    'bg-subtle': 'gray',
 };
 
 const themeColorClasses = {
-    primary: 'bg-primary-100 focus-visible:ring-primary-500',
-    secondary: 'bg-secondary-100 focus-visible:ring-secondary-500',
-    success: 'bg-green-100 focus-visible:ring-green-500',
-    warning: 'bg-orange-100 focus-visible:ring-orange-500',
-    danger: 'bg-red-100 focus-visible:ring-red-500',
-    gray: 'bg-gray-100 focus-visible:ring-gray-500',
+    primary: 'bg-brand-primary-subtle focus-visible:ring-accent',
+    secondary: 'bg-brand-secondary-subtle focus-visible:ring-brand-secondary',
+    success: 'bg-brand-success-subtle focus-visible:ring-brand-success',
+    warning: 'bg-brand-warning-subtle focus-visible:ring-brand-warning',
+    danger: 'bg-brand-error-subtle focus-visible:ring-brand-error',
+    gray: 'bg-subtle focus-visible:ring-border-subtle',
 };
 
-const activeBase = 'inline-flex shrink-0 items-center gap-2 px-5 py-3 rounded font-medium transition-colors duration-150 text-black cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0';
-const inactiveBase = 'inline-flex shrink-0 items-center gap-2 font-medium text-gray-900 cursor-pointer underline underline-offset-3 hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-0 py-3 rounded transition-colors duration-150';
-const tablistBase = 'flex items-center gap-6 py-3 overflow-x-auto';
+const activeBase = 'inline-flex shrink-0 items-center gap-compact px-5 py-3 rounded-subtle font-medium transition-colors duration-150 text-contrast cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0';
+const inactiveBase = 'inline-flex shrink-0 items-center gap-compact font-medium text-primary cursor-pointer underline underline-offset-3 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-subtle focus-visible:ring-offset-0 py-3 rounded-subtle transition-colors duration-150';
+const tablistBase = 'flex items-center gap-relaxed py-3 overflow-x-auto';
 
 export default function Edit({ attributes, setAttributes, clientId }) {
     const { themeColor, className, defaultTab } = attributes;

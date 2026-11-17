@@ -32,7 +32,7 @@
         },
         "containerSize": {
             "type": "string",
-            "default": "7xl"
+            "default": "page"
         },
         "fullHeight": {
             "type": "boolean",
@@ -72,8 +72,8 @@
             "default": ""
         },
         "verticalSpacing": {
-            "type": "number",
-            "default": 5
+            "type": "string",
+            "default": "relaxed"
         },
         "noVerticalSpacing": {
             "type": "boolean",

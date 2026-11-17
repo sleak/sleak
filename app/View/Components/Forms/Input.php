@@ -202,24 +202,24 @@ class Input extends Component
         // State variants - border and background on wrapper
         switch ($this->state) {
             case 'error':
-                $classes->apply('border border-red-500 focus-within:ring-black');
+                $classes->apply('border border-brand-error focus-within:ring-accent');
                 break;
             case 'success':
-                $classes->apply('border border-green-500 focus-within:ring-black');
+                $classes->apply('border border-brand-success focus-within:ring-accent');
                 break;
             case 'disabled':
-                $classes->apply('border bg-gray-100 opacity-50 cursor-not-allowed');
+                $classes->apply('border bg-subtle opacity-50 cursor-not-allowed');
                 break;
             default:
-                $classes->apply('border border-gray-300 contrast-more:border-black focus-within:ring-primary-500');
+                $classes->apply('border border-border-default contrast-more:border-contrast focus-within:ring-accent');
                 break;
         }
 
         // Background and rounded corners on wrapper (matching penguinui)
-        $classes->apply('rounded-lg bg-white');
+        $classes->apply('rounded-default bg-page');
 
         // Focus ring on wrapper when input is focused
-        $classes->apply('focus-within:ring-2 focus-within:ring-offset-1 ring-offset-white');
+        $classes->apply('focus-within:ring-2 focus-within:ring-offset-1 ring-offset-page');
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
@@ -240,27 +240,27 @@ class Input extends Component
 
         switch ($this->size) {
             case 'xs':
-                $classes->apply('py-1.5 sm:text-xs');
+                $classes->apply('py-1.5 sm:text-caption');
                 $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-2');
                 $classes->apply($hasTrailing ? 'pr-10' : 'pr-2');
                 break;
             case 'sm':
-                $classes->apply('py-2 sm:text-sm');
+                $classes->apply('py-2 sm:text-interface');
                 $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-3');
                 $classes->apply($hasTrailing ? 'pr-10' : 'pr-3');
                 break;
             case 'md':
-                $classes->apply('py-2.5 sm:text-sm');
+                $classes->apply('py-2.5 sm:text-interface');
                 $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-4');
                 $classes->apply($hasTrailing ? 'pr-10' : 'pr-4');
                 break;
             case 'lg':
-                $classes->apply('py-3 sm:text-base');
+                $classes->apply('py-3 sm:text-body');
                 $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-5');
                 $classes->apply($hasTrailing ? 'pr-10' : 'pr-5');
                 break;
             case 'xl':
-                $classes->apply('py-3.5 sm:text-lg');
+                $classes->apply('py-3.5 sm:text-preamble');
                 $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-7');
                 $classes->apply($hasTrailing ? 'pr-10' : 'pr-7');
                 break;
@@ -269,15 +269,15 @@ class Input extends Component
         // State variants - text color and focus ring
         switch ($this->state) {
             case 'error':
-                $classes->apply('text-red-600 contrast-more:placeholder-red-400 focus-visible:outline-red-500');
+                $classes->apply('text-brand-error-deep contrast-more:placeholder-brand-error focus-visible:outline-brand-error');
                 break;
             case 'success':
-                $classes->apply('text-green-600 contrast-more:placeholder-green-400 focus-visible:outline-green-500');
+                $classes->apply('text-brand-success-deep contrast-more:placeholder-brand-success focus-visible:outline-brand-success');
                 break;
             case 'disabled':
                 break;
             default:
-                $classes->apply('text-gray-900 contrast-more:placeholder-gray-700 focus-visible:outline-primary-500');
+                $classes->apply('text-primary contrast-more:placeholder:text-secondary focus-visible:outline-accent');
                 break;
         }
 

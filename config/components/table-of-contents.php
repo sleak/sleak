@@ -10,7 +10,7 @@ return [
     |
     */
 
-    'base' => 'flex flex-col space-y-0.5 w-full relative',
+    'base' => 'flex flex-col space-y-subtle w-full relative',
 
     /*
     |--------------------------------------------------------------------------
@@ -35,7 +35,7 @@ return [
     */
 
     'link' => [
-        'base' => 'block py-2 pl-6 pr-3 text-base font-medium text-gray-700 hover:text-gray-900 transition-colors duration-150 relative',
-        'focus' => 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-500',
+        'base' => 'block py-2 pl-6 pr-3 text-body font-medium text-secondary hover:text-primary transition-colors duration-150 relative',
+        'focus' => 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-strong',
     ],
 ];

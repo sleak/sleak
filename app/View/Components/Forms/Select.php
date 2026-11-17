@@ -155,24 +155,24 @@ class Select extends Component
         // State variants - border and background on wrapper (matching Input)
         switch ($this->state) {
             case 'error':
-                $classes->apply('border border-red-500 focus-within:ring-black');
+                $classes->apply('border border-brand-error focus-within:ring-accent');
                 break;
             case 'success':
-                $classes->apply('border border-green-500 focus-within:ring-black');
+                $classes->apply('border border-brand-success focus-within:ring-accent');
                 break;
             case 'disabled':
-                $classes->apply('border opacity-50 bg-gray-100 cursor-not-allowed');
+                $classes->apply('border opacity-50 bg-subtle cursor-not-allowed');
                 break;
             default:
-                $classes->apply('border border-gray-300 contrast-more:border-black focus-within:ring-primary-500');
+                $classes->apply('border border-border-default contrast-more:border-contrast focus-within:ring-accent');
                 break;
         }
 
         // Background and rounded corners on wrapper (matching Input)
-        $classes->apply('rounded-lg bg-white');
+        $classes->apply('rounded-default bg-page');
 
         // Focus ring on wrapper when select is focused
-        $classes->apply('focus-within:ring-2 focus-within:ring-offset-1 ring-offset-white');
+        $classes->apply('focus-within:ring-2 focus-within:ring-offset-1 ring-offset-page');
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
@@ -191,27 +191,27 @@ class Select extends Component
         // For multiple selects, use standard padding (no extra right padding for icon)
         switch ($this->size) {
             case 'xs':
-                $classes->apply('py-1.5 sm:text-xs');
+                $classes->apply('py-1.5 sm:text-caption');
                 $classes->apply('pl-2');
                 $classes->apply($this->multiple ? 'pr-2' : 'pr-8');
                 break;
             case 'sm':
-                $classes->apply('py-2 sm:text-sm');
+                $classes->apply('py-2 sm:text-interface');
                 $classes->apply('pl-3');
                 $classes->apply($this->multiple ? 'pr-3' : 'pr-8');
                 break;
             case 'md':
-                $classes->apply('py-2.5 sm:text-sm');
+                $classes->apply('py-2.5 sm:text-interface');
                 $classes->apply('pl-4');
                 $classes->apply($this->multiple ? 'pr-4' : 'pr-10');
                 break;
             case 'lg':
-                $classes->apply('py-3 sm:text-base');
+                $classes->apply('py-3 sm:text-body');
                 $classes->apply('pl-5');
                 $classes->apply($this->multiple ? 'pr-5' : 'pr-10');
                 break;
             case 'xl':
-                $classes->apply('py-3.5 sm:text-lg');
+                $classes->apply('py-3.5 sm:text-preamble');
                 $classes->apply('pl-6');
                 $classes->apply($this->multiple ? 'pr-6' : 'pr-12');
                 break;
@@ -220,16 +220,16 @@ class Select extends Component
         // State variants - text color (matching Input)
         switch ($this->state) {
             case 'error':
-                $classes->apply('text-red-600 contrast-more:placeholder-red-400');
+                $classes->apply('text-brand-error-deep contrast-more:placeholder-brand-error');
                 break;
             case 'success':
-                $classes->apply('text-green-600 contrast-more:placeholder-green-400');
+                $classes->apply('text-brand-success-deep contrast-more:placeholder-brand-success');
                 break;
             case 'disabled':
-                $classes->apply('text-muted-foreground contrast-more:placeholder-gray-500');
+                $classes->apply('text-muted contrast-more:placeholder:text-muted');
                 break;
             default:
-                $classes->apply('text-gray-900 contrast-more:placeholder-gray-700');
+                $classes->apply('text-primary contrast-more:placeholder:text-secondary');
                 break;
         }
 

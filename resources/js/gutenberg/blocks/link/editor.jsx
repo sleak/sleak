@@ -48,12 +48,12 @@ export default function Edit({ attributes, setAttributes }) {
     const [wpColorPalette = []] = useSettings('color.palette');
 
     const colorSlugMapping = {
-        'primary-500': 'primary',
-        'secondary-500': 'secondary',
-        'green-500': 'success',
-        'orange-500': 'warning',
-        'red-500': 'danger',
-        'gray-900': null,
+        'brand-primary': 'primary',
+        'brand-secondary': 'secondary',
+        'brand-success': 'success',
+        'brand-warning': 'warning',
+        'brand-error': 'danger',
+        'text-primary': null,
     };
 
     const linkColorPalette = Object.keys(colorSlugMapping)
@@ -80,9 +80,9 @@ export default function Edit({ attributes, setAttributes }) {
 
     const getColorFromValue = (value) => {
         if (!value) {
-            const gray900 = linkColorPalette.find(c => c.wpSlug === 'gray-900');
+            const text = linkColorPalette.find(c => c.wpSlug === 'text-primary');
 
-            return gray900 ? gray900.color : null;
+            return text ? text.color : null;
         }
 
         const colorObj = linkColorPalette.find(c => c.slug === value);

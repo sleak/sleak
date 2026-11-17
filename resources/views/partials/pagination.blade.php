@@ -1,11 +1,10 @@
 @if ($pagi->hasPages())
     <nav class="my-8" aria-label="{!! __('Pagination', 'sleak') !!}">
-        <ul class="flex shrink-0 items-center justify-center gap-2 text-sm font-medium">
+        <ul class="flex shrink-0 items-center justify-center gap-compact text-interface font-medium">
             @if (! $pagi->onFirstPage())
                 <li class="mr-1">
                     <x-ui.link
                         arrow="left"
-                        size="lg"
                         :link="[
                             'href' => $pagi->previousPageUrl(),
                             'rel' => 'prev',
@@ -21,7 +20,7 @@
             @foreach ($pagi->elements() as $element)
                 @if (is_string($element))
                     <li>
-                        <span class="flex size-6 items-center justify-center rounded-radius px-1 text-on-surface dark:text-on-surface-dark" aria-hidden="true">
+                        <span class="flex size-6 items-center justify-center rounded-radius px-1 text-on-surface " aria-hidden="true">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm6 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm6 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
                             </svg>
@@ -56,7 +55,6 @@
                 <li class="ml-1">
                     <x-ui.link
                         arrow="right"
-                        size="lg"
                         :link="[
                             'href' => $pagi->nextPageUrl(),
                             'rel' => 'next',

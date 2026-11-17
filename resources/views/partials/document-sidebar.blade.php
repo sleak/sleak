@@ -1,12 +1,12 @@
 <div class="sticky top-26 hidden lg:block">
-   <div class="space-y-3">
+   <div class="space-y-default">
         @if ($title)
-            <x-ui.heading level="3" size="xl" class="ml-2 text-gray-500">
+            <x-ui.heading level="3" size="heading-sm" class="ml-2 text-muted">
                 {!! $title !!} 
             </x-ui.heading>
         @endif
 
-        <div class="p-4 rounded-xl border border-gray-200 contrast-more:border-black">
+        <div class="p-4 rounded-large border border-border-subtle contrast-more:border-contrast">
             @if($navigation)
                 <x-navigation.table-of-contents :items="$navigation"></x-navigation.table-of-contents>
             @else

@@ -149,86 +149,86 @@ class CheckButton extends Component
         $buttonClasses = new ClassFactory();
 
         // Base button classes
-        $buttonClasses->apply('relative inline-flex items-center gap-2 justify-center rounded-full font-medium transition-colors duration-150 cursor-pointer peer-focus:outline-2 peer-focus:outline-offset-2 peer-focus-visible:underline peer-focus-visible:underline-offset-4 peer-hover:underline peer-hover:underline-offset-4');
+        $buttonClasses->apply('relative inline-flex items-center gap-compact justify-center rounded-pill font-medium transition-colors duration-150 cursor-pointer peer-focus:outline-2 peer-focus:outline-offset-2 peer-focus-visible:underline peer-focus-visible:underline-offset-4 peer-hover:underline peer-hover:underline-offset-4');
 
         // Size variants
         switch ($this->size) {
             case 'sm':
-                $buttonClasses->apply('px-4 py-1.5 text-sm');
+                $buttonClasses->apply('px-4 py-1.5 text-interface');
                 break;
             case 'md':
-                $buttonClasses->apply('px-5 py-2.5 text-base');
+                $buttonClasses->apply('px-5 py-2.5 text-body');
                 break;
             case 'lg':
-                $buttonClasses->apply('px-6 py-3 text-base');
+                $buttonClasses->apply('px-6 py-3 text-body');
                 break;
         }
 
         // Theme color and type combinations
         if ($this->themeType === 'solid') {
-            $buttonClasses->apply('contrast-more:ring-1 contrast-more:ring-black');
+            $buttonClasses->apply('contrast-more:ring-1 contrast-more:ring-contrast');
             
             switch ($this->themeColor) {
                 case 'primary':
-                    $buttonClasses->apply('bg-primary-200 text-black peer-checked:bg-primary-800 peer-checked:text-white peer-focus:outline-primary-600');
+                    $buttonClasses->apply('bg-brand-primary-subtle text-contrast peer-checked:bg-brand-primary-deep peer-checked:text-on-inverse peer-focus:outline-brand-primary-deep');
                     break;
                 case 'secondary':
-                    $buttonClasses->apply('bg-secondary-200 text-black peer-checked:bg-secondary-800 peer-checked:text-white peer-focus:outline-secondary-600');
+                    $buttonClasses->apply('bg-brand-secondary-subtle text-contrast peer-checked:bg-brand-secondary-deep peer-checked:text-on-inverse peer-focus:outline-brand-secondary-deep');
                     break;
                 case 'success':
-                    $buttonClasses->apply('bg-green-200 text-black peer-checked:bg-green-800 peer-checked:text-white peer-focus:outline-green-600');
+                    $buttonClasses->apply('bg-brand-success-subtle text-contrast peer-checked:bg-brand-success-deep peer-checked:text-on-inverse peer-focus:outline-brand-success-deep');
                     break;
                 case 'danger':
-                    $buttonClasses->apply('bg-red-200 text-black peer-checked:bg-red-800 peer-checked:text-white peer-focus:outline-red-600');
+                    $buttonClasses->apply('bg-brand-error-subtle text-contrast peer-checked:bg-brand-error-deep peer-checked:text-on-inverse peer-focus:outline-brand-error-deep');
                     break;
                 case 'warning':
-                    $buttonClasses->apply('bg-orange-200 text-black peer-checked:bg-warning-800 peer-checked:text-white peer-focus:outline-warning-600');
+                    $buttonClasses->apply('bg-brand-warning-subtle text-contrast peer-checked:bg-brand-warning-deep peer-checked:text-on-inverse peer-focus:outline-brand-warning-deep');
                     break;
                 default:
-                    $buttonClasses->apply('bg-gray-200 text-black peer-checked:bg-gray-800 peer-checked:text-white peer-focus:outline-gray-600');
+                    $buttonClasses->apply('bg-muted text-contrast peer-checked:bg-inverse peer-checked:text-on-inverse peer-focus:outline-border-strong');
                     break;
             }
         } else if ($this->themeType === 'dark') {
             switch ($this->themeColor) {
                 case 'primary':
-                    $buttonClasses->apply('bg-primary-700 text-primary-100 peer-checked:bg-primary-950 peer-checked:text-white peer-focus:outline-primary-600');
+                    $buttonClasses->apply('bg-brand-primary-darker text-brand-primary-subtle peer-checked:bg-brand-primary-darker peer-checked:text-on-inverse peer-focus:outline-brand-primary-deep');
                     break;
                 case 'secondary':
-                    $buttonClasses->apply('bg-secondary-700 text-secondary-100 peer-checked:bg-secondary-950 peer-checked:text-white peer-focus:outline-secondary-600');
+                    $buttonClasses->apply('bg-brand-secondary-darker text-brand-secondary-subtle peer-checked:bg-brand-secondary-darker peer-checked:text-on-inverse peer-focus:outline-brand-secondary-deep');
                     break;
                 case 'success':
-                    $buttonClasses->apply('bg-green-700 text-green-100 peer-checked:bg-green-950 peer-checked:text-white peer-focus:outline-green-600');
+                    $buttonClasses->apply('bg-brand-success-darker text-brand-success-subtle peer-checked:bg-brand-success-darker peer-checked:text-on-inverse peer-focus:outline-brand-success-deep');
                     break;
                 case 'danger':
-                    $buttonClasses->apply('bg-red-700 text-red-100 peer-checked:bg-danger-950 peer-checked:text-white peer-focus:outline-danger-600');
+                    $buttonClasses->apply('bg-brand-error-darker text-brand-error-subtle peer-checked:bg-brand-error-darker peer-checked:text-on-inverse peer-focus:outline-brand-error-deep');
                     break;
                 case 'warning':
-                    $buttonClasses->apply('bg-orange-700 text-orange-100 peer-checked:bg-warning-950 peer-checked:text-white peer-focus:outline-warning-600');
+                    $buttonClasses->apply('bg-brand-warning-darker text-brand-warning-subtle peer-checked:bg-brand-warning-darker peer-checked:text-on-inverse peer-focus:outline-brand-warning-deep');
                     break;
                 default:
-                    $buttonClasses->apply('bg-gray-700 text-gray-100 peer-checked:bg-gray-950 peer-checked:text-white peer-focus:outline-gray-600');
+                    $buttonClasses->apply('bg-inverse text-faint peer-checked:bg-inverse peer-checked:text-on-inverse peer-focus:outline-border-strong');
                     break;
             }
         }
         else {            
             switch ($this->themeColor) {
                 case 'primary':
-                    $buttonClasses->apply('border-2 border-primary-800 text-primary-800 bg-transparent peer-checked:bg-primary-600 peer-checked:text-white peer-checked:border-primary-600 peer-focus:outline-primary-600');
+                    $buttonClasses->apply('border-2 border-brand-primary-deep text-brand-primary-deep bg-transparent peer-checked:bg-brand-primary-deep peer-checked:text-on-inverse peer-checked:border-brand-primary-deep peer-focus:outline-brand-primary-deep');
                     break;
                 case 'secondary':
-                    $buttonClasses->apply('border-2 border-secondary-800 text-secondary-800 bg-transparent peer-checked:bg-secondary-600 peer-checked:text-white peer-checked:border-secondary-600 peer-focus:outline-secondary-600');
+                    $buttonClasses->apply('border-2 border-brand-secondary-deep text-brand-secondary-deep bg-transparent peer-checked:bg-brand-secondary-deep peer-checked:text-on-inverse peer-checked:border-brand-secondary-deep peer-focus:outline-brand-secondary-deep');
                     break;
                 case 'success':
-                    $buttonClasses->apply('border-2 border-green-800 text-green-800 bg-transparent peer-checked:bg-success-600 peer-checked:text-white peer-checked:border-success-600 peer-focus:outline-success-600');
+                    $buttonClasses->apply('border-2 border-brand-success-deep text-brand-success-deep bg-transparent peer-checked:bg-brand-success-deep peer-checked:text-on-inverse peer-checked:border-brand-success-deep peer-focus:outline-brand-success-deep');
                     break;
                 case 'danger':
-                    $buttonClasses->apply('border-2 border-red-800 text-red-800 bg-transparent peer-checked:bg-danger-600 peer-checked:text-white peer-checked:border-danger-600 peer-focus:outline-danger-600');
+                    $buttonClasses->apply('border-2 border-brand-error-deep text-brand-error-deep bg-transparent peer-checked:bg-brand-error-deep peer-checked:text-on-inverse peer-checked:border-brand-error-deep peer-focus:outline-brand-error-deep');
                     break;
                 case 'warning':
-                    $buttonClasses->apply('border-2 border-orange-800 text-orange-800 bg-transparent peer-checked:bg-warning-600 peer-checked:text-white peer-checked:border-warning-600 peer-focus:outline-warning-600');
+                    $buttonClasses->apply('border-2 border-brand-warning-deep text-brand-warning-deep bg-transparent peer-checked:bg-brand-warning-deep peer-checked:text-on-inverse peer-checked:border-brand-warning-deep peer-focus:outline-brand-warning-deep');
                     break;
                 default:
-                    $buttonClasses->apply('border-2 border-gray-800 text-gray-800 bg-transparent peer-checked:bg-gray-600 peer-checked:text-white peer-checked:border-gray-600 peer-focus:outline-gray-600');
+                    $buttonClasses->apply('border-2 border-border-strong text-secondary bg-transparent peer-checked:bg-inverse peer-checked:text-on-inverse peer-checked:border-border-strong peer-focus:outline-border-strong');
                     break;
             }
         }

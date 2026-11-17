@@ -10,7 +10,7 @@ return [
     |
     */
 
-    'base' => 'flex flex-col space-y-2 w-full',
+    'base' => 'flex flex-col space-y-compact w-full',
 
     /*
     |--------------------------------------------------------------------------
@@ -35,8 +35,8 @@ return [
     */
 
     'contentWrapper' => [
-        'default' => 'relative group flex w-full items-center gap-x-4 rounded-xl pl-2 py-2 pr-4 text-lg font-semibold text-gray-900 transition-colors duration-150 contrast-more:ring-1 contrast-more:ring-black underline-offset-3 hover:underline focus-within:underline',
-        'sm' => 'relative group flex w-full items-center gap-x-2 py-0.5 text-base font-medium transition-colors duration-150 underline-offset-3 hover:underline focus-within:underline',
+        'default' => 'relative group flex w-full items-center gap-x-default rounded-large pl-2 py-2 pr-4 text-preamble font-semibold text-primary transition-colors duration-150 contrast-more:ring-1 contrast-more:ring-contrast underline-offset-3 hover:underline focus-within:underline',
+        'sm' => 'relative group flex w-full items-center gap-x-compact py-0.5 text-body font-medium transition-colors duration-150 underline-offset-3 hover:underline focus-within:underline',
     ],
 
     /*
@@ -51,9 +51,9 @@ return [
     */
 
     'link' => [
-        'base' => 'flex-1 min-w-0 after:absolute after:inset-0 after:z-10 after:rounded-xl after:bg-transparent underline-offset-3 hover:underline focus-visible:outline-none focus-visible:underline focus-visible:after:ring-2 focus-visible:after:ring-offset-2',
-        'activeFocus' => 'focus-visible:after:ring-black',
-        'arrowSm' => 'text-gray-300 contrast-more:text-black',
+        'base' => 'flex-1 min-w-0 after:absolute after:inset-0 after:z-10 after:rounded-large after:bg-transparent underline-offset-3 hover:underline focus-visible:outline-none focus-visible:underline focus-visible:after:ring-2 focus-visible:after:ring-offset-2',
+        'activeFocus' => 'focus-visible:after:ring-contrast',
+        'arrowSm' => 'text-faint contrast-more:text-contrast',
     ],
 
     /*
@@ -68,9 +68,9 @@ return [
     'toggle' => [
         'default' => 'ml-auto z-20 flex-none transition-transform duration-200',
         'sm' => 'ml-auto -mr-1.5 z-20 flex-none transition-transform duration-200',
-        'inactive' => 'text-gray-900',
-        'active' => 'text-white',
-        'activeSm' => 'text-black',
+        'inactive' => 'text-primary',
+        'active' => 'text-on-inverse',
+        'activeSm' => 'text-contrast',
     ],
 
     /*
@@ -84,10 +84,10 @@ return [
 
     'children' => [
         'wrapper' => [
-            'default' => 'mt-4 mb-3 pr-4 flex flex-col space-y-2',
-            'sm' => 'mt-3 mb-2 flex flex-col space-y-2',
+            'default' => 'mt-4 mb-3 pr-4 flex flex-col space-y-compact',
+            'sm' => 'mt-3 mb-2 flex flex-col space-y-compact',
         ],
-        'list' => 'flex flex-col space-y-2 pl-5',
+        'list' => 'flex flex-col space-y-compact pl-5',
     ],
 
     /*
@@ -101,40 +101,40 @@ return [
 
     'colors' => [
         'primary' => [
-            'base' => 'bg-primary-100',
-            'hover' => 'hover:bg-primary-200',
-            'active' => 'bg-primary-800 hover:bg-primary-700',
-            'focus' => 'focus-visible:after:ring-primary-500',
+            'base' => 'bg-brand-primary-subtle',
+            'hover' => 'hover:bg-brand-primary',
+            'active' => 'bg-brand-primary-deep hover:bg-brand-primary-darker',
+            'focus' => 'focus-visible:after:ring-accent',
         ],
         'secondary' => [
-            'base' => 'bg-secondary-100',
-            'hover' => 'hover:bg-secondary-200',
-            'active' => 'bg-secondary-800 hover:bg-secondary-700',
-            'focus' => 'focus-visible:after:ring-secondary-500',
+            'base' => 'bg-brand-secondary-subtle',
+            'hover' => 'hover:bg-brand-secondary',
+            'active' => 'bg-brand-secondary-deep hover:bg-brand-secondary-darker',
+            'focus' => 'focus-visible:after:ring-brand-secondary',
         ],
         'success' => [
-            'base' => 'bg-green-100',
-            'hover' => 'hover:bg-green-200',
-            'active' => 'bg-green-800 hover:bg-green-700',
-            'focus' => 'focus-visible:after:ring-green-500',
+            'base' => 'bg-brand-success-subtle',
+            'hover' => 'hover:bg-brand-success',
+            'active' => 'bg-brand-success-deep hover:bg-brand-success-darker',
+            'focus' => 'focus-visible:after:ring-brand-success',
         ],
         'warning' => [
-            'base' => 'bg-orange-100',
-            'hover' => 'hover:bg-orange-200',
-            'active' => 'bg-orange-800 hover:bg-orange-700',
-            'focus' => 'focus-visible:after:ring-orange-500',
+            'base' => 'bg-brand-warning-subtle',
+            'hover' => 'hover:bg-brand-warning',
+            'active' => 'bg-brand-warning-deep hover:bg-brand-warning-darker',
+            'focus' => 'focus-visible:after:ring-brand-warning',
         ],
         'danger' => [
-            'base' => 'bg-red-100',
-            'hover' => 'hover:bg-red-200',
-            'active' => 'bg-red-800 hover:bg-red-700',
-            'focus' => 'focus-visible:after:ring-red-500',
+            'base' => 'bg-brand-error-subtle',
+            'hover' => 'hover:bg-brand-error',
+            'active' => 'bg-brand-error-deep hover:bg-brand-error-darker',
+            'focus' => 'focus-visible:after:ring-brand-error',
         ],
         'gray' => [
-            'base' => 'bg-gray-100',
-            'hover' => 'hover:bg-gray-200',
-            'active' => 'bg-gray-800 hover:bg-gray-700',
-            'focus' => 'focus-visible:after:ring-gray-500',
+            'base' => 'bg-subtle',
+            'hover' => 'hover:bg-muted',
+            'active' => 'bg-inverse hover:bg-inverse',
+            'focus' => 'focus-visible:after:ring-border-subtle',
         ],
     ],
 ];

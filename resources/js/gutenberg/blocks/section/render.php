@@ -27,7 +27,7 @@ echo Blade::render('
         :id="$attributes->id ?? null"
     >
         <x-organizers.container
-            :vertical-spacing="$attributes->verticalSpacing ?? 4"
+            :vertical-spacing="$attributes->verticalSpacing ?? \'default\'"
             :no-vertical-spacing="$attributes->noVerticalSpacing ?? false"
             :size="$attributes->containerSize ?? null"
             :text-align="$attributes->textAlign ?? null"

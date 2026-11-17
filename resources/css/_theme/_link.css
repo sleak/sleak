@@ -43,7 +43,7 @@ a[data-component="link"] {
 
     &[target="_blank"] {
         &:not([href^="mailto:"]):not([href^="tel:"]) {
-            @apply gap-x-1;
+            @apply gap-x-subtle;
 
             &::after {
                 mask-image: url("@svg/icons/arrow-up-right.svg");

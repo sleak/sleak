@@ -2,7 +2,7 @@
     {!! $slot !!}
     
     @if($optional)
-        <span class="text-gray-500 text-xs ml-1">({!! __('Optional', 'sleak') !!})</span>
+        <span class="text-muted text-caption ml-1">({!! __('Optional', 'sleak') !!})</span>
     @endif
 </label>
 

@@ -1,7 +1,7 @@
 <div x-data @update-search-route.window="updateRoute($event.detail.url)">
     <x-organizers.section theme-color="primary" vertical-align="center" size="lg">
-        <x-organizers.container size="4xl" vertical-spacing="6" text-align="center">
-            <x-ui.heading :level="1" size="4xl">
+        <x-organizers.container size="prose" vertical-spacing="relaxed" text-align="center">
+            <x-ui.heading :level="1" size="heading-xl">
                 {!! sprintf(__('Search results for "%s"', 'sleak'), $query) !!}
             </x-ui.heading>
 
@@ -22,11 +22,11 @@
 
             @if(!empty($facets))
                 <div wire:key="facets-{{ $filter_categories }}">
-                    <x-ui.heading :level="2" size="xl" class="sr-only">
+                    <x-ui.heading :level="2" size="heading-sm" class="sr-only">
                         {{ __('Filter by category', 'sleak') }}
                     </x-ui.heading>
                     
-                    <div class="flex flex-wrap justify-center gap-3 mt-4">
+                    <div class="flex flex-wrap justify-center gap-default mt-4">
                         @foreach($facets as $facet)
                             @set($categorySlug, $facet->value ?? '')
                             @set($categoryCount, $facet->count ?? 0)
@@ -53,7 +53,7 @@
             @endif
 
             @if($this->hasActiveFilters())
-                <x-ui.link :link="['href' => '#']" wire:click.prevent="clearFilters" wire:loading.attr="disabled" size="sm" class="space-x-2">
+                <x-ui.link :link="['href' => '#']" wire:click.prevent="clearFilters" wire:loading.attr="disabled" size="sm" class="space-x-compact">
                     <x-ui.icon size="xs">
                         <x-heroicon-o-trash />
                     </x-ui.icon>
@@ -68,25 +68,25 @@
     <x-organizers.section>
         <x-organizers.container>
             <div wire:loading wire:target="performSearch,updatedQuery,toggleCategory,clearFilters,updatedSort,sort" class="w-full">
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-default">
                     @for ($i = 0; $i < 8; $i++)
                         <x-content.card>
                             <x-slot name="image">
-                                <div class="w-full h-55 bg-gray-200 dark:bg-gray-50 rounded animate-pulse"></div>
+                                <div class="w-full h-55 bg-muted bg-page rounded-subtle animate-pulse"></div>
                             </x-slot>
 
-                            <div class="space-y-3">
-                                <div class="h-6 bg-gray-200 dark:bg-gray-100 rounded animate-pulse w-3/4"></div>
-                                <div class="h-4 bg-gray-200 dark:bg-gray-100 rounded animate-pulse w-full"></div>
-                                <div class="h-4 bg-gray-200 dark:bg-gray-100 rounded animate-pulse w-5/6"></div>
-                                <div class="h-4 bg-gray-200 dark:bg-gray-100 rounded animate-pulse w-4/6"></div>
+                            <div class="space-y-default">
+                                <div class="h-6 bg-muted bg-subtle rounded-subtle animate-pulse w-3/4"></div>
+                                <div class="h-4 bg-muted bg-subtle rounded-subtle animate-pulse w-full"></div>
+                                <div class="h-4 bg-muted bg-subtle rounded-subtle animate-pulse w-5/6"></div>
+                                <div class="h-4 bg-muted bg-subtle rounded-subtle animate-pulse w-4/6"></div>
                             </div>
                         </x-content.card>
                     @endfor
                 </div>
             </div>
 
-            <div wire:loading.remove wire:target="performSearch,updatedQuery,toggleCategory,clearFilters,updatedSort,sort" class="space-y-6">
+            <div wire:loading.remove wire:target="performSearch,updatedQuery,toggleCategory,clearFilters,updatedSort,sort" class="space-y-relaxed">
                 @if (!empty($query))
                     @set($results, $this->results)
                     @if (!empty($results))
@@ -94,12 +94,12 @@
                         @set($total, $totalResults)
                         
                         @if($total > 0)
-                            <div class="flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex flex-wrap items-center justify-between gap-default">
                                 <p aria-live="polite">
                                     {{ sprintf(__('Showing %s of %s results', 'sleak'), $showing, $total) }}
                                     
                                     @if($searchTimeMs > 0)
-                                        <span class="text-gray-500">({{ sprintf(__('query time: %s ms', 'sleak'), number_format($searchTimeMs, 0, ',', ' ')) }})</span>
+                                        <span class="text-muted">({{ sprintf(__('query time: %s ms', 'sleak'), number_format($searchTimeMs, 0, ',', ' ')) }})</span>
                                     @endif
                                 </p>
 
@@ -115,7 +115,7 @@
                             </div>
                         @endif
 
-                        <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-default">
                             @foreach ($results as $result)
                                 @if($result instanceof \App\Taxonomies\Category)
                                     @set($highlightData, $highlights['category_' . $result->id] ?? [])

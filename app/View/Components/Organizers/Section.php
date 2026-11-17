@@ -145,7 +145,7 @@ class Section extends ParityComponent
          *
          * @var int
          */
-        public $verticalSpacing = 4,
+        public $verticalSpacing = 'default',
 
         /**
          * The segment no vertical spacing
@@ -202,18 +202,18 @@ class Section extends ParityComponent
         return Component::make('section', tag: 'section')
                 ->classes('relative overflow-x-clip')
                 ->match('themeColor')
-                    ->case('primary')->classes('bg-primary-100')->end()
-                    ->case('primary-dark')->classes('bg-primary-700 dark:bg-primary-200')->end()
-                    ->case('secondary')->classes('bg-secondary-100')->end()
-                    ->case('secondary-dark')->classes('bg-secondary-700 dark:bg-secondary-200')->end()
-                    ->case('success')->classes('bg-success-100')->end()
-                    ->case('success-dark')->classes('bg-success-700 dark:bg-success-200')->end()
-                    ->case('warning')->classes('bg-warning-100')->end()
-                    ->case('warning-dark')->classes('bg-warning-700 dark:bg-warning-200')->end()
-                    ->case('danger')->classes('bg-danger-100')->end()
-                    ->case('danger-dark')->classes('bg-danger-700 dark:bg-danger-200')->end()
-                    ->case('dark-gray')->classes('bg-gray-100 dark')->end()
-                    ->case('gray')->classes('bg-gray-100 dark:bg-gray-200')->end()
+                    ->case('primary')->classes('bg-brand-primary-subtle')->end()
+                    ->case('primary-dark')->classes('bg-brand-primary-darker')->end()
+                    ->case('secondary')->classes('bg-brand-secondary-subtle')->end()
+                    ->case('secondary-dark')->classes('bg-brand-secondary-darker')->end()
+                    ->case('success')->classes('bg-brand-success-subtle')->end()
+                    ->case('success-dark')->classes('bg-brand-success-darker')->end()
+                    ->case('warning')->classes('bg-brand-warning-subtle')->end()
+                    ->case('warning-dark')->classes('bg-brand-warning-darker')->end()
+                    ->case('danger')->classes('bg-brand-error-subtle')->end()
+                    ->case('danger-dark')->classes('bg-brand-error-darker')->end()
+                    ->case('dark-gray')->classes('dark bg-page')->end()
+                    ->case('gray')->classes('bg-subtle')->end()
                     ->end()
                 ->match('size')
                     ->case('none')->classes('')->end()
@@ -229,13 +229,14 @@ class Section extends ParityComponent
                     ->case(true, false)->classes('min-h-screen')->end()
                     ->end()
                 ->match('overlay')
-                    ->case('default')->classes('before:bg-black/35 dark:before:bg-white/35')->end()
-                    ->case('bottom')->classes('before:bg-gradient-to-t before:from-black/35 before:to-transparent dark:before:from-white/35')->end()
-                    ->case('top')->classes('before:bg-gradient-to-b before:from-black/35 before:to-transparent dark:before:from-white/35')->end()
+                    ->case('default')->classes('before:bg-overlay')->end()
+                    ->case(true)->classes('before:bg-overlay')->end()
+                    ->case('bottom')->classes('before:bg-gradient-to-t before:from-overlay before:to-transparent')->end()
+                    ->case('top')->classes('before:bg-gradient-to-b before:from-overlay before:to-transparent')->end()
                     ->end()
                 ->classes('relative before:absolute before:inset-0 before:z-10 overflow-hidden')->when('overlay')
                 ->match('align')
-                    ->case('wide')->classes('max-w-7xl mx-auto')->end()
+                    ->case('wide')->classes('max-w-page mx-auto')->end()
                     ->case('boxed')->classes('max-w-6xl mx-auto')->end()
                     ->case('full')->classes('')->end()
                     ->end()

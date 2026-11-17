@@ -4,11 +4,11 @@ a[data-type] {
     @apply items-center;
     @apply font-medium;
     @apply !underline underline-offset-3;
-    @apply decoration-1 !decoration-primary-500 hover:decoration-primary-600;
-    @apply text-gray-900;
+    @apply decoration-1 !decoration-brand-primary hover:decoration-brand-primary-deep;
+    @apply text-primary;
     @apply transition-all duration-200;
     @apply hover:underline-offset-4;
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2;
 
     &[target="_blank"] {
         &:not(:empty):not(:has(*)) {
@@ -45,15 +45,15 @@ a:where(:not(.wp-element-button)) {
 
 /* Search result highlights (Typesense <mark> tags) */
 mark {
-    @apply px-0.5 rounded;
+    @apply px-0.5 rounded-subtle;
 }
 
 /* Blockquote */
 blockquote {
-    @apply border-l-4 border-primary-500 p-4;
-    @apply bg-primary-50;
+    @apply border-l-4 border-brand-primary p-4;
+    @apply bg-brand-primary-faint;
     @apply italic;
-    @apply text-lg;
+    @apply text-preamble;
     @apply leading-relaxed;
     @apply mx-0;
 }
@@ -61,7 +61,7 @@ blockquote {
 /* Lists */
 ul.wp-block-list,
 ol.wp-block-list {
-   @apply list-outside ml-4 pl-0 !space-y-2;
+   @apply list-outside ml-4 pl-0 !space-y-compact;
 }
 
 ul.wp-block-list {

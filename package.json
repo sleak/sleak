@@ -7,8 +7,9 @@
     "type": "module",
     "scripts": {
         "parity:manifest": "wp acorn parity:manifest",
-        "predev": "npm run parity:manifest",
-        "prebuild": "npm run parity:manifest",
+        "parity:safelist": "wp acorn parity:safelist",
+        "predev": "npm run parity:manifest && npm run parity:safelist",
+        "prebuild": "npm run parity:manifest && npm run parity:safelist",
         "dev": "vite",
         "build": "vite build",
         "translate": "npm run translate:pot && npm run translate:update",

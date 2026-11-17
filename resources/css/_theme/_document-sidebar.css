@@ -9,11 +9,11 @@
 }
 
 [data-component="table-of-contents"] .progress-track {
-    @apply absolute left-0 top-2 bottom-2 w-1 bg-gray-100 dark:bg-gray-200 rounded-full;
+    @apply absolute left-0 top-2 bottom-2 w-1 bg-subtle rounded-pill;
 }
 
 [data-component="table-of-contents"] .progress-handle {
-    @apply absolute left-0 w-1 bg-primary-500 rounded-full transition-all duration-200 ease-out;
+    @apply absolute left-0 w-1 bg-brand-primary rounded-pill transition-all duration-200 ease-out;
     
     top: var(--toc-progress-top, 0);
     height: var(--toc-progress-height, 0);

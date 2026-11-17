@@ -29,13 +29,13 @@ import CircleSwatchPicker from '@gutenberg/shared/CircleSwatchPicker';
 import CardToolbar from './toolbar';
 
 const COLOR_SLUG_MAP = {
-    'primary-100': 'primary',
-    'secondary-100': 'secondary',
-    'green-100': 'green',
-    'orange-100': 'orange',
-    'red-100': 'red',
-    'blue-100': 'blue',
-    'gray-100': 'default',
+    'brand-primary-subtle': 'primary',
+    'brand-secondary-subtle': 'secondary',
+    'brand-success-subtle': 'green',
+    'brand-warning-subtle': 'orange',
+    'brand-error-subtle': 'red',
+    'brand-info-subtle': 'blue',
+    'bg-subtle': 'default',
 };
 
 const INNER_BLOCKS_ALLOWED = ['core/heading', 'core/paragraph', 'sleak/button', 'sleak/link', 'sleak/row', 'sleak/stack'];
@@ -139,7 +139,7 @@ export default function Edit({ attributes, setAttributes }) {
                     style={objectPosition ? { objectPosition } : undefined}
                 />
             ) : (
-                <div className="flex h-full w-full items-center justify-center bg-gray-100 text-sm text-gray-500">
+                <div className="flex h-full w-full items-center justify-center bg-subtle text-interface text-muted">
                     {__('Select image', 'sleak')}
                 </div>
             )}

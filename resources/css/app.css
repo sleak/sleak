@@ -6,17 +6,19 @@
 
 @source "../views/";
 @source "../../app/";
+@source "../../config/";
+@source "../js/";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @import "./_theme/_base.css";
-@import "./_theme/_colors.css";
-@import "./_theme/_typography.css";
+@import "./_theme/primitives.css";
+@import "./_theme/semantic.css";
+@import "./_parity-safelist.css";
 @import "./_theme/_content.css";
 @import "./_theme/_linked-cards.css";
 @import "./_theme/_link.css";
 @import "./_theme/_button.css";
-@import "./_theme/_container.css";
 @import "./_theme/_rounded.css";
 @import "./_theme/_animations.css";
 @import "./_theme/_shadows.css";

@@ -31,15 +31,14 @@ export default function Edit({ attributes, setAttributes }) {
     // Get Gutenberg's theme color palette
     const [wpColorPalette = []] = useSettings('color.palette');
     
-    // Map WordPress color slugs to button color values (sync with Laravel Button component)
-    // primary, secondary, success, danger, warning, default
+    // Palette slugs from theme.json, mapped to the button theme values.
     const colorSlugMapping = {
-        'primary-500': 'primary',
-        'secondary-500': 'secondary',
-        'green-500': 'success',
-        'orange-500': 'warning',
-        'red-500': 'danger',
-        'gray-900': null, // null means default/empty
+        'brand-primary': 'primary',
+        'brand-secondary': 'secondary',
+        'brand-success': 'success',
+        'brand-warning': 'warning',
+        'brand-error': 'danger',
+        'text-primary': null,
     };
     
     // Filter and map WordPress palette to button colors
@@ -70,10 +69,9 @@ export default function Edit({ attributes, setAttributes }) {
     // Helper function to get color hex from button theme color value
     const getColorFromValue = (value) => {
         if (!value) {
-            // Return gray-900 color for default/empty
-            const gray900 = buttonColorPalette.find(c => c.wpSlug === 'gray-900');
+            const text = buttonColorPalette.find(c => c.wpSlug === 'text-primary');
 
-            return gray900 ? gray900.color : null;
+            return text ? text.color : null;
         }
         
         // Find by mapped slug (button color value)

@@ -19,7 +19,7 @@ class Accordion extends ParityComponent
     public static function compose(): array
     {
         return Component::make('accordion', tag: 'div')
-            ->classes('w-full divide-y divide-gray-200 contrast-more:divide-black')
+            ->classes('w-full divide-y divide-border-subtle contrast-more:divide-contrast')
             ->uniqueId('root')
             ->attr('data-accordion-id')->idRef('root')->end()
             ->attr('data-component', 'accordion')->end()

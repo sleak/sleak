@@ -28,8 +28,8 @@ class AccordionItem extends ParityComponent
     /** @return array<string, mixed> */
     public static function compose(): array
     {
-        $triggerBase = 'flex w-full items-center justify-between gap-4 text-left font-semibold transition-colors duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-inset focus-visible:ring-offset-0';
-        $iconClasses = 'size-5 shrink-0 transition-transform duration-200 motion-reduce:transition-none text-current/70';
+        $triggerBase = 'flex w-full items-center justify-between gap-default text-left font-semibold transition-colors duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset focus-visible:ring-offset-0';
+        $iconClasses = 'size-5 shrink-0 transition-transform duration-200 motion-reduce:transition-none text-current';
 
         return Component::make('accordion-item', tag: 'div')
             ->classes('relative')
@@ -38,8 +38,8 @@ class AccordionItem extends ParityComponent
                 'data-component' => 'accordion-item',
             ])
             ->match('boxed')
-                ->case(true)->classes('overflow-hidden border border-gray-200 bg-white text-gray-900 first:rounded-t-xl last:rounded-b-xl first:border-t last:border-b -mt-px first:mt-0 contrast-more:border-black')->end()
-                ->case(false)->classes('bg-transparent text-gray-900')->end()
+                ->case(true)->classes('overflow-hidden border border-border-subtle bg-page text-primary first:rounded-t-large last:rounded-b-large first:border-t last:border-b -mt-px first:mt-0 contrast-more:border-contrast')->end()
+                ->case(false)->classes('bg-transparent text-primary')->end()
                 ->end()
             ->match('faq')
                 ->case(true)
@@ -56,8 +56,8 @@ class AccordionItem extends ParityComponent
                     ->attrs(['type' => 'button'])
                     ->classes($triggerBase)
                     ->match('boxed')
-                        ->case(true)->classes('px-5 py-4 text-gray-800 bg-white hover:bg-gray-100/70 focus-visible:ring-2')->end()
-                        ->case(false)->classes('px-0 py-3 text-gray-800 hover:text-gray-900 focus-visible:ring-offset-0')->end()
+                        ->case(true)->classes('px-5 py-4 text-secondary bg-page hover:bg-subtle focus-visible:ring-2')->end()
+                        ->case(false)->classes('px-0 py-3 text-secondary hover:text-primary focus-visible:ring-offset-0')->end()
                         ->end()
                     ->attr('aria-controls')->idRef('panel')->end()
                     ->attr('aria-expanded', 'true')->when('open')->end()
@@ -65,8 +65,8 @@ class AccordionItem extends ParityComponent
                     ->xOn('click', "toggle('{panel}')")
                     ->xBind('aria-expanded', "isOpen('{panel}') ? 'true' : 'false'")
                     ->match('boxed')
-                        ->case(true)->attr('x-bind:class', "{ 'font-bold text-gray-900 !bg-gray-100/70': isOpen('{panel}') }")->end()
-                        ->case(false)->attr('x-bind:class', "{ 'font-bold text-gray-900': isOpen('{panel}') }")->end()
+                        ->case(true)->attr('x-bind:class', "{ 'font-bold text-primary !bg-subtle': isOpen('{panel}') }")->end()
+                        ->case(false)->attr('x-bind:class', "{ 'font-bold text-primary': isOpen('{panel}') }")->end()
                         ->end()
                     ->children([
                         Node::make('title', tag: 'span')
@@ -100,7 +100,7 @@ class AccordionItem extends ParityComponent
                     ->attrs(['x-collapse' => true])
                     ->children([
                         Node::make('inner', tag: 'div')
-                            ->classes('leading-relaxed space-y-3 space-nested-y-3')
+                            ->classes('leading-relaxed space-y-default space-nested-y-default')
                             ->match('boxed')
                                 ->case(true)->classes('py-5')->end()
                                 ->case(false)->classes('pb-4')->end()

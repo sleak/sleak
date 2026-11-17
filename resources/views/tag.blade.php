@@ -2,12 +2,12 @@
 
 @section('content')
     <x-organizers.section size="2xl" content-width="wide" theme-color="primary" vertical-align="end" class="dark aspect-2/1 md:aspect-3/1">
-        <x-organizers.container size="md" text-align="center" vertical-spacing="2">            
+        <x-organizers.container size="prose" text-align="center" vertical-spacing="compact">            
            @include('partials.page-header')
         </x-organizers.container>
     </x-organizers.section>
 
-    <x-organizers.section size="lg" :vertical-spacing="5">
+    <x-organizers.section size="lg" vertical-spacing="relaxed">
         <x-organizers.container>
             <x-navigation.breadcrumb :breadcrumbs="$breadcrumbs" />
 
@@ -17,7 +17,7 @@
                 </x-ui.alert>
             @endnoposts
 
-            <x-organizers.grid element="ul" cols="1" cols-md="2" gap="4" gap-md="6" gap-lg="8">
+            <x-organizers.grid element="ul" cols="1" cols-md="2" gap="default" gap-md="relaxed" gap-lg="large">
                 @posts
                     @includeFirst(['partials.post-types.content-' . get_post_type(), 'partials.post-types.content'], ['element' => 'li'])
                 @endposts

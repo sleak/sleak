@@ -19,7 +19,6 @@ import {
     PanelBody,
     SelectControl,
     ToggleControl,
-    RangeControl,
     Button,
     ResponsiveWrapper,
     TextControl,
@@ -30,6 +29,7 @@ import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
 import { InnerBlocks } from '@wordpress/block-editor';
 import { Section, Container } from '@parity/components';
+import { SPACE_OPTIONS, gapValue } from '@utilities/gapClasses';
 import CircleSwatchPicker from '@gutenberg/shared/CircleSwatchPicker';
 
 // Define the template for the section block
@@ -113,18 +113,18 @@ export default function Edit({ attributes, setAttributes }) {
     // Map WordPress color slugs to section themeColor values (sync with Laravel Section component)
     // One WP slug per section value to avoid duplicate React keys
     const colorSlugMapping = {
-        'primary-100': 'primary',
-        'primary-700': 'primary-dark',
-        'secondary-100': 'secondary',
-        'secondary-700': 'secondary-dark',
-        'green-100': 'success',
-        'green-700': 'success-dark',
-        'orange-100': 'warning',
-        'orange-700': 'warning-dark',
-        'red-100': 'danger',
-        'red-700': 'danger-dark',
-        'gray-900': 'dark-gray',
-        'gray-100': 'gray',
+        'brand-primary-subtle': 'primary',
+        'brand-primary-darker': 'primary-dark',
+        'brand-secondary-subtle': 'secondary',
+        'brand-secondary-darker': 'secondary-dark',
+        'brand-success-subtle': 'success',
+        'brand-success-darker': 'success-dark',
+        'brand-warning-subtle': 'warning',
+        'brand-warning-darker': 'warning-dark',
+        'brand-error-subtle': 'danger',
+        'brand-error-darker': 'danger-dark',
+        'bg-inverse': 'dark-gray',
+        'bg-subtle': 'gray',
     };
 
     // Filter and map WordPress palette to section colors
@@ -190,21 +190,12 @@ export default function Edit({ attributes, setAttributes }) {
                     <div style={{ marginBottom: '1rem' }}>
                         <SelectControl
                             label={__('Container Size', 'sleak')}
-                            value={containerSize || '7xl'}
+                            value={containerSize || 'page'}
                             options={[
-                                { label: 'Extra Small', value: 'xs' },
-                                { label: 'Small', value: 'sm' },
-                                { label: 'Medium', value: 'md' },
-                                { label: 'Large', value: 'lg' },
-                                { label: 'Extra Large', value: 'xl' },
-                                { label: '2XL', value: '2xl' },
-                                { label: '3XL', value: '3xl' },
-                                { label: '4XL', value: '4xl' },
-                                { label: '5XL', value: '5xl' },
-                                { label: '6XL', value: '6xl' },
-                                { label: '7XL', value: '7xl' },
-                                { label: '8XL', value: '8xl' },
-                                { label: '9XL', value: '9xl' },
+                                { label: 'Prose', value: 'prose' },
+                                { label: 'Content', value: 'content' },
+                                { label: 'Page', value: 'page' },
+                                { label: 'Wide', value: 'wide' },
                             ]}
                             onChange={(value) => setAttributes({ containerSize: value })}
                         />
@@ -224,12 +215,11 @@ export default function Edit({ attributes, setAttributes }) {
                         />
 
                         {!noVerticalSpacing && (
-                            <RangeControl
+                            <SelectControl
                                 label={__('Vertical Spacing', 'sleak')}
-                                value={verticalSpacing}
+                                value={gapValue(verticalSpacing, 'relaxed')}
+                                options={SPACE_OPTIONS}
                                 onChange={(value) => setAttributes({ verticalSpacing: value })}
-                                min={0}
-                                max={12}
                             />
                         )}
                     </div>

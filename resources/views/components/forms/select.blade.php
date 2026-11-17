@@ -1,4 +1,4 @@
-<div class="w-full flex flex-col gap-1">
+<div class="w-full flex flex-col gap-subtle">
     @if($label)
         <x-forms.label for="{{ $uniqueId }}">
             {!! $label !!}
@@ -32,7 +32,7 @@
         </select>
 
         @if(!$multiple)
-            <div class="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-gray-600 contrast-more:text-black">
+            <div class="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-muted contrast-more:text-contrast">
                 <x-heroicon-o-chevron-down class="size-5" aria-hidden="true" />
             </div>
         @endif
@@ -40,7 +40,7 @@
 </div>
 
 @if($message && ($state === 'error' || $state === 'success'))
-    <p class="mt-1 text-sm {{ $state === 'error' ? 'text-red-600' : 'text-green-600' }}">
+    <p class="mt-1 text-interface {{ $state === 'error' ? 'text-brand-error-deep' : 'text-brand-success-deep' }}">
         {!! $message !!}
     </p>
 @endif

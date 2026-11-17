@@ -3,7 +3,7 @@
         @if($entity->hasImage())
             <x-content.image :id="$entity->thumbnail_id" size="large" aspect-ratio="2/1" figure-class="w-full" show-caption="false" />
         @else
-            <div class="w-full aspect-2/1 bg-gray-200 flex items-center justify-center">
+            <div class="w-full aspect-2/1 bg-muted flex items-center justify-center">
                 <x-ui.icon size="xl">
                     <x-heroicon-o-photo/>
                 </x-ui.icon>
@@ -11,9 +11,9 @@
         @endif
     </x-slot>
 
-    <div class="space-y-3">
-        <x-ui.heading element="div" size="lg" class="entry-title">
-            <a href="{{ $entity->permalink() }}" class="after:absolute after:inset-0 after:z-20 after:rounded-xl underline-offset-3 hover:underline focus-visible:outline-none focus-visible:underline focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary-500">
+    <div class="space-y-default">
+        <x-ui.heading element="div" size="preamble" class="entry-title">
+            <a href="{{ $entity->permalink() }}" class="after:absolute after:inset-0 after:z-20 after:rounded-large underline-offset-3 hover:underline focus-visible:outline-none focus-visible:underline focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-accent">
                 {!! ($customTitle ?? $custom_title ?? null) ?: e($entity->title) !!}
             </a>
         </x-ui.heading>

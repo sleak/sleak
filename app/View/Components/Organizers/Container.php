@@ -25,14 +25,14 @@ class Container extends ParityComponent
          *
          * @var string
          */
-        public $size = '6xl',
+        public $size = 'page',
 
         /**
          * The container verticalSpacing
          *
          * @var int
          */
-        public $verticalSpacing = 4,
+        public $verticalSpacing = 'default',
 
         /**
          * The container noVerticalSpacing
@@ -98,8 +98,8 @@ class Container extends ParityComponent
             ->preset('verticalAlign', 'align')
             ->classes('flex')->when('justify')
             ->classes('flex')->when('align')
-            ->classes('gap-4')->when('justify')
-            ->classes('gap-4')->when('align')
+            ->classes('gap-default')->when('justify')
+            ->classes('gap-default')->when('align')
             ->classes('px-4 md:px-6 lg:px-8')->unless('noHorizontalPadding', true)
             ->children([
                 Node::make('content')->fragment()->slot(),

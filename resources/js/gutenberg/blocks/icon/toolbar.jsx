@@ -135,7 +135,7 @@ const IconToolbar = ({ attributes, setAttributes }) => {
                             ]}
                         />
                         <div
-                            className="space-y-4"
+                            className="space-y-default"
                             style={{
                                 marginTop: '12px',
                                 paddingLeft: '16px',

@@ -77,8 +77,8 @@
             "default":""
         },
         "verticalSpacing":{
-            "type":"number",
-            "default":4
+            "type":"string",
+            "default":"default"
         },
         "noVerticalSpacing":{
             "type":"boolean",

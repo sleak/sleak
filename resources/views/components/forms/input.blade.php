@@ -1,6 +1,6 @@
 <div {!! $wrapperAttrHtml !!}>
     @if($leadingIconComponent)
-        <div class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-500 contrast-more:text-black">
+        <div class="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted contrast-more:text-contrast">
             <x-dynamic-component :component="$leadingIconComponent" class="size-5" />
         </div>
     @endif
@@ -14,7 +14,7 @@
             <button 
                 type="button" 
                 x-on:click="showPassword = !showPassword" 
-                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-700 contrast-more:text-black" 
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-secondary contrast-more:text-contrast" 
                 aria-label="{!!  __('Toggle password visibility', 'sleak') !!}"
             >
                 <x-heroicon-o-eye x-show="!showPassword" class="size-5" />
@@ -30,14 +30,14 @@
     @endif
 
     @if($trailingIconComponent && !$hasPasswordToggle)
-        <div class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400">
+        <div class="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted">
             <x-dynamic-component :component="$trailingIconComponent" class="size-5" />
         </div>
     @endif
 </div>
     
 @if($message && ($state === 'error' || $state === 'success'))
-    <p class="mt-1 text-sm {{ $state === 'error' ? 'text-red-600' : 'text-green-600' }}">
+    <p class="mt-1 text-interface {{ $state === 'error' ? 'text-brand-error-deep' : 'text-brand-success-deep' }}">
         {!! $message !!}
     </p>
 @endif

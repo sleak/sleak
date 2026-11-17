@@ -12,7 +12,7 @@ import { PanelBody, SelectControl, ToggleControl } from '@wordpress/components';
 /**
  * Internal dependencies
  */
-import { GAP_OPTIONS, getGapClass } from '@utilities/gapClasses';
+import { GAP_OPTIONS, gapValue, getGapClass } from '@utilities/gapClasses';
 
 const TEMPLATE = [['core/paragraph']];
 
@@ -29,7 +29,7 @@ export default function Edit({ attributes, setAttributes }) {
                 <PanelBody title={__('Row settings', 'sleak')} initialOpen={true}>
                     <SelectControl
                         label={__('Gap', 'sleak')}
-                        value={gap}
+                        value={gapValue(gap)}
                         options={GAP_OPTIONS}
                         onChange={(value) => setAttributes({ gap: value })}
                     />

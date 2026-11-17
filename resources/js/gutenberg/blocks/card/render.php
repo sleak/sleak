@@ -21,7 +21,7 @@ if (! is_array($imageFocalPoint) || $imageFocalPoint === []) {
 
 $stretchBool = !empty($attrs['stretch']);
 $boxed = array_key_exists('boxed', $attrs) ? !empty($attrs['boxed']) : true;
-$linkRoundedClass = $boxed ? 'rounded-xl' : 'rounded-none';
+$linkRoundedClass = $boxed ? 'rounded-large' : 'rounded-none';
 
 $aspectRatioRaw = isset($attrs['aspectRatio']) ? trim((string) $attrs['aspectRatio']) : '';
 $aspectRatioForCard = $aspectRatioRaw !== '' ? $aspectRatioRaw : null;
@@ -61,7 +61,7 @@ echo Blade::render(
                     @else
                         aria-hidden="true"
                     @endif
-                    class="pointer-events-auto absolute inset-0 z-20 {{ $linkRoundedClass }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500"
+                    class="pointer-events-auto absolute inset-0 z-20 {{ $linkRoundedClass }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
                 ></a>
             </x-slot>
         @endif

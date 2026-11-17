@@ -99,10 +99,10 @@ export function initCarousels() {
             if (dotsContainer) {
                 let dots = [];
                 const baseDotClass = prefersReducedMotion
-                    ? 'w-3 h-3 rounded-full border-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900/30'
-                    : 'w-3 h-3 rounded-full border-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900/30';
-                const inactiveDotClass = 'border-gray-200 bg-white hover:border-gray-400';
-                const activeDotClass = 'border-current-500 bg-current-500';
+                    ? 'w-3 h-3 rounded-pill border-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-border-subtle'
+                    : 'w-3 h-3 rounded-pill border-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-border-subtle';
+                const inactiveDotClass = 'border-border-subtle bg-page hover:border-border-strong';
+                const activeDotClass = 'border-accent bg-accent';
 
                 const applyDotState = (dot, isActive) => {
                     dot.className = `${baseDotClass} ${isActive ? activeDotClass : inactiveDotClass}`;

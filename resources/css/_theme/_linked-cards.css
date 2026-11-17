@@ -5,7 +5,7 @@
  * flex-nowrap keeps the pseudo-element arrow on the same row as the title (no lone arrow line).
  */
 .linked-card-headings .wp-block-heading:first-of-type {
-    @apply flex w-full max-w-full min-w-0 flex-row flex-nowrap items-center gap-x-3;
+    @apply flex w-full max-w-full min-w-0 flex-row flex-nowrap items-center gap-x-default;
 }
 
 .linked-card-headings .wp-block-heading:first-of-type::after {
@@ -25,7 +25,7 @@
 
 /* Title row: same mask arrow as .linked-card-headings, flush to the trailing card edge. */
 .linked-card-headings--arrow-end .wp-block-heading:first-of-type {
-    @apply gap-x-0;
+    @apply gap-x-none;
 }
 
 .linked-card-headings--arrow-end .wp-block-heading:first-of-type::after {

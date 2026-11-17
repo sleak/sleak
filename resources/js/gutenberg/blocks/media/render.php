@@ -11,7 +11,7 @@ if (!empty($href)) {
     $target = !empty($link['target']) ? ' target="' . esc_attr($link['target']) . '"' : '';
     $rel = !empty($link['rel']) ? ' rel="' . esc_attr($link['rel']) . '"' : '';
     $ariaLabel = !empty($link['title']) ? ' aria-label="' . esc_attr((string) $link['title']) . '"' : '';
-    $after = '<a href="' . esc_url($href) . '"' . $target . $rel . $ariaLabel . ' class="pointer-events-auto absolute inset-0 z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 rounded-lg"></a>';
+    $after = '<a href="' . esc_url($href) . '"' . $target . $rel . $ariaLabel . ' class="pointer-events-auto absolute inset-0 z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent rounded-default"></a>';
 }
 
 $imageId = isset($attrs['imageId']) ? (int) $attrs['imageId'] : 0;

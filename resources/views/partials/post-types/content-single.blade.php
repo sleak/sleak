@@ -3,19 +3,19 @@
 @endif
 
 <x-organizers.section>
-    <x-organizers.container size="4xl">
+    <x-organizers.container size="prose">
         <x-navigation.breadcrumb :breadcrumbs="$breadcrumbs" />
 
-        <article @php(post_class('h-entry space-y-4'))>
-            <header class="space-y-2">
-                <x-ui.heading :level="1" size="5xl">
+        <article @php(post_class('h-entry space-y-default'))>
+            <header class="space-y-compact">
+                <x-ui.heading :level="1" size="display-sm">
                     {!! $title !!}
                 </x-ui.heading>
 
                 @include('partials.entry-meta')
             </header>
 
-            <div class="e-content space-y-5">
+            <div class="e-content space-y-relaxed">
                 @php(the_content())
             </div>
         </article>

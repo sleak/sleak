@@ -60,7 +60,7 @@ class TableOfContents extends Component
         $classes = new ClassFactory();
         
         // Base classes from config
-        $classes->apply($this->config['base'] ?? 'flex flex-col space-y-0.5 w-full relative');
+        $classes->apply($this->config['base'] ?? 'flex flex-col space-y-subtle w-full relative');
 
         if ($this->class) {
             $classes->add($this->class);

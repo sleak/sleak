@@ -44,7 +44,7 @@ class ImageCard extends ParityComponent
     public static function compose(): array
     {
         return Component::make('image-card', tag: 'div')
-            ->classes('overflow-hidden relative contrast-more:ring-1 contrast-more:ring-black @container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500')
+            ->classes('overflow-hidden relative contrast-more:ring-1 contrast-more:ring-contrast @container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent')
             ->match('stretch')
                 ->case(true)->classes('h-full flex flex-col')->end()
                 ->end()
@@ -54,7 +54,7 @@ class ImageCard extends ParityComponent
             ->match('hasLink')
                 ->case(true)->classes('group')->end()
                 ->end()
-            ->classes('rounded-lg')->when('boxed')
+            ->classes('rounded-default')->when('boxed')
             ->children([
                 Node::make('aspectOuter', tag: 'div')
                     ->classes('w-full relative')
@@ -82,20 +82,20 @@ class ImageCard extends ParityComponent
                                     ->classes('h-full w-full')
                                     ->slot('image'),
                                 Node::make('overlay', tag: 'div')
-                                    ->classes('absolute inset-0 z-5 bg-gradient-to-t from-black/90 via-black/30 dark:via-white/30 dark:from-white/90 to-transparent pointer-events-none')
+                                    ->classes('absolute inset-0 z-5 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none')
                                     ->visible('overlay'),
                             ]),
                         Node::make('body', tag: 'div')
-                            ->classes('absolute bottom-0 left-0 right-0 z-10 px-6 py-5 space-y-3')
+                            ->classes('absolute bottom-0 left-0 right-0 z-10 px-6 py-5 space-y-default')
                             ->match('hasLink')
                                 ->case(true)->classes('pointer-events-none')->end()
                                 ->end()
                             ->children([
                                 Node::make('contentRow', tag: 'div')
-                                    ->classes('flex w-full min-w-0 flex-row items-start gap-3')
+                                    ->classes('flex w-full min-w-0 flex-row items-start gap-default')
                                     ->children([
                                         Node::make('inner', tag: 'div')
-                                            ->classes('dark min-w-0 flex-1 space-y-1 space-nested-y-1')
+                                            ->classes('dark min-w-0 flex-1 space-y-subtle space-nested-y-subtle')
                                             ->match('hasLink')
                                                 ->case(true)->classes(
                                                     'linked-card-headings linked-card-headings--arrow-end group-hover:[&_.wp-block-heading]:underline group-focus-within:[&_.wp-block-heading]:underline [&_.wp-block-heading]:underline-offset-3'

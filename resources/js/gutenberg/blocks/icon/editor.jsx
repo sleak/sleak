@@ -48,15 +48,13 @@ export default function Edit({ attributes, setAttributes }) {
     // Get Gutenberg's theme color palette
     const [wpColorPalette = []] = useSettings('color.palette');
     
-    // Map WordPress color slugs to icon theme values (sync with Laravel Icon component)
-    // primary, secondary, success, warning, danger, default
     const colorSlugMapping = {
-        'primary-500': 'primary',
-        'secondary-500': 'secondary',
-        'green-500': 'success',
-        'orange-500': 'warning',
-        'red-500': 'danger',
-        'gray-900': null, // null means default/empty
+        'brand-primary': 'primary',
+        'brand-secondary': 'secondary',
+        'brand-success': 'success',
+        'brand-warning': 'warning',
+        'brand-error': 'danger',
+        'text-primary': null,
     };
     
     // Filter and map WordPress palette to icon colors
@@ -87,10 +85,9 @@ export default function Edit({ attributes, setAttributes }) {
     // Helper function to get color hex from icon theme value
     const getColorFromValue = (value) => {
         if (!value || value === 'default') {
-            // Return gray-900 color for default/empty
-            const gray900 = iconColorPalette.find(c => c.wpSlug === 'gray-900');
+            const text = iconColorPalette.find(c => c.wpSlug === 'text-primary');
 
-            return gray900 ? gray900.color : null;
+            return text ? text.color : null;
         }
         
         // Find by mapped slug (icon theme value)

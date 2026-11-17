@@ -1,4 +1,4 @@
-<svg class="absolute inset-0 size-full stroke-primary-500/35" fill="none">
+<svg class="absolute inset-0 size-full stroke-brand-primary" fill="none">
     <defs>
         <pattern id="{{ $patternId }}" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
             <path d="M-1 5L5 -1M3 9L8.5 3.5" stroke-width="0.5"></path>

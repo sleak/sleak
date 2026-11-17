@@ -1,5 +1,5 @@
 @if ($menu)
-    <ul class="flex flex-col gap-3">
+    <ul class="flex flex-col gap-default">
         @foreach ($menu as $menuItem)
             <li>
                 <x-ui.link size="sm" arrow="right" :link="['href' => $menuItem->url, 'title' => $menuItem->title, 'target' => $menuItem->target, 'rel' => $menuItem->xfn]">

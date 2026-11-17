@@ -15,6 +15,7 @@ use App\Services\RouteService;
 use App\Exceptions\Handler;
 use Roots\Acorn\Sage\SageServiceProvider;
 use Illuminate\Contracts\Debug\ExceptionHandler;
+use TailwindMerge\Support\Config as TailwindMergeConfig;
 
 class ThemeServiceProvider extends SageServiceProvider
 {
@@ -26,6 +27,18 @@ class ThemeServiceProvider extends SageServiceProvider
     public function register()
     {
         parent::register();
+
+        // Semantic gap, space, and radius names have to win against each other.
+        if (class_exists(TailwindMergeConfig::class)) {
+            TailwindMergeConfig::setAdditionalConfig([
+                'theme' => [
+                    'spacing' => [
+                        'none', 'subtle', 'compact', 'default', 'relaxed', 'large',
+                    ],
+                    'borderRadius' => ['subtle', 'default', 'large', 'pill'],
+                ],
+            ]);
+        }
 
         // Register theme service
         $this->app->singleton(Theme::class);

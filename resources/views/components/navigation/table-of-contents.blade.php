@@ -4,7 +4,7 @@
             <div class="progress-handle"></div>
         </div>
 
-        <ul role="list" class="flex flex-col space-y-0.5">
+        <ul role="list" class="flex flex-col space-y-subtle">
             @foreach ($items as $item)
                 <li class="{{ $item->wrapperClasses }}">
                     <a {!! $item->linkAttributesHtml ?? '' !!}>

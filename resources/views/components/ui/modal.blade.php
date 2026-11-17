@@ -21,7 +21,7 @@
         tabindex="-1"
         role="dialog"
         aria-labelledby="{{ $titleId }}"
-        class="z-90 fixed inset-0 flex items-center justify-center overflow-y-auto overflow-x-hidden bg-gray-700/75 dark:bg-gray-300/50 backdrop-blur-xs p-4 will-change-auto lg:p-8"
+        class="z-90 fixed inset-0 flex items-center justify-center overflow-y-auto overflow-x-hidden bg-scrim p-4 will-change-auto lg:p-8"
     >
         <div
             x-cloak
@@ -34,32 +34,32 @@
             x-transition:leave-start="opacity-100 scale-100 translate-y-0"
             x-transition:leave-end="opacity-0 scale-125 translate-y-full"
             role="document"
-            class="mx-auto flex w-full flex-col overflow-hidden rounded-xl bg-white shadow-lg will-change-auto contrast-more:ring-1 contrast-more:ring-black"
+            class="mx-auto flex w-full flex-col overflow-hidden rounded-large bg-page shadow-lg will-change-auto contrast-more:ring-1 contrast-more:ring-contrast"
             x-bind:class="containerClasses"
         >
             @if($title)
                 <div
-                    class="flex items-center {{ $confirmation ? 'justify-center' : 'justify-between' }} border-b border-gray-100 contrast-more:border-black px-5 py-4 md:px-7"
+                    class="flex items-center {{ $confirmation ? 'justify-center' : 'justify-between' }} border-b border-border-subtle contrast-more:border-contrast px-5 py-4 md:px-7"
                 >
                     @isset($header)
                         {!! $header !!}
                     @elseif($title)
-                        <h3 id="{!! $titleId !!}" class="text-lg font-semibold {{ $confirmation ? 'text-center' : '' }}">{{ $title }}</h3>
+                        <h3 id="{!! $titleId !!}" class="text-preamble font-semibold {{ $confirmation ? 'text-center' : '' }}">{{ $title }}</h3>
                     @endif
 
                     @if(!$confirmation)
                         <x-ui.icon size="sm" type="boxed" element="button" x-on:click="open = false" aria-label="Close modal" pill>
-                            <x-heroicon-o-x-mark class="size-5" />
+                            <x-heroicon-o-x-mark />
                         </x-ui.icon>
                     @endif
                 </div>
             @endif
 
-            <div class="flex grow flex-col overflow-y-auto p-5 md:p-7 space-y-4 {{ $confirmation ? 'items-center justify-center text-center' : '' }}">
+            <div class="flex grow flex-col overflow-y-auto p-5 md:p-7 space-y-default {{ $confirmation ? 'items-center justify-center text-center' : '' }}">
                 {{ $slot }}
 
                 @if($confirmation)
-                    <div class="flex items-center justify-center gap-3">
+                    <div class="flex items-center justify-center gap-default">
                         <x-ui.button theme-type="outline" theme-color="secondary" x-on:click="handleReject()" type="button">
                             {{ $rejectLabel }}
                         </x-ui.button>
@@ -72,7 +72,7 @@
             </div>
 
             @if(isset($footer))
-                <div class="flex items-center justify-end gap-3 border-t border-gray-100 contrast-more:border-black px-5 py-4 md:px-7">
+                <div class="flex items-center justify-end gap-default border-t border-border-subtle contrast-more:border-contrast px-5 py-4 md:px-7">
                     {{ $footer }}
                 </div>
             @endif

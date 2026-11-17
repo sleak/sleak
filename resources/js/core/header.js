@@ -102,12 +102,12 @@ export function header(isTransparent = false, isDark = false, hasHeaderTop = fal
         get headerInnerDynamicClasses() {
             return {
                 'backdrop-blur-xl backdrop-saturate-200 contrast-more:backdrop-transparent': this.scrolled,
-                'bg-gray-100/80': !this.isDark && !this.isTransparent && this.scrolled,
-                'bg-gray-900/80 dark:bg-gray-100/80': this.isDark && !this.isTransparent && this.scrolled,
-                'bg-white': !this.isDark && !this.isTransparent,
-                'bg-gray-900 dark:bg-gray-100': this.isDark && !this.isTransparent,
-                'bg-transparent contrast-more:bg-white border-gray-300/30': !this.scrolled && this.isTransparent,
-                'bg-white/80': this.isTransparent && this.scrolled,
+                'bg-subtle': !this.isDark && !this.isTransparent && this.scrolled,
+                'bg-inverse bg-subtle': this.isDark && !this.isTransparent && this.scrolled,
+                'bg-page': !this.isDark && !this.isTransparent,
+                'bg-inverse bg-subtle': this.isDark && !this.isTransparent,
+                'bg-transparent contrast-more:bg-page border-border-default': !this.scrolled && this.isTransparent,
+                'bg-page': this.isTransparent && this.scrolled,
                 'dark': (!this.scrolled && this.isDark && this.isTransparent) || (this.isDark && !this.isTransparent)
             };
         },

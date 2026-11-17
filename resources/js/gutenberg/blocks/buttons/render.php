@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Blade;
 echo Blade::render('
     <x-organizers.buttons
         :wrap="$attributes->wrap ?? true"
-        :gap="$attributes->gap ?? \'3\'"
+        :gap="$attributes->gap ?? \'default\'"
         :vertical-align="$attributes->verticalAlign ?? \'center\'"
         :justify="$attributes->justify ?? null"
         :class="$attributes->className ?? false"

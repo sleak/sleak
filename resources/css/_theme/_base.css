@@ -3,7 +3,7 @@ html {
 }
 
 body {
-    @apply h-full bg-white dark:bg-gray-50 text-gray-900;
+    @apply h-full bg-page text-primary;
 }
 
 /* Ensure first section is not hidden under transparent header */

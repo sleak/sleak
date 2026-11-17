@@ -11,13 +11,14 @@ import {
 
 import { 
     PanelBody, 
-    RangeControl,
+    SelectControl,
     Button
 } from '@wordpress/components';
 
 import { useDispatch } from '@wordpress/data';
 import { Grid } from '@parity/components';
 import { __ } from '@wordpress/i18n';
+import { GAP_OPTIONS, gapValue } from '@utilities/gapClasses';
 import { TEMPLATES, getColumnsTemplate, getColumnsTemplateLock } from './templates';
 
 const ALLOWED_BLOCKS = ['sleak/grid-column'];
@@ -63,45 +64,35 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
             <InspectorControls>
                 <PanelBody title={__('Gap Settings', 'sleak')} initialOpen={true}>
-                    <RangeControl
+                    <SelectControl
                         label={__('Gap', 'sleak')}
-                        value={gap}
-                        onChange={(value) => setAttributes({ gap: value === undefined ? null : value })}
-                        min={0}
-                        max={12}
-                        allowReset={true}
+                        value={gapValue(gap, 'relaxed')}
+                        options={GAP_OPTIONS}
+                        onChange={(value) => setAttributes({ gap: value })}
                     />
-                    <RangeControl
+                    <SelectControl
                         label={__('Gap (Small)', 'sleak')}
-                        value={gapSm}
-                        onChange={(value) => setAttributes({ gapSm: value === undefined ? null : value })}
-                        min={0}
-                        max={12}
-                        allowReset={true}
+                        value={gapValue(gapSm, '')}
+                        options={[{ label: __('Inherit', 'sleak'), value: '' }, ...GAP_OPTIONS]}
+                        onChange={(value) => setAttributes({ gapSm: value || null })}
                     />
-                    <RangeControl
+                    <SelectControl
                         label={__('Gap (Medium)', 'sleak')}
-                        value={gapMd}
-                        onChange={(value) => setAttributes({ gapMd: value === undefined ? null : value })}
-                        min={0}
-                        max={12}
-                        allowReset={true}
+                        value={gapValue(gapMd, '')}
+                        options={[{ label: __('Inherit', 'sleak'), value: '' }, ...GAP_OPTIONS]}
+                        onChange={(value) => setAttributes({ gapMd: value || null })}
                     />
-                    <RangeControl
+                    <SelectControl
                         label={__('Gap (Large)', 'sleak')}
-                        value={gapLg}
-                        onChange={(value) => setAttributes({ gapLg: value === undefined ? null : value })}
-                        min={0}
-                        max={12}
-                        allowReset={true}
+                        value={gapValue(gapLg, '')}
+                        options={[{ label: __('Inherit', 'sleak'), value: '' }, ...GAP_OPTIONS]}
+                        onChange={(value) => setAttributes({ gapLg: value || null })}
                     />
-                    <RangeControl
+                    <SelectControl
                         label={__('Gap (Extra Large)', 'sleak')}
-                        value={gapXl}
-                        onChange={(value) => setAttributes({ gapXl: value === undefined ? null : value })}
-                        min={0}
-                        max={12}
-                        allowReset={true}
+                        value={gapValue(gapXl, '')}
+                        options={[{ label: __('Inherit', 'sleak'), value: '' }, ...GAP_OPTIONS]}
+                        onChange={(value) => setAttributes({ gapXl: value || null })}
                     />
                 </PanelBody>
             </InspectorControls>

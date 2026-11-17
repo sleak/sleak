@@ -20,9 +20,9 @@
                 x-bind:aria-label="getDisplayText()"
                 x-bind:aria-expanded="isOpen || openedWithKeyboard"
             >
-                <span class="text-sm w-full font-normal text-start overflow-hidden text-ellipsis whitespace-nowrap" x-text="getDisplayText()"></span>
+                <span class="text-interface w-full font-regular text-start overflow-hidden text-ellipsis whitespace-nowrap" x-text="getDisplayText()"></span>
 
-                <x-heroicon-o-chevron-down class="size-5 text-gray-600 flex-shrink-0" aria-hidden="true" />
+                <x-heroicon-o-chevron-down class="size-5 text-muted flex-shrink-0" aria-hidden="true" />
             </button>
 
             <input
@@ -58,30 +58,30 @@
                     <x-forms.input type="search" name="searchField" aria-label="Search" placeholder="Search" :size="$size" leading-icon="magnifying-glass" />
                 </div>
 
-                <li class="hidden px-4 py-2 text-sm text-gray-500 rounded-md" x-ref="noResultsMessage">
+                <li class="hidden px-4 py-2 text-interface text-muted rounded-subtle" x-ref="noResultsMessage">
                     <span>{!! __('No matches found', 'sleak') !!}</span>
                 </li>
             @endif
 
-            <ul class="flex max-h-80 flex-col overflow-y-auto gap-1">
+            <ul class="flex max-h-80 flex-col overflow-y-auto gap-subtle">
                 <template x-for="(item, index) in displayOptions" x-bind:key="item.value">
                     @if($multiple)
                         <li 
                             class="combobox-option"
                         >
                             <label 
-                                class="combobox-label-wrapper flex items-center gap-2 cursor-pointer px-4 py-3 hover:bg-gray-50 rounded-md"
+                                class="combobox-label-wrapper flex items-center gap-compact cursor-pointer px-4 py-3 hover:bg-page rounded-subtle"
                                 x-bind:for="'checkboxOption-' + {{ json_encode($uniqueId) }} + '-' + index">
                                 
                                 <x-forms.checkbox-radio type="checkbox" :size="$size" :state="$state" x-bind:id="'checkboxOption-' + {{ json_encode($uniqueId) }} + '-' + index" />
 
-                                <span class="text-sm font-medium text-gray-900" x-text="item.label"></span>
+                                <span class="text-interface font-medium text-primary" x-text="item.label"></span>
                             </label>
                         </li>
                     @else
                         <li 
-                            class="combobox-option inline-flex justify-between gap-6 px-4 py-2 text-sm text-gray-900 hover:bg-gray-50 focus-visible:bg-gray-50 focus-visible:outline-none cursor-pointer rounded-md"
-                            :class="selectedOption && selectedOption.value === item.value ? 'bg-gray-100 hover:bg-gray-100' : ''"
+                            class="combobox-option inline-flex justify-between gap-relaxed px-4 py-2 text-interface text-primary hover:bg-page focus-visible:bg-page focus-visible:outline-none cursor-pointer rounded-subtle"
+                            :class="selectedOption && selectedOption.value === item.value ? 'bg-subtle hover:bg-subtle' : ''"
                             role="option" 
                             x-on:click="setSelectedOption(item)" 
                             x-on:keydown.enter="setSelectedOption(item)" 
@@ -92,7 +92,7 @@
                             
                             <span class="sr-only" x-text="selectedOption && selectedOption.value === item.value ? 'selected' : null"></span>
                             
-                            <x-heroicon-o-check x-cloak x-show="selectedOption && selectedOption.value === item.value" class="size-5 text-current-500" aria-hidden="true" />
+                            <x-heroicon-o-check x-cloak x-show="selectedOption && selectedOption.value === item.value" class="size-5 text-current" aria-hidden="true" />
                         </li>
                     @endif
                 </template>
@@ -102,7 +102,7 @@
 </div>
 
 @if($message && ($state === 'error' || $state === 'success'))
-    <p class="mt-1 text-sm {{ $state === 'error' ? 'text-red-600' : 'text-pine-needles-600' }}">
+    <p class="mt-1 text-interface {{ $state === 'error' ? 'text-brand-error-deep' : 'text-brand-success-deep' }}">
         {!! $message !!}
     </p>
 @endif

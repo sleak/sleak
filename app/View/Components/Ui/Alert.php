@@ -41,26 +41,24 @@ class Alert extends ParityComponent
     public static function compose(): array
     {
         return Component::make('alert')
-            ->classes('rounded-lg border p-4 contrast-more:ring-1 contrast-more:ring-black')
+            ->classes('rounded-default border p-4 contrast-more:ring-1 contrast-more:ring-contrast')
             ->match('type')
-                ->case('info')->classes('bg-blue-50 border-blue-200')->end()
-                ->case('success')->classes('bg-green-50 border-green-200')->end()
-                ->case('warning')->classes('bg-orange-50 border-orange-200')->end()
-                ->case('error')->classes('bg-red-50 border-red-200')->end()
-                ->case('current')->classes('bg-current-50 border-current-200')->end()
+                ->case('info')->classes('bg-brand-info-faint border-brand-info-subtle')->end()
+                ->case('success')->classes('bg-brand-success-faint border-brand-success-subtle')->end()
+                ->case('warning')->classes('bg-brand-warning-faint border-brand-warning-subtle')->end()
+                ->case('error')->classes('bg-brand-error-faint border-brand-error-subtle')->end()
                 ->end()
             ->children([
                 Node::make('wrapper', tag: 'div')
-                    ->classes('flex items-start gap-x-3')
+                    ->classes('flex items-start gap-x-default')
                     ->children([
                         Node::make('icon', tag: 'div')
                             ->classes('leading-none')
                             ->match('type')
-                                ->case('info')->classes('text-blue-600')->end()
-                                ->case('success')->classes('text-green-600')->end()
-                                ->case('warning')->classes('text-orange-600')->end()
-                                ->case('error')->classes('text-red-600')->end()
-                                ->case('current')->classes('text-current-600')->end()
+                                ->case('info')->classes('text-brand-info-deep')->end()
+                                ->case('success')->classes('text-brand-success-deep')->end()
+                                ->case('warning')->classes('text-brand-warning-deep')->end()
+                                ->case('error')->classes('text-brand-error-deep')->end()
                                 ->end()
                             ->component('ui.icon')
                                 ->from('type')
@@ -69,18 +67,16 @@ class Alert extends ParityComponent
                                     'success' => 'heroicon-o-check-circle',
                                     'warning' => 'heroicon-o-exclamation-triangle',
                                     'error' => 'heroicon-o-x-circle',
-                                    'current' => 'heroicon-o-information-circle',
                                 ])
                                 ->class('size-7')
                                 ->end(),
                         Node::make('content', tag: 'div')
-                            ->classes('flex-1 space-nested-y-1 space-y-1')
+                            ->classes('flex-1 space-nested-y-subtle space-y-subtle')
                             ->match('type')
-                                ->case('info')->classes('text-blue-800')->end()
-                                ->case('success')->classes('text-green-800')->end()
-                                ->case('warning')->classes('text-orange-800')->end()
-                                ->case('error')->classes('text-red-800')->end()
-                                ->case('current')->classes('text-current-800')->end()
+                                ->case('info')->classes('text-brand-info-deep')->end()
+                                ->case('success')->classes('text-brand-success-deep')->end()
+                                ->case('warning')->classes('text-brand-warning-deep')->end()
+                                ->case('error')->classes('text-brand-error-deep')->end()
                                 ->end()
                             ->slot(),
                     ]),

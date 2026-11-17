@@ -1,3 +1,3 @@
 .hf-message.hf-message-success {
-    @apply rounded-lg border p-4 contrast-more:ring-1 contrast-more:ring-black bg-green-50 border-green-200 mt-4;
+    @apply rounded-default border p-4 contrast-more:ring-1 contrast-more:ring-contrast bg-brand-success-faint border-brand-success-subtle mt-4;
 }

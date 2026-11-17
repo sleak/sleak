@@ -4,8 +4,8 @@ use Illuminate\Support\Facades\Blade;
 
 echo Blade::render('
     <x-organizers.container
-        :size="$attributes->size ?? \'7xl\'"
-        :vertical-spacing="$attributes->verticalSpacing ?? 6"
+        :size="$attributes->size ?? \'page\'"
+        :vertical-spacing="$attributes->verticalSpacing ?? \'relaxed\'"
         :no-vertical-spacing="$attributes->noVerticalSpacing ?? false"
         :no-horizontal-padding="$attributes->noHorizontalPadding ?? false"
         :fluid="$attributes->fluid ?? false"

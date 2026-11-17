@@ -26,14 +26,14 @@ export default function Edit({ attributes, setAttributes }) {
 
     // Map WordPress color slugs to plain card themeColor values (sync with Laravel PlainCard component)
     const colorSlugMapping = {
-        'primary-100': 'primary',
-        'secondary-100': 'secondary',
-        'green-100': 'success',
-        'orange-100': 'warning',
-        'red-100': 'danger',
-        'blue-100': 'info',
-        'gray-900': 'dark-gray',
-        'gray-100': 'gray',
+        'brand-primary-subtle': 'primary',
+        'brand-secondary-subtle': 'secondary',
+        'brand-success-subtle': 'success',
+        'brand-warning-subtle': 'warning',
+        'brand-error-subtle': 'danger',
+        'brand-info-subtle': 'info',
+        'bg-inverse': 'dark-gray',
+        'bg-subtle': 'gray',
     };
 
     // Filter and map WordPress palette to plain card colors

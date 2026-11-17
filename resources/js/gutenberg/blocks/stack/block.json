@@ -20,7 +20,7 @@
         },
         "gap": {
             "type": "string",
-            "default": "3"
+            "default": "default"
         }
     }
 }

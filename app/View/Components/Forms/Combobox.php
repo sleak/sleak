@@ -229,16 +229,16 @@ class Combobox extends Component
         $classes = new ClassFactory();
 
         // Base wrapper classes
-        $classes->apply('w-full flex flex-col gap-1');
+        $classes->apply('w-full flex flex-col gap-subtle');
 
         // Size variants
         $sizeClasses = match ($this->size) {
-            'xs' => 'text-xs',
-            'sm' => 'text-sm',
-            'md' => 'text-sm',
-            'lg' => 'text-base',
-            'xl' => 'text-lg',
-            default => 'text-sm',
+            'xs' => 'text-caption',
+            'sm' => 'text-interface',
+            'md' => 'text-interface',
+            'lg' => 'text-body',
+            'xl' => 'text-preamble',
+            default => 'text-interface',
         };
         $classes->apply($sizeClasses);
 
@@ -261,12 +261,12 @@ class Combobox extends Component
 
         // Size variants for wrapper
         $sizeClasses = match ($this->size) {
-            'xs' => 'text-xs',
-            'sm' => 'text-sm',
-            'md' => 'text-sm',
-            'lg' => 'text-base',
-            'xl' => 'text-lg',
-            default => 'text-sm',
+            'xs' => 'text-caption',
+            'sm' => 'text-interface',
+            'md' => 'text-interface',
+            'lg' => 'text-body',
+            'xl' => 'text-preamble',
+            default => 'text-interface',
         };
         
         $classes->apply($sizeClasses);
@@ -274,24 +274,24 @@ class Combobox extends Component
         // State variants - border and background on wrapper (matching Input)
         switch ($this->state) {
             case 'error':
-                $classes->apply('border border-red-500 focus-within:ring-black');
+                $classes->apply('border border-brand-error focus-within:ring-accent');
                 break;
             case 'success':
-                $classes->apply('border border-pine-needles-500 focus-within:ring-black');
+                $classes->apply('border border-brand-success focus-within:ring-accent');
                 break;
             case 'disabled':
-                $classes->apply('border opacity-50 bg-gray-100 cursor-not-allowed');
+                $classes->apply('border opacity-50 bg-subtle cursor-not-allowed');
                 break;
             default:
-                $classes->apply('border border-gray-300 contrast-more:border-black focus-within:ring-current-500');
+                $classes->apply('border border-border-default contrast-more:border-contrast focus-within:ring-accent');
                 break;
         }
 
         // Background and rounded corners on wrapper (matching Input)
-        $classes->apply('rounded-lg bg-white');
+        $classes->apply('rounded-default bg-page');
 
         // Focus ring on wrapper when button is focused
-        $classes->apply('focus-within:ring-2 focus-within:ring-offset-1 ring-offset-white');
+        $classes->apply('focus-within:ring-2 focus-within:ring-offset-1 ring-offset-page');
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
@@ -304,28 +304,28 @@ class Combobox extends Component
         $classes = new ClassFactory();
 
         // Base button classes - minimal styling, matching Input component input styling
-        $classes->apply('w-full bg-transparent border-0 focus:outline-none transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-75 inline-flex items-center justify-between gap-2 whitespace-nowrap');
+        $classes->apply('w-full bg-transparent border-0 focus:outline-none transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-75 inline-flex items-center justify-between gap-compact whitespace-nowrap');
 
         // Size variants - padding based on size (matching Input)
         switch ($this->size) {
             case 'xs':
-                $classes->apply('py-1.5 text-xs');
+                $classes->apply('py-1.5 text-caption');
                 $classes->apply('pl-2 pr-2');
                 break;
             case 'sm':
-                $classes->apply('py-2 text-sm');
+                $classes->apply('py-2 text-interface');
                 $classes->apply('pl-3 pr-3');
                 break;
             case 'md':
-                $classes->apply('py-2.5 text-sm');
+                $classes->apply('py-2.5 text-interface');
                 $classes->apply('pl-4 pr-4');
                 break;
             case 'lg':
-                $classes->apply('py-3 text-base');
+                $classes->apply('py-3 text-body');
                 $classes->apply('pl-5 pr-5');
                 break;
             case 'xl':
-                $classes->apply('py-3.5 text-lg');
+                $classes->apply('py-3.5 text-preamble');
                 $classes->apply('pl-6 pr-6');
                 break;
         }
@@ -333,16 +333,16 @@ class Combobox extends Component
         // State variants - text color (matching Input)
         switch ($this->state) {
             case 'error':
-                $classes->apply('text-red-600 contrast-more:placeholder-red-400');
+                $classes->apply('text-brand-error-deep contrast-more:placeholder-brand-error');
                 break;
             case 'success':
-                $classes->apply('text-pine-needles-600 contrast-more:placeholder-pine-needles-400');
+                $classes->apply('text-brand-success-deep contrast-more:placeholder-brand-success');
                 break;
             case 'disabled':
-                $classes->apply('text-muted-foreground contrast-more:placeholder-gray-500');
+                $classes->apply('text-muted contrast-more:placeholder:text-muted');
                 break;
             default:
-                $classes->apply('text-gray-900 contrast-more:placeholder-gray-700');
+                $classes->apply('text-primary contrast-more:placeholder:text-secondary');
                 break;
         }
 
@@ -366,18 +366,18 @@ class Combobox extends Component
         $classes = new ClassFactory();
 
         // Base list classes
-        $classes->apply('absolute z-30 left-0 top-full mt-1 w-full flex max-h-80 flex-col overflow-hidden overflow-y-auto border bg-white rounded-lg shadow-lg p-2');
+        $classes->apply('absolute z-30 left-0 top-full mt-1 w-full flex max-h-80 flex-col overflow-hidden overflow-y-auto border bg-page rounded-default shadow-lg p-2');
 
         // State variants
         switch ($this->state) {
             case 'error':
-                $classes->apply('border-red-500');
+                $classes->apply('border-brand-error');
                 break;
             case 'success':
-                $classes->apply('border-pine-needles-500');
+                $classes->apply('border-brand-success');
                 break;
             default:
-                $classes->apply('border-gray-300 contrast-more:border-black');
+                $classes->apply('border-border-default contrast-more:border-contrast');
                 break;
         }
 

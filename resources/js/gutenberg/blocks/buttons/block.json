@@ -25,7 +25,7 @@
         },
         "gap": {
             "type": "string",
-            "default": "3"
+            "default": "default"
         },
         "verticalAlign": {
             "type": "string",

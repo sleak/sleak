@@ -39,12 +39,12 @@
             x-on:keydown.enter.prevent="$event.target.click()"
             x-on:keydown.space.prevent="$event.target.click()"
         >
-        <ul class="flex max-h-70 flex-col overflow-y-auto gap-1">
+        <ul class="flex max-h-70 flex-col overflow-y-auto gap-subtle">
             @if($hasSections)
                 @foreach($menuSections as $section)
                     @if(!empty($section['label']))
                         <li role="none" aria-hidden="true" class="px-2 pb-1 pt-1">
-                            <span class="px-2 text-xs font-bold uppercase tracking-wide text-gray-500">{{ $section['label'] }}</span>
+                            <span class="px-2 text-caption font-bold uppercase tracking-wide text-muted">{{ $section['label'] }}</span>
                         </li>
                     @endif
 
@@ -65,7 +65,7 @@
                                 @if(!empty($target)) target="{{ $target }}" @endif
                                 @if(!empty($rel)) rel="{{ $rel }}" @endif
                                 @if(!empty($ariaLabel)) aria-label="{{ $ariaLabel }}" @else aria-label="{{ $item['label'] }}" @endif
-                                class="flex items-center gap-2 px-4 py-2 text-base text-gray-900 hover:bg-gray-50 dark:hover:bg-gray-100 focus-visible:bg-gray-50 dark:focus-visible:bg-gray-800 focus-visible:outline-none cursor-pointer rounded-md"
+                                class="flex items-center gap-compact px-4 py-2 text-body text-primary hover:bg-page hover:bg-subtle focus-visible:bg-page focus-visible:bg-inverse focus-visible:outline-none cursor-pointer rounded-subtle"
                                 role="menuitem"
                                 tabindex="0"
                             >
@@ -83,7 +83,7 @@
             @endif
 
             @if(!$slot->isEmpty())
-                <li role="none" class="flex flex-col gap-1">
+                <li role="none" class="flex flex-col gap-subtle">
                     {{ $slot }}
                 </li>
             @endif

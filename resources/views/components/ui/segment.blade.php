@@ -14,14 +14,14 @@
                     @if ($row['hasHref'])
                         <a
                             {!! $row['linkAttrHtml'] !!}
-                            :class="isActive({{ $index }}) ? 'text-white' : 'text-gray-800'"
+                            :class="isActive({{ $index }}) ? 'text-on-inverse' : 'text-secondary'"
                             x-bind:aria-current="isActive({{ $index }}) ? 'page' : null"
                             @click="select({{ $index }}, @js($row['href']), $event)"
                         >{!! $row['label'] !!}</a>
                     @else
                         <button
                             {!! $row['buttonAttrHtml'] !!}
-                            :class="isActive({{ $index }}) ? 'text-white' : 'text-gray-800'"
+                            :class="isActive({{ $index }}) ? 'text-on-inverse' : 'text-secondary'"
                             @click="select({{ $index }}, '', $event)"
                         >{!! $row['label'] !!}</button>
                     @endif

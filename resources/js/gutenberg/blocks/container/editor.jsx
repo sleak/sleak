@@ -11,11 +11,11 @@ import { __ } from '@wordpress/i18n';
 import {
     PanelBody,
     SelectControl,
-    ToggleControl,
-    RangeControl
+    ToggleControl
 } from '@wordpress/components';
 
 import { Container } from '@parity/components';
+import { SPACE_OPTIONS, gapValue } from '@utilities/gapClasses';
 
 // Define the template for the container block
 const TEMPLATE = [
@@ -46,21 +46,12 @@ export default function Edit({ attributes, setAttributes }) {
                     <div style={{ marginBottom: '1rem' }}>
                         <SelectControl
                             label={__('Size', 'sleak')}
-                            value={size || '7xl'}
+                            value={size || 'page'}
                             options={[
-                                { label: 'Extra Small', value: 'xs' },
-                                { label: 'Small', value: 'sm' },
-                                { label: 'Medium', value: 'md' },
-                                { label: 'Large', value: 'lg' },
-                                { label: 'Extra Large', value: 'xl' },
-                                { label: '2XL', value: '2xl' },
-                                { label: '3XL', value: '3xl' },
-                                { label: '4XL', value: '4xl' },
-                                { label: '5XL', value: '5xl' },
-                                { label: '6XL', value: '6xl' },
-                                { label: '7XL', value: '7xl' },
-                                { label: '8XL', value: '8xl' },
-                                { label: '9XL', value: '9xl' },
+                                { label: 'Prose', value: 'prose' },
+                                { label: 'Content', value: 'content' },
+                                { label: 'Page', value: 'page' },
+                                { label: 'Wide', value: 'wide' },
                             ]}
                             onChange={(value) => setAttributes({ size: value })}
                         />
@@ -90,12 +81,11 @@ export default function Edit({ attributes, setAttributes }) {
                         />
 
                         {!noVerticalSpacing && (
-                            <RangeControl
+                            <SelectControl
                                 label={__('Vertical Spacing', 'sleak')}
-                                value={verticalSpacing}
+                                value={gapValue(verticalSpacing)}
+                                options={SPACE_OPTIONS}
                                 onChange={(value) => setAttributes({ verticalSpacing: value })}
-                                min={0}
-                                max={12}
                             />
                         )}
                     </div>

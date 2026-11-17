@@ -38,13 +38,13 @@ class TaxonomyFields extends Field
                 ->setConfig('allowed_variants', ['500'])
                 ->setConfig('allow_null', true)
                 ->setConfig('color_mapping', [
-                    'primary' => 'primary-500',
-                    'secondary' => 'secondary-500',
-                    'success' => 'green-500',
-                    'danger' => 'red-500',
-                    'warning' => 'orange-500',
-                    'info' => 'blue-500',
-                    'default' => 'gray-900',
+                    'primary' => 'brand-primary',
+                    'secondary' => 'brand-secondary',
+                    'success' => 'brand-success',
+                    'danger' => 'brand-error',
+                    'warning' => 'brand-warning',
+                    'info' => 'brand-info',
+                    'default' => 'text-primary',
                 ]);
 
         return $taxonomyFields->build();

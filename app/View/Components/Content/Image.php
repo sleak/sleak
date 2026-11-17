@@ -237,8 +237,8 @@ class Image extends Component
         }
 
         $classes = new ClassFactory();
-        $classes->apply('absolute bottom-3 z-10 max-w-[min(85%,20rem)] rounded-lg bg-black/50 backdrop-blur-md text-white px-3 py-2 text-sm');
-        $classes->apply('[&_a]:text-white [&_a]:underline');
+        $classes->apply('absolute bottom-3 z-10 max-w-[min(85%,20rem)] rounded-default bg-scrim text-on-inverse px-3 py-2 text-interface');
+        $classes->apply('[&_a]:text-on-inverse [&_a]:underline');
 
         if ($this->captionIsInsideLeft) {
             $classes->apply('left-3');
@@ -516,7 +516,7 @@ class Image extends Component
         $classes->apply('object-' . $this->objectFit);
 
         if ($this->rounded) {
-            $classes->apply('rounded-xl');
+            $classes->apply('rounded-large');
         }
 
         if ($this->class) {
@@ -596,7 +596,7 @@ class Image extends Component
         $attr->add('data-component', 'image');
 
         $classes = new ClassFactory();
-        $classes->apply('space-y-2');
+        $classes->apply('space-y-compact');
 
         if ($this->fillContainer) {
             $classes->apply('w-full h-full');

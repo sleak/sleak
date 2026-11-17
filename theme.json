@@ -1,5 +1,5 @@
 {
-    "__preprocessed__": "This file is used to build the theme.json file in the `public/build/assets` directory. The built artifact includes Tailwind's colors, fonts, and font sizes.",
+    "__preprocessed__": "This file is used to build the theme.json file in the `public/build/assets` directory. The palette and font sizes are semantic only.",
     "$schema": "https://schemas.wp.org/trunk/theme.json",
     "version": 3,
     "settings": {
@@ -17,7 +17,119 @@
             "defaultDuotone": false,
             "defaultGradients": false,
             "defaultPalette": false,
-            "duotone": []
+            "duotone": [],
+            "palette": [
+                {
+                    "slug": "brand-primary",
+                    "name": "Primary",
+                    "color": "oklch(0.6004 0.2391 326)"
+                },
+                {
+                    "slug": "accent",
+                    "name": "Accent",
+                    "color": "oklch(0.6004 0.2391 326)"
+                },
+                {
+                    "slug": "brand-secondary",
+                    "name": "Secondary",
+                    "color": "oklch(0.6103 0.1332 246)"
+                },
+                {
+                    "slug": "brand-info",
+                    "name": "Info",
+                    "color": "oklch(0.6230 0.2140 259.815)"
+                },
+                {
+                    "slug": "brand-success",
+                    "name": "Success",
+                    "color": "oklch(0.7200 0.2190 149.579)"
+                },
+                {
+                    "slug": "brand-warning",
+                    "name": "Warning",
+                    "color": "oklch(0.7050 0.2130 47.604)"
+                },
+                {
+                    "slug": "brand-error",
+                    "name": "Error",
+                    "color": "oklch(0.6370 0.2140 25.331)"
+                },
+                {
+                    "slug": "brand-primary-subtle",
+                    "name": "Primary subtle",
+                    "color": "oklch(0.9401 0.0717 326)"
+                },
+                {
+                    "slug": "brand-secondary-subtle",
+                    "name": "Secondary subtle",
+                    "color": "oklch(0.9415 0.0400 246)"
+                },
+                {
+                    "slug": "brand-info-subtle",
+                    "name": "Info subtle",
+                    "color": "oklch(0.9435 0.0642 259.815)"
+                },
+                {
+                    "slug": "brand-success-subtle",
+                    "name": "Success subtle",
+                    "color": "oklch(0.9580 0.0657 149.579)"
+                },
+                {
+                    "slug": "brand-warning-subtle",
+                    "name": "Warning subtle",
+                    "color": "oklch(0.9557 0.0639 47.604)"
+                },
+                {
+                    "slug": "brand-error-subtle",
+                    "name": "Error subtle",
+                    "color": "oklch(0.9456 0.0642 25.331)"
+                },
+                {
+                    "slug": "brand-primary-darker",
+                    "name": "Primary darker",
+                    "color": "oklch(0.3602 0.2391 326)"
+                },
+                {
+                    "slug": "brand-secondary-darker",
+                    "name": "Secondary darker",
+                    "color": "oklch(0.3662 0.1332 246)"
+                },
+                {
+                    "slug": "brand-success-darker",
+                    "name": "Success darker",
+                    "color": "oklch(0.4320 0.2190 149.579)"
+                },
+                {
+                    "slug": "brand-warning-darker",
+                    "name": "Warning darker",
+                    "color": "oklch(0.4230 0.2130 47.604)"
+                },
+                {
+                    "slug": "brand-error-darker",
+                    "name": "Error darker",
+                    "color": "oklch(0.3822 0.2140 25.331)"
+                },
+                {
+                    "slug": "bg-subtle",
+                    "name": "Subtle",
+                    "color": "oklch(96.8% 0.007 247.896)"
+                },
+                {
+                    "slug": "bg-inverse",
+                    "name": "Inverse",
+                    "color": "oklch(20.8% 0.042 265.755)"
+                },
+                {
+                    "slug": "text-primary",
+                    "name": "Text",
+                    "color": "oklch(20.8% 0.042 265.755)"
+                },
+                {
+                    "slug": "bg-muted",
+                    "name": "Muted",
+                    "color": "oklch(92.9% 0.013 255.508)"
+                }
+            ]
         },
         "custom": {
             "spacing": {},
@@ -28,11 +140,85 @@
         },
         "spacing": {
             "padding": true,
-            "units": ["px", "%", "em", "rem", "vw", "vh"]
+            "units": [
+                "px",
+                "%",
+                "em",
+                "rem",
+                "vw",
+                "vh"
+            ]
         },
         "typography": {
             "defaultFontSizes": false,
-            "customFontSize": false
+            "customFontSize": false,
+            "fontSizes": [
+                {
+                    "slug": "caption",
+                    "name": "caption",
+                    "size": "clamp(0.6rem, 0.46rem + 0.28vw, 0.8rem)"
+                },
+                {
+                    "slug": "interface",
+                    "name": "interface",
+                    "size": "clamp(0.7rem, 0.48rem + 0.38vw, 0.9rem)"
+                },
+                {
+                    "slug": "body",
+                    "name": "body",
+                    "size": "clamp(0.8rem, 0.5rem + 0.52vw, 1.1rem)"
+                },
+                {
+                    "slug": "preamble",
+                    "name": "preamble",
+                    "size": "clamp(0.9rem, 0.6rem + 0.65vw, 1.2rem)"
+                },
+                {
+                    "slug": "heading-sm",
+                    "name": "heading-sm",
+                    "size": "clamp(1rem, 0.62rem + 0.82vw, 1.3rem)"
+                },
+                {
+                    "slug": "heading-md",
+                    "name": "heading-md",
+                    "size": "clamp(1.1rem, 0.65rem + 1.05vw, 1.4rem)"
+                },
+                {
+                    "slug": "heading-lg",
+                    "name": "heading-lg",
+                    "size": "clamp(1.3rem, 0.7rem + 1.35vw, 1.5rem)"
+                },
+                {
+                    "slug": "heading-xl",
+                    "name": "heading-xl",
+                    "size": "clamp(1.5rem, 0.75rem + 1.7vw, 2.2rem)"
+                },
+                {
+                    "slug": "display-sm",
+                    "name": "display-sm",
+                    "size": "clamp(1.9rem, 0.8rem + 2.15vw, 2.8rem)"
+                },
+                {
+                    "slug": "display-md",
+                    "name": "display-md",
+                    "size": "clamp(2.1rem, 0.9rem + 2.6vw, 3rem)"
+                },
+                {
+                    "slug": "display-lg",
+                    "name": "display-lg",
+                    "size": "clamp(2.6rem, 1rem + 3.1vw, 3.5rem)"
+                },
+                {
+                    "slug": "display-xl",
+                    "name": "display-xl",
+                    "size": "clamp(3.1rem, 1.2rem + 3.9vw, 4rem)"
+                },
+                {
+                    "slug": "display-2xl",
+                    "name": "display-2xl",
+                    "size": "clamp(4rem, 1.4rem + 5vw, 5rem)"
+                }
+            ]
         }
     }
 }

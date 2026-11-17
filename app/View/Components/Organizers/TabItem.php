@@ -44,7 +44,7 @@ class TabItem extends ParityComponent
             ->classes('leading-relaxed')
             ->children([
                 Node::make('inner', tag: 'div')
-                    ->classes('space-y-4 space-nested-y-4')
+                    ->classes('space-y-default space-nested-y-default')
                     ->slot(),
             ])
             ->toSchema();

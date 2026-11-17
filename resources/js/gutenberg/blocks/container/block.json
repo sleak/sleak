@@ -20,11 +20,11 @@
         },
         "size": {
             "type": "string",
-            "default": "7xl"
+            "default": "page"
         },
         "verticalSpacing": {
-            "type": "number",
-            "default": 6
+            "type": "string",
+            "default": "relaxed"
         },
         "noVerticalSpacing": {
             "type": "boolean",

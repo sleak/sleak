@@ -2,13 +2,13 @@
 
 @section('content')
     <x-organizers.section size="2xl" class="min-h-[60vh] flex items-center">
-        <x-organizers.container size="3xl" vertical-spacing="6" class="text-center">
+        <x-organizers.container size="prose" vertical-spacing="relaxed" class="text-center">
             <div class="mb-6">
-                @svg('general.404', 'w-full max-w-[500px] h-auto text-primary-600 mx-auto')
+                @svg('general.404', 'w-full max-w-[500px] h-auto text-brand-primary mx-auto')
             </div>
 
-            <div class="space-y-1">
-                <x-ui.heading :level="5" class="text-primary-600 font-bold">
+            <div class="space-y-subtle">
+                <x-ui.heading :level="5" class="text-brand-primary font-bold">
                     {!! __('Page not found', 'sleak') !!}
                 </x-ui.heading>
 
@@ -17,7 +17,7 @@
                 </x-ui.heading>
             </div>
 
-            <div class="flex items-center justify-center gap-4">
+            <div class="flex items-center justify-center gap-default">
                 <x-ui.button theme-color="primary" :link="['href' => home_url('/')]" chevron>
                     {!! __('Go to homepage', 'sleak') !!}
                 </x-ui.button>

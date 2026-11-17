@@ -137,7 +137,7 @@ class Video extends Block
      * @var array
      */
     public $template = [
-        'core/heading' => ['placeholder' => 'Heading', 'level' => 2, 'fontSize' => '4xl'],
+        'core/heading' => ['placeholder' => 'Heading', 'level' => 2, 'fontSize' => 'heading-xl'],
         'core/paragraph' => ['placeholder' => 'Paragraph'],
     ];
 

@@ -4,10 +4,10 @@ use Illuminate\Support\Facades\Blade;
 
 echo Blade::render('
     <x-organizers.half-container
-        :size="$attributes->size ?? \'7xl\'"
+        :size="$attributes->size ?? \'page\'"
         :align="$attributes->align ?? \'left\'"
         :text-align="$attributes->textAlign ?? null"
-        :vertical-spacing="$attributes->verticalSpacing ?? 6"
+        :vertical-spacing="$attributes->verticalSpacing ?? \'relaxed\'"
         :no-vertical-spacing="$attributes->noVerticalSpacing ?? false"
         :class="$attributes->className ?? false"
     >

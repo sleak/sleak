@@ -1,11 +1,18 @@
-/* Space nested-y utilities for Gutenberg editor using Tailwind spacing scale */
-/* Handles nested spacing through Gutenberg wrapper divs (3 levels deep) */
+/* Space nested-y utilities for Gutenberg editor using the space roles. */
+/* Handles nested spacing through Gutenberg wrapper divs (3 levels deep). */
 
-$space-nested-scale: (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12);
+$space-nested-scale: (
+    "none": var(--spacing-none),
+    "subtle": var(--spacing-subtle),
+    "compact": var(--spacing-compact),
+    "default": var(--spacing-default),
+    "relaxed": var(--spacing-relaxed),
+    "large": var(--spacing-large),
+);
 
 @layer utilities {
-    @each $i in $space-nested-scale {
-        $class: ".space-nested-y-#{$i}";
+    @each $name, $value in $space-nested-scale {
+        $class: ".space-nested-y-#{$name}";
         $child: "> *:not(style)";
         $child-2: "> *:not(style) > *:not(style)";
         $child-3: "> *:not(style) > *:not(style) > *:not(style)";
@@ -23,7 +30,7 @@ $space-nested-scale: (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12);
         #{$class} #{$adjacent},
         #{$class} #{$adjacent-2},
         #{$class} #{$adjacent-3} {
-            margin-top: #{if($i == 0, 0, "calc(var(--spacing) * #{$i})")} !important;
+            margin-top: #{$value} !important;
             margin-bottom: 0 !important;
         }
     }

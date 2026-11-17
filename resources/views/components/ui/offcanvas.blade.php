@@ -19,7 +19,7 @@
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         x-on:click="open = false"
-        class="z-90 fixed inset-0 bg-gray-700/75 dark:bg-gray-300/50 backdrop-blur-xs"
+        class="z-90 fixed inset-0 bg-scrim
         aria-hidden="true"
     ></div>
 
@@ -35,31 +35,31 @@
         tabindex="-1"
         role="dialog"
         aria-labelledby="{{ $titleId }}"
-        class="fixed z-100 flex flex-col bg-white shadow-lg will-change-transform rounded-xl contrast-more:ring-1 contrast-more:ring-black"
+        class="fixed z-100 flex flex-col bg-page shadow-lg will-change-transform rounded-large contrast-more:ring-1 contrast-more:ring-contrast"
         x-bind:class="containerClasses"
     >
         @if($title || isset($header))
             <div
-                class="flex min-h-16 flex-none items-center justify-between border-b border-gray-100 contrast-more:border-black px-5 md:px-7"
+                class="flex min-h-16 flex-none items-center justify-between border-b border-border-subtle contrast-more:border-contrast px-5 md:px-7"
             >
                 @isset($header)
                     {!! $header !!}
                 @elseif($title)
-                    <x-ui.heading :level="3" size="xl" id="{!! $titleId !!}">{{ $title }}</x-ui.heading>
+                    <x-ui.heading :level="3" size="heading-sm" id="{!! $titleId !!}">{{ $title }}</x-ui.heading>
                 @endif
                 
                 <x-ui.icon size="sm" type="boxed" element="button" x-on:click="open = false" aria-label="Close offcanvas" pill>
-                    <x-heroicon-o-x-mark class="size-5" />
+                    <x-heroicon-o-x-mark />
                 </x-ui.icon>
             </div>
         @endif
 
-        <div class="flex grow flex-col overflow-y-auto p-5 md:p-7 space-y-4">
+        <div class="flex grow flex-col overflow-y-auto p-5 md:p-7 space-y-default">
             {!! $slot !!}
         </div>
 
         @isset($footer)
-            <div class="flex items-center justify-end gap-3 border-t border-gray-100 contrast-more:border-black px-5 py-4 md:px-7">
+            <div class="flex items-center justify-end gap-default border-t border-border-subtle contrast-more:border-contrast px-5 py-4 md:px-7">
                 {!! $footer !!}
             </div>
         @endisset

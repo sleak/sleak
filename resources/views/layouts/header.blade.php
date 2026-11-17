@@ -17,9 +17,9 @@
         @endif
 
         <div class="{{ $headerInnerClasses }}" :class="headerInnerDynamicClasses">
-            <x-organizers.container size="8xl">
+            <x-organizers.container size="wide">
                 <div class="flex items-center justify-between">
-                    <div class="flex lg:flex-1 gap-x-4">
+                    <div class="flex lg:flex-1 gap-x-default">
                         <a href="{{ home_url('/') }}" aria-label="{!! $siteName !!}">
                             @svg('logotypes.sleak', 'h-7 w-auto')
                         </a>
@@ -29,14 +29,14 @@
                         </a>
                     </div>
 
-                    <div class="flex items-center gap-6">
+                    <div class="flex items-center gap-relaxed">
                         <div class="hidden lg:block">
                             <x-modules.primary-navigation />
                         </div>
 
-                        <div class="h-4 w-px bg-gray-400 dark:bg-gray-600 hidden lg:block"></div>
+                        <div class="h-4 w-px bg-border-default hidden lg:block"></div>
 
-                        <div class="items-center gap-2 hidden sm:flex">
+                        <div class="items-center gap-compact hidden sm:flex">
                             <x-ui.icon element="button" :aria-label="__('Search', 'sleak')" x-bind:aria-expanded="searchOpen ? 'true' : 'false'" aria-haspopup="dialog" aria-controls="offcanvas-search" @click="openOffcanvas('offcanvas-search')" cursor="pointer">
                                 <x-heroicon-o-magnifying-glass />
                             </x-ui.icon>
@@ -53,14 +53,14 @@
                         <div class="hidden lg:block">
                             <x-ui.button theme-color="primary" :link="['href' => route('styleguide')]">
                                 <x-ui.icon size="xs" class="mr-2">
-                                    <x-heroicon-o-paint-brush class="size-4" />
+                                    <x-heroicon-o-paint-brush />
                                 </x-ui.icon>
 
                                 <span>{!! __('Style guide', 'sleak') !!}</span>
                             </x-ui.button>
                         </div>
 
-                        <div class="h-4 w-px bg-gray-400 dark:bg-gray-600 hidden sm:block"></div>
+                        <div class="h-4 w-px bg-border-default hidden sm:block"></div>
 
                         <x-ui.theme-switcher />
 
@@ -97,7 +97,7 @@
         <x-slot name="header">
             @set($titleId, $component->titleId())
             
-            <x-ui.heading :level="3" size="xl" :id="$titleId" class="flex items-center gap-2">
+            <x-ui.heading :level="3" size="heading-sm" :id="$titleId" class="flex items-center gap-compact">
                 <x-ui.icon class="mr-2">
                     <x-heroicon-o-heart />
 

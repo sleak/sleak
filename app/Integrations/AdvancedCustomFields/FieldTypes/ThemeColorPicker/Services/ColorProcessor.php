@@ -274,11 +274,38 @@ class ColorProcessor
             ];
         }
 
-        // Try to match pattern: {base}-{variant}
         if (preg_match('/^(.+)-(\d+)$/', $slug, $matches)) {
             return [
                 'base'    => $matches[1],
                 'variant' => $matches[2],
+            ];
+        }
+
+        $steps = [
+            'faint' => '50',
+            'subtle' => '100',
+            'deep' => '800',
+            'darker' => '900',
+        ];
+
+        $surfaces = [
+            'bg-subtle' => '100',
+            'bg-muted' => '200',
+            'bg-inverse' => '900',
+            'text-primary' => '500',
+        ];
+
+        if (isset($surfaces[$slug])) {
+            return [
+                'base'    => $slug,
+                'variant' => $surfaces[$slug],
+            ];
+        }
+
+        if (preg_match('/^(brand-(?:primary|secondary|info|success|warning|error))(?:-([a-z]+))?$/', $slug, $matches)) {
+            return [
+                'base'    => $matches[1],
+                'variant' => isset($matches[2], $steps[$matches[2]]) ? $steps[$matches[2]] : '500',
             ];
         }
 

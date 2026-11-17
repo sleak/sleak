@@ -10,8 +10,8 @@
     @endif
 @endnoposts
 
-<div class="flex gap-4 md:gap-6 items-end mb-5">
-    <InnerBlocks template="{{ $block->template }}" templateLock="insert" class="space-y-2 flex-1" />
+<div class="flex gap-default md:gap-relaxed items-end mb-5">
+    <InnerBlocks template="{{ $block->template }}" templateLock="insert" class="space-y-compact flex-1" />
 
     <div class="hidden md:!inline-flex ml-auto">
         <x-ui.button :link="['href' => '#']" theme-color="primary" arrow>
@@ -21,7 +21,7 @@
 </div>
 
 @if ($appearance === 'grid')
-    <x-organizers.grid element="ul" cols="1" cols-sm="2" cols-lg="3" gap="4" gap-lg="6">
+    <x-organizers.grid element="ul" cols="1" cols-sm="2" cols-lg="3" gap="default">
         @posts
             @includeFirst(['partials.post-types.content-' . get_post_type(), 'partials.post-types.content'], ['element' => 'li'])
         @endposts

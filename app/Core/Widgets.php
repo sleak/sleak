@@ -9,9 +9,9 @@ use function Roots\view;
 class Widgets
 {
     private $config = [
-        'before_widget' => '<div class="space-y-3 %1$s %2$s">',
+        'before_widget' => '<div class="space-y-default %1$s %2$s">',
         'after_widget'  => '</div>',
-        'before_title'  => '<div class="text-md font-semibold text-gray-800">',
+        'before_title'  => '<div class="text-md font-semibold text-primary">',
         'after_title'   => '</div>'
     ];
 

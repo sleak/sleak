@@ -274,7 +274,7 @@ class ImageSlider extends Component
     protected function buildImageClasses(): string
     {
         $classes = new ClassFactory();
-        $classes->apply('w-full object-cover rounded-lg border border-gray-100');
+        $classes->apply('w-full object-cover rounded-default border border-border-subtle');
 
         if ($this->aspectRatio === 'auto') {
             $classes->apply('h-auto');

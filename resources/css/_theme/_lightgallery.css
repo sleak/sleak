@@ -1,6 +1,6 @@
 .lg-container {
     .lg-backdrop {
-        @apply bg-black/70 dark:bg-white/50 backdrop-blur-lg;
+        @apply bg-scrim
     }
     
     .lg-outer .lg-thumb-outer {
@@ -8,10 +8,10 @@
     }
 
     .lg-object.lg-image {
-        @apply rounded-xl;
+        @apply rounded-large;
     }
 
     .lg-outer .lg-thumb-item.active, .lg-outer .lg-thumb-item:hover {
-        @apply border-primary-500;
+        @apply border-brand-primary;
     }
 }

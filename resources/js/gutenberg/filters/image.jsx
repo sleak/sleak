@@ -145,7 +145,7 @@ const withFocalPointPreview = createHigherOrderComponent((BlockListBlock) => {
             '[&_img]:object-cover',
             '[&_img]:object-[calc(var(--focal-x)*100%)_calc(var(--focal-y)*100%)]',
             hasSizeFull && '[&_img]:w-full [&_img]:h-full',
-            hasRounded && '[&_img]:rounded-xl',
+            hasRounded && '[&_img]:rounded-large',
         ].filter(Boolean).join(' ');
 
         return (
