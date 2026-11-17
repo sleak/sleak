@@ -133,7 +133,6 @@ class Header extends Composer
      */
     protected function buildHeaderInnerClasses(): string
     {
-        $isTransparent = $this->headerSettings['type'] === 'transparent';
         $isDark = $this->headerSettings['theme'] === 'dark';
 
         $innerClasses = new ClassFactory();
@@ -141,10 +140,6 @@ class Header extends Composer
 
         if ($isDark) {
             $innerClasses->add('dark');
-
-            if (! $isTransparent) {
-                $innerClasses->add('bg-page');
-            }
         }
 
         return $innerClasses->get();

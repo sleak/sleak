@@ -1,5 +1,5 @@
 /**
- * Semantic gap roles.
+ * Semantic gap roles for Gutenberg block editors.
  */
 export const SPACE_OPTIONS = [
     { label: 'None', value: 'none' },

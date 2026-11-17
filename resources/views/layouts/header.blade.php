@@ -29,7 +29,7 @@
                         </a>
                     </div>
 
-                    <div class="flex items-center gap-relaxed">
+                    <div class="flex items-center gap-default">
                         <div class="hidden lg:block">
                             <x-modules.primary-navigation />
                         </div>

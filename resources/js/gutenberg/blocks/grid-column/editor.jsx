@@ -17,7 +17,7 @@ import {
     ToggleControl
 } from '@wordpress/components';
 import { GridColumn } from '@parity/components';
-import { SPACE_OPTIONS, gapValue } from '@utilities/gapClasses';
+import { SPACE_OPTIONS, gapValue } from '@gutenberg/utilities/gapClasses.js';
 
 /**
  * Edit function that renders in the admin

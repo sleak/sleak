@@ -12,7 +12,7 @@ import { PanelBody, SelectControl } from '@wordpress/components';
 /**
  * Internal dependencies
  */
-import { GAP_OPTIONS, gapValue, getGapClass } from '@utilities/gapClasses';
+import { GAP_OPTIONS, gapValue, getGapClass } from '@gutenberg/utilities/gapClasses.js';
 
 const TEMPLATE = [['core/paragraph']];
 

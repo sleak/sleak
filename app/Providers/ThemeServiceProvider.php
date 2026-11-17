@@ -28,8 +28,16 @@ class ThemeServiceProvider extends SageServiceProvider
     {
         parent::register();
 
-        // Semantic gap, space, and radius names have to win against each other.
+        // Semantic spacing, radius, and type names have to stay in their own
+        // groups. Otherwise text-body is treated as a text color and dropped
+        // when a button also sets text-button-*-text.
         if (class_exists(TailwindMergeConfig::class)) {
+            $fontSize = [
+                'caption', 'interface', 'body', 'preamble',
+                'heading-sm', 'heading-md', 'heading-lg', 'heading-xl',
+                'display-sm', 'display-md', 'display-lg', 'display-xl', 'display-2xl',
+            ];
+
             TailwindMergeConfig::setAdditionalConfig([
                 'theme' => [
                     'spacing' => [
@@ -37,7 +45,12 @@ class ThemeServiceProvider extends SageServiceProvider
                     ],
                     'borderRadius' => ['subtle', 'default', 'large', 'pill'],
                 ],
+                'classGroups' => [
+                    'font-size' => [['text' => $fontSize]],
+                ],
             ]);
+
+            config(['parity.classes.fontSize' => $fontSize]);
         }
 
         // Register theme service

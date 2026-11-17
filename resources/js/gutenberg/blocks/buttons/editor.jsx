@@ -9,7 +9,7 @@ import {
 import { __ } from '@wordpress/i18n';
 import { PanelBody, SelectControl, ToggleControl } from '@wordpress/components';
 import { Buttons } from '@parity/components';
-import { GAP_OPTIONS, gapValue } from '@utilities/gapClasses';
+import { GAP_OPTIONS, gapValue } from '@gutenberg/utilities/gapClasses.js';
 
 const template = [
     ['sleak/button'],

@@ -6,7 +6,7 @@ import { useBlockProps, InnerBlocks } from '@wordpress/block-editor';
 /**
  * Internal dependencies
  */
-import { getGapClass } from '@utilities/gapClasses';
+import { getGapClass } from '@gutenberg/utilities/gapClasses.js';
 
 export default function Save({ attributes }) {
     const { gap, wrap } = attributes;

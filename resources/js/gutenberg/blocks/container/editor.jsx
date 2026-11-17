@@ -15,7 +15,7 @@ import {
 } from '@wordpress/components';
 
 import { Container } from '@parity/components';
-import { SPACE_OPTIONS, gapValue } from '@utilities/gapClasses';
+import { SPACE_OPTIONS, gapValue } from '@gutenberg/utilities/gapClasses.js';
 
 // Define the template for the container block
 const TEMPLATE = [

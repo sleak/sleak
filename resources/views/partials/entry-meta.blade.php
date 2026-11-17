@@ -1,4 +1,4 @@
-<div class="flex flex-wrap items-center gap-relaxed text-interface text-muted">
+<div class="flex flex-wrap items-center gap-default text-interface text-muted">
     <div class="flex items-center gap-compact">
         <x-heroicon-o-calendar class="size-5 text-muted" />
 

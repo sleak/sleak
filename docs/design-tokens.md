@@ -10,7 +10,7 @@ Colors in markup are semantic roles. Dark mode rebinds the roles. It does not ad
 - Background: `page`, `surface`, `subtle`, `muted`, `inverse`, `scrim`, `overlay`. `scrim` lightens in dark mode. `overlay` is the dark veil on photos and video and stays dark.
 - Border: `border-subtle`, `border-default`, `border-strong`, `contrast`.
 - Radius: `rounded-subtle`, `rounded-default`, `rounded-large`, and `rounded-pill`.
-- Space, for `gap`, `space-x`, and `space-y` (including `space-nested-y`): `none` (0), `subtle` (0.25rem), `compact` (0.5rem), `default` (1rem), `relaxed` (1.5rem), and `large` (2rem). Padding, margin, and sizing stay on the numeric scale.
+- Space, for `gap`, `space-x`, and `space-y` (including `space-nested-y`): `none` (0), `subtle` (0.25rem), `compact` (0.5rem), `default` (1rem), `relaxed` (2rem), and `large` (3rem). Padding, margin, and sizing stay on the numeric scale.
 
 Component roles alias the colors: `button-*`, `icon-*`, `alert-*`, `input-*`, `modal-*`. Input focus uses `accent`.
 

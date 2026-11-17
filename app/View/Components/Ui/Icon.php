@@ -130,7 +130,7 @@ class Icon extends ParityComponent
             ->match('type', 'theme')
                 ->case('boxed', 'primary')->classes('bg-brand-primary-subtle text-brand-primary-darker fill-brand-primary-darker focus-visible:outline-brand-primary-deep')->end()
                 ->case('boxed', 'secondary')->classes('bg-brand-secondary-subtle text-brand-secondary-darker fill-brand-secondary-darker focus-visible:outline-brand-secondary-deep')->end()
-                ->case('boxed', 'success')->classes('bg-brand-success-subtle text-brand-success-darker fill-brand-success-darker focus-visible:ring-brand-success')->end()
+                ->case('boxed', 'success')->classes('bg-brand-success-subtle text-brand-success-darker fill-brand-success-darker focus-visible:outline-brand-success-deep')->end()
                 ->case('boxed', 'warning')->classes('bg-brand-warning-subtle text-brand-warning-darker fill-brand-warning-darker focus-visible:outline-brand-warning-deep')->end()
                 ->case('boxed', 'danger')->classes('bg-brand-error-subtle text-brand-error-darker fill-brand-error-darker focus-visible:outline-brand-error-deep')->end()
                 ->case('boxed', 'default')->classes('bg-subtle text-primary fill-primary focus-visible:outline-border-strong')->end()

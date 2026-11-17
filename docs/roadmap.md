@@ -144,7 +144,7 @@ Shipped through **3.0.3**:
 
 ## 3.1 — Semantic design tokens
 
-Shipped in the theme. Roles rebind in `.dark`. A `.default` panel inside a dark region uses the light palette again. See `docs/design-tokens.md`.
+Shipped in the theme as 3.1.0. 3.1.1 keeps semantic font sizes through class merging and uses inverse ink on vertical-menu hover and active states. Roles rebind in `.dark`. A `.default` panel inside a dark region uses the light palette again. See `docs/design-tokens.md`.
 
 - [x] Freeze brand scales as static OKLCH primitives
 - [x] Bind `brand-*`, `text-*`, `bg-*`, and `border-*` roles, including button, icon, alert, input, and modal tokens
@@ -153,7 +153,7 @@ Shipped in the theme. Roles rebind in `.dark`. A `.default` panel inside a dark 
 - [x] Semantic-only `theme.json` palette and font sizes, with no primitive aliases
 - [x] `parity:safelist` on the build
 - [x] Editor nested spacing reads the spacing roles
-- [ ] Full styleguide pass in light and dark
+- [x] Full styleguide pass in light and dark
 
 ---
 

@@ -89,22 +89,6 @@
                 
                 <div class="space-y-default">
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Caption:</span>
-                        <x-ui.heading :level="2" size="caption">Caption</x-ui.heading>
-                    </div>
-                    <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Interface:</span>
-                        <x-ui.heading :level="2" size="interface">Interface</x-ui.heading>
-                    </div>
-                    <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Body:</span>
-                        <x-ui.heading :level="2" size="body">Body</x-ui.heading>
-                    </div>
-                    <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Preamble:</span>
-                        <x-ui.heading :level="2" size="preamble">Preamble</x-ui.heading>
-                    </div>
-                    <div class="flex items-center gap-default">
                         <span class="text-interface font-medium text-secondary w-25 shrink-0">Heading sm:</span>
                         <x-ui.heading :level="2" size="heading-sm">Heading small</x-ui.heading>
                     </div>
@@ -167,25 +151,25 @@
                 
                 <div class="space-y-default">
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Default:</span>
-                        <p class="text-secondary">This is a default paragraph. It demonstrates the standard text styling used throughout the theme. The text is readable and well-spaced, providing a comfortable reading experience for users.</p>
+                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Caption:</span>
+                        <p class="text-caption text-secondary">Caption</p>
                     </div>
-                    
+
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">SM:</span>
-                        <p class="text-interface text-secondary">This is a small paragraph using the text-interface class. It's useful for captions, footnotes, or secondary information that doesn't need as much visual weight as the main content.</p>
+                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Interface:</span>
+                        <p class="text-interface text-secondary">Interface</p>
                     </div>
-                    
+
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">LG:</span>
-                        <p class="text-preamble text-secondary">This is a large paragraph using the text-preamble class. It can be used to emphasize important content or create visual hierarchy within a section of text.</p>
+                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Body:</span>
+                        <p class="text-body text-secondary">Body</p>
                     </div>
-                    
+
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">XL:</span>
-                        <p class="text-heading-sm text-secondary">This is an extra large paragraph using the text-heading-sm class. It's great for lead paragraphs or introductory text that needs to stand out.</p>
+                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Preamble:</span>
+                        <p class="text-preamble text-secondary">Preamble</p>
                     </div>
-                    
+
                     <div class="flex items-start gap-default">
                         <span class="text-interface font-medium text-secondary w-25 shrink-0">Multiple:</span>
                         <div class="space-y-default">
@@ -205,7 +189,7 @@
             <x-ui.heading :level="3" size="heading-sm">Colors</x-ui.heading>
 
             <div class="space-y-default">
-                <x-ui.heading :level="4" size="interface">Semantic roles</x-ui.heading>
+                <x-ui.heading :level="4" size="heading-sm">Semantic roles</x-ui.heading>
                 <x-organizers.grid cols="2" cols-md="4" gap="compact">
                     <div class="bg-page border border-border-default rounded-default p-4 text-primary">Page</div>
                     <div class="bg-surface border border-border-subtle rounded-default p-4 text-secondary">Surface</div>
@@ -219,7 +203,7 @@
             </div>
         
             <div class="space-y-default">
-                <x-ui.heading :level="4" size="interface">Primary</x-ui.heading>
+                <x-ui.heading :level="4" size="heading-sm">Primary</x-ui.heading>
                 <x-organizers.grid cols="2" cols-md="5" gap="compact">
                     <div class="bg-brand-primary-faint aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-primary-darker">Faint</div>
                     <div class="bg-brand-primary-subtle aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-primary-darker">Subtle</div>
@@ -230,7 +214,7 @@
             </div>
 
             <div class="space-y-default">
-                <x-ui.heading :level="4" size="interface">Secondary</x-ui.heading>
+                <x-ui.heading :level="4" size="heading-sm">Secondary</x-ui.heading>
                 <x-organizers.grid cols="2" cols-md="5" gap="compact">
                     <div class="bg-brand-secondary-faint aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-secondary-darker">Faint</div>
                     <div class="bg-brand-secondary-subtle aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-secondary-darker">Subtle</div>
@@ -241,7 +225,7 @@
             </div>
 
             <div class="space-y-default">
-                <x-ui.heading :level="4" size="interface">Success</x-ui.heading>
+                <x-ui.heading :level="4" size="heading-sm">Success</x-ui.heading>
                 <x-organizers.grid cols="2" cols-md="5" gap="compact">
                     <div class="bg-brand-success-faint aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-success-darker">Faint</div>
                     <div class="bg-brand-success-subtle aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-success-darker">Subtle</div>
@@ -252,7 +236,7 @@
             </div>
 
             <div class="space-y-default">
-                <x-ui.heading :level="4" size="interface">Warning</x-ui.heading>
+                <x-ui.heading :level="4" size="heading-sm">Warning</x-ui.heading>
                 <x-organizers.grid cols="2" cols-md="5" gap="compact">
                     <div class="bg-brand-warning-faint aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-warning-darker">Faint</div>
                     <div class="bg-brand-warning-subtle aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-warning-darker">Subtle</div>
@@ -263,7 +247,7 @@
             </div>
 
             <div class="space-y-default">
-                <x-ui.heading :level="4" size="interface">Info</x-ui.heading>
+                <x-ui.heading :level="4" size="heading-sm">Info</x-ui.heading>
                 <x-organizers.grid cols="2" cols-md="5" gap="compact">
                     <div class="bg-brand-info-faint aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-info-darker">Faint</div>
                     <div class="bg-brand-info-subtle aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-info-darker">Subtle</div>
@@ -274,7 +258,7 @@
             </div>
 
             <div class="space-y-default">
-                <x-ui.heading :level="4" size="interface">Error</x-ui.heading>
+                <x-ui.heading :level="4" size="heading-sm">Error</x-ui.heading>
                 <x-organizers.grid cols="2" cols-md="5" gap="compact">
                     <div class="bg-brand-error-faint aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-error-darker">Faint</div>
                     <div class="bg-brand-error-subtle aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-error-darker">Subtle</div>
@@ -295,42 +279,42 @@
                 <x-ui.heading :level="3" size="heading-sm">Theme Colors</x-ui.heading>
                 <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="large">
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Primary</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Primary</x-ui.heading>
                         <div class="flex gap-default">
                             <x-ui.button theme-color="primary" :link="['href' => 'https://www.google.com', 'target' => '_blank']">Primary</x-ui.button>
                             <x-ui.button theme-color="primary" theme-type="outline">Primary</x-ui.button>
                         </div>
                     </div>
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Secondary</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Secondary</x-ui.heading>
                         <div class="flex gap-default">
                             <x-ui.button theme-color="secondary">Secondary</x-ui.button>
                             <x-ui.button theme-color="secondary" theme-type="outline">Secondary</x-ui.button>
                         </div>
                     </div>
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Success</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Success</x-ui.heading>
                         <div class="flex gap-default">
                             <x-ui.button theme-color="success">Success</x-ui.button>
                             <x-ui.button theme-color="success" theme-type="outline">Success</x-ui.button>
                         </div>
                     </div>
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Danger</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Danger</x-ui.heading>
                         <div class="flex gap-default">
                             <x-ui.button theme-color="danger">Danger</x-ui.button>
                             <x-ui.button theme-color="danger" theme-type="outline">Danger</x-ui.button>
                         </div>
                     </div>
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Warning</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Warning</x-ui.heading>
                         <div class="flex gap-default">
                             <x-ui.button theme-color="warning">Warning</x-ui.button>
                             <x-ui.button theme-color="warning" theme-type="outline">Warning</x-ui.button>
                         </div>
                     </div>
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Default</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Default</x-ui.heading>
                         <div class="flex gap-default">
                             <x-ui.button>Default</x-ui.button>
                             <x-ui.button theme-type="outline">Default</x-ui.button>
@@ -934,7 +918,7 @@
                     <p class="text-interface text-muted">Badges with different theme colors using light backgrounds with black text and darker borders.</p>
                 </div>
 
-                <x-ui.heading :level="4" size="interface">Solid Theme Colors</x-ui.heading>
+                <x-ui.heading :level="4" size="heading-sm">Solid Theme Colors</x-ui.heading>
                 <div class="flex flex-wrap items-center gap-default">
                     <x-ui.badge theme-color="primary">Primary</x-ui.badge>
                     <x-ui.badge theme-color="secondary">Secondary</x-ui.badge>
@@ -944,7 +928,7 @@
                     <x-ui.badge>Default</x-ui.badge>
                 </div>
 
-                <x-ui.heading :level="4" size="interface">Light Theme Colors</x-ui.heading>
+                <x-ui.heading :level="4" size="heading-sm">Light Theme Colors</x-ui.heading>
                 <div class="flex flex-wrap items-center gap-default">
                     <x-ui.badge theme-color="primary" theme-type="light">Primary</x-ui.badge>
                     <x-ui.badge theme-color="secondary" theme-type="light">Secondary</x-ui.badge>
@@ -1456,7 +1440,7 @@
                     <x-organizers.grid cols="1" cols-md="3" gap="default">
                         <x-organizers.grid-column>
                             <div class="space-y-compact">
-                                <x-ui.heading :level="5" size="interface">Simple Combobox</x-ui.heading>
+                                <x-ui.heading :level="5" size="heading-sm">Simple Combobox</x-ui.heading>
                                 <x-forms.combobox 
                                     label="Industry"
                                     input-name="industry"
@@ -1473,7 +1457,7 @@
                         </x-organizers.grid-column>
                         <x-organizers.grid-column>
                             <div class="space-y-compact">
-                                <x-ui.heading :level="5" size="interface">Combobox with Search</x-ui.heading>
+                                <x-ui.heading :level="5" size="heading-sm">Combobox with Search</x-ui.heading>
                                 <x-forms.combobox 
                                     label="Car"
                                     input-name="car"
@@ -1497,7 +1481,7 @@
                         </x-organizers.grid-column>
                         <x-organizers.grid-column>
                             <div class="space-y-compact">
-                                <x-ui.heading :level="5" size="interface">Multi-Select Combobox</x-ui.heading>
+                                <x-ui.heading :level="5" size="heading-sm">Multi-Select Combobox</x-ui.heading>
                                 <x-forms.combobox 
                                     label="Skills"
                                     input-name="skills"
@@ -2355,7 +2339,7 @@
                 <div class="space-y-relaxed">
                     <!-- Basic Confirmation -->
                     <div>
-                        <x-ui.heading :level="4" size="interface">Basic Confirmation</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Basic Confirmation</x-ui.heading>
                         <p class="text-interface text-muted mb-4">A confirmation modal with default Accept/Cancel buttons centered at the bottom.</p>
                         
                         <x-ui.modal 
@@ -2376,7 +2360,7 @@
 
                     <!-- Custom Labels -->
                     <div>
-                        <x-ui.heading :level="4" size="interface">Custom Button Labels</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Custom Button Labels</x-ui.heading>
                         <p class="text-interface text-muted mb-4">Confirmation modal with custom accept and reject button labels.</p>
                         
                         <x-ui.modal 
@@ -2460,7 +2444,7 @@
     </x-organizers.section>
 
     <x-organizers.section>
-        <x-organizers.container vertical-spacing="large">
+        <x-organizers.container size="content" vertical-spacing="large">
             <x-ui.heading :level="2" size="heading-lg">Tabs</x-ui.heading>
 
             <div class="space-y-relaxed">
@@ -2694,7 +2678,7 @@
                 <x-ui.heading :level="3" size="heading-sm">Theme Colors</x-ui.heading>
                 <div class="space-y-relaxed">
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Primary</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Primary</x-ui.heading>
                         <x-organizers.section theme-color="primary" size="md">
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-brand-info rounded-large p-8 text-center">
@@ -2705,7 +2689,7 @@
                     </div>
 
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Secondary</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Secondary</x-ui.heading>
                         <x-organizers.section theme-color="secondary" size="md">
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-brand-info rounded-large p-8 text-center">
@@ -2716,7 +2700,7 @@
                     </div>
 
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Dark</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Dark</x-ui.heading>
                         <x-organizers.section theme-color="dark-gray" class="dark" size="md">
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-brand-info rounded-large p-8 text-center">
@@ -2727,7 +2711,7 @@
                     </div>
 
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Gray</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Gray</x-ui.heading>
                         <x-organizers.section theme-color="gray" size="md">
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-brand-info rounded-large p-8 text-center">
@@ -2744,7 +2728,7 @@
                 <x-ui.heading :level="3" size="heading-sm">Sizes (Padding)</x-ui.heading>
                 <div class="space-y-relaxed">
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">XS (Extra Small)</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">XS (Extra Small)</x-ui.heading>
                         <x-organizers.section size="xs" theme-color="gray">
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-brand-info rounded-large p-4 text-center">
@@ -2755,7 +2739,7 @@
                     </div>
 
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">SM (Small)</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">SM (Small)</x-ui.heading>
                         <x-organizers.section size="sm" theme-color="gray">
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-brand-info rounded-large p-4 text-center">
@@ -2766,7 +2750,7 @@
                     </div>
 
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">MD (Medium) - Default</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">MD (Medium) - Default</x-ui.heading>
                         <x-organizers.section size="md" theme-color="gray">
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-brand-info rounded-large p-4 text-center">
@@ -2777,7 +2761,7 @@
                     </div>
 
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">LG (Large)</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">LG (Large)</x-ui.heading>
                         <x-organizers.section size="lg" theme-color="gray">
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-brand-info rounded-large p-4 text-center">
@@ -2788,7 +2772,7 @@
                     </div>
 
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">XL (Extra Large)</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">XL (Extra Large)</x-ui.heading>
                         <x-organizers.section size="xl" theme-color="gray">
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-brand-info rounded-large p-4 text-center">
@@ -2799,7 +2783,7 @@
                     </div>
 
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">2XL</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">2XL</x-ui.heading>
                         <x-organizers.section size="2xl" theme-color="gray">
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-brand-info rounded-large p-4 text-center">
@@ -2816,7 +2800,7 @@
                 <x-ui.heading :level="3" size="heading-sm">Background Images</x-ui.heading>
                 <div class="space-y-relaxed">
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">With Background Image (Cover)</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">With Background Image (Cover)</x-ui.heading>
                         <x-organizers.section background-image="https://picsum.photos/1920/800" size="2xl" class="dark" overlay>
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-border-strong rounded-large p-8 text-center relative z-20">
@@ -2827,7 +2811,7 @@
                     </div>
 
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">With Background Image (No Overlay)</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">With Background Image (No Overlay)</x-ui.heading>
                         <x-organizers.section background-image="https://picsum.photos/1920/600?random=2" size="2xl" class="dark">
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-border-strong rounded-large p-8 text-center">
@@ -2897,7 +2881,7 @@
             <x-ui.heading :level="3" size="heading-sm">Text Alignment</x-ui.heading>
             <div class="space-y-relaxed">
                 <div class="space-y-compact">
-                    <x-ui.heading :level="4" size="interface">Left</x-ui.heading>
+                    <x-ui.heading :level="4" size="heading-sm">Left</x-ui.heading>
                     
                     <x-organizers.container size="content" text-align="left" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="py-6">
@@ -2907,7 +2891,7 @@
                 </div>
 
                 <div class="space-y-compact">
-                    <x-ui.heading :level="4" size="interface">Center</x-ui.heading>
+                    <x-ui.heading :level="4" size="heading-sm">Center</x-ui.heading>
                     
                     <x-organizers.container size="content" text-align="center" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="py-6">
@@ -2917,7 +2901,7 @@
                 </div>
 
                 <div class="space-y-compact">
-                    <x-ui.heading :level="4" size="interface">Right</x-ui.heading>
+                    <x-ui.heading :level="4" size="heading-sm">Right</x-ui.heading>
                     
                     <x-organizers.container size="content" text-align="right" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="py-6">
@@ -2927,7 +2911,7 @@
                 </div>
 
                 <div class="space-y-compact">
-                    <x-ui.heading :level="4" size="interface">Justify</x-ui.heading>
+                    <x-ui.heading :level="4" size="heading-sm">Justify</x-ui.heading>
                     
                     <x-organizers.container size="content" text-align="justify" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="py-6">
@@ -2943,7 +2927,7 @@
             <x-ui.heading :level="3" size="heading-sm">Vertical Spacing</x-ui.heading>
             <div class="space-y-relaxed">
                 <div class="space-y-compact">
-                    <x-ui.heading :level="4" size="interface">No Vertical Spacing</x-ui.heading>
+                    <x-ui.heading :level="4" size="heading-sm">No Vertical Spacing</x-ui.heading>
                     <x-organizers.container size="content" no-vertical-spacing class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
                             <p class="text-interface text-secondary">First item</p>
@@ -2958,7 +2942,7 @@
                 </div>
 
                 <div class="space-y-compact">
-                    <x-ui.heading :level="4" size="interface">Compact</x-ui.heading>
+                    <x-ui.heading :level="4" size="heading-sm">Compact</x-ui.heading>
                     <x-organizers.container size="content" vertical-spacing="compact" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
                             <p class="text-interface text-secondary">First item</p>
@@ -2973,7 +2957,7 @@
                 </div>
 
                 <div class="space-y-compact">
-                    <x-ui.heading :level="4" size="interface">Default</x-ui.heading>
+                    <x-ui.heading :level="4" size="heading-sm">Default</x-ui.heading>
                     <x-organizers.container size="content" vertical-spacing="default" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
                             <p class="text-interface text-secondary">First item</p>
@@ -2988,7 +2972,7 @@
                 </div>
 
                 <div class="space-y-compact">
-                    <x-ui.heading :level="4" size="interface">Relaxed</x-ui.heading>
+                    <x-ui.heading :level="4" size="heading-sm">Relaxed</x-ui.heading>
                     <x-organizers.container size="content" vertical-spacing="relaxed" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
                             <p class="text-interface text-secondary">First item</p>
@@ -3010,7 +2994,7 @@
             <p class="text-interface text-muted mb-4">Note: Container justify/align props require adding <code class="bg-subtle px-1 py-0.5 rounded-subtle">flex</code> class manually.</p>
             <div class="space-y-relaxed">
                 <div class="space-y-compact">
-                    <x-ui.heading :level="4" size="interface">Justify: Start</x-ui.heading>
+                    <x-ui.heading :level="4" size="heading-sm">Justify: Start</x-ui.heading>
                     <x-organizers.container size="content" justify="start" vertical-spacing="none" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
                             <p class="text-interface text-secondary">Item 1</p>
@@ -3022,7 +3006,7 @@
                 </div>
 
                 <div class="space-y-compact">
-                    <x-ui.heading :level="4" size="interface">Justify: Center</x-ui.heading>
+                    <x-ui.heading :level="4" size="heading-sm">Justify: Center</x-ui.heading>
                     <x-organizers.container size="content" justify="center" vertical-spacing="none" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
                             <p class="text-interface text-secondary">Item 1</p>
@@ -3034,7 +3018,7 @@
                 </div>
 
                 <div class="space-y-compact">
-                    <x-ui.heading :level="4" size="interface">Justify: End</x-ui.heading>
+                    <x-ui.heading :level="4" size="heading-sm">Justify: End</x-ui.heading>
                     <x-organizers.container size="content" justify="end" vertical-spacing="none" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
                             <p class="text-interface text-secondary">Item 1</p>
@@ -3046,7 +3030,7 @@
                 </div>
 
                 <div class="space-y-compact">
-                    <x-ui.heading :level="4" size="interface">Justify: Between</x-ui.heading>
+                    <x-ui.heading :level="4" size="heading-sm">Justify: Between</x-ui.heading>
                     <x-organizers.container size="content" justify="between" vertical-spacing="none" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
                             <p class="text-interface text-secondary">Item 1</p>
@@ -3113,7 +3097,7 @@
                 </div>
                 <div class="space-y-large">
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">6-Column Grid</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">6-Column Grid</x-ui.heading>
                         <x-organizers.grid cols="6" gap="default">
                             <x-organizers.grid-column size="2">
                                 <div class="p-4 border-2 border-dashed border-brand-success rounded-large text-center text-interface text-secondary">2/6 columns</div>
@@ -3128,7 +3112,7 @@
                     </div>
 
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">4-Column Grid</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">4-Column Grid</x-ui.heading>
                         <x-organizers.grid cols="4" gap="default">
                             <x-organizers.grid-column size="1">
                                 <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">1/4 columns</div>
@@ -3146,7 +3130,7 @@
                     </div>
 
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">3-Column Grid</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">3-Column Grid</x-ui.heading>
                         <x-organizers.grid cols="3" cols-md="" gap="default">
                             <x-organizers.grid-column size="1">
                                 <div class="p-4 border-2 border-dashed border-brand-warning rounded-large text-center text-interface text-secondary">1/3 columns</div>
@@ -3199,7 +3183,7 @@
                 
                 <div class="space-y-large">
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Compact</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Compact</x-ui.heading>
                         <x-organizers.grid gap="compact">
                             <x-organizers.grid-column size="4">
                                 <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-interface text-secondary">Column 1</div>
@@ -3214,7 +3198,7 @@
                     </div>
 
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Default</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Default</x-ui.heading>
                         <x-organizers.grid gap="default">
                             <x-organizers.grid-column size="4">
                                 <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-interface text-secondary">Column 1</div>
@@ -3229,7 +3213,7 @@
                     </div>
 
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Large</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Large</x-ui.heading>
                         <x-organizers.grid gap="large">
                             <x-organizers.grid-column size="4">
                                 <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-interface text-secondary">Column 1</div>
@@ -3325,7 +3309,7 @@
                 </div>
                 <div class="space-y-large">
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Align: Start (Default)</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Align: Start (Default)</x-ui.heading>
                         <x-organizers.grid gap="default" align="start">
                             <x-organizers.grid-column size="4">
                                 <div class="p-8 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">Tall Item</div>
@@ -3340,7 +3324,7 @@
                     </div>
 
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Align: Center</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Align: Center</x-ui.heading>
                         <x-organizers.grid gap="default" align="center">
                             <x-organizers.grid-column size="4">
                                 <div class="p-8 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">Tall Item</div>
@@ -3355,7 +3339,7 @@
                     </div>
 
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Align: End</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Align: End</x-ui.heading>
                         <x-organizers.grid gap="default" align="end">
                             <x-organizers.grid-column size="4">
                                 <div class="p-8 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">Tall Item</div>
@@ -3370,7 +3354,7 @@
                     </div>
 
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Align: Stretch</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Align: Stretch</x-ui.heading>
                         <x-organizers.grid gap="default" align="stretch">
                             <x-organizers.grid-column size="4">
                                 <div class="p-8 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary h-full">Tall Item</div>
@@ -3385,7 +3369,7 @@
                     </div>
 
                     <div class="space-y-compact">
-                        <x-ui.heading :level="4" size="interface">Align: Baseline</x-ui.heading>
+                        <x-ui.heading :level="4" size="heading-sm">Align: Baseline</x-ui.heading>
                         <x-organizers.grid gap="default" align="baseline">
                             <x-organizers.grid-column size="4">
                                 <div class="p-8 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">Tall Item</div>
@@ -3456,7 +3440,7 @@
                     <x-organizers.grid-column>
                         <x-content.card theme-color="primary">
                             <x-slot name="header">
-                                <x-ui.heading :level="4" size="interface">Primary Card</x-ui.heading>
+                                <x-ui.heading :level="4" size="heading-sm">Primary Card</x-ui.heading>
                             </x-slot>
                             <p class="text-secondary">Card with primary theme color background.</p>
                         </x-content.card>
@@ -3465,7 +3449,7 @@
                     <x-organizers.grid-column>
                         <x-content.card theme-color="secondary">
                             <x-slot name="header">
-                                <x-ui.heading :level="4" size="interface">Secondary Card</x-ui.heading>
+                                <x-ui.heading :level="4" size="heading-sm">Secondary Card</x-ui.heading>
                             </x-slot>
                             <p class="text-secondary">Card with secondary theme color background.</p>
                         </x-content.card>
@@ -3474,7 +3458,7 @@
                     <x-organizers.grid-column>
                         <x-content.card theme-color="green">
                             <x-slot name="header">
-                                <x-ui.heading :level="4" size="interface">Green Card</x-ui.heading>
+                                <x-ui.heading :level="4" size="heading-sm">Green Card</x-ui.heading>
                             </x-slot>
                             <p class="text-secondary">Card with green theme color background.</p>
                         </x-content.card>
@@ -3483,7 +3467,7 @@
                     <x-organizers.grid-column>
                         <x-content.card theme-color="orange">
                             <x-slot name="header">
-                                <x-ui.heading :level="4" size="interface">Orange Card</x-ui.heading>
+                                <x-ui.heading :level="4" size="heading-sm">Orange Card</x-ui.heading>
                             </x-slot>
                             <p class="text-secondary">Card with orange theme color background.</p>
                         </x-content.card>
@@ -3492,7 +3476,7 @@
                     <x-organizers.grid-column>
                         <x-content.card theme-color="red">
                             <x-slot name="header">
-                                <x-ui.heading :level="4" size="interface">Red Card</x-ui.heading>
+                                <x-ui.heading :level="4" size="heading-sm">Red Card</x-ui.heading>
                             </x-slot>
                             <p class="text-secondary">Card with red theme color background.</p>
                         </x-content.card>
@@ -3501,7 +3485,7 @@
                     <x-organizers.grid-column>
                         <x-content.card theme-color="blue">
                             <x-slot name="header">
-                                <x-ui.heading :level="4" size="interface">Blue Card</x-ui.heading>
+                                <x-ui.heading :level="4" size="heading-sm">Blue Card</x-ui.heading>
                             </x-slot>
                             <p class="text-secondary">Card with blue theme color background.</p>
                         </x-content.card>
@@ -3566,7 +3550,7 @@
                     <x-organizers.grid-column>
                         <x-content.card stretch>
                             <x-slot name="header">
-                                <x-ui.heading :level="4" size="interface">Stretched Card</x-ui.heading>
+                                <x-ui.heading :level="4" size="heading-sm">Stretched Card</x-ui.heading>
                             </x-slot>
                             <p class="text-secondary">This card has the stretch prop enabled, so it will fill the full height of its container.</p>
                             <x-slot name="footer">
@@ -3578,7 +3562,7 @@
                     <x-organizers.grid-column>
                         <x-content.card stretch theme-color="primary">
                             <x-slot name="header">
-                                <x-ui.heading :level="4" size="interface">Stretched Primary</x-ui.heading>
+                                <x-ui.heading :level="4" size="heading-sm">Stretched Primary</x-ui.heading>
                             </x-slot>
                             <p class="text-secondary">This card also stretches to match the height of the tallest card in the row.</p>
                             <x-slot name="footer">
@@ -3590,7 +3574,7 @@
                     <x-organizers.grid-column>
                         <x-content.card stretch theme-color="green">
                             <x-slot name="header">
-                                <x-ui.heading :level="4" size="interface">Stretched Green</x-ui.heading>
+                                <x-ui.heading :level="4" size="heading-sm">Stretched Green</x-ui.heading>
                             </x-slot>
                             <p class="text-secondary">All three cards in this row have the same height because they all have stretch enabled.</p>
                             <x-slot name="footer">
@@ -3694,7 +3678,7 @@
     </x-organizers.section>
 
     <x-organizers.section>
-        <x-organizers.container>
+        <x-organizers.container size="content">
             <x-ui.heading :level="2" size="heading-lg">Image Card</x-ui.heading>
 
             <!-- Basic Image Card Examples -->
@@ -3893,7 +3877,7 @@
     </x-organizers.section>
 
     <x-organizers.section>
-        <x-organizers.container>
+        <x-organizers.container size="content">
             <x-ui.heading :level="2" size="heading-lg">Video</x-ui.heading>
 
             <!-- Primary Mode (main content with native controls) -->
@@ -4124,7 +4108,7 @@
                                     <img src="https://picsum.photos/200/200?random=12" alt="Media image" class="w-full h-auto rounded-large" />
                                 </x-slot>
                                 <div class="space-y-subtle">
-                                    <x-ui.heading :level="5" size="interface">Extra Small Media Card</x-ui.heading>
+                                    <x-ui.heading :level="5" size="heading-sm">Extra Small Media Card</x-ui.heading>
                                     <p class="text-secondary text-caption">Extra small size with minimal padding.</p>
                                 </div>
                             </x-content.media>
@@ -4135,7 +4119,7 @@
                                     <img src="https://picsum.photos/200/200?random=13" alt="Media image" class="w-full h-full object-cover" />
                                 </x-slot>
                                 <div class="space-y-subtle">
-                                    <x-ui.heading :level="5" size="interface">Primary XS Card</x-ui.heading>
+                                    <x-ui.heading :level="5" size="heading-sm">Primary XS Card</x-ui.heading>
                                     <p class="text-secondary text-caption">With primary theme color.</p>
                                 </div>
                             </x-content.media>
@@ -4146,7 +4130,7 @@
                                     <img src="https://picsum.photos/200/200?random=14" alt="Media image" class="w-full h-auto rounded-large" />
                                 </x-slot>
                                 <div class="space-y-subtle">
-                                    <x-ui.heading :level="5" size="interface">Right Image XS</x-ui.heading>
+                                    <x-ui.heading :level="5" size="heading-sm">Right Image XS</x-ui.heading>
                                     <p class="text-secondary text-caption">Image on the right side.</p>
                                 </div>
                             </x-content.media>

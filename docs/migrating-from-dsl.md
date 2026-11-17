@@ -222,7 +222,7 @@ Also remove:
 - `apply_filters('sleak/component_configs')` / `window.componentConfig` injection
 - Thin Blade shells that only echo `{!! $content !!}` — Parity's `shell_view` covers them
 
-**Keep while unmigrated components remain:** `app/Utilities/ClassFactory.php`, `AttributeFactory.php`, `InlineStyleFactory.php`, and `resources/js/utilities/classFactory.js` / `gapClasses.js` (still used by some blocks and non-schema components).
+**Keep while unmigrated components remain:** `app/Utilities/ClassFactory.php`, `AttributeFactory.php`, `InlineStyleFactory.php`, and `resources/js/utilities/classFactory.js`. Block gap options live in `resources/js/gutenberg/utilities/gapClasses.js`.
 
 ## 5. Pitfalls
 

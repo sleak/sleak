@@ -226,6 +226,7 @@ class VerticalMenu extends Component
 
         if ($item->active) {
             $classes->apply($colorClasses['active']);
+            $classes->unapply('text-primary');
             $classes->apply('text-on-inverse');
         }
 

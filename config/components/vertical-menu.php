@@ -66,7 +66,7 @@ return [
     */
 
     'toggle' => [
-        'default' => 'ml-auto z-20 flex-none transition-transform duration-200',
+        'default' => 'ml-auto z-20 flex-none transition-transform duration-200 group-hover:text-on-inverse',
         'sm' => 'ml-auto -mr-1.5 z-20 flex-none transition-transform duration-200',
         'inactive' => 'text-primary',
         'active' => 'text-on-inverse',
@@ -102,31 +102,31 @@ return [
     'colors' => [
         'primary' => [
             'base' => 'bg-brand-primary-subtle',
-            'hover' => 'hover:bg-brand-primary',
+            'hover' => 'hover:bg-brand-primary hover:text-on-inverse',
             'active' => 'bg-brand-primary-deep hover:bg-brand-primary-darker',
             'focus' => 'focus-visible:after:ring-accent',
         ],
         'secondary' => [
             'base' => 'bg-brand-secondary-subtle',
-            'hover' => 'hover:bg-brand-secondary',
+            'hover' => 'hover:bg-brand-secondary hover:text-on-inverse',
             'active' => 'bg-brand-secondary-deep hover:bg-brand-secondary-darker',
             'focus' => 'focus-visible:after:ring-brand-secondary',
         ],
         'success' => [
             'base' => 'bg-brand-success-subtle',
-            'hover' => 'hover:bg-brand-success',
+            'hover' => 'hover:bg-brand-success hover:text-on-inverse',
             'active' => 'bg-brand-success-deep hover:bg-brand-success-darker',
             'focus' => 'focus-visible:after:ring-brand-success',
         ],
         'warning' => [
             'base' => 'bg-brand-warning-subtle',
-            'hover' => 'hover:bg-brand-warning',
+            'hover' => 'hover:bg-brand-warning hover:text-on-inverse',
             'active' => 'bg-brand-warning-deep hover:bg-brand-warning-darker',
             'focus' => 'focus-visible:after:ring-brand-warning',
         ],
         'danger' => [
             'base' => 'bg-brand-error-subtle',
-            'hover' => 'hover:bg-brand-error',
+            'hover' => 'hover:bg-brand-error hover:text-on-inverse',
             'active' => 'bg-brand-error-deep hover:bg-brand-error-darker',
             'focus' => 'focus-visible:after:ring-brand-error',
         ],

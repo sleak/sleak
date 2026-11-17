@@ -18,7 +18,7 @@ import {
 import { useDispatch } from '@wordpress/data';
 import { Grid } from '@parity/components';
 import { __ } from '@wordpress/i18n';
-import { GAP_OPTIONS, gapValue } from '@utilities/gapClasses';
+import { GAP_OPTIONS, gapValue } from '@gutenberg/utilities/gapClasses.js';
 import { TEMPLATES, getColumnsTemplate, getColumnsTemplateLock } from './templates';
 
 const ALLOWED_BLOCKS = ['sleak/grid-column'];
