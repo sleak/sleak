@@ -81,8 +81,6 @@ class AdvancedSearch extends Component
     {
         $this->resultIds = [];
 
-        $this->perPage = (int) config('search.per_page', 9);
-
         // Initialize language from Polylang
         $this->language = $this->getCurrentLanguage();
 
@@ -515,6 +513,6 @@ class AdvancedSearch extends Component
      */
     public function render()
     {
-        return view('search::advanced-search');
+        return view('features.search.advanced-search');
     }
 }

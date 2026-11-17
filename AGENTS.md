@@ -245,20 +245,19 @@ Two ways to read WordPress content:
 Search is the reference layout.
 
 1. `wp acorn make:feature {Name}` creates `app/Features/{Name}/Init.php`. `FeaturesServiceProvider` registers it.
-2. Keep the feature's Livewire classes, Blade views, and config inside that directory. Register them from `Init`.
+2. Keep Livewire classes in `app/Features/{Name}/Livewire`. Put Blade views in `resources/views/features/{name}`. Register the Livewire components from `Init`.
 3. Leave third-party clients in `app/Integrations`. Search uses Typesense only when `TYPESENSE_ENABLED=true`, and otherwise falls back to `PostQuery`.
 4. Shared UI and blocks stay in `app/View` and `resources/js/gutenberg`.
 
 ```text
 app/Features/Search/
   Init.php
-  config/search.php
   Livewire/Search.php
   Livewire/AdvancedSearch.php
-  resources/views/
+resources/views/features/search/
 ```
 
-Header quick search is `<livewire:search />`. The results page is the `search.sv` route, which renders `search::page`.
+Header quick search is `<livewire:search />`. The results page is the `search.sv` route, which renders `features.search.page`.
 
 ## Components
 
@@ -283,7 +282,7 @@ Blade components are Laravel components located in `app/View/Components/` with c
 
 Livewire components provide reactive functionality without writing custom JavaScript.
 
-Feature Livewire classes live with the feature. Search is the reference: `app/Features/Search/Livewire/` and `app/Features/Search/resources/views/`. `Init` registers the component names, so the header still uses `<livewire:search />`.
+Feature Livewire classes live with the feature. Search is the reference: `app/Features/Search/Livewire/` and `resources/views/features/search/`. `Init` registers the component names, so the header still uses `<livewire:search />`.
 
 `wp acorn make:livewire {Name}` remains available for a one-off component. Prefer a feature when the component owns routes, config, or views.
 

@@ -96,7 +96,7 @@ class Search extends Component
         try {
             $searchService = app(TypesenseSearchService::class);
             $typesenseResults = $searchService->search($this->query, [
-                'per_page' => (int) config('search.header_limit', 10),
+                'per_page' => 10,
                 'language' => $this->language,
             ]);
 
@@ -197,6 +197,6 @@ class Search extends Component
      */
     public function render()
     {
-        return view('search::search');
+        return view('features.search.search');
     }
 }

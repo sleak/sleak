@@ -192,10 +192,10 @@ Migrate header quick search and full-page advanced search into a self-contained 
 
 ```text
 app/Features/Search/
-  Init.php                 # service provider: Livewire, routes, views, config
+  Init.php
   Livewire/Search.php
   Livewire/AdvancedSearch.php
-  resources/views/...      # or theme views namespaced to the feature
+resources/views/features/search/
 ```
 
 Checklist:

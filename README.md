@@ -432,7 +432,7 @@ Livewire components provide reactive functionality without writing custom JavaSc
 
 **Location**: 
 - Classes: `app/Features/Search/Livewire/`
-- Views: `app/Features/Search/resources/views/`
+- Views: `resources/views/features/search/`
 
 **Usage in Blade**:
 ```blade
@@ -447,7 +447,7 @@ Livewire components provide reactive functionality without writing custom JavaSc
 ## How to add a feature
 
 1. Run `wp acorn make:feature {Name}`.
-2. Put Livewire classes, Blade views, and config under `app/Features/{Name}/`, and register them from `Init.php`.
+2. Put Livewire classes in `app/Features/{Name}/Livewire` and Blade views in `resources/views/features/{name}`. Register the Livewire components from `Init.php`.
 3. Keep third-party clients in `app/Integrations`. Search talks to Typesense only when `TYPESENSE_ENABLED=true`, and uses `PostQuery` otherwise.
 4. Keep shared components and blocks outside the feature.
 
