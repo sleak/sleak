@@ -2,19 +2,19 @@
 
 namespace App\Providers;
 
+use App\Blocks\Blocks;
 use App\Console\Commands\LegacyScanCommand;
 use App\Core\Theme;
-use App\Blocks\Blocks;
 use App\Core\Widgets;
-use App\Core\DocumentSidebar;
-use App\Core\Header;
-use App\Core\Breadcrumbs;
-use App\Core\RouteSeo;
+use App\Exceptions\Handler;
+use App\Routing\RouteSeo;
 use App\Services\IconService;
 use App\Services\RouteService;
-use App\Exceptions\Handler;
-use Roots\Acorn\Sage\SageServiceProvider;
+use App\View\Chrome\Breadcrumbs;
+use App\View\Chrome\DocumentSidebar;
+use App\View\Chrome\Header;
 use Illuminate\Contracts\Debug\ExceptionHandler;
+use Roots\Acorn\Sage\SageServiceProvider;
 use TailwindMerge\Support\Config as TailwindMergeConfig;
 
 class ThemeServiceProvider extends SageServiceProvider
@@ -84,10 +84,10 @@ class ThemeServiceProvider extends SageServiceProvider
         $this->app->register(AdminServiceProvider::class);
         $this->app->register(TaxonomyServiceProvider::class);
         $this->app->register(PostTypeServiceProvider::class);
-        
+
         // Register integrations service provider (auto-loads all integration service providers)
         $this->app->register(IntegrationsServiceProvider::class);
-        
+
         // Register features service provider (auto-loads all feature service providers)
         $this->app->register(FeaturesServiceProvider::class);
 

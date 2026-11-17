@@ -29,8 +29,8 @@ class Blocks
      */
     public function registerBlocks()
     {
-        $blocks_dir = get_template_directory() . '/resources/js/gutenberg/blocks';
-        if (!is_dir($blocks_dir)) {
+        $blocks_dir = get_template_directory().'/resources/js/gutenberg/blocks';
+        if (! is_dir($blocks_dir)) {
             return;
         }
 
@@ -41,7 +41,7 @@ class Blocks
                 continue;
             }
 
-            $block_json_path = $blocks_dir . '/' . $folder . '/block.json';
+            $block_json_path = $blocks_dir.'/'.$folder.'/block.json';
 
             if (file_exists($block_json_path)) {
                 register_block_type($block_json_path);
@@ -52,7 +52,7 @@ class Blocks
     /**
      * Inject styles into the block editor.
      *
-     * @param array $settings
+     * @param  array  $settings
      * @return array
      */
     public function blockEditorSettings($settings)
@@ -83,7 +83,7 @@ class Blocks
         );
 
         if (isset($settings['__unstableResolvedAssets']['scripts'])) {
-            $settings['__unstableResolvedAssets']['scripts'] .= $inlineScript . $moduleScript;
+            $settings['__unstableResolvedAssets']['scripts'] .= $inlineScript.$moduleScript;
         }
 
         return $settings;
@@ -113,14 +113,12 @@ class Blocks
 
     /**
      * Enqueue scripts for the block editor.
-     *
-     * @return void
      */
     public function enqueueScripts(): void
     {
         wp_enqueue_script('editor-js', Vite::asset('resources/js/editor.js'), ['wp-i18n', 'parity'], null, true);
         wp_localize_script('editor-js', 'sleak', $this->editorConfig->build());
-        wp_set_script_translations('editor-js', 'sleak', get_stylesheet_directory() . '/resources/lang/');
+        wp_set_script_translations('editor-js', 'sleak', get_stylesheet_directory().'/resources/lang/');
     }
 
     /**
@@ -128,10 +126,10 @@ class Blocks
      */
     public function registerBlockCategory($categories)
     {
-        $categories[] = array(
-            'slug'  => 'sleak',
-            'title' => __('sleak', 'sleak')
-        );
+        $categories[] = [
+            'slug' => 'sleak',
+            'title' => __('sleak', 'sleak'),
+        ];
 
         return $categories;
     }
@@ -139,85 +137,48 @@ class Blocks
     /**
      * Filter allowed blocks
      *
-     * @param bool|array $allowed_block_types Array of block type slugs, or boolean to enable/disable all.
-     * @param \WP_Block_Editor_Context $block_editor_context The current block editor context.
+     * @param  bool|array  $allowed_block_types  Array of block type slugs, or boolean to enable/disable all.
+     * @param  \WP_Block_Editor_Context  $block_editor_context  The current block editor context.
      * @return array|bool
      */
     public function filterAllowedBlocks($allowed_block_types, $block_editor_context = null)
     {
-        // Base allowed blocks
-        $allowed = array(
-            'core/block',
-            'core/image',
-            'core/paragraph',
-            'core/heading',
-            'core/quote',
-            'core/list',
-            'core/list-item',
-            'core/embed',
-            'core/video',
-            'core/gallery',
-            'core/table',
-            'core/html',
-            'core/separator',
-            'core/spacer',
-            'sleak/alert',
-            'sleak/button',
-            'sleak/link',
-            'sleak/buttons',
-            'sleak/icon',
-            'sleak/stack',
-            'sleak/row',
-            'sleak/section',
-            'sleak/grid',
-            'sleak/grid-column',
-            'sleak/container',
-            'sleak/half-container',
-            'sleak/accordion',
-            'sleak/accordion-item',
-            'sleak/tabs',
-            'sleak/tab-item',
-            'sleak/plain-card',
-            'sleak/media',
-            'sleak/image-card',
-            'sleak/card',
-            'acf/video',
-            'acf/posts',
-            'acf/image-gallery',
-        );
+        $allowed = config('blocks.allowed');
 
-        return $allowed;
+        if ($allowed === null) {
+            return $allowed_block_types;
+        }
+
+        return apply_filters('sleak/blocks/allowed', $allowed, $block_editor_context);
     }
 
     /**
      * Auto-load block filter classes from app/Blocks/Filters/.
-     *
-     * @return void
      */
     protected function autoloadFilters(): void
     {
         $filtersPath = app_path('Blocks/Filters');
 
-        if (!is_dir($filtersPath)) {
+        if (! is_dir($filtersPath)) {
             return;
         }
 
         $namespace = app()->getNamespace();
-        $finder = (new Finder())->files()->in($filtersPath)->name('*.php');
+        $finder = (new Finder)->files()->in($filtersPath)->name('*.php');
 
         foreach ($finder as $file) {
-            $className = $namespace . trim(str_replace(
+            $className = $namespace.trim(str_replace(
                 [app_path(), DIRECTORY_SEPARATOR, '.php'],
                 ['', '\\', ''],
                 $file->getPathname()
             ), '\\');
 
-            if (!class_exists($className)) {
+            if (! class_exists($className)) {
                 continue;
             }
 
             $reflection = new \ReflectionClass($className);
-            if (!$reflection->isInstantiable()) {
+            if (! $reflection->isInstantiable()) {
                 continue;
             }
 

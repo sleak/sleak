@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'enabled' => env('TYPESENSE_ENABLED', true),
+    'enabled' => env('TYPESENSE_ENABLED', false),
     'default_language' => env('TYPESENSE_DEFAULT_LANGUAGE', 'sv'),
     'host' => env('TYPESENSE_HOST', 'localhost'),
     'port' => env('TYPESENSE_PORT', 8108),

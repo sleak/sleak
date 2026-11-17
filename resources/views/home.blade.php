@@ -19,7 +19,7 @@
 
             <x-organizers.grid element="ul" cols="1" cols-md="2" gap="default" gap-md="relaxed">
                 @posts
-                    @includeFirst(['partials.post-types.content-' . get_post_type(), 'partials.post-types.content'], ['element' => 'li'])
+                    @includeFirst(entry_views(get_post_type()), ['element' => 'li'])
                 @endposts
             </x-organizers.grid>
         </x-organizers.container>

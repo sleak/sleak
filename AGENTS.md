@@ -8,6 +8,8 @@ This document provides comprehensive guidance for AI agents working with the Sle
 - [Command Usage](#command-usage)
 - [Project Structure](#project-structure)
 - [Service Providers](#service-providers)
+- [Query lanes](#query-lanes)
+- [How to add a feature](#how-to-add-a-feature)
 - [Components](#components)
 - [ACF Composer](#acf-composer)
 - [Native Blocks](#native-blocks)
@@ -63,10 +65,16 @@ The `app/` folder contains all autoloading classes organized by namespace:
 
 #### `App\Core`
 - **Location**: `app/Core/`
-- **Purpose**: WordPress core setup and configuration
+- **Purpose**: Theme setup
 - **Classes**:
   - `Theme.php` - Theme setup
   - `Widgets.php` - Widget registration
+
+#### `App\Routing`
+- **Location**: `app/Routing/`
+- **Purpose**: Custom route behavior
+- **Classes**:
+  - `RouteSeo.php` - Document title and meta tags for named routes
 
 #### `App\Blocks`
 - **Location**: `app/Blocks/`
@@ -90,17 +98,31 @@ The `app/` folder contains all autoloading classes organized by namespace:
   - `Organizers/` - Layout components (Grid, Section, Accordion, Carousel)
 - **Connection**: Blade components connect to Alpine.js components in `resources/js/components/`
 
+##### `App\View\Chrome`
+- **Location**: `app/View/Chrome/`
+- **Purpose**: View chrome that is not a Blade component
+- **Classes**:
+  - `Header.php` - Header settings resolver
+  - `Breadcrumbs.php` - Breadcrumb trail
+  - `DocumentSidebar.php` - Document sidebar
+
 ##### `App\View\Composers`
 - **Location**: `app/View/Composers/`
 - **Purpose**: Provides data to views
 - **Usage**: Each composer specifies which templates should receive the data
 - **Best Practice**: Use for passing data to post type archive and single pages
 
-#### `App\Livewire`
-- **Location**: `app/Livewire/`
-- **Purpose**: Livewire component controllers
-- **Creation**: Use `wp acorn make:livewire {ComponentName}`
-- **Example**: `wp acorn make:livewire Search`
+#### `App\Features`
+- **Location**: `app/Features/{Name}/`
+- **Purpose**: A self-contained product feature. Search is the reference.
+- **Registration**: `FeaturesServiceProvider` loads `{Name}/Init.php` when it extends a service provider
+- **Creation**: `wp acorn make:feature {Name}`
+- **Rule**: Shared UI and blocks stay in `app/View` and `resources/js/gutenberg`. Third-party clients stay in `app/Integrations`.
+
+#### `App\Models`
+- **Location**: `app/Models/`
+- **Purpose**: Eloquent models for WordPress tables (`posts`, `postmeta`, `terms`, `term_taxonomy`, `term_relationships`)
+- **Connection**: `wordpress` in `config/database.php` (same database and `$table` prefix as WordPress)
 
 #### `App\Utilities`
 - **Location**: `app/Utilities/`
@@ -126,11 +148,10 @@ The `app/` folder contains all autoloading classes organized by namespace:
 
 #### `App\PostTypes`
 - **Location**: `app/PostTypes/`
-- **Purpose**: Custom post types
-- **Base Class**: Extends `App\Abstracts\BasePostType`
-- **Registration**: Auto-loaded via `PostTypeServiceProvider`
+- **Purpose**: Façade models, plus registration classes for custom types
+- **Layout**: Flat. `{Name}.php` extends `BasePostModel`. `{Name}Type.php` extends `BasePostType` and is booted by `PostTypeServiceProvider`. `Post`, `Page`, and `Attachment` are façade models only, because WordPress already registers those types.
 - **Creation**: Use `wp acorn make:posttype {Name}`
-- **Never**: Manually create post type files - always use the command
+- **Never**: Manually create post type files, and do not nest them in a directory
 
 #### `App\Taxonomies`
 - **Location**: `app/Taxonomies/`
@@ -196,19 +217,48 @@ Service providers handle registration and booting of classes. They follow Larave
 
 **`App\Providers\ThemeServiceProvider`**
 - Registered in `functions.php`
-- Registers and boots core services (Theme, Blocks, Widgets, DocumentSidebar)
+- Registers and boots core services (`Theme`, `Blocks`, `Widgets`, `Header`, `Breadcrumbs`, `DocumentSidebar`, `RouteSeo`)
 - Registers other service providers:
   - `AdminServiceProvider`
   - `PostTypeServiceProvider`
   - `TaxonomyServiceProvider`
   - `IntegrationsServiceProvider`
+  - `FeaturesServiceProvider`
 
 ### Other Service Providers
 
 - **`AdminServiceProvider`**: Registers classes in `App\Admin` namespace
-- **`PostTypeServiceProvider`**: Auto-loads post types from `app/PostTypes/`
+- **`PostTypeServiceProvider`**: Boots flat `app/PostTypes/*Type.php` classes that extend `BasePostType`
 - **`TaxonomyServiceProvider`**: Auto-loads taxonomies from `app/Taxonomies/`
 - **`IntegrationsServiceProvider`**: Auto-loads integration `Init.php` service providers
+- **`FeaturesServiceProvider`**: Auto-loads `app/Features/{Name}/Init.php`
+
+## Query lanes
+
+Two ways to read WordPress content:
+
+- **Façade (default).** `App\Utilities\PostQuery`, `PostFactory`, and `app/PostTypes/*` models that extend `BasePostModel`. Use this for templates, blocks, and anything that needs permalinks, ACF, thumbnails, or language. Pass an ID into `PostFactory::make()` when you already have one.
+- **Eloquent (escape hatch).** `app/Models/*` on the `wordpress` connection in `config/database.php`. Use this for relational queries across `posts`, `postmeta`, and terms. The connection uses the same database and table prefix as WordPress. These models do not hydrate ACF or permalinks. Bridge back to the façade with the post ID.
+
+## How to add a feature
+
+Search is the reference layout.
+
+1. `wp acorn make:feature {Name}` creates `app/Features/{Name}/Init.php`. `FeaturesServiceProvider` registers it.
+2. Keep the feature's Livewire classes, Blade views, and config inside that directory. Register them from `Init`.
+3. Leave third-party clients in `app/Integrations`. Search uses Typesense only when `TYPESENSE_ENABLED=true`, and otherwise falls back to `PostQuery`.
+4. Shared UI and blocks stay in `app/View` and `resources/js/gutenberg`.
+
+```text
+app/Features/Search/
+  Init.php
+  config/search.php
+  Livewire/Search.php
+  Livewire/AdvancedSearch.php
+  resources/views/
+```
+
+Header quick search is `<livewire:search />`. The results page is the `search.sv` route, which renders `search::page`.
 
 ## Components
 
@@ -233,17 +283,9 @@ Blade components are Laravel components located in `app/View/Components/` with c
 
 Livewire components provide reactive functionality without writing custom JavaScript.
 
-**Creation**: Always use the command:
-```bash
-wp acorn make:livewire ExampleComponent
-```
+Feature Livewire classes live with the feature. Search is the reference: `app/Features/Search/Livewire/` and `app/Features/Search/resources/views/`. `Init` registers the component names, so the header still uses `<livewire:search />`.
 
-**Location**: `app/Livewire/` (controller) and `resources/views/livewire/` (view)
-
-**Usage**: Use in Blade templates:
-```blade
-<livewire:search />
-```
+`wp acorn make:livewire {Name}` remains available for a one-off component. Prefer a feature when the component owns routes, config, or views.
 
 ## ACF Composer
 
@@ -407,8 +449,11 @@ wp acorn acf:field ExampleField
 ### 2. Respect Namespace Organization
 
 - Admin code → `App\Admin`
-- Core WordPress setup → `App\Core`
+- Theme setup → `App\Core` (`Theme`, `Widgets`)
+- Routing → `App\Routing`
+- View chrome → `App\View\Chrome`
 - View components → `App\View\Components\{Category}`
+- Features → `App\Features\{Name}`
 - Utilities → `App\Utilities`
 - Integrations → `App\Integrations\{Name}`
 
@@ -467,7 +512,7 @@ wp acorn acf:field ExampleField
 
 ```bash
 # Livewire
-wp acorn make:livewire {ComponentName}
+wp acorn make:feature Search
 
 # Post Types
 wp acorn make:posttype {Name}
@@ -555,7 +600,7 @@ Upgrading a Sleak 2.x site off the old DSL: [docs/migrating-from-dsl.md](docs/mi
 Product direction for 3.2+: [docs/roadmap.md](docs/roadmap.md).
 ## Design tokens
 
-Markup uses semantic roles (`bg-page`, `text-primary`, `bg-brand-primary`, `ring-accent`, `rounded-default`), not raw palette utilities. Do not add `dark:` color utilities. Dark mode rebinds color roles in `resources/css/_theme/semantic.css`.
+Markup uses semantic roles (`bg-page`, `text-primary`, `bg-brand-primary`, `ring-accent`, `rounded-default`), not raw palette utilities. Do not add `dark:` color utilities. Dark mode rebinds color roles in `resources/css/_theme/semantic.css`. The theme has no `dark:` utilities. `dark` in the Section and Plain Card editors is a block attribute.
 
 Primitives live in `resources/css/_theme/primitives.css`: palette, containers, `--text-xs` through `--text-9xl`, and the radius scale. Semantic roles point at those. Radius roles are `rounded-subtle`, `rounded-default`, `rounded-large`, and `rounded-pill`. `accent` is brand primary and is the focus ring. Component roles (`button`, `icon`, `alert`, `input`, `modal`) alias the color roles. The editor palette comes from `theme.json`.
 

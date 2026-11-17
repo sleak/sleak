@@ -41,37 +41,37 @@ class PostTypeMakeCommand extends GeneratorCommand
         $pluralName = Str::plural(Str::studly($input));
         $postTypeSlug = Str::kebab($singularName);
         $pluralSlug = Str::plural($postTypeSlug);
-        
+
         // Ask for menu icon
         $menuIcon = $this->ask('Menu icon (dashicon)', 'dashicons-admin-generic');
-        
+
         // Ask for visibility options
         $public = $this->confirm('Should this post type be public?', false);
         $publiclyQueryable = $this->confirm('Should this post type be publicly queryable?', false);
         $showUi = $this->confirm('Show in admin UI?', true);
         $showInMenu = $this->confirm('Show in admin menu?', true);
         $showInRest = $this->confirm('Show in REST API?', true);
-        
+
         // Ask for supports (post type features)
         $supports = $this->askForSupports();
-        
+
         // Ask for archive and hierarchical
         $hasArchive = $this->confirm('Has archive page?', false);
         $hierarchical = $this->confirm('Is this post type hierarchical? (like pages)', false);
-        
+
         // Ask for rewrite
         $rewrite = $this->askForRewrite($postTypeSlug, $pluralSlug);
-        
+
         // Ask for menu position
         $menuPosition = $this->ask('Menu position (integer, or leave empty for default)', null);
         $menuPosition = $menuPosition !== null && $menuPosition !== '' ? (int) $menuPosition : null;
-        
+
         // Ask for capability type
         $capabilityType = $this->ask('Capability type', 'post');
-        
+
         // Ask for query var
         $queryVar = $this->ask('Query var (true/false/slug string)', 'false');
-        
+
         // Convert string "true" or "false" to boolean
         if (is_string($queryVar)) {
             $lowerValue = strtolower(trim($queryVar));
@@ -82,11 +82,11 @@ class PostTypeMakeCommand extends GeneratorCommand
             }
             // Otherwise keep as string (custom query var name)
         }
-        
-        // Namespace should be plural (e.g., App\PostTypes\Cars)
-        $namespace = $this->rootNamespace() . 'PostTypes\\' . $pluralName;
-        $postTypeQualifiedName = $namespace . '\\PostType';
-        $modelQualifiedName = $namespace . '\\' . $singularName;
+
+        // Flat files in App\PostTypes, matching Post, Page, and Attachment.
+        $namespace = $this->rootNamespace().'PostTypes';
+        $postTypeQualifiedName = $namespace.'\\'.$singularName.'Type';
+        $modelQualifiedName = $namespace.'\\'.$singularName;
 
         // Create PostType class
         $this->createPostTypeClass(
@@ -113,8 +113,8 @@ class PostTypeMakeCommand extends GeneratorCommand
         $this->createModelClass($modelQualifiedName, $singularName, $pluralName);
 
         $this->info("Post type '{$singularName}' created successfully!");
-        $this->line("  PostType: app/PostTypes/{$pluralName}/PostType.php");
-        $this->line("  Model: app/PostTypes/{$pluralName}/{$singularName}.php");
+        $this->line("  Registration: app/PostTypes/{$singularName}Type.php");
+        $this->line("  Model: app/PostTypes/{$singularName}.php");
     }
 
     /**
@@ -127,20 +127,20 @@ class PostTypeMakeCommand extends GeneratorCommand
         $this->info('Which features should this post type support?');
         $this->line('  Common options: title, editor, thumbnail, excerpt, custom-fields, revisions, comments, author');
         $this->line('  (Enter comma-separated list, e.g., "title,editor,thumbnail" or press Enter for default)');
-        
+
         $input = $this->ask('Supports', 'title,editor,thumbnail,excerpt,custom-fields,revisions');
-        
+
         // Split by comma and trim each value
         $supports = array_map('trim', explode(',', $input));
-        
+
         return $supports;
     }
 
     /**
      * Ask for rewrite configuration
      *
-     * @param string $postTypeSlug The post type slug (singular)
-     * @param string $pluralSlug The plural slug
+     * @param  string  $postTypeSlug  The post type slug (singular)
+     * @param  string  $pluralSlug  The plural slug
      * @return bool|array
      */
     protected function askForRewrite($postTypeSlug, $pluralSlug)
@@ -149,19 +149,19 @@ class PostTypeMakeCommand extends GeneratorCommand
         $this->line('  false = no permalink rewrite');
         $this->line('  true = use post type slug as permalink base (with translation support)');
         $this->line('  array = custom rewrite rules');
-        
+
         $input = $this->ask('Rewrite (true/false/array)', 'false');
-        
+
         if ($input === 'false' || $input === false) {
             return false;
         }
-        
+
         if ($input === 'true' || $input === true) {
             // Return array with slug and with_front for translation support
             $withFront = $this->confirm('With front? (adds permalink structure base)', true);
             $pages = $this->confirm('Pages? (enables pagination)', true);
             $feeds = $this->confirm('Feeds? (enables feed endpoints)', true);
-            
+
             return [
                 'slug' => $pluralSlug,
                 'with_front' => $withFront,
@@ -169,14 +169,14 @@ class PostTypeMakeCommand extends GeneratorCommand
                 'feeds' => $feeds,
             ];
         }
-        
+
         // If array is selected, ask for rewrite details
         if (strtolower($input) === 'array') {
             $slug = $this->ask('Rewrite slug', $pluralSlug);
             $withFront = $this->confirm('With front? (adds permalink structure base)', true);
             $pages = $this->confirm('Pages? (enables pagination)', true);
             $feeds = $this->confirm('Feeds? (enables feed endpoints)', true);
-            
+
             return [
                 'slug' => $slug,
                 'with_front' => $withFront,
@@ -184,30 +184,30 @@ class PostTypeMakeCommand extends GeneratorCommand
                 'feeds' => $feeds,
             ];
         }
-        
+
         return false;
     }
 
     /**
      * Create the PostType class
      *
-     * @param string $qualifiedName
-     * @param string $singularName
-     * @param string $pluralName
-     * @param string $postTypeSlug
-     * @param string $menuIcon
-     * @param bool $public
-     * @param bool $publiclyQueryable
-     * @param bool $showUi
-     * @param bool $showInMenu
-     * @param bool $showInRest
-     * @param array $supports
-     * @param bool $hasArchive
-     * @param bool $hierarchical
-     * @param bool|array $rewrite
-     * @param int|null $menuPosition
-     * @param string $capabilityType
-     * @param bool|string $queryVar
+     * @param  string  $qualifiedName
+     * @param  string  $singularName
+     * @param  string  $pluralName
+     * @param  string  $postTypeSlug
+     * @param  string  $menuIcon
+     * @param  bool  $public
+     * @param  bool  $publiclyQueryable
+     * @param  bool  $showUi
+     * @param  bool  $showInMenu
+     * @param  bool  $showInRest
+     * @param  array  $supports
+     * @param  bool  $hasArchive
+     * @param  bool  $hierarchical
+     * @param  bool|array  $rewrite
+     * @param  int|null  $menuPosition
+     * @param  string  $capabilityType
+     * @param  bool|string  $queryVar
      * @return void
      */
     protected function createPostTypeClass(
@@ -229,10 +229,11 @@ class PostTypeMakeCommand extends GeneratorCommand
         $capabilityType,
         $queryVar
     ) {
-        $path = $this->getPostTypePath($pluralName);
+        $path = $this->getPostTypePath($singularName);
 
-        if (!$this->option('force') && $this->files->exists($path)) {
+        if (! $this->option('force') && $this->files->exists($path)) {
             $this->error("PostType already exists at {$path}");
+
             return;
         }
 
@@ -241,9 +242,8 @@ class PostTypeMakeCommand extends GeneratorCommand
         $stub = $this->files->get($this->getPostTypeStub());
         $this->replaceNamespace($stub, $qualifiedName);
         // Replace the class name first (DummyPostTypeNamePostType -> PostType) before other replacements
-        $stub = str_replace('DummyPostTypeNamePostType', 'PostType', $stub);
-        // Replace the model class placeholder with the short class name (same namespace, so no import needed)
-        $stub = str_replace('DummyPostTypeName::class', $singularName . '::class', $stub);
+        $stub = str_replace('DummyPostTypeNamePostType', $singularName.'Type', $stub);
+        $stub = str_replace('DummyPostTypeName::class', $singularName.'::class', $stub);
         $stub = $this->replacePostTypeDetails(
             $stub,
             $singularName,
@@ -269,17 +269,18 @@ class PostTypeMakeCommand extends GeneratorCommand
     /**
      * Create the Model class
      *
-     * @param string $qualifiedName
-     * @param string $singularName
-     * @param string $pluralName
+     * @param  string  $qualifiedName
+     * @param  string  $singularName
+     * @param  string  $pluralName
      * @return void
      */
     protected function createModelClass($qualifiedName, $singularName, $pluralName)
     {
-        $path = $this->getModelPath($pluralName, $singularName);
+        $path = $this->getModelPath($singularName);
 
-        if (!$this->option('force') && $this->files->exists($path)) {
+        if (! $this->option('force') && $this->files->exists($path)) {
             $this->error("Model already exists at {$path}");
+
             return;
         }
 
@@ -298,22 +299,22 @@ class PostTypeMakeCommand extends GeneratorCommand
     /**
      * Replace post type details in stub
      *
-     * @param string $stub
-     * @param string $singularName
-     * @param string $postTypeSlug
-     * @param string $menuIcon
-     * @param bool $public
-     * @param bool $publiclyQueryable
-     * @param bool $showUi
-     * @param bool $showInMenu
-     * @param bool $showInRest
-     * @param array $supports
-     * @param bool $hasArchive
-     * @param bool $hierarchical
-     * @param bool|array $rewrite
-     * @param int|null $menuPosition
-     * @param string $capabilityType
-     * @param bool|string $queryVar
+     * @param  string  $stub
+     * @param  string  $singularName
+     * @param  string  $postTypeSlug
+     * @param  string  $menuIcon
+     * @param  bool  $public
+     * @param  bool  $publiclyQueryable
+     * @param  bool  $showUi
+     * @param  bool  $showInMenu
+     * @param  bool  $showInRest
+     * @param  array  $supports
+     * @param  bool  $hasArchive
+     * @param  bool  $hierarchical
+     * @param  bool|array  $rewrite
+     * @param  int|null  $menuPosition
+     * @param  string  $capabilityType
+     * @param  bool|string  $queryVar
      * @return string
      */
     protected function replacePostTypeDetails(
@@ -342,7 +343,7 @@ class PostTypeMakeCommand extends GeneratorCommand
         $pluralTitle = $pluralName; // e.g., "Cars"
 
         // Format supports as PHP array
-        $supportsString = "[\n        '" . implode("',\n        '", $supports) . "'\n    ]";
+        $supportsString = "[\n        '".implode("',\n        '", $supports)."'\n    ]";
 
         // Format rewrite
         if (is_bool($rewrite)) {
@@ -353,8 +354,8 @@ class PostTypeMakeCommand extends GeneratorCommand
             $withFront = isset($rewrite['with_front']) ? ($rewrite['with_front'] ? 'true' : 'false') : 'true';
             $pages = isset($rewrite['pages']) ? ($rewrite['pages'] ? 'true' : 'false') : 'true';
             $feeds = isset($rewrite['feeds']) ? ($rewrite['feeds'] ? 'true' : 'false') : 'true';
-            
-            $rewriteString = "[\n        'slug' => '" . addslashes($slug) . "',\n        'with_front' => {$withFront},\n        'pages' => {$pages},\n        'feeds' => {$feeds},\n    ]";
+
+            $rewriteString = "[\n        'slug' => '".addslashes($slug)."',\n        'with_front' => {$withFront},\n        'pages' => {$pages},\n        'feeds' => {$feeds},\n    ]";
         } else {
             $rewriteString = var_export($rewrite, true);
         }
@@ -363,10 +364,10 @@ class PostTypeMakeCommand extends GeneratorCommand
         $menuPositionString = $menuPosition !== null ? (string) $menuPosition : 'null';
 
         // Format query var
-        $queryVarString = is_bool($queryVar) ? ($queryVar ? 'true' : 'false') : "'" . addslashes($queryVar) . "'";
+        $queryVarString = is_bool($queryVar) ? ($queryVar ? 'true' : 'false') : "'".addslashes($queryVar)."'";
 
         // Format capability type
-        $capabilityTypeString = "'" . addslashes($capabilityType) . "'";
+        $capabilityTypeString = "'".addslashes($capabilityType)."'";
 
         // Replace in order: longest placeholders first to avoid partial replacements
         // IMPORTANT: DummyPubliclyQueryable must come before DummyPublic to avoid partial replacement
@@ -400,26 +401,25 @@ class PostTypeMakeCommand extends GeneratorCommand
     }
 
     /**
-     * Get the PostType class path
+     * Get the registration class path.
      *
-     * @param string $pluralName
+     * @param  string  $singularName
      * @return string
      */
-    protected function getPostTypePath($pluralName)
+    protected function getPostTypePath($singularName)
     {
-        return app_path('PostTypes/' . $pluralName . '/PostType.php');
+        return app_path('PostTypes/'.$singularName.'Type.php');
     }
 
     /**
-     * Get the Model class path
+     * Get the façade model path.
      *
-     * @param string $pluralName
-     * @param string $singularName
+     * @param  string  $singularName
      * @return string
      */
-    protected function getModelPath($pluralName, $singularName)
+    protected function getModelPath($singularName)
     {
-        return app_path('PostTypes/' . $pluralName . '/' . $singularName . '.php');
+        return app_path('PostTypes/'.$singularName.'.php');
     }
 
     /**
@@ -445,16 +445,16 @@ class PostTypeMakeCommand extends GeneratorCommand
     /**
      * Get the resolved stub file path
      *
-     * @param string $name
+     * @param  string  $name
      * @return string
      */
     protected function resolveStub($name)
     {
-        $path = '/' . $name . '.stub';
+        $path = '/'.$name.'.stub';
 
-        return $this->files->exists($stubsPath = base_path('stubs') . $path)
+        return $this->files->exists($stubsPath = base_path('stubs').$path)
             ? $stubsPath
-            : dirname(__DIR__, 3) . '/stubs' . $path;
+            : dirname(__DIR__, 3).'/stubs'.$path;
     }
 
     /**
@@ -465,7 +465,7 @@ class PostTypeMakeCommand extends GeneratorCommand
      */
     protected function getDefaultNamespace($rootNamespace)
     {
-        return $rootNamespace . '\\PostTypes';
+        return $rootNamespace.'\\PostTypes';
     }
 
     /**
@@ -479,4 +479,3 @@ class PostTypeMakeCommand extends GeneratorCommand
         return '';
     }
 }
-

@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Core;
+namespace App\View\Chrome;
 
 use App\Integrations\AdvancedCustomFields\Acf;
-use function Roots\view;
 use App\Utilities\AttributeFactory;
+
+use function Roots\view;
 
 class DocumentSidebar
 {
@@ -46,28 +47,29 @@ class DocumentSidebar
     /**
      * Adds the body attributes for the document template
      *
-     * @param array $attr
+     * @param  array  $attr
      * @return AttributeFactory
      */
-    public function bodyAttributes($attr) {
-        $attributes = new AttributeFactory();
-        
+    public function bodyAttributes($attr)
+    {
+        $attributes = new AttributeFactory;
+
         if (gettype($attr) === 'object') {
             $attr = $attr->toArray();
         }
-    
+
         if ($attr) {
             foreach ($attr as $key => $att) {
                 $attributes->add($key, $att);
             }
         }
-    
+
         if (is_page_template('template-document.blade.php')) {
             $attributes->add('data-spy', 'scroll');
             $attributes->add('data-target', '#on-page-navigation');
             $attributes->add('data-class', 'document-navigation-active');
         }
-    
+
         return $attributes;
     }
 
@@ -97,17 +99,16 @@ class DocumentSidebar
      *
      * @return array
      */
-
     public function getSubPages($parentId, $currentId, $depth = 1)
     {
         $items = [];
 
         $args = [
-            'post_type'      => 'page',
+            'post_type' => 'page',
             'posts_per_page' => -1,
-            'post_parent'    => $parentId,
-            'order'          => 'DESC',
-            'orderby'        => 'title'
+            'post_parent' => $parentId,
+            'order' => 'DESC',
+            'orderby' => 'title',
         ];
 
         $subpages = new \WP_Query($args);
@@ -157,16 +158,16 @@ class DocumentSidebar
 
     /**
      * Returns the current page scroll-spy.
-    *
-    * @return array
-    */
+     *
+     * @return array
+     */
     public function scrollSpy($pageId, $parent = false, $element = 'h3')
     {
         $titles = [];
         $content = get_the_content($pageId);
         $content = apply_filters('the_content', $content);
 
-        $pattern = "/<". $element ."[^>]*>(.*?)<\/". $element .">/";
+        $pattern = '/<'.$element."[^>]*>(.*?)<\/".$element.'>/';
         preg_match_all($pattern, $content, $matches);
 
         if (! empty($matches)) {
@@ -176,13 +177,13 @@ class DocumentSidebar
         if (! empty($titles)) {
             $titles = array_map(function ($key, $value) use ($parent) {
                 $headingText = strip_tags($value);
-                
+
                 // Remove numbers from the beginning of the heading text to match addIdToHeadingTags
                 $headingTextForId = preg_replace('/^\d+\.?\s*/', '', $headingText);
-                
+
                 $item = (object) [
                     'label' => $headingText,
-                    'url' => '#' . sanitize_title($headingTextForId),
+                    'url' => '#'.sanitize_title($headingTextForId),
                     'target' => false,
                     'title' => false,
                     'children' => [],
@@ -201,26 +202,25 @@ class DocumentSidebar
 
     /**
      * Returns the page sidebar title
-    *
-    * @return string
-    */
+     *
+     * @return string
+     */
     public function title()
     {
-        $title = __("On this page:", 'sleak');
+        $title = __('On this page:', 'sleak');
 
         return $title;
     }
 
     /**
      * Processes the provided content, and for each <h> tag found,
-    * adds an 'id' attribute with a sanitized version of the tag's content as its value.
-    * If the <h> tag already has an 'id' attribute, it leaves it unchanged.
-    * Removes numbers from the beginning of headings before creating the ID.
-    *
-    * @param string $content The content to be processed.
-    *
-    * @return string The processed content with 'id' attributes added to <h> tags as necessary.
-    */
+     * adds an 'id' attribute with a sanitized version of the tag's content as its value.
+     * If the <h> tag already has an 'id' attribute, it leaves it unchanged.
+     * Removes numbers from the beginning of headings before creating the ID.
+     *
+     * @param  string  $content  The content to be processed.
+     * @return string The processed content with 'id' attributes added to <h> tags as necessary.
+     */
     public function addIdToHeadingTags($content)
     {
         return preg_replace_callback('/(<h[1-6][^>]*>)(.*?)(<\/h[1-6]>)/', function ($matches) {
@@ -238,7 +238,7 @@ class DocumentSidebar
             $headingText = preg_replace('/^\d+\.?\s*/', '', $headingText);
 
             // Construct the modified heading tag with an id attribute
-            $modifiedTag = rtrim($matches[1], '>') . ' id="' . sanitize_title($headingText) . '">' . $matches[2] . $matches[3];
+            $modifiedTag = rtrim($matches[1], '>').' id="'.sanitize_title($headingText).'">'.$matches[2].$matches[3];
 
             return $modifiedTag;
         }, $content);

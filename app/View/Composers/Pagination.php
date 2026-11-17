@@ -2,8 +2,8 @@
 
 namespace App\View\Composers;
 
-use Roots\Acorn\View\Composer;
 use Log1x\Pagi\PagiFacade as Pagi;
+use Roots\Acorn\View\Composer;
 
 class Pagination extends Composer
 {
@@ -14,7 +14,7 @@ class Pagination extends Composer
      */
     protected static $views = [
         'home',
-        'search',
+        'search::page',
         'category',
         'tag',
         'index',

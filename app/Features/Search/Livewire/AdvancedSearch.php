@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Livewire;
+namespace App\Features\Search\Livewire;
 
 use App\Integrations\PolylangPro\Polylang;
 use App\Integrations\Typesense\Services\TypesenseSearchService;
@@ -8,13 +8,13 @@ use App\Taxonomies\Category;
 use App\Utilities\PostFactory;
 use App\Utilities\PostQuery;
 use App\Utilities\Slug;
+use Illuminate\Support\Facades\Log;
+use Illuminate\View\View;
 use Livewire\Attributes\Url;
 use Livewire\Component;
-use Illuminate\Support\Facades\Log;
 
 class AdvancedSearch extends Component
 {
-
     /**
      * The search query (from route parameter).
      */
@@ -80,25 +80,27 @@ class AdvancedSearch extends Component
     public function mount(?string $query = null)
     {
         $this->resultIds = [];
-        
+
+        $this->perPage = (int) config('search.per_page', 9);
+
         // Initialize language from Polylang
         $this->language = $this->getCurrentLanguage();
-        
+
         // Set query from route parameter if provided
         if ($query !== null) {
             // Decode query slug back to readable text
             $this->query = Slug::denormalize($query);
         }
-        
+
         // Perform search if query exists on mount
-        if (!empty($this->query)) {
+        if (! empty($this->query)) {
             $this->performSearch();
         }
     }
 
     /**
      * Updated query - perform search when query changes and update route.
-     * 
+     *
      * @return void
      */
     public function updatedQuery()
@@ -110,32 +112,30 @@ class AdvancedSearch extends Component
 
     /**
      * Update route URL using pushState
-     * 
-     * @return void
      */
     protected function updateRouteUrl(): void
     {
         $currentLanguage = Polylang::currentLanguage();
         $searchSlug = $currentLanguage === 'en' ? 'search' : 'sok';
-        $basePath = '/' . $searchSlug;
-        
-        if (!empty($this->query)) {
-            $basePath .= '/' . Slug::normalize($this->query);
+        $basePath = '/'.$searchSlug;
+
+        if (! empty($this->query)) {
+            $basePath .= '/'.Slug::normalize($this->query);
         }
 
         // Build query string for filters
         $queryParams = [];
-        if (!empty($this->filter_categories)) {
+        if (! empty($this->filter_categories)) {
             $queryParams['filter_categories'] = $this->filter_categories;
         }
-        
+
         if ($this->sort !== 'relevance') {
             $queryParams['sort'] = $this->sort;
         }
 
         $url = $basePath;
-        if (!empty($queryParams)) {
-            $url .= '?' . http_build_query($queryParams);
+        if (! empty($queryParams)) {
+            $url .= '?'.http_build_query($queryParams);
         }
 
         // Dispatch JavaScript event to update URL without page reload
@@ -144,14 +144,14 @@ class AdvancedSearch extends Component
 
     /**
      * Updated filter_categories - perform search when filters change.
-     * 
+     *
      * @return void
      */
     public function updatedFilterCategories()
     {
         $this->currentPage = 1;
-        
-        if (!empty($this->query)) {
+
+        if (! empty($this->query)) {
             $this->performSearch();
             $this->updateRouteUrl();
         }
@@ -159,14 +159,14 @@ class AdvancedSearch extends Component
 
     /**
      * Updated sort - perform search when sort changes.
-     * 
+     *
      * @return void
      */
     public function updatedSort()
     {
         $this->currentPage = 1;
 
-        if (!empty($this->query)) {
+        if (! empty($this->query)) {
             $this->performSearch();
             $this->updateRouteUrl();
         }
@@ -174,7 +174,7 @@ class AdvancedSearch extends Component
 
     /**
      * Perform the search.
-     * 
+     *
      * @return void
      */
     public function performSearch()
@@ -186,7 +186,7 @@ class AdvancedSearch extends Component
             $this->totalResults = 0;
             $this->searchTimeMs = 0;
             $this->currentPage = 1;
-            
+
             return;
         }
 
@@ -196,7 +196,7 @@ class AdvancedSearch extends Component
         }
 
         // Check if Typesense is enabled before trying to use it
-        if (!config('typesense.enabled', true)) {
+        if (! config('typesense.enabled', false)) {
             $this->performDatabaseSearch();
 
             return;
@@ -228,7 +228,7 @@ class AdvancedSearch extends Component
                 'per_page' => $this->perPage,
                 'page' => $this->currentPage,
                 'language' => $this->language,
-                'categories' => !empty($categoryFilters) ? $categoryFilters : null,
+                'categories' => ! empty($categoryFilters) ? $categoryFilters : null,
                 'sort' => $this->sort,
                 'hydrate' => false,
             ]);
@@ -239,7 +239,7 @@ class AdvancedSearch extends Component
                 $newHighlights = [];
 
                 foreach ($typesenseResults as $result) {
-                    $key = $result['type'] . '_' . $result['id'];
+                    $key = $result['type'].'_'.$result['id'];
 
                     $newResultIds[] = [
                         'id' => $result['id'],
@@ -268,13 +268,13 @@ class AdvancedSearch extends Component
                 $metadata = $searchService->getLastSearchMetadata();
                 $this->totalResults = $metadata['found'] ?? 0;
                 $this->searchTimeMs = $metadata['search_time_ms'] ?? 0;
-                
+
                 return;
             }
 
             // Typesense returned null (connection failed or error) - fall through to fallback
         } catch (\Exception $e) {
-            Log::error('Typesense search failed: ' . $e->getMessage());
+            Log::error('Typesense search failed: '.$e->getMessage());
         }
 
         // Fallback to database search when Typesense is unavailable or returns null
@@ -283,8 +283,6 @@ class AdvancedSearch extends Component
 
     /**
      * Perform database search using PostQuery
-     *
-     * @return void
      */
     protected function performDatabaseSearch(): void
     {
@@ -308,7 +306,7 @@ class AdvancedSearch extends Component
 
         // Add category filters if any
         $categorySlugs = $this->parseSlugs($this->filter_categories);
-        if (!empty($categorySlugs)) {
+        if (! empty($categorySlugs)) {
             foreach ($categorySlugs as $slug) {
                 $query->whereTax('categories', [$slug], 'slug', 'IN');
             }
@@ -354,8 +352,8 @@ class AdvancedSearch extends Component
 
         $this->filter_categories = implode(',', $slugs);
         $this->currentPage = 1;
-        
-        if (!empty($this->query)) {
+
+        if (! empty($this->query)) {
             $this->performSearch();
             $this->updateRouteUrl();
         }
@@ -376,7 +374,7 @@ class AdvancedSearch extends Component
      */
     public function hasActiveFilters(): bool
     {
-        return !empty($this->parseSlugs($this->filter_categories));
+        return ! empty($this->parseSlugs($this->filter_categories));
     }
 
     /**
@@ -386,8 +384,8 @@ class AdvancedSearch extends Component
     {
         $this->filter_categories = '';
         $this->currentPage = 1;
-        
-        if (!empty($this->query)) {
+
+        if (! empty($this->query)) {
             $this->performSearch();
             $this->updateRouteUrl();
         }
@@ -408,6 +406,7 @@ class AdvancedSearch extends Component
     public function hasMore(): bool
     {
         $showing = count($this->resultIds);
+
         return $showing < $this->totalResults;
     }
 
@@ -423,11 +422,8 @@ class AdvancedSearch extends Component
         return array_filter(array_map('trim', explode(',', $slugs)));
     }
 
-
     /**
      * Get current language code and normalize it
-     *
-     * @return string
      */
     protected function getCurrentLanguage(): string
     {
@@ -436,8 +432,6 @@ class AdvancedSearch extends Component
 
     /**
      * Get hydrated result models
-     *
-     * @return array
      */
     public function getResultsProperty(): array
     {
@@ -453,7 +447,7 @@ class AdvancedSearch extends Component
             if ($type === 'category') {
                 $term = get_term($id, 'category');
 
-                if ($term && !is_wp_error($term)) {
+                if ($term && ! is_wp_error($term)) {
                     $results[] = Category::hydrate($term);
                 }
             } else {
@@ -470,8 +464,6 @@ class AdvancedSearch extends Component
 
     /**
      * Get sort options for the combobox
-     *
-     * @return array
      */
     public function getSortOptionsProperty(): array
     {
@@ -484,9 +476,6 @@ class AdvancedSearch extends Component
 
     /**
      * Get category facets from Typesense and enrich with category names from database
-     *
-     * @param TypesenseSearchService $searchService
-     * @return array
      */
     protected function getCategoryFacets(TypesenseSearchService $searchService): array
     {
@@ -522,10 +511,10 @@ class AdvancedSearch extends Component
     /**
      * Render the component.
      *
-     * @return \Illuminate\View\View
+     * @return View
      */
     public function render()
     {
-        return view('livewire.advanced-search');
+        return view('search::advanced-search');
     }
 }

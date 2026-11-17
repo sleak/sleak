@@ -23,14 +23,14 @@
 @if ($appearance === 'grid')
     <x-organizers.grid element="ul" cols="1" cols-sm="2" cols-lg="3" gap="default">
         @posts
-            @includeFirst(['partials.post-types.content-' . get_post_type(), 'partials.post-types.content'], ['element' => 'li'])
+            @includeFirst(entry_views(get_post_type()), ['element' => 'li'])
         @endposts
     </x-organizers.grid>
 @elseif ($appearance === 'carousel')
     <x-organizers.carousel element="ul" :options="['loop' => false, 'align' => 'start']" :md="['slidesToScroll' => 2]" :lg="['slidesToScroll' => 3]">
         @posts
             <x-organizers.carousel-slide element="li" size="offset-100" size-md="offset-50" size-lg="33">
-                @includeFirst(['partials.post-types.content-' . get_post_type(), 'partials.post-types.content'])
+                @includeFirst(entry_views(get_post_type()))
             </x-organizers.carousel-slide>
         @endposts
     </x-organizers.carousel>

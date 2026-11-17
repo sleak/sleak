@@ -6,12 +6,17 @@ class Cleanup
 {
     public function __construct()
     {
-        if (!function_exists('add_action')) {
+        if (! function_exists('add_action')) {
             return;
         }
 
-        $this->cleanupMenu();
-        $this->disableComments();
+        if (config('admin.remove_dashboard', false)) {
+            $this->cleanupMenu();
+        }
+
+        if (config('admin.disable_comments', false)) {
+            $this->disableComments();
+        }
     }
 
     /**

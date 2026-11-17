@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Livewire;
+namespace App\Features\Search\Livewire;
 
 use App\Abstracts\BasePostModel;
 use App\Integrations\PolylangPro\Polylang;
@@ -8,12 +8,12 @@ use App\Integrations\Typesense\Services\TypesenseSearchService;
 use App\Taxonomies\Category;
 use App\Utilities\PostQuery;
 use App\Utilities\Slug;
-use Livewire\Component;
 use Illuminate\Support\Facades\Log;
+use Illuminate\View\View;
+use Livewire\Component;
 
 class Search extends Component
 {
-
     /**
      * The search query.
      */
@@ -39,12 +39,12 @@ class Search extends Component
         }
 
         $this->results = collect();
-        
+
         // Initialize language from Polylang
         $this->language = $this->getCurrentLanguage();
-        
+
         // Perform search if query exists on mount
-        if (!empty($this->query)) {
+        if (! empty($this->query)) {
             $this->performSearch();
         }
     }
@@ -65,7 +65,7 @@ class Search extends Component
 
     /**
      * Updated query - perform search when query changes.
-     * 
+     *
      * @return void
      */
     public function updatedQuery()
@@ -75,19 +75,19 @@ class Search extends Component
 
     /**
      * Perform the search.
-     * 
+     *
      * @return void
      */
     public function performSearch()
     {
         if (empty($this->query)) {
             $this->results = collect();
-            
+
             return;
         }
 
         // Check if Typesense is enabled before trying to use it
-        if (!config('typesense.enabled', true)) {
+        if (! config('typesense.enabled', false)) {
             $this->performDatabaseSearch();
 
             return;
@@ -96,7 +96,7 @@ class Search extends Component
         try {
             $searchService = app(TypesenseSearchService::class);
             $typesenseResults = $searchService->search($this->query, [
-                'per_page' => 10,
+                'per_page' => (int) config('search.header_limit', 10),
                 'language' => $this->language,
             ]);
 
@@ -111,18 +111,19 @@ class Search extends Component
                             $results[] = $this->formatResult($item);
                         }
                     } catch (\Exception $e) {
-                        Log::error('Typesense: Error formatting result: ' . $e->getMessage());
+                        Log::error('Typesense: Error formatting result: '.$e->getMessage());
                     }
                 }
 
                 $this->results = collect($results);
+
                 return;
             }
 
             // Typesense returned null (connection failed or error) - fall through to fallback
         } catch (\Exception $e) {
             // Typesense threw an exception - fall through to fallback
-            Log::error('Typesense search failed: ' . $e->getMessage());
+            Log::error('Typesense search failed: '.$e->getMessage());
         }
 
         // Fallback to database search when Typesense is unavailable or returns null
@@ -131,8 +132,6 @@ class Search extends Component
 
     /**
      * Perform database search using PostQuery
-     *
-     * @return void
      */
     protected function performDatabaseSearch(): void
     {
@@ -145,7 +144,7 @@ class Search extends Component
             ->get();
 
         $results = [];
-        
+
         foreach ($posts as $post) {
             $results[] = $this->formatResult($post);
         }
@@ -156,13 +155,13 @@ class Search extends Component
     /**
      * Format a BasePostModel or Category into a result array.
      *
-     * @param BasePostModel|Category $item
-     * @return array
+     * @param  BasePostModel|Category  $item
      */
     protected function formatResult($item): array
     {
         if ($item instanceof Category) {
             $imageId = $item->imageId();
+
             return [
                 'id' => $item->id,
                 'url' => $item->permalink(),
@@ -173,6 +172,7 @@ class Search extends Component
         }
 
         $imageId = $item->hasImage() ? $item->thumbnail_id : null;
+
         return [
             'id' => $item->id,
             'url' => $item->permalink(),
@@ -184,8 +184,6 @@ class Search extends Component
 
     /**
      * Get current language code and normalize it
-     *
-     * @return string
      */
     protected function getCurrentLanguage(): string
     {
@@ -195,10 +193,10 @@ class Search extends Component
     /**
      * Render the component.
      *
-     * @return \Illuminate\View\View
+     * @return View
      */
     public function render()
     {
-        return view('livewire.search');
+        return view('search::search');
     }
 }

@@ -16,12 +16,10 @@ class Init extends BaseServiceProvider
 {
     /**
      * Check if Typesense is enabled
-     *
-     * @return bool
      */
     protected function isEnabled(): bool
     {
-        return (bool) config('typesense.enabled', true);
+        return (bool) config('typesense.enabled', false);
     }
 
     /**
@@ -32,13 +30,14 @@ class Init extends BaseServiceProvider
     public function register()
     {
         // Only register services if Typesense is enabled
-        if (!$this->isEnabled()) {
+        if (! $this->isEnabled()) {
             return;
         }
 
         // Register TypesenseClient as singleton with config from config file
         $this->app->singleton(TypesenseClient::class, function ($app) {
             $config = config('typesense', []);
+
             return new TypesenseClient($config);
         });
 
@@ -63,7 +62,7 @@ class Init extends BaseServiceProvider
     public function boot()
     {
         // Only bootstrap if Typesense is enabled
-        if (!$this->isEnabled()) {
+        if (! $this->isEnabled()) {
             return;
         }
 
@@ -81,4 +80,3 @@ class Init extends BaseServiceProvider
         $this->app->make(SearchQueryHook::class);
     }
 }
-

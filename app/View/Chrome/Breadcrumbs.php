@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Core;
+namespace App\View\Chrome;
 
-use App\Utilities\PostFactory;
-use App\Taxonomies\Category;
-use App\Taxonomies\Tag;
 use App\Abstracts\BasePostModel;
 use App\PostTypes\Page;
 use App\PostTypes\Post;
+use App\Taxonomies\Category;
+use App\Taxonomies\Tag;
+use App\Utilities\PostFactory;
 use Illuminate\Support\Facades\View;
 
 class Breadcrumbs
@@ -21,7 +21,7 @@ class Breadcrumbs
             return;
         }
 
-        if (!function_exists('add_action')) {
+        if (! function_exists('add_action')) {
             return;
         }
 
@@ -40,8 +40,6 @@ class Breadcrumbs
 
     /**
      * Build breadcrumbs by merging from different sources.
-     * 
-     * @return array
      */
     public function breadcrumbs(): array
     {
@@ -57,9 +55,9 @@ class Breadcrumbs
                 'url' => home_url('/'),
                 'icon' => null,
                 'current' => false,
-            ]
+            ],
         ];
-        
+
         $breadcrumbs = array_merge($breadcrumbs, $routeBreadcrumbs);
 
         return $breadcrumbs;
@@ -67,8 +65,6 @@ class Breadcrumbs
 
     /**
      * Get breadcrumbs for WordPress pages.
-     * 
-     * @return array
      */
     private function getWordPressBreadcrumbs(): array
     {
@@ -99,14 +95,12 @@ class Breadcrumbs
         if (is_page()) {
             return $this->getPageBreadcrumbs();
         }
-        
+
         return [];
     }
 
     /**
      * Get breadcrumbs for home page.
-     * 
-     * @return array
      */
     private function getHomeBreadcrumbs(): array
     {
@@ -116,21 +110,19 @@ class Breadcrumbs
                 'url' => get_permalink(get_option('page_for_posts')),
                 'icon' => null,
                 'current' => true,
-            ]
+            ],
         ];
     }
 
     /**
      * Get breadcrumbs for taxonomy archive pages.
      * Handles hierarchical taxonomies by including parent terms.
-     * 
-     * @return array
      */
     private function getTaxonomyBreadcrumbs(): array
     {
         $term = get_queried_object(); // @phpstan-ignore-line
-        
-        if (!$term instanceof \WP_Term) {
+
+        if (! $term instanceof \WP_Term) {
             return [];
         }
 
@@ -139,14 +131,12 @@ class Breadcrumbs
 
     /**
      * Get breadcrumbs for category archive pages.
-     * 
-     * @return array
      */
     private function getCategoryBreadcrumbs(): array
     {
         $term = get_queried_object(); // @phpstan-ignore-line
-        
-        if (!$term instanceof \WP_Term) {
+
+        if (! $term instanceof \WP_Term) {
             return [];
         }
 
@@ -157,11 +147,11 @@ class Breadcrumbs
                 'url' => get_post_type_archive_link('category'),
                 'icon' => null,
                 'current' => false,
-            ]
+            ],
         ];
 
         // If category has a parent, build parent chain
-        if (!$category->isParent()) {
+        if (! $category->isParent()) {
             $ancestors = get_ancestors($category->id, 'category', 'taxonomy');
             $ancestors = array_reverse($ancestors);
 
@@ -192,8 +182,8 @@ class Breadcrumbs
     private function getTagBreadcrumbs(): array
     {
         $term = get_queried_object(); // @phpstan-ignore-line
-        
-        if (!$term instanceof \WP_Term) {
+
+        if (! $term instanceof \WP_Term) {
             return [];
         }
 
@@ -204,7 +194,7 @@ class Breadcrumbs
                 'url' => get_post_type_archive_link('post_tag'),
                 'icon' => null,
                 'current' => false,
-            ]
+            ],
         ];
 
         // If tag has a parent, build parent chain (only include parents with permalinks)
@@ -238,8 +228,6 @@ class Breadcrumbs
 
     /**
      * Get breadcrumbs for archive pages.
-     * 
-     * @return array
      */
     private function getArchiveBreadcrumbs(): array
     {
@@ -249,20 +237,18 @@ class Breadcrumbs
     /**
      * Get breadcrumbs for regular WordPress pages.
      * Includes parent pages if the current page has a parent.
-     * 
-     * @return array
      */
     private function getPageBreadcrumbs(): array
     {
         $page = get_queried_object(); // @phpstan-ignore-line
-        
-        if (!$page instanceof \WP_Post) {
+
+        if (! $page instanceof \WP_Post) {
             return [];
         }
 
         $pageModel = PostFactory::make($page, false, false, false);
-        
-        if (!$pageModel || !$pageModel instanceof BasePostModel) {
+
+        if (! $pageModel || ! $pageModel instanceof BasePostModel) {
             return [];
         }
 
@@ -303,20 +289,18 @@ class Breadcrumbs
     /**
      * Get breadcrumbs for single post pages.
      * Shows blog page for 'post' type, category hierarchy for other post types.
-     * 
-     * @return array
      */
     private function getSinglePostBreadcrumbs(): array
     {
         $post = get_queried_object(); // @phpstan-ignore-line
-        
-        if (!$post instanceof \WP_Post) {
+
+        if (! $post instanceof \WP_Post) {
             return [];
         }
 
         $postModel = PostFactory::make($post, false, false, false);
-        
-        if (!$postModel || !$postModel instanceof BasePostModel) {
+
+        if (! $postModel || ! $postModel instanceof BasePostModel) {
             return [];
         }
 
@@ -353,28 +337,28 @@ class Breadcrumbs
     /**
      * Get category breadcrumbs for a post.
      * Shows one category per hierarchy level, ordered by depth.
-     * 
-     * @param BasePostModel|Page|Post $postModel Post model instance
+     *
+     * @param  BasePostModel|Page|Post  $postModel  Post model instance
      * @return array Breadcrumb items
      */
     private function getCategoryBreadcrumbsForPost(BasePostModel|Page|Post $postModel): array
     {
         // Check if post model uses CommonFields trait and has getCategories method
-        if (!method_exists($postModel, 'getCategories')) {
+        if (! method_exists($postModel, 'getCategories')) {
             return [];
         }
 
         $categories = $postModel->getCategories();
-        
+
         if (empty($categories)) {
             return [];
         }
 
         // Build category path (one per level)
         $categoryPath = $this->buildCategoryPath($categories);
-        
+
         // Convert to breadcrumb format
-        return array_map(function($category) {
+        return array_map(function ($category) {
             return [
                 'label' => $category->name,
                 'url' => $category->permalink(),
@@ -386,8 +370,8 @@ class Breadcrumbs
 
     /**
      * Build a category path with one category per hierarchy level.
-     * 
-     * @param array $categories Array of Category models
+     *
+     * @param  array  $categories  Array of Category models
      * @return array Ordered array of categories from parent to child
      */
     private function buildCategoryPath(array $categories): array
@@ -412,7 +396,7 @@ class Breadcrumbs
         // Start from deepest level
         $deepestLevel = max(array_keys($categoriesByDepth));
         $deepestCategory = $categoriesByDepth[$deepestLevel][0];
-        
+
         // Build path backwards from deepest category
         $path = [$deepestCategory];
         $currentCategory = $deepestCategory;
@@ -429,9 +413,9 @@ class Breadcrumbs
 
     /**
      * Calculate the depth of a category (how many levels deep it is).
-     * 
-     * @param int $termId Term ID
-     * @param string $taxonomy Taxonomy name
+     *
+     * @param  int  $termId  Term ID
+     * @param  string  $taxonomy  Taxonomy name
      * @return int Depth level (0 = top level, 1 = second level, etc.)
      */
     private function getCategoryDepth(int $termId, string $taxonomy): int
@@ -441,11 +425,12 @@ class Breadcrumbs
         }
 
         $category = Category::find($termId);
-        if (!$category || $category->isParent()) {
+        if (! $category || $category->isParent()) {
             return 0;
         }
-        
+
         $ancestors = get_ancestors($termId, $taxonomy, 'taxonomy');
+
         return count($ancestors);
     }
 }

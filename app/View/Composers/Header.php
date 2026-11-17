@@ -2,11 +2,11 @@
 
 namespace App\View\Composers;
 
-use Roots\Acorn\View\Composer;
-use App\Core\Header as CoreHeader;
 use App\Integrations\PolylangPro\Polylang;
-use App\Utilities\ClassFactory;
 use App\Utilities\AttributeFactory;
+use App\Utilities\ClassFactory;
+use App\View\Chrome\Header as CoreHeader;
+use Roots\Acorn\View\Composer;
 
 class Header extends Composer
 {
@@ -36,7 +36,6 @@ class Header extends Composer
     /**
      * Create the composer instance.
      *
-     * @param CoreHeader $header
      * @return void
      */
     public function __construct(CoreHeader $header)
@@ -67,8 +66,7 @@ class Header extends Composer
     /**
      * Get header settings from filter (cached per request).
      *
-     * @param mixed $page
-     * @return array
+     * @param  mixed  $page
      */
     protected function getHeaderSettings(): array
     {
@@ -78,18 +76,17 @@ class Header extends Composer
     /**
      * Build header wrapper attributes including x-data and class.
      *
-     * @param mixed $page
-     * @return string
+     * @param  mixed  $page
      */
     protected function buildHeaderWrapperAttributes(): string
     {
         $isTransparent = $this->headerSettings['type'] === 'transparent';
         $isDark = $this->headerSettings['theme'] === 'dark';
 
-        $wrapperClasses = new ClassFactory();
+        $wrapperClasses = new ClassFactory;
         $wrapperClasses->add('relative');
 
-        $wrapperAttributes = new AttributeFactory();
+        $wrapperAttributes = new AttributeFactory;
         $wrapperAttributes->add('class', $wrapperClasses->get());
 
         $hasHeaderTop = $this->header->hasHeaderTopContent();
@@ -106,16 +103,15 @@ class Header extends Composer
     /**
      * Build header element classes.
      *
-     * @param mixed $page
-     * @return string
+     * @param  mixed  $page
      */
     protected function buildHeaderElementClasses(): string
     {
         $isTransparent = $this->headerSettings['type'] === 'transparent';
 
-        $headerClasses = new ClassFactory();
+        $headerClasses = new ClassFactory;
         $headerClasses->add('transition-all motion-reduce:transition-none duration-300');
-        
+
         if ($isTransparent) {
             $headerClasses->add('fixed top-0 left-0 right-0 z-50');
         } else {
@@ -128,14 +124,13 @@ class Header extends Composer
     /**
      * Build header inner div classes.
      *
-     * @param mixed $page
-     * @return string
+     * @param  mixed  $page
      */
     protected function buildHeaderInnerClasses(): string
     {
         $isDark = $this->headerSettings['theme'] === 'dark';
 
-        $innerClasses = new ClassFactory();
+        $innerClasses = new ClassFactory;
         $innerClasses->add('transition-all motion-reduce:transition-none duration-300 py-4 lg:py-3 border-border-default');
 
         if ($isDark) {
@@ -160,5 +155,4 @@ class Header extends Composer
 
         return $homeUrl;
     }
-
 }

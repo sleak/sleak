@@ -59,8 +59,8 @@ php artisan make:livewire Search  # This won't work!
 themes/sleak/   # → Root of your Sleak based theme
 ├── app/                            # → Theme PHP (autoloaded classes)
 │   ├── Abstracts/                  # → Abstract base classes
-│   │   ├── BasePostType.php        # → Base post type class
-│   │   ├── BaseRepository.php      # → Base repository class
+│   │   ├── BasePostType.php        # → Custom post type registration
+│   │   ├── BasePostModel.php       # → Façade post model
 │   │   └── BaseTaxonomy.php        # → Base taxonomy class
 │   ├── Admin/                      # → Admin-specific functionality
 │   ├── Console/                    # → Console commands
@@ -69,9 +69,10 @@ themes/sleak/   # → Root of your Sleak based theme
 │   │   ├── Blocks.php              # → Block registration, editor setup
 │   │   └── Filters/                # → Render filters (e.g. core/image)
 │   │       └── CoreImage.php       # → core/image → Image component
-│   ├── Core/                       # → Core theme classes
-│   │   ├── Theme.php               # → Theme setup
-│   │   └── Widgets.php             # → Widget registration
+│   ├── Core/                       # → Theme setup (Theme, Widgets)
+│   ├── Routing/                    # → Route SEO
+│   ├── Features/                   # → Product features (Search is the reference)
+│   ├── Models/                     # → Eloquent models on the wordpress connection
 │   ├── Integrations/                # → Third-party integrations
 │   │   └── AdvancedCustomFields/   # → ACF integration
 │   │       ├── Init.php            # → Integration initialization
@@ -79,21 +80,22 @@ themes/sleak/   # → Root of your Sleak based theme
 │   │       ├── Console/            # → ACF console commands
 │   │       ├── Fields/             # → ACF field groups
 │   │       └── FieldTypes/         # → Custom ACF field types
-│   ├── Livewire/                   # → Livewire component controllers
-│   ├── PostTypes/                  # → Custom post types (use command to generate)
+│   ├── PostTypes/                  # → Flat façade models and *Type.php registrars
 │   ├── Taxonomies/                 # → Custom taxonomies (use command to generate)
 │   ├── Providers/                  # → Service providers
 │   │   ├── ThemeServiceProvider.php
 │   │   ├── AdminServiceProvider.php
 │   │   ├── PostTypeServiceProvider.php
 │   │   ├── TaxonomyServiceProvider.php
-│   │   └── IntegrationsServiceProvider.php
+│   │   ├── IntegrationsServiceProvider.php
+│   │   └── FeaturesServiceProvider.php
 │   ├── Support/                    # → Laravel extensions
 │   ├── Utilities/                  # → Global theme utilities
 │   │   ├── AttributeFactory.php
 │   │   ├── ClassFactory.php
 │   │   └── InlineStyleFactory.php
 │   └── View/                       # → View components and composers
+│       ├── Chrome/                 # → Header, breadcrumbs, document sidebar
 │       ├── Components/             # → Blade component controllers
 │       │   ├── UI/                 # → UI components (Button, Modal, etc.)
 │       │   ├── Forms/              # → Form components (Input, Select, etc.)
@@ -178,10 +180,31 @@ The `app/` folder contains all autoloading classes organized by namespace. Each 
 
 #### `App\Core`
 **Location**: `app/Core/`  
-**Purpose**: WordPress core setup and configuration  
+**Purpose**: Theme setup  
 **Classes**:
 - `Theme.php` - Theme setup (supports, menus, etc.)
 - `Widgets.php` - Widget registration
+
+#### `App\Routing`
+**Location**: `app/Routing/`  
+**Purpose**: Custom route behavior  
+**Classes**:
+- `RouteSeo.php` - Document title and meta tags for named routes
+
+#### `App\View\Chrome`
+**Location**: `app/View/Chrome/`  
+**Purpose**: Header settings, breadcrumbs, and the document sidebar
+
+#### `App\Features`
+**Location**: `app/Features/{Name}/`  
+**Purpose**: A self-contained product feature. Search is the reference.  
+**Registration**: `FeaturesServiceProvider` loads `Init.php`  
+**Creation**: `wp acorn make:feature {Name}`
+
+#### `App\Models`
+**Location**: `app/Models/`  
+**Purpose**: Eloquent models for the WordPress tables  
+**Connection**: `wordpress` in `config/database.php`, same database and table prefix as WordPress
 
 #### `App\View\Components`
 **Location**: `app/View/Components/`  
@@ -211,10 +234,7 @@ The `app/` folder contains all autoloading classes organized by namespace. Each 
 **Example**: A composer that provides data to all single post templates
 
 #### `App\Livewire`
-**Location**: `app/Livewire/`  
-**Purpose**: Livewire component controllers for reactive functionality  
-**Creation**: Always use `wp acorn make:livewire {ComponentName}`  
-**Example**: `wp acorn make:livewire Search`
+Feature Livewire classes live inside the feature. Search is `app/Features/Search/Livewire/`. `wp acorn make:livewire` still scaffolds a one-off component. Prefer a feature when the UI owns routes, config, or views.
 
 **Usage in Blade**:
 ```blade
@@ -246,11 +266,10 @@ The `app/` folder contains all autoloading classes organized by namespace. Each 
 
 #### `App\PostTypes`
 **Location**: `app/PostTypes/`  
-**Purpose**: Custom post types  
-**Base Class**: Extends `App\Abstracts\BasePostType`  
-**Registration**: Auto-loaded via `PostTypeServiceProvider`  
+**Purpose**: Façade models, and registration classes for custom types  
+**Layout**: Flat. `{Name}.php` extends `BasePostModel`. `{Name}Type.php` extends `BasePostType` and is booted by `PostTypeServiceProvider`. `Post`, `Page`, and `Attachment` are models only.  
 **Creation**: Use `wp acorn make:posttype {Name}`  
-**⚠️ Never**: Manually create post type files - always use the command
+**⚠️ Never**: Manually create post type files or nest them in a directory
 
 #### `App\Taxonomies`
 **Location**: `app/Taxonomies/`  
@@ -268,19 +287,21 @@ Service providers handle registration and booting of classes. They follow Larave
 
 **`App\Providers\ThemeServiceProvider`**
 - Registered in `functions.php`
-- Registers and boots core services (Theme, Blocks, Widgets)
+- Registers and boots core services (Theme, Blocks, Widgets, Header, Breadcrumbs, DocumentSidebar, RouteSeo)
 - Registers other service providers:
   - `AdminServiceProvider`
   - `PostTypeServiceProvider`
   - `TaxonomyServiceProvider`
   - `IntegrationsServiceProvider`
+  - `FeaturesServiceProvider`
 
 ### Other Service Providers
 
 - **`AdminServiceProvider`**: Registers classes in `App\Admin` namespace
-- **`PostTypeServiceProvider`**: Auto-loads post types from `app/PostTypes/`
+- **`PostTypeServiceProvider`**: Boots flat `app/PostTypes/*Type.php` classes that extend `BasePostType`
 - **`TaxonomyServiceProvider`**: Auto-loads taxonomies from `app/Taxonomies/`
 - **`IntegrationsServiceProvider`**: Auto-loads integration `Init.php` service providers
+- **`FeaturesServiceProvider`**: Auto-loads `app/Features/{Name}/Init.php`
 
 ## Available Commands
 
@@ -293,7 +314,7 @@ All Laravel commands must be prefixed with `wp acorn` instead of `php artisan`.
 Generate custom post types, taxonomies, integrations, and Livewire components:
 
 ```bash
-# Create a new post type with repository class
+# Create a new post type (flat model + registration class)
 wp acorn make:posttype Product
 
 # Create a new taxonomy
@@ -302,8 +323,11 @@ wp acorn make:taxonomy ProductCategory
 # Create a new integration
 wp acorn make:integration PaymentGateway
 
-# Create a Livewire component
-wp acorn make:livewire Search
+# Create a feature (Search is the reference)
+wp acorn make:feature Search
+
+# Create a one-off Livewire component
+wp acorn make:livewire ExampleComponent
 
 # Scan for remaining BaseComponent / app/Dsl markers (Sleak 2.x → 3.0)
 wp acorn sleak:legacy
@@ -404,19 +428,30 @@ Blade components are Laravel components located in `app/View/Components/` with c
 
 Livewire components provide reactive functionality without writing custom JavaScript.
 
-**Creation**: Always use the command:
-```bash
-wp acorn make:livewire Search
-```
+**Creation**: `wp acorn make:feature Search` for a feature. `wp acorn make:livewire` is only for a one-off component.
 
 **Location**: 
-- Controller: `app/Livewire/Search.php`
-- View: `resources/views/livewire/search.blade.php`
+- Classes: `app/Features/Search/Livewire/`
+- Views: `app/Features/Search/resources/views/`
 
 **Usage in Blade**:
 ```blade
 <livewire:search />
 ```
+
+## Query lanes
+
+- **Façade, default.** `PostQuery`, `PostFactory`, and `app/PostTypes` models that extend `BasePostModel`. Use these in templates and blocks. `PostFactory::make($id)` turns an ID into a façade model.
+- **Eloquent, escape hatch.** `app/Models` on the `wordpress` connection. Same database and table prefix as WordPress. Use it for relational queries. It does not load ACF fields or permalinks.
+
+## How to add a feature
+
+1. Run `wp acorn make:feature {Name}`.
+2. Put Livewire classes, Blade views, and config under `app/Features/{Name}/`, and register them from `Init.php`.
+3. Keep third-party clients in `app/Integrations`. Search talks to Typesense only when `TYPESENSE_ENABLED=true`, and uses `PostQuery` otherwise.
+4. Keep shared components and blocks outside the feature.
+
+See `app/Features/Search` and [docs/migrating-to-3.2.md](docs/migrating-to-3.2.md).
 
 ## ACF Composer
 
@@ -589,7 +624,7 @@ wp acorn tinker
 **✅ DO**:
 ```bash
 wp acorn make:posttype Product
-wp acorn make:livewire Search
+wp acorn make:feature Search
 wp acorn acf:field ProductFields
 ```
 
@@ -601,8 +636,11 @@ wp acorn acf:field ProductFields
 ### 2. Respect Namespace Organization
 
 - Admin code → `App\Admin`
-- Core WordPress setup → `App\Core`
+- Theme setup → `App\Core`
+- Routing → `App\Routing`
+- View chrome → `App\View\Chrome`
 - View components → `App\View\Components\{Category}`
+- Features → `App\Features\{Name}`
 - Utilities → `App\Utilities`
 - Integrations → `App\Integrations\{Name}`
 
@@ -634,7 +672,7 @@ wp acorn acf:field ProductFields
 
 ### 7. Dark Mode
 
-**Never add `dark:` classes** - Dark mode is handled by an automatic color swapping system. The theme will automatically handle dark mode without explicit dark mode classes.
+**Never add `dark:` classes.** Dark mode rebinds color roles in `resources/css/_theme/semantic.css`. The theme has no `dark:` utilities. `dark` on Section and Plain Card is a block attribute.
 
 ### 8. Testing Workflow
 
@@ -660,8 +698,8 @@ wp acorn acf:field ProductFields
 ### Common Commands
 
 ```bash
-# Livewire
-wp acorn make:livewire {ComponentName}
+# Features
+wp acorn make:feature {Name}
 
 # Post Types
 wp acorn make:posttype {Name}

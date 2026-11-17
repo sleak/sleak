@@ -163,28 +163,28 @@ Theme still owns infrastructure, but contradictions and dead weight go away. Fea
 
 ### Cleanup
 
-- [ ] Keep `app/Models/*`; document façade vs Eloquent lanes in README / AGENTS (when to use each, bridge via IDs → `PostFactory`)
-- [ ] Ensure `wordpress` DB connection is real and documented for Eloquent models (prefix, same DB as WP); fix or remove any dead config
-- [ ] Remove or finish empty scaffolding only used by Features that do not exist yet (keep Features provider; use it)
-- [ ] Align post type layout conventions (flat shipped models vs nested `make:posttype` output) — pick one documented rule
-- [ ] Styleguide: gate behind env/config; remove from default production header nav
-- [ ] Soften defaults: Typesense opt-in; document block allowlist; make aggressive `Cleanup` (comments/dashboard) opt-in
-- [ ] Resolve AGENTS.md vs widespread `dark:` usage (document auto-swap + exceptions, or clean up)
-- [ ] README / AGENTS honesty pass (remove phantom paths like `BaseRepository`; describe Parity + Features)
+- [x] Keep `app/Models/*`; document façade vs Eloquent lanes in README / AGENTS (when to use each, bridge via IDs → `PostFactory`)
+- [x] Ensure `wordpress` DB connection is real and documented for Eloquent models (prefix, same DB as WP); the unused migrations path is removed
+- [x] Remove or finish empty scaffolding only used by Features that do not exist yet (keep Features provider; Search is the first feature)
+- [x] Align post type layout conventions: flat files. `{Name}.php` is the façade model, `{Name}Type.php` is the registrar. `make:posttype` writes that layout.
+- [x] Styleguide route is registered only when `wp_get_environment_type()` is not `production`. Header links stay.
+- [x] Soften defaults: Typesense opt-in (`TYPESENSE_ENABLED`, default false) with PostQuery fallback; block allowlist in `config/blocks.php` and the `sleak/blocks/allowed` filter; `Cleanup` dashboard and comments are opt-in (`SLEAK_REMOVE_DASHBOARD`, `SLEAK_DISABLE_COMMENTS`)
+- [x] AGENTS.md matches the theme: no `dark:` utilities. `dark` on Section and Plain Card is a block attribute.
+- [x] README / AGENTS honesty pass (phantom `BaseRepository` removed; Parity, Features, and the query lanes are described)
 
 ### Parity track (theme)
 
-- [ ] Continue migrating remaining components to schema-only `compose()`
-- [ ] Drop leftover `config/components/*` once unused
-- [ ] Keep `parity:doctor` green in theme CI
+- [ ] Continue migrating remaining components to schema-only `compose()` (moved to 3.3)
+- [x] `config/components/*` stays. `vertical-menu`, `table-of-contents`, and `carousel-slide` still read those files.
+- [x] Keep `parity:doctor` green in theme CI
 
 ### Core namespace
 
-- [ ] Split or rename `App\Core`:
-  - Setup: `Theme`, `Widgets`
-  - Routing: `RouteSeo`
-  - View chrome: `Header`, `Breadcrumbs`, `DocumentSidebar`
-- [ ] Update `ThemeServiceProvider` registrations and docs
+- [x] Split `App\Core`:
+  - Setup: `Theme`, `Widgets` stay in `App\Core`
+  - Routing: `App\Routing\RouteSeo`
+  - View chrome: `App\View\Chrome\Header`, `Breadcrumbs`, `DocumentSidebar`
+- [x] Update `ThemeServiceProvider` registrations and docs
 
 ### Feature showcase — Search
 
@@ -200,18 +200,20 @@ app/Features/Search/
 
 Checklist:
 
-- [ ] Move `app/Livewire/Search.php` and `AdvancedSearch.php` under `app/Features/Search`
-- [ ] Move related Blade (`livewire/search`, `search.blade.php` wiring) to the feature (or feature namespaces)
-- [ ] Register Livewire components and any feature config from `Features/Search/Init.php`
-- [ ] Keep Typesense as an **Integration**; feature depends on it when enabled, falls back to PostQuery when not
-- [ ] Update header / routes to reference the feature components
-- [ ] Document the Search feature as the reference layout in AGENTS.md / README
-- [ ] Add a short “how to add a feature” section with Search as the example
+- [x] Move `app/Livewire/Search.php` and `AdvancedSearch.php` under `app/Features/Search`
+- [x] Move related Blade (`livewire/search`, `search.blade.php` wiring) to the feature (or feature namespaces)
+- [x] Register Livewire components and any feature config from `Features/Search/Init.php`
+- [x] Keep Typesense as an **Integration**; feature depends on it when enabled, falls back to PostQuery when not
+- [x] Update header / routes to reference the feature components
+- [x] Document the Search feature as the reference layout in AGENTS.md / README
+- [x] Add a short “how to add a feature” section with Search as the example
 
 ### Entry views (spike)
 
-- [ ] Design variant-aware entry resolver API (`default` / `featured` / … → component or partial)
-- [ ] Spike on Posts block + one archive template (full rollout in 3.3)
+- [x] Design variant-aware entry resolver API (`default` / `featured` / … → component or partial)
+- [x] Spike on Posts block + one archive template (full rollout in 3.3)
+
+`App\View\EntryResolver::views()` and the `entry_views()` helper return the include order: `content-{type}-{variant}`, `content-{variant}`, `content-{type}`, `content`. Home and the Posts block (grid and carousel) use it. The other archives still call `@includeFirst` directly. A `featured` variant has no partial yet, so it falls through to the type default. 3.3 should roll the helper out and decide whether variants are partials or Parity components.
 
 ### Exit criteria
 
@@ -220,6 +222,8 @@ Documented dual-lane query story (façade default + Eloquent escape hatch), Feat
 ---
 
 ## 3.3 — Support utilities, Alpine, entry views
+
+Schema-only `compose()` migration for the remaining Acorn components was deferred from 3.2.
 
 ### `sleak/support`
 

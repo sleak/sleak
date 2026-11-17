@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Core;
+namespace App\View\Chrome;
 
+use App\PostTypes\Page;
 use App\Utilities\PostFactory;
 
 class Header
@@ -29,8 +30,6 @@ class Header
 
     /**
      * Remove WordPress default admin bar margin-top so our layout controls spacing.
-     *
-     * @return void
      */
     public function removeAdminBarBump(): void
     {
@@ -47,8 +46,6 @@ class Header
 
     /**
      * Get header top content from filter (cached per request).
-     *
-     * @return string
      */
     public function getHeaderTopContent(): string
     {
@@ -61,8 +58,6 @@ class Header
 
     /**
      * Check if header top section has any content to display.
-     *
-     * @return bool
      */
     public function hasHeaderTopContent(): bool
     {
@@ -77,15 +72,14 @@ class Header
      * 2. Config file defaults (for non-pages or fallback)
      * 3. Filter hook (allows external overrides)
      *
-     * @param array $settings      Existing settings (can be empty)
-     * @param mixed $queriedObject Queried object (WP_Post, WP_Term, etc. or null)
-     * @return array
+     * @param  array  $settings  Existing settings (can be empty)
+     * @param  mixed  $queriedObject  Queried object (WP_Post, WP_Term, etc. or null)
      */
     public function resolve(array $settings, $queriedObject): array
     {
         // Start with base defaults
         $settings = array_merge([
-            'type'  => 'solid',
+            'type' => 'solid',
             'theme' => 'default',
             'color' => 'none',
         ], $settings);
@@ -98,7 +92,7 @@ class Header
             }
 
             if ($page && is_object($page) && method_exists($page, 'headerType')) {
-                /** @var \App\PostTypes\Page $page */
+                /** @var Page $page */
                 $type = $page->headerType();
                 if ($type !== '') {
                     $settings['type'] = $type;
@@ -107,7 +101,7 @@ class Header
 
             // Check for headerTheme method
             if ($page && is_object($page) && method_exists($page, 'headerTheme')) {
-                /** @var \App\PostTypes\Page $page */
+                /** @var Page $page */
                 $theme = $page->headerTheme();
                 if ($theme !== '') {
                     $settings['theme'] = $theme;
@@ -119,11 +113,11 @@ class Header
         $settings = $this->applyConfigDefaults($settings);
 
         // Normalize and validate values
-        $settings['type']  = in_array($settings['type'] ?? '', ['solid', 'transparent'], true) 
-            ? $settings['type'] 
+        $settings['type'] = in_array($settings['type'] ?? '', ['solid', 'transparent'], true)
+            ? $settings['type']
             : 'solid';
-        $settings['theme'] = in_array($settings['theme'] ?? '', ['default', 'dark'], true) 
-            ? $settings['theme'] 
+        $settings['theme'] = in_array($settings['theme'] ?? '', ['default', 'dark'], true)
+            ? $settings['theme']
             : 'default';
         $settings['color'] = $settings['color'] ?? 'none';
 
@@ -133,7 +127,7 @@ class Header
     /**
      * Apply config file defaults based on current template context.
      *
-     * @param array $settings Current settings
+     * @param  array  $settings  Current settings
      * @return array Modified settings
      */
     protected function applyConfigDefaults(array $settings): array
@@ -157,6 +151,7 @@ class Header
             if ($key === 'color') {
                 return $value === 'none';
             }
+
             return false;
         };
 
@@ -205,4 +200,3 @@ class Header
         return $settings;
     }
 }
-

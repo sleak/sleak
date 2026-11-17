@@ -39,43 +39,32 @@ class PostTypeServiceProvider extends ServiceProvider
 
     /**
      * Auto-load post type registration classes
-     *
-     * @return void
      */
     protected function autoloadPostTypes(): void
     {
         $postTypesPath = app_path('PostTypes');
 
-        if (!is_dir($postTypesPath)) {
+        if (! is_dir($postTypesPath)) {
             return;
         }
 
         $namespace = $this->app->getNamespace();
-        $finder = new Finder();
-        $finder->directories()->in($postTypesPath)->depth(0);
+        $finder = new Finder;
+        $finder->files()->in($postTypesPath)->depth(0)->name('*.php');
 
-        foreach ($finder as $postTypeDir) {
-            $postTypeName = $postTypeDir->getFilename();
-            $postTypeFile = $postTypeDir->getPathname() . DIRECTORY_SEPARATOR . 'PostType.php';
+        foreach ($finder as $postTypeFile) {
+            $className = $namespace.'PostTypes\\'.$postTypeFile->getBasename('.php');
 
-            if (!file_exists($postTypeFile)) {
-                continue;
-            }
-
-            // Build class name based on PSR-4: filename matches class name
-            $className = $namespace . 'PostTypes\\' . $postTypeName . '\\PostType';
-
-            if (!class_exists($className)) {
+            if (! class_exists($className)) {
                 continue;
             }
 
             $reflection = new \ReflectionClass($className);
 
             // Instantiate post type classes that extend the abstract PostType
-            if ($reflection->isSubclassOf(BasePostType::class) && !$reflection->isAbstract()) {
+            if ($reflection->isSubclassOf(BasePostType::class) && ! $reflection->isAbstract()) {
                 $this->app->make($className);
             }
         }
     }
 }
-
