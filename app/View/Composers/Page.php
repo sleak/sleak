@@ -3,7 +3,7 @@
 namespace App\View\Composers;
 
 use Roots\Acorn\View\Composer;
-use App\Utilities\PostFactory;
+use Sleak\Query\PostFactory;
 use App\Integrations\AdvancedCustomFields\Acf;
 
 class Page extends Composer
@@ -50,7 +50,7 @@ class Page extends Composer
     /**
      * Returns the page model.
      *
-     * @return \App\Abstracts\BasePostModel
+     * @return \App\PostTypes\Page|null
      */
     public function pageModel()
     {

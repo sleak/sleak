@@ -2,7 +2,7 @@
 
 namespace App\View\Composers;
 
-use App\Utilities\PostFactory;
+use Sleak\Query\PostFactory;
 use Roots\Acorn\View\Composer;
 
 class Post extends Composer

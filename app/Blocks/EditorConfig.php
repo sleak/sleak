@@ -26,6 +26,6 @@ class EditorConfig
             'iconAjaxNonce' => wp_create_nonce('icon_ajax'),
         ];
 
-        return apply_filters('sleak/editor/config', $config);
+        return $config;
     }
 }

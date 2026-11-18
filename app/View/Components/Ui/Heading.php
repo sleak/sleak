@@ -2,8 +2,8 @@
 
 namespace App\View\Components\Ui;
 
-use Parity\View\Component as ParityComponent;
-use Parity\Component;
+use Sleak\Parity\View\Component as ParityComponent;
+use Sleak\Parity\Component;
 
 class Heading extends ParityComponent
 {

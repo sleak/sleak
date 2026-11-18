@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use App\Blocks\Blocks;
+use App\Blocks\EditorConfig;
 use App\Console\Commands\LegacyScanCommand;
 use App\Core\Theme;
 use App\Core\Widgets;
@@ -13,7 +13,10 @@ use App\Services\RouteService;
 use App\View\Chrome\Breadcrumbs;
 use App\View\Chrome\DocumentSidebar;
 use App\View\Chrome\Header;
+use App\View\EntryResolver;
 use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Support\Facades\Event;
+use Sleak\Query\Events\PostTypeRegistered;
 use Roots\Acorn\Sage\SageServiceProvider;
 use TailwindMerge\Support\Config as TailwindMergeConfig;
 
@@ -56,9 +59,6 @@ class ThemeServiceProvider extends SageServiceProvider
         // Register theme service
         $this->app->singleton(Theme::class);
 
-        // Register blocks service
-        $this->app->singleton(Blocks::class);
-
         // Register widgets service
         $this->app->singleton(Widgets::class);
 
@@ -80,10 +80,7 @@ class ThemeServiceProvider extends SageServiceProvider
         // Register route SEO service
         $this->app->singleton(RouteSeo::class);
 
-        // Taxonomies must be registered before post types (post types declare taxonomy support)
         $this->app->register(AdminServiceProvider::class);
-        $this->app->register(TaxonomyServiceProvider::class);
-        $this->app->register(PostTypeServiceProvider::class);
 
         // Register integrations service provider (auto-loads all integration service providers)
         $this->app->register(IntegrationsServiceProvider::class);
@@ -93,6 +90,11 @@ class ThemeServiceProvider extends SageServiceProvider
 
         // Register custom exception handler
         $this->app->singleton(ExceptionHandler::class, Handler::class);
+
+        // Before query boots registration classes, so entry views are not missed.
+        Event::listen(PostTypeRegistered::class, function (PostTypeRegistered $event) {
+            EntryResolver::register($event->postType->slug(), $event->postType->entryViews());
+        });
     }
 
     /**
@@ -113,8 +115,11 @@ class ThemeServiceProvider extends SageServiceProvider
         // Initialize theme setup
         $this->app->make(Theme::class);
 
-        // Initialize blocks
-        $this->app->make(Blocks::class);
+        if (function_exists('add_filter')) {
+            add_filter('sleak/editor/config', function ($config, $withIconSvg = false) {
+                return $this->app->make(EditorConfig::class)->build((bool) $withIconSvg);
+            }, 5, 2);
+        }
 
         // Initialize widgets
         $this->app->make(Widgets::class);

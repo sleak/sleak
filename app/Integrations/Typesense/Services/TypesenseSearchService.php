@@ -2,11 +2,11 @@
 
 namespace App\Integrations\Typesense\Services;
 
-use App\Abstracts\BasePostModel;
+use Sleak\Query\PostEntity;
 use App\Integrations\PolylangPro\Polylang;
 use App\Integrations\Typesense\Clients\TypesenseClient;
 use App\Taxonomies\Category;
-use App\Utilities\PostFactory;
+use Sleak\Query\PostFactory;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
@@ -27,7 +27,7 @@ class TypesenseSearchService
      *
      * @param string $query
      * @param array $options Options array. Set 'hydrate' => false to return formatted results without hydrating models.
-     * @return Collection|array|null Collection of BasePostModel and Category instances when hydrated, formatted array when hydrate=false
+     * @return Collection|array|null Collection of PostEntity and Category instances when hydrated, formatted array when hydrate=false
      */
     public function search(string $query, array $options = [])
     {
@@ -260,7 +260,7 @@ class TypesenseSearchService
                 }
             } else {
                 $post = PostFactory::make($normalized['id']);
-                if ($post instanceof BasePostModel) {
+                if ($post instanceof PostEntity) {
                     $results[] = $post;
                 }
             }

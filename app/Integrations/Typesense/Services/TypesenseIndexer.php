@@ -2,12 +2,12 @@
 
 namespace App\Integrations\Typesense\Services;
 
-use App\Abstracts\BasePostModel;
+use Sleak\Query\PostEntity;
 use App\Integrations\PolylangPro\Polylang;
 use App\Integrations\Typesense\Clients\TypesenseClient;
 use App\Taxonomies\Category;
-use App\Utilities\PostFactory;
-use App\Utilities\PostQuery;
+use Sleak\Query\PostFactory;
+use Sleak\Query\PostQuery;
 
 class TypesenseIndexer
 {
@@ -117,11 +117,11 @@ class TypesenseIndexer
     /**
      * Index a single post
      *
-     * @param BasePostModel $post
+     * @param PostEntity $post
      * @param string|null $language
      * @return bool
      */
-    public function indexPost(BasePostModel $post, ?string $language = null): bool
+    public function indexPost(PostEntity $post, ?string $language = null): bool
     {
         // Skip posts from non-publicly_queryable post types
         if (!$this->isPostTypePubliclyQueryable($post->type)) {
@@ -275,7 +275,7 @@ class TypesenseIndexer
     {
         $post = PostFactory::make($postId);
 
-        if (!$post instanceof BasePostModel) {
+        if (!$post instanceof PostEntity) {
             return false;
         }
 
@@ -355,10 +355,10 @@ class TypesenseIndexer
     /**
      * Format a post as a Typesense document
      *
-     * @param BasePostModel $post
+     * @param PostEntity $post
      * @return array
      */
-    protected function formatPostDocument(BasePostModel $post): array
+    protected function formatPostDocument(PostEntity $post): array
     {
         // Extract categories
         $categories = [];

@@ -2,9 +2,9 @@
 
 namespace App\PostTypes;
 
-use App\Abstracts\BasePostModel;
+use Sleak\Query\PostEntity;
 
-class Page extends BasePostModel
+class Page extends PostEntity
 {   
     /**
      * Get header type

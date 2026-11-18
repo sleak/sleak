@@ -3,9 +3,9 @@
 namespace App\View\Components\Organizers;
 
 use Illuminate\Support\Str;
-use Parity\View\Component as ParityComponent;
-use Parity\Component;
-use Parity\Node;
+use Sleak\Parity\View\Component as ParityComponent;
+use Sleak\Parity\Component;
+use Sleak\Parity\Node;
 
 class TabItem extends ParityComponent
 {

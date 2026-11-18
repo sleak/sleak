@@ -3,7 +3,7 @@
 namespace App\Integrations\Parity;
 
 use App\Integrations\FocalPointPicker\FocalPoint;
-use Parity\Facades\Parity;
+use Sleak\Parity\Facades\Parity;
 
 class Transforms
 {

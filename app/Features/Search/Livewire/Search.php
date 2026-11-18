@@ -2,11 +2,11 @@
 
 namespace App\Features\Search\Livewire;
 
-use App\Abstracts\BasePostModel;
+use Sleak\Query\PostEntity;
 use App\Integrations\PolylangPro\Polylang;
 use App\Integrations\Typesense\Services\TypesenseSearchService;
 use App\Taxonomies\Category;
-use App\Utilities\PostQuery;
+use Sleak\Query\PostQuery;
 use Sleak\Support\Slug;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
@@ -104,10 +104,10 @@ class Search extends Component
             if ($typesenseResults !== null) {
                 $results = [];
 
-                // Results are already hydrated (BasePostModel or Category instances)
+                // Results are already hydrated (PostEntity or Category instances)
                 foreach ($typesenseResults as $item) {
                     try {
-                        if ($item instanceof BasePostModel || $item instanceof Category) {
+                        if ($item instanceof PostEntity || $item instanceof Category) {
                             $results[] = $this->formatResult($item);
                         }
                     } catch (\Exception $e) {
@@ -153,9 +153,9 @@ class Search extends Component
     }
 
     /**
-     * Format a BasePostModel or Category into a result array.
+     * Format a PostEntity or Category into a result array.
      *
-     * @param  BasePostModel|Category  $item
+     * @param  PostEntity|Category  $item
      */
     protected function formatResult($item): array
     {

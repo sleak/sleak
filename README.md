@@ -58,15 +58,11 @@ php artisan make:livewire Search  # This won't work!
 ```sh
 themes/sleak/   # → Root of your Sleak based theme
 ├── app/                            # → Theme PHP (autoloaded classes)
-│   ├── Abstracts/                  # → Abstract base classes
-│   │   ├── BasePostType.php        # → Custom post type registration
-│   │   ├── BasePostModel.php       # → Façade post model
-│   │   └── BaseTaxonomy.php        # → Base taxonomy class
 │   ├── Admin/                      # → Admin-specific functionality
 │   ├── Console/                    # → Console commands
 │   │   └── Commands/               # → Custom artisan commands
-│   ├── Blocks/                     # → Gutenberg blocks and filters
-│   │   ├── Blocks.php              # → Block registration, editor setup
+│   ├── Blocks/                     # → Editor config and render filters
+│   │   ├── EditorConfig.php        # → window.sleak payload
 │   │   └── Filters/                # → Render filters (e.g. core/image)
 │   │       └── CoreImage.php       # → core/image → Image component
 │   ├── Core/                       # → Theme setup (Theme, Widgets)
@@ -85,12 +81,9 @@ themes/sleak/   # → Root of your Sleak based theme
 │   ├── Providers/                  # → Service providers
 │   │   ├── ThemeServiceProvider.php
 │   │   ├── AdminServiceProvider.php
-│   │   ├── PostTypeServiceProvider.php
-│   │   ├── TaxonomyServiceProvider.php
 │   │   ├── IntegrationsServiceProvider.php
 │   │   └── FeaturesServiceProvider.php
-│   ├── Support/                    # → Laravel extensions
-│   ├── Utilities/                  # → WordPress-bound helpers (query, menus)
+│   ├── Utilities/                  # → WordPress-bound helpers (menus)
 │   └── View/                       # → View components and composers
 │       ├── Chrome/                 # → Header, breadcrumbs, document sidebar
 │       ├── Components/             # → Blade component controllers
@@ -107,9 +100,7 @@ themes/sleak/   # → Root of your Sleak based theme
 │   ├── api.php                     # → API routes
 │   └── web.php                     # → Web routes
 ├── stubs/                          # → Code generation stubs
-│   ├── integration/                # → Integration stubs
-│   ├── post-type/                  # → Post type stubs
-│   └── taxonomy/                   # → Taxonomy stubs
+│   └── integration/                # → Integration stubs
 ├── composer.json                   # → Autoloading for `app/` files
 ├── composer.lock                   # → Composer lock file (never edit)
 ├── public/                         # → Built theme assets (never edit)
@@ -240,14 +231,9 @@ Feature Livewire classes live inside the feature. Search is `app/Features/Search
 
 #### `App\Utilities`
 **Location**: `app/Utilities/`  
-**Purpose**: Theme utilities that stay with WordPress (`PostQuery`, `PostFactory`, `TaxonomyFactory`, `MenuItemModelEnrichment`).
+**Purpose**: Theme utilities that stay with WordPress (`MenuItemModelEnrichment`). Query classes are `Sleak\Query` in `sleak/query`.
 
 `AttributeFactory`, `ClassFactory`, `InlineStyleFactory`, `Color`, `Slug`, and `General` are `Sleak\Support` in the `sleak/support` package. See [docs/migrating-to-3.3.md](docs/migrating-to-3.3.md).
-
-#### `App\Support`
-**Location**: `app/Support/`  
-**Purpose**: Laravel and package extensions  
-**Example**: `PostCollection.php` - Extends Laravel Collections for posts
 
 #### `App\Integrations`
 **Location**: `app/Integrations/`  
@@ -261,15 +247,15 @@ Feature Livewire classes live inside the feature. Search is `app/Features/Search
 #### `App\PostTypes`
 **Location**: `app/PostTypes/`  
 **Purpose**: Façade models, and registration classes for custom types  
-**Layout**: Flat. `{Name}.php` extends `BasePostModel`. `{Name}Type.php` extends `BasePostType` and is booted by `PostTypeServiceProvider`. `Post`, `Page`, and `Attachment` are models only.  
+**Layout**: Flat. `{Name}.php` extends `Sleak\Query\PostEntity`. `{Name}Type.php` extends `Sleak\Query\Registration\PostType` and is discovered by `sleak/query`. `Post`, `Page`, and `Attachment` stay in the theme.  
 **Creation**: Use `wp acorn make:posttype {Name}`  
 **⚠️ Never**: Manually create post type files or nest them in a directory
 
 #### `App\Taxonomies`
 **Location**: `app/Taxonomies/`  
 **Purpose**: Custom taxonomies  
-**Base Class**: Extends `App\Abstracts\BaseTaxonomy`  
-**Registration**: Auto-loaded via `TaxonomyServiceProvider`  
+**Base Class**: `{Name}.php` extends `Sleak\Query\TermEntity`. `{Name}Taxonomy.php` extends `Sleak\Query\Registration\Taxonomy`.  
+**Registration**: Discovered by `sleak/query`. `Category` and `Tag` stay in the theme.  
 **Creation**: Use `wp acorn make:taxonomy {Name}`  
 **⚠️ Never**: Manually create taxonomy files - always use the command
 
@@ -281,19 +267,15 @@ Service providers handle registration and booting of classes. They follow Larave
 
 **`App\Providers\ThemeServiceProvider`**
 - Registered in `functions.php`
-- Registers and boots core services (Theme, Blocks, Widgets, Header, Breadcrumbs, DocumentSidebar, RouteSeo)
+- Registers and boots core services (Theme, Widgets, Header, Breadcrumbs, DocumentSidebar, RouteSeo)
 - Registers other service providers:
   - `AdminServiceProvider`
-  - `PostTypeServiceProvider`
-  - `TaxonomyServiceProvider`
   - `IntegrationsServiceProvider`
   - `FeaturesServiceProvider`
 
 ### Other Service Providers
 
 - **`AdminServiceProvider`**: Registers classes in `App\Admin` namespace
-- **`PostTypeServiceProvider`**: Boots flat `app/PostTypes/*Type.php` classes that extend `BasePostType`
-- **`TaxonomyServiceProvider`**: Auto-loads taxonomies from `app/Taxonomies/`
 - **`IntegrationsServiceProvider`**: Auto-loads integration `Init.php` service providers
 - **`FeaturesServiceProvider`**: Auto-loads `app/Features/{Name}/Init.php`
 
@@ -357,13 +339,11 @@ wp acorn acf:cache [--status]
 wp acorn acf:clear
 ```
 
-### Sage Native Block Commands
-
-Create native WordPress blocks using [Sage Native Block](https://github.com/imagewize/sage-native-block):
+### Native block commands
 
 ```bash
-# Create a native block
-wp acorn sage-native-block:create sleak/hero
+wp acorn make:block hero
+wp acorn make:block hero --template=innerblocks
 ```
 
 ### Testing with Tinker
@@ -435,7 +415,7 @@ Livewire components provide reactive functionality without writing custom JavaSc
 
 ## Query lanes
 
-- **Façade, default.** `PostQuery`, `PostFactory`, and `app/PostTypes` models that extend `BasePostModel`. Use these in templates and blocks. `PostFactory::make($id)` turns an ID into a façade model.
+- **Entity, default.** `Sleak\Query\PostQuery`, `PostFactory`, and `app/PostTypes` classes that extend `Sleak\Query\PostEntity`. Use these in templates and blocks. `PostFactory::make($id)` turns an ID into an entity. Terms use `TermEntity` and `TermFactory`.
 - **Eloquent, escape hatch.** `app/Models` on the `wordpress` connection. Same database and table prefix as WordPress. Use it for relational queries. It does not load ACF fields or permalinks.
 
 ## How to add a feature
@@ -486,12 +466,12 @@ ACF Composer classes are located in `app/Integrations/AdvancedCustomFields/`.
 
 ## Native Blocks
 
-Native Gutenberg blocks are created using the `imagewize/sage-native-block` package.
+Native Gutenberg blocks are created with `sleak/gutenberg`.
 
 ### Creation Command
 
 ```bash
-wp acorn sage-native-block:create sleak/hero
+wp acorn make:block hero
 ```
 
 ### Location
@@ -710,7 +690,7 @@ wp acorn acf:block {Name}
 wp acorn acf:options {Name}
 
 # Native Blocks
-wp acorn sage-native-block:create sleak/{name}
+wp acorn make:block {name}
 
 # Testing
 wp acorn tinker
@@ -737,6 +717,7 @@ npm run build
 
 ## Documentation
 
+- [Migrating to 3.4](docs/migrating-to-3.4.md) — entities, `sleak/query`, `sleak/gutenberg`, and `sleak/parity`
 - [Migrating from the Sleak DSL to Parity 1.0](docs/migrating-from-dsl.md) — Sleak 2.x → 3.0 upgrade (`BaseComponent` / `app/Dsl` → Parity)
 - [Roadmap](docs/roadmap.md) — 3.1 semantic tokens; 3.2+ packaging, Features, Alpine, and public starter direction
 - [Design tokens](docs/design-tokens.md) — semantic color, type, and container roles
@@ -747,7 +728,6 @@ npm run build
 - [Livewire](https://livewire.laravel.com/docs/3.x/quickstart)
 - [Sage Directives](https://github.com/Log1x/sage-directives)
 - [ACF Composer documentation](https://github.com/Log1x/acf-composer)
-- [Sage Native Block](https://github.com/imagewize/sage-native-block)
 - [Sage HTML Forms](https://github.com/Log1x/sage-html-forms)
 - [Pagi](https://github.com/Log1x/pagi)
 - [Navi](https://github.com/Log1x/navi)

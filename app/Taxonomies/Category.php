@@ -2,8 +2,8 @@
 
 namespace App\Taxonomies;
 
-use App\Support\TermCollection;
-use App\Abstracts\BaseTaxonomyModel;
+use Sleak\Query\Collections\TermCollection;
+use Sleak\Query\TermEntity;
 use App\Integrations\AdvancedCustomFields\Acf;
 
 use function App\getImageSrcFromId;
@@ -12,7 +12,7 @@ use function App\getImageSrcFromId;
  * Model for WordPress built-in category taxonomy.
  * Maps to the standard 'category' taxonomy via TaxonomyFactory.
  */
-class Category extends BaseTaxonomyModel
+class Category extends TermEntity
 {
     /**
      * Get the taxonomy image ID for the category.
@@ -167,7 +167,7 @@ class Category extends BaseTaxonomyModel
     /**
      * Get subcategories for this category.
      *
-     * @return \App\Support\TermCollection Collection of Category models
+     * @return \Sleak\Query\Collections\TermCollection Collection of Category models
      */
     public function subCategories()
     {

@@ -3,7 +3,7 @@
 namespace App\View\Chrome;
 
 use App\PostTypes\Page;
-use App\Utilities\PostFactory;
+use Sleak\Query\PostFactory;
 
 class Header
 {

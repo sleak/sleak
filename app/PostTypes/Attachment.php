@@ -2,11 +2,11 @@
 
 namespace App\PostTypes;
 
-use App\Abstracts\BasePostModel;
+use Sleak\Query\PostEntity;
 use App\Integrations\FocalPointPicker\FocalPoint;
 use WP_Post;
 
-class Attachment extends BasePostModel
+class Attachment extends PostEntity
 {
     /**
      * Transform hydrated data to add attachment-specific fields.

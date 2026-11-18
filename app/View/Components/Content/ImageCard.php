@@ -2,9 +2,9 @@
 
 namespace App\View\Components\Content;
 
-use Parity\View\Component as ParityComponent;
-use Parity\Component;
-use Parity\Node;
+use Sleak\Parity\View\Component as ParityComponent;
+use Sleak\Parity\Component;
+use Sleak\Parity\Node;
 
 class ImageCard extends ParityComponent
 {

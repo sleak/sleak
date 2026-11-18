@@ -4,84 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f6e3c71ffd7cce774b6d175d6a106a75",
+    "content-hash": "598c828719c089c17ec2ee4cf6ad78a5",
     "packages": [
-        {
-            "name": "adamalexandersson/parity",
-            "version": "v1.1.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/adamalexandersson/parity.git",
-                "reference": "8d03961d3242197123699cdb034145a06db9d819"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/adamalexandersson/parity/zipball/8d03961d3242197123699cdb034145a06db9d819",
-                "reference": "8d03961d3242197123699cdb034145a06db9d819",
-                "shasum": ""
-            },
-            "require": {
-                "gehrisandro/tailwind-merge-php": "^1.0",
-                "illuminate/console": "^11.0|^12.0|^13.0",
-                "illuminate/filesystem": "^11.0|^12.0|^13.0",
-                "illuminate/support": "^11.0|^12.0|^13.0",
-                "illuminate/view": "^11.0|^12.0|^13.0",
-                "opis/json-schema": "^2.4",
-                "php": "^8.2"
-            },
-            "require-dev": {
-                "larastan/larastan": "^3.0",
-                "laravel/pint": "^1.29",
-                "orchestra/testbench": "^10.0",
-                "pestphp/pest": "^3.8",
-                "pestphp/pest-plugin-laravel": "^3.0"
-            },
-            "suggest": {
-                "blade-ui-kit/blade-icons": "Required for component() nodes that render SVG icons via @svg().",
-                "roots/acorn": "Required for Sage/WordPress themes that use the Gutenberg editor adapter."
-            },
-            "type": "package",
-            "extra": {
-                "acorn": {
-                    "aliases": {
-                        "Parity": "Parity\\Facades\\Parity"
-                    },
-                    "providers": [
-                        "Parity\\Providers\\ParityServiceProvider"
-                    ]
-                },
-                "laravel": {
-                    "aliases": {
-                        "Parity": "Parity\\Facades\\Parity"
-                    },
-                    "providers": [
-                        "Parity\\Providers\\ParityServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Parity\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Adam Alexandersson",
-                    "email": "adam@alexandersson.email"
-                }
-            ],
-            "description": "Schema-driven cross-runtime components for Laravel Blade and WordPress Gutenberg",
-            "support": {
-                "issues": "https://github.com/adamalexandersson/parity/issues",
-                "source": "https://github.com/adamalexandersson/parity/tree/v1.1.2"
-            },
-            "time": "2026-11-17T15:19:16+00:00",
-            "published-time": "2026-11-17T15:24:21+00:00"
-        },
         {
             "name": "blade-ui-kit/blade-heroicons",
             "version": "2.7.0",
@@ -5950,12 +5874,231 @@
             "published-time": "2024-05-08T21:07:14+00:00"
         },
         {
-            "name": "sleak/support",
+            "name": "sleak/gutenberg",
             "version": "1.0.0",
             "dist": {
                 "type": "path",
+                "url": "../../../../../../Packages/gutenberg",
+                "reference": "12c81eb54ee8c107cd31f64169f9d56145b9874f"
+            },
+            "require": {
+                "illuminate/support": "^11.0|^12.0|^13.0",
+                "php": "^8.2",
+                "roots/acorn": "^6.0"
+            },
+            "require-dev": {
+                "larastan/larastan": "^3.0",
+                "laravel/pint": "^1.29",
+                "orchestra/testbench": "^9.0|^10.0|^11.0",
+                "pestphp/pest": "^3.8"
+            },
+            "type": "package",
+            "extra": {
+                "acorn": {
+                    "providers": [
+                        "Sleak\\Gutenberg\\GutenbergServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Sleak\\Gutenberg\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Sleak\\Gutenberg\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "pest"
+                ],
+                "analyse": [
+                    "phpstan analyse"
+                ],
+                "format": [
+                    "pint"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Adam Alexandersson",
+                    "email": "adam@alexandersson.email"
+                }
+            ],
+            "description": "Block discovery, the editor host, and make:block for the Sleak theme.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "sleak/parity",
+            "version": "2.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../../../../../../Packages/parity",
+                "reference": "8d03961d3242197123699cdb034145a06db9d819"
+            },
+            "require": {
+                "gehrisandro/tailwind-merge-php": "^1.0",
+                "illuminate/console": "^11.0|^12.0|^13.0",
+                "illuminate/filesystem": "^11.0|^12.0|^13.0",
+                "illuminate/support": "^11.0|^12.0|^13.0",
+                "illuminate/view": "^11.0|^12.0|^13.0",
+                "opis/json-schema": "^2.4",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "larastan/larastan": "^3.0",
+                "laravel/pint": "^1.29",
+                "orchestra/testbench": "^10.0",
+                "pestphp/pest": "^3.8",
+                "pestphp/pest-plugin-laravel": "^3.0"
+            },
+            "suggest": {
+                "blade-ui-kit/blade-icons": "Required for component() nodes that render SVG icons via @svg().",
+                "roots/acorn": "Required for Sage/WordPress themes that use the Gutenberg editor adapter."
+            },
+            "type": "package",
+            "extra": {
+                "acorn": {
+                    "providers": [
+                        "Sleak\\Parity\\Providers\\ParityServiceProvider"
+                    ],
+                    "aliases": {
+                        "Parity": "Sleak\\Parity\\Facades\\Parity"
+                    }
+                },
+                "laravel": {
+                    "providers": [
+                        "Sleak\\Parity\\Providers\\ParityServiceProvider"
+                    ],
+                    "aliases": {
+                        "Parity": "Sleak\\Parity\\Facades\\Parity"
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Sleak\\Parity\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Sleak\\Parity\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "pest"
+                ],
+                "test:parity": [
+                    "npm run build && pest --filter=Parity"
+                ],
+                "test:js": [
+                    "npm test"
+                ],
+                "analyse": [
+                    "phpstan analyse"
+                ],
+                "format": [
+                    "pint"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Adam Alexandersson",
+                    "email": "adam@alexandersson.email"
+                }
+            ],
+            "description": "Schema-driven cross-runtime components for Laravel Blade and WordPress Gutenberg",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "sleak/query",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../../../../../../Packages/query",
+                "reference": "10c7b21e9ad12206d9c19102c4b4dcfc286784f3"
+            },
+            "require": {
+                "illuminate/pagination": "^11.0|^12.0|^13.0",
+                "illuminate/support": "^11.0|^12.0|^13.0",
+                "php": "^8.2",
+                "roots/acorn": "^6.0",
+                "sleak/support": "^1.1"
+            },
+            "require-dev": {
+                "larastan/larastan": "^3.0",
+                "laravel/pint": "^1.29",
+                "orchestra/testbench": "^9.0|^10.0|^11.0",
+                "pestphp/pest": "^3.8"
+            },
+            "type": "package",
+            "extra": {
+                "acorn": {
+                    "providers": [
+                        "Sleak\\Query\\QueryServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Sleak\\Query\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Sleak\\Query\\Tests\\": "tests/",
+                    "App\\PostTypes\\": "tests/Fixtures/PostTypes/",
+                    "App\\Taxonomies\\": "tests/Fixtures/Taxonomies/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "pest"
+                ],
+                "analyse": [
+                    "phpstan analyse"
+                ],
+                "format": [
+                    "pint"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Adam Alexandersson",
+                    "email": "adam@alexandersson.email"
+                }
+            ],
+            "description": "WordPress post and term entities, query builders, and flat registration discovery for the Sleak theme.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "sleak/support",
+            "version": "1.1.0",
+            "dist": {
+                "type": "path",
                 "url": "../../../../../../Packages/support",
-                "reference": "739b29ad5ea5e345b150d9d645a8d0068254e5fd"
+                "reference": "9dbb75688c8b22b86e4a5beae8ca7e1c0123f7d5"
             },
             "require": {
                 "illuminate/support": "^11.0|^12.0|^13.0",
@@ -5993,7 +6136,7 @@
                     "email": "adam@alexandersson.email"
                 }
             ],
-            "description": "Shared utilities for the Sleak theme: attribute, class, and inline-style factories, slugs, and general helpers.",
+            "description": "Shared utilities for the Sleak theme: attribute, class, and inline-style factories, color, slugs, and general helpers.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
@@ -8632,60 +8775,6 @@
         }
     ],
     "packages-dev": [
-        {
-            "name": "imagewize/sage-native-block",
-            "version": "v2.1.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/imagewize/sage-native-block.git",
-                "reference": "bcc66c0f62a05fafaf1d77142d0093b8e542777e"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/imagewize/sage-native-block/zipball/bcc66c0f62a05fafaf1d77142d0093b8e542777e",
-                "reference": "bcc66c0f62a05fafaf1d77142d0093b8e542777e",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^8.1"
-            },
-            "require-dev": {
-                "laravel/pint": "^1.20"
-            },
-            "type": "package",
-            "extra": {
-                "acorn": {
-                    "aliases": {
-                        "SageNativeBlock": "Imagewize\\SageNativeBlockPackage\\Facades\\SageNativeBlock"
-                    },
-                    "providers": [
-                        "Imagewize\\SageNativeBlockPackage\\Providers\\SageNativeBlockServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Imagewize\\SageNativeBlockPackage\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Jasper Frumau",
-                    "email": "jasper@imagewize.com"
-                }
-            ],
-            "description": "Interactive native block scaffolding for Sage themes with multiple templates",
-            "support": {
-                "issues": "https://github.com/imagewize/sage-native-block/issues",
-                "source": "https://github.com/imagewize/sage-native-block/tree/v2.1.1"
-            },
-            "time": "2026-04-02T23:40:27+00:00",
-            "published-time": "2026-04-02T23:41:13+00:00"
-        },
         {
             "name": "laravel/pint",
             "version": "v1.32.3",

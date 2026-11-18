@@ -5,11 +5,16 @@
 |
 | `allowed` replaces the editor inserter list. Set it to null to leave
 | WordPress's own list untouched. Sites can still change the list with
-| the `sleak/blocks/allowed` filter, which receives the configured array
-| and the block editor context.
+| the `sleak/gutenberg/allowed` filter.
 */
 
 return [
+    'blocks_path' => resource_path('js/gutenberg/blocks'),
+    'filters_path' => app_path('Blocks/Filters'),
+    'category' => [
+        'slug' => 'sleak',
+        'title' => 'sleak',
+    ],
     'allowed' => [
         'core/block',
         'core/image',
@@ -48,5 +53,16 @@ return [
         'acf/video',
         'acf/posts',
         'acf/image-gallery',
+    ],
+    'text_domain' => 'sleak',
+    'editor' => [
+        'style' => 'resources/css/editor.css',
+        'overrides' => 'resources/css/editor-overrides.scss',
+        'script' => 'resources/js/editor.js',
+        'iframe_script' => 'resources/js/editor-iframe.js',
+        'deps' => 'editor.deps.json',
+        'handle' => 'editor-js',
+        'dependencies' => ['wp-i18n', 'parity'],
+        'translations' => resource_path('lang'),
     ],
 ];

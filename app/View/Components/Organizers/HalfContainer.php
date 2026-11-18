@@ -2,10 +2,10 @@
 
 namespace App\View\Components\Organizers;
 
-use Parity\View\Component as ParityComponent;
-use Parity\Builders\ConditionBuilder;
-use Parity\Component;
-use Parity\Node;
+use Sleak\Parity\View\Component as ParityComponent;
+use Sleak\Parity\Builders\ConditionBuilder;
+use Sleak\Parity\Component;
+use Sleak\Parity\Node;
 
 class HalfContainer extends ParityComponent
 {

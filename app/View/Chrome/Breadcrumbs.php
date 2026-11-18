@@ -2,12 +2,12 @@
 
 namespace App\View\Chrome;
 
-use App\Abstracts\BasePostModel;
+use Sleak\Query\PostEntity;
 use App\PostTypes\Page;
 use App\PostTypes\Post;
 use App\Taxonomies\Category;
 use App\Taxonomies\Tag;
-use App\Utilities\PostFactory;
+use Sleak\Query\PostFactory;
 use Illuminate\Support\Facades\View;
 
 class Breadcrumbs
@@ -248,7 +248,7 @@ class Breadcrumbs
 
         $pageModel = PostFactory::make($page, false, false, false);
 
-        if (! $pageModel || ! $pageModel instanceof BasePostModel) {
+        if (! $pageModel || ! $pageModel instanceof PostEntity) {
             return [];
         }
 
@@ -263,7 +263,7 @@ class Breadcrumbs
                 $ancestorPost = get_post($ancestorId);
                 if ($ancestorPost && $ancestorPost->post_type === 'page') {
                     $ancestorModel = PostFactory::make($ancestorPost, false, false, false);
-                    if ($ancestorModel && $ancestorModel instanceof BasePostModel) {
+                    if ($ancestorModel && $ancestorModel instanceof PostEntity) {
                         $breadcrumbs[] = [
                             'label' => $ancestorModel->title,
                             'url' => $ancestorModel->permalink(),
@@ -300,7 +300,7 @@ class Breadcrumbs
 
         $postModel = PostFactory::make($post, false, false, false);
 
-        if (! $postModel || ! $postModel instanceof BasePostModel) {
+        if (! $postModel || ! $postModel instanceof PostEntity) {
             return [];
         }
 
@@ -338,10 +338,10 @@ class Breadcrumbs
      * Get category breadcrumbs for a post.
      * Shows one category per hierarchy level, ordered by depth.
      *
-     * @param  BasePostModel|Page|Post  $postModel  Post model instance
+     * @param  PostEntity|Page|Post  $postModel  Post model instance
      * @return array Breadcrumb items
      */
-    private function getCategoryBreadcrumbsForPost(BasePostModel|Page|Post $postModel): array
+    private function getCategoryBreadcrumbsForPost(PostEntity|Page|Post $postModel): array
     {
         // Check if post model uses CommonFields trait and has getCategories method
         if (! method_exists($postModel, 'getCategories')) {

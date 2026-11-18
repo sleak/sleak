@@ -4,7 +4,7 @@ Working plan for Sleak 3.x: keep the theme a **premium Sage/Acorn starting point
 
 Sleak sits between Roots Sage (lean fundamentals) and a full agency product theme. The goal is code we can publish as a public starter fork of Sage without apologizing for dual stacks, abandoned experiments, or undocumented edge cases.
 
-Parity (`adamalexandersson/parity`) remains the component/editor contract. This roadmap is **theme-owned**; Parity’s [reference theme track](https://github.com/adamalexandersson/parity/blob/main/docs/roadmap.md) still applies for schema-only migration and `parity:doctor` in theme CI.
+Parity (`sleak/parity`, PHP namespace `Sleak\Parity`) remains the component/editor contract. This roadmap is **theme-owned**; Parity’s reference theme track still applies for schema-only migration and `parity:doctor` in theme CI. JavaScript ids `@parity` and `window.parity` stay.
 
 - [Guiding principles](#guiding-principles)
 - [Locked decisions](#locked-decisions)
@@ -26,7 +26,7 @@ Parity (`adamalexandersson/parity`) remains the component/editor contract. This 
 
 1. **Theme = skin + kit.** Layouts, Parity components, Gutenberg block implementations, design tokens, presets, and transforms stay in the theme (copyable, fork-friendly). Reusable **engines** become packages.
 2. **One story per concern.** No undocumented dual stacks, half-migrated component layers, or scaffolding for empty folders. Where two tools coexist, each has a documented job.
-3. **WP_Query façade as the default API; Eloquent as an opt-in power lane.** Everyday CPT/taxonomy work uses PostQuery / `BasePostModel`. `app/Models/*` stays for advanced SQL (joins, aggregates, relations) and future custom tables via Acorn migrations — not as a Corcel replacement.
+3. **WP_Query entities as the default API; Eloquent as an opt-in power lane.** Everyday CPT/taxonomy work uses `Sleak\Query\PostQuery` and `PostEntity`. `app/Models/*` stays for advanced SQL (joins, aggregates, relations) and future custom tables via Acorn migrations — not as a Corcel replacement.
 4. **Semantic tokens over raw primitives.** Markup uses `brand-*`, `text-*`, `bg-*`, and `border-*` roles. Dark mode rebinds those tokens. Primitives stay in `resources/css/_theme/primitives.css` and are not used as utilities.
 5. **Optional power.** Typesense, heavy i18n, styleguide, aggressive admin cleanup — opt-in, not default-on for a public starter story.
 6. **Features encapsulate domains, not the UI kit.** Shared components and blocks never live inside a feature. Features own Livewire screens, routes, views, and domain wiring for one product area.
@@ -39,11 +39,11 @@ Parity (`adamalexandersson/parity`) remains the component/editor contract. This 
 
 ### Query layer
 
-- **Keep** `PostQuery`, `BaseQueryBuilder`, `BasePostModel`, `BaseTaxonomyModel`, factories, collections, `#[Model]` as the **default** WordPress façade (`Event::first()`, loops, composers, features).
+- **Shipped in 3.4** as `sleak/query`: `PostQuery`, `PostQueryBuilder`, `PostEntity`, `TermEntity`, factories, collections, and `#[Entity]` (`Event::query()->published()->paginate()`, loops, composers, features).
 - **Keep** `app/Models/*` Eloquent models (`Post`, meta, terms, relationships) on the `wordpress` connection as a **secondary** lane for performance-sensitive joins, taxonomy graphs, and custom tables from Acorn migrations.
 - Document the split: façade respects `WP_Query` / plugin hooks; Eloquent is raw SQL via Laravel — prefer ID queries then `PostFactory::make()` when presentation needs typed models.
 - **Do not** adopt Corcel or replace the façade with Eloquent-as-default in 3.x.
-- Extract the **façade** to a Composer package (working name **`sleak/query`**) together with `make:posttype` / `make:taxonomy` and stubs. Eloquent WP table models stay in the theme (or a later optional pack) until the connection + relations are proven.
+- The entity layer ships in `sleak/query` with `make:posttype`, `make:taxonomy`, and `query:clear`. Eloquent WP table models stay in the theme. Concrete `Post`, `Page`, `Attachment`, `Category`, and `Tag` stay in the theme.
 
 ### Gutenberg scaffolding
 
@@ -114,14 +114,12 @@ Parity already follows this: engine in Composer, theme owns transforms/presets/c
 ## Package map
 
 ```text
-adamalexandersson/parity     # engine: component schema + editor runtime (exists)
-sleak/query                  # engine: WP_Query façade ORM, CPT/taxonomy bases, factories, make:posttype|taxonomy
-sleak/gutenberg              # engine: block scaffold + register + editor host (replaces Imagewize)
+sleak/parity                 # engine: component schema + editor runtime (PHP namespace Sleak\Parity)
+sleak/query                  # engine: post and term entities, builders, factories, make:posttype|taxonomy
+sleak/gutenberg              # engine: block scaffold + register + editor host
 sleak/support                # support: Attribute/InlineStyle/Class factories, Color, Slug, General, …
 sleak theme                  # skin/kit: tokens, components, blocks, Features, Integrations glue, Eloquent app/Models
 ```
-
-Exact Packagist vendor/name can be finalized at extract time; names above are working titles.
 
 ---
 
@@ -258,22 +256,22 @@ Utilities packaged; Alpine boot is professional and tested; loops are variant-dr
 
 ### `sleak/query`
 
-- [ ] Extract abstracts: `BasePostModel`, `BaseTaxonomyModel`, `BaseQueryBuilder`, `TaxonomyQueryBuilder`, `BasePostType`, `BaseTaxonomy`
-- [ ] Extract `PostQuery`, `PostFactory`, `TaxonomyFactory`, `PostCollection`, `TermCollection`, `#[Model]`
-- [ ] Extract `PostTypeMakeCommand`, `TaxonomyMakeCommand`, stubs
-- [ ] Theme requires the package; concrete `App\PostTypes\*` / `App\Taxonomies\*` remain in theme
-- [ ] Theme keeps `App\Models\*` Eloquent WP-table models (not part of `sleak/query` extract)
-- [ ] Pest coverage for query builders, hydration flags, pagination IDs
-- [ ] Package README: Laravel-like DX guide (`Post::query()`, scopes, ACF hydration); theme docs cover Eloquent lane separately
+- [x] Extract abstracts as `PostEntity`, `TermEntity`, `PostQueryBuilder`, `TermQueryBuilder`, `Registration\PostType`, `Registration\Taxonomy`
+- [x] Extract `PostQuery`, `PostFactory`, `TermFactory`, collections, `#[Entity]`
+- [x] Extract `make:posttype`, `make:taxonomy`, `query:clear`, and publishable stubs
+- [x] Theme requires the package; concrete `App\PostTypes\*` / `App\Taxonomies\*` remain in theme
+- [x] Theme keeps `App\Models\*` Eloquent WP-table models (not part of `sleak/query` extract)
+- [x] Pest coverage for query builders, hydration flags, pagination IDs
+- [x] Package README: Laravel-like DX guide (`Post::query()`, scopes, ACF hydration); theme docs cover Eloquent lane separately
 
 ### `sleak/gutenberg`
 
-- [ ] Replace `imagewize/sage-native-block` dependency
-- [ ] Move scaffold command (today’s `NativeBlockMakeCommand` / `setup.php` workaround)
-- [ ] Move registration / editor host patterns from `app/Blocks/Blocks.php` (theme keeps thin wrapper or uses package directly)
-- [ ] Editor config bridge helpers; theme still supplies icon/AJAX payload
-- [ ] Document dual-driver recipe; do not pull Alpine sync into the package
-- [ ] Migrate AGENTS.md / README commands to the new binary
+- [x] Replace `imagewize/sage-native-block` dependency
+- [x] Move scaffold command to `make:block` and remove the `setup.php` workaround
+- [x] Move registration / editor host patterns from `app/Blocks/Blocks.php` into `EditorHost`
+- [x] Editor config bridge helpers; theme still supplies icon/AJAX payload
+- [x] Document dual-driver recipe; do not pull Alpine sync into the package
+- [x] Migrate AGENTS.md / README commands to `make:block`
 
 ### Exit criteria
 
@@ -352,7 +350,7 @@ Search is the **canonical example** of encapsulation. Additional domains (e.g. D
 
 - Replacing the WP_Query façade with Corcel, or making Eloquent the default post API
 - Making BEM/kebab naming the default for Sleak Tailwind components (Parity supports it; theme migration is optional)
-- Publishing Packages before 3.4 extract checklists are green
+- Publishing the packages before the GitHub org exists. The 3.4 extract is on `ecosystem` and is not tagged yet
 - Extracting Typesense or Polylang into separate Composer packages
 - Full feature-folder architecture for all theme code
 
@@ -377,4 +375,4 @@ Theme semver: breaking removals of public theme APIs bump minor carefully within
 
 - [Migrating from DSL](migrating-from-dsl.md) — Sleak 2.x → Parity 3.0
 - [AGENTS.md](../AGENTS.md) — agent/theme conventions (update as Features and packages land)
-- [Parity roadmap](https://github.com/adamalexandersson/parity/blob/main/docs/roadmap.md) — schema/editor package track
+- [Migrating to 3.4](migrating-to-3.4.md) — entity rename, package wiring, and the Vite plugin

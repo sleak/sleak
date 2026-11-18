@@ -126,13 +126,8 @@ The `app/` folder contains all autoloading classes organized by namespace:
 
 #### `App\Utilities`
 - **Location**: `app/Utilities/`
-- **Purpose**: Theme utilities that stay with WordPress: `PostQuery`, `PostFactory`, `TaxonomyFactory`, `MenuItemModelEnrichment`
+- **Purpose**: Theme utilities that stay with WordPress: `MenuItemModelEnrichment`. Query classes live in `sleak/query` (`Sleak\Query`).
 - **Shared helpers**: `AttributeFactory`, `ClassFactory`, `InlineStyleFactory`, `Color`, `Slug`, and `General` live in `sleak/support` (`Sleak\Support`). See [docs/migrating-to-3.3.md](docs/migrating-to-3.3.md).
-
-#### `App\Support`
-- **Location**: `app/Support/`
-- **Purpose**: Laravel and package extensions
-- **Example**: `PostCollection.php` - Extends Laravel Collections for posts
 
 #### `App\Integrations`
 - **Location**: `app/Integrations/`
@@ -144,16 +139,16 @@ The `app/` folder contains all autoloading classes organized by namespace:
 
 #### `App\PostTypes`
 - **Location**: `app/PostTypes/`
-- **Purpose**: Façade models, plus registration classes for custom types
-- **Layout**: Flat. `{Name}.php` extends `BasePostModel`. `{Name}Type.php` extends `BasePostType` and is booted by `PostTypeServiceProvider`. `Post`, `Page`, and `Attachment` are façade models only, because WordPress already registers those types.
+- **Purpose**: Entity classes, plus registration classes for custom types
+- **Layout**: Flat. `{Name}.php` extends `Sleak\Query\PostEntity`. `{Name}Type.php` extends `Sleak\Query\Registration\PostType`, carries `#[Entity(Name::class)]`, and is discovered by `sleak/query`. `Post`, `Page`, and `Attachment` stay in the theme because WordPress already registers those types. Built-in slugs are listed in `config/query.php`.
 - **Creation**: Use `wp acorn make:posttype {Name}`
 - **Never**: Manually create post type files, and do not nest them in a directory
 
 #### `App\Taxonomies`
 - **Location**: `app/Taxonomies/`
 - **Purpose**: Custom taxonomies
-- **Base Class**: Extends `App\Abstracts\BaseTaxonomy`
-- **Registration**: Auto-loaded via `TaxonomyServiceProvider`
+- **Base Class**: `{Name}.php` extends `Sleak\Query\TermEntity`. `{Name}Taxonomy.php` extends `Sleak\Query\Registration\Taxonomy`
+- **Registration**: Discovered by `sleak/query` from `config/query.php` paths. `Category` and `Tag` stay in the theme.
 - **Creation**: Use `wp acorn make:taxonomy {Name}`
 - **Never**: Manually create taxonomy files - always use the command
 
@@ -213,19 +208,18 @@ Service providers handle registration and booting of classes. They follow Larave
 
 **`App\Providers\ThemeServiceProvider`**
 - Registered in `functions.php`
-- Registers and boots core services (`Theme`, `Blocks`, `Widgets`, `Header`, `Breadcrumbs`, `DocumentSidebar`, `RouteSeo`)
+- Registers and boots core services (`Theme`, `Widgets`, `Header`, `Breadcrumbs`, `DocumentSidebar`, `RouteSeo`)
+- Listens for `Sleak\Query\Events\PostTypeRegistered` and registers entry views
+- Feeds `sleak/editor/config` from `App\Blocks\EditorConfig`
 - Registers other service providers:
   - `AdminServiceProvider`
-  - `PostTypeServiceProvider`
-  - `TaxonomyServiceProvider`
   - `IntegrationsServiceProvider`
   - `FeaturesServiceProvider`
+- `sleak/query`, `sleak/gutenberg`, and `sleak/parity` register themselves through Composer `extra.acorn.providers`
 
 ### Other Service Providers
 
 - **`AdminServiceProvider`**: Registers classes in `App\Admin` namespace
-- **`PostTypeServiceProvider`**: Boots flat `app/PostTypes/*Type.php` classes that extend `BasePostType`
-- **`TaxonomyServiceProvider`**: Auto-loads taxonomies from `app/Taxonomies/`
 - **`IntegrationsServiceProvider`**: Auto-loads integration `Init.php` service providers
 - **`FeaturesServiceProvider`**: Auto-loads `app/Features/{Name}/Init.php`
 
@@ -233,7 +227,7 @@ Service providers handle registration and booting of classes. They follow Larave
 
 Two ways to read WordPress content:
 
-- **Façade (default).** `App\Utilities\PostQuery`, `PostFactory`, and `app/PostTypes/*` models that extend `BasePostModel`. Use this for templates, blocks, and anything that needs permalinks, ACF, thumbnails, or language. Pass an ID into `PostFactory::make()` when you already have one.
+- **Entity (default).** `Sleak\Query\PostQuery`, `PostFactory`, and `app/PostTypes/*` classes that extend `Sleak\Query\PostEntity`. Use this for templates, blocks, and anything that needs permalinks, ACF, thumbnails, or language. Pass an ID into `PostFactory::make()` when you already have one. Terms use `TermEntity` and `TermFactory`.
 - **Eloquent (escape hatch).** `app/Models/*` on the `wordpress` connection in `config/database.php`. Use this for relational queries across `posts`, `postmeta`, and terms. The connection uses the same database and table prefix as WordPress. These models do not hydrate ACF or permalinks. Bridge back to the façade with the post ID.
 
 ## How to add a feature
@@ -321,12 +315,12 @@ ACF Composer classes are located in `app/Integrations/AdvancedCustomFields/`.
 
 ## Native Blocks
 
-Native Gutenberg blocks are created using the `imagewize/sage-native-block` package.
+Native Gutenberg blocks are created with `sleak/gutenberg`.
 
 ### Creation Command
 
 ```bash
-wp acorn sage-native-block:create sleak/example
+wp acorn make:block example
 ```
 
 ### Location
@@ -525,7 +519,7 @@ wp acorn acf:block {Name}
 wp acorn acf:options {Name}
 
 # Native Blocks
-wp acorn sage-native-block:create sleak/{name}
+wp acorn make:block {name}
 
 # Parity / DSL migration
 wp acorn parity:doctor
@@ -559,20 +553,21 @@ npm run build
 
 ### Parity components
 
-Install via Packagist: `composer require adamalexandersson/parity:^1.0`. Optional: publish root config with `wp acorn vendor:publish --tag=parity`, and additive presets with `--tag=parity-presets`.
+Install via Packagist: `composer require sleak/parity:^2.0`. Optional: publish root config with `wp acorn vendor:publish --tag=parity`, and additive presets with `--tag=parity-presets`.
 
-For local Parity package development, temporarily add a path repository pointing at your checkout and require `@dev`; keep the shipped constraint as `^1.0`.
+For local package development, path repositories in `composer.json` pin `sleak/parity`, `sleak/query`, `sleak/gutenberg`, and `sleak/support`.
 
-Wire the editor with one Vite plugin line:
+Wire the editor with the Vite plugins:
 
 ```js
-import parity from './vendor/adamalexandersson/parity/vite.js';
-// plugins: [parity(), ...]
+import parity from './vendor/sleak/parity/vite.js';
+import gutenberg from './vendor/sleak/gutenberg/vite.js';
+// plugins: [parity(), gutenberg(), ...]
 ```
 
 Regenerate the committed manifest before builds: `npm run parity:manifest` (hooked via `predev` / `prebuild`).
 
-Schema-driven components use native `Parity\View\Component` / `Parity\Node` via `compose()` on classes extending `Parity\View\Component`. Shared class maps: `config/parity/presets/`.
+Schema-driven components use native `Sleak\Parity\View\Component` / `Sleak\Parity\Node` via `compose()` on classes extending `Sleak\Parity\View\Component`. Shared class maps: `config/parity/presets/`. The JavaScript ids `@parity` and `window.parity` stay.
 
 Theme-specific transforms live in `app/Integrations/Parity/` (`Transforms.php`), auto-loaded by `IntegrationsServiceProvider`.
 

@@ -17,8 +17,20 @@ class LegacyScanCommand extends Command
      * @var array<string, string>
      */
     protected array $markers = [
-        'Abstracts\\BaseComponent' => 'extends Parity\\View\\Component',
-        'App\\Dsl' => 'Parity\\Component / Parity\\Node',
+        'Abstracts\\BaseComponent' => 'extends Sleak\\Parity\\View\\Component',
+        'App\\Dsl' => 'Sleak\\Parity\\Component / Sleak\\Parity\\Node',
+        'use Parity\\' => 'use Sleak\\Parity\\',
+        'adamalexandersson/parity' => 'sleak/parity',
+        'App\\Abstracts\\BasePostModel' => 'Sleak\\Query\\PostEntity',
+        'App\\Abstracts\\BaseTaxonomyModel' => 'Sleak\\Query\\TermEntity',
+        'App\\Abstracts\\BasePostType' => 'Sleak\\Query\\Registration\\PostType',
+        'App\\Abstracts\\BaseTaxonomy' => 'Sleak\\Query\\Registration\\Taxonomy',
+        'App\\Utilities\\PostQuery' => 'Sleak\\Query\\PostQuery',
+        'App\\Utilities\\PostFactory' => 'Sleak\\Query\\PostFactory',
+        'App\\Utilities\\TaxonomyFactory' => 'Sleak\\Query\\TermFactory',
+        'App\\Attributes\\Model' => 'Sleak\\Query\\Attributes\\Entity',
+        'sage-native-block:create' => 'make:block',
+        'sleak/blocks/allowed' => 'sleak/gutenberg/allowed',
         'toConfigArray(' => '->toSchema()',
         'Element::' => 'Node::make(...)',
         '->baseClasses(' => '->classes(',

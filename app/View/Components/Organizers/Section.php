@@ -2,11 +2,11 @@
 
 namespace App\View\Components\Organizers;
 
-use Parity\View\Component as ParityComponent;
+use Sleak\Parity\View\Component as ParityComponent;
 use App\Integrations\FocalPointPicker\FocalPoint;
-use Parity\Builders\ConditionBuilder;
-use Parity\Component;
-use Parity\Node;
+use Sleak\Parity\Builders\ConditionBuilder;
+use Sleak\Parity\Component;
+use Sleak\Parity\Node;
 
 class Section extends ParityComponent
 {
