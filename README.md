@@ -290,7 +290,7 @@ All Laravel commands must be prefixed with `wp acorn` instead of `php artisan`.
 Generate custom post types, taxonomies, integrations, and Livewire components:
 
 ```bash
-# Create a new post type (Cars/Car.php and Cars/PostType.php)
+# Create a new post type (Events/Event.php and Events/PostType.php)
 wp acorn make:posttype Product
 
 # Create a new taxonomy
