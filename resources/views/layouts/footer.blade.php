@@ -1,4 +1,4 @@
-<x-organizers.container size="page">
+<x-organizers.container size="wide">
     <x-organizers.section element="footer" size="lg" theme-color="gray" class="rounded-large my-6" content-width="">
         <x-organizers.container size="content">
             <x-organizers.grid gap="large">
