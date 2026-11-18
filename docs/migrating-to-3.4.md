@@ -38,15 +38,17 @@ Remove `adamalexandersson/parity` and `imagewize/sage-native-block`.
 
 `wp acorn sleak:legacy` reports leftover 3.3 names.
 
-## Flat discovery
+## Nested discovery
 
-Post types and taxonomies are both flat. `wp acorn make:posttype Event` writes `app/PostTypes/Event.php` and `EventType.php`. `wp acorn make:taxonomy Genre` writes `app/Taxonomies/Genre.php` and `GenreTaxonomy.php`.
+`wp acorn make:posttype Event` writes `app/PostTypes/Events/Event.php` and `app/PostTypes/Events/PostType.php`. `wp acorn make:taxonomy Genre` writes `app/Taxonomies/Genres/Genre.php` and `app/Taxonomies/Genres/Taxonomy.php`. `Post`, `Page`, `Attachment`, `Category`, and `Tag` stay as files directly in those folders.
 
 The registration class carries the link:
 
 ```php
+namespace App\PostTypes\Events;
+
 #[Entity(Event::class)]
-class EventType extends PostType
+class PostType extends PostTypeRegistration
 {
     protected static $post_type_slug = 'event';
 }

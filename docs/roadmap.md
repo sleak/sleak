@@ -164,7 +164,7 @@ Theme still owns infrastructure, but contradictions and dead weight go away. Fea
 - [x] Keep `app/Models/*`; document façade vs Eloquent lanes in README / AGENTS (when to use each, bridge via IDs → `PostFactory`)
 - [x] Ensure `wordpress` DB connection is real and documented for Eloquent models (prefix, same DB as WP); the unused migrations path is removed
 - [x] Remove or finish empty scaffolding only used by Features that do not exist yet (keep Features provider; Search is the first feature)
-- [x] Align post type layout conventions: flat files. `{Name}.php` is the façade model, `{Name}Type.php` is the registrar. `make:posttype` writes that layout.
+- [x] Custom post types and taxonomies live in a plural folder (`Cars/PostType.php`, `Genres/Taxonomy.php`) and are discovered from `#[Entity]`. Built-ins stay as loose files.
 - [x] Styleguide route is registered only when `wp_get_environment_type()` is not `production`. Header links stay.
 - [x] Soften defaults: Typesense opt-in (`TYPESENSE_ENABLED`, default false) with PostQuery fallback; block allowlist in `config/blocks.php` and the `sleak/blocks/allowed` filter; `Cleanup` dashboard and comments are opt-in (`SLEAK_REMOVE_DASHBOARD`, `SLEAK_DISABLE_COMMENTS`)
 - [x] AGENTS.md matches the theme: no `dark:` utilities. `dark` on Section and Plain Card is a block attribute.

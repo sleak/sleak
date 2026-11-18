@@ -140,15 +140,14 @@ The `app/` folder contains all autoloading classes organized by namespace:
 #### `App\PostTypes`
 - **Location**: `app/PostTypes/`
 - **Purpose**: Entity classes, plus registration classes for custom types
-- **Layout**: Flat. `{Name}.php` extends `Sleak\Query\PostEntity`. `{Name}Type.php` extends `Sleak\Query\Registration\PostType`, carries `#[Entity(Name::class)]`, and is discovered by `sleak/query`. `Post`, `Page`, and `Attachment` stay in the theme because WordPress already registers those types. Built-in slugs are listed in `config/query.php`.
+- **Layout**: A custom type lives in `app/PostTypes/{Plural}/`. `{Name}.php` extends `Sleak\Query\PostEntity`. `PostType.php` extends `Sleak\Query\Registration\PostType`, carries `#[Entity(Name::class)]`, and is discovered by `sleak/query`. `Post`, `Page`, and `Attachment` stay as files directly in `app/PostTypes` because WordPress already registers those types. Built-in slugs are listed in `config/query.php`.
 - **Creation**: Use `wp acorn make:posttype {Name}`
-- **Never**: Manually create post type files, and do not nest them in a directory
 
 #### `App\Taxonomies`
 - **Location**: `app/Taxonomies/`
 - **Purpose**: Custom taxonomies
-- **Base Class**: `{Name}.php` extends `Sleak\Query\TermEntity`. `{Name}Taxonomy.php` extends `Sleak\Query\Registration\Taxonomy`
-- **Registration**: Discovered by `sleak/query` from `config/query.php` paths. `Category` and `Tag` stay in the theme.
+- **Base Class**: A custom taxonomy lives in `app/Taxonomies/{Plural}/`. `{Name}.php` extends `Sleak\Query\TermEntity`. `Taxonomy.php` extends `Sleak\Query\Registration\Taxonomy` and carries `#[Entity(Name::class)]`.
+- **Registration**: Discovered by `sleak/query` from `config/query.php` paths. `Category` and `Tag` stay as files directly in `app/Taxonomies`.
 - **Creation**: Use `wp acorn make:taxonomy {Name}`
 - **Never**: Manually create taxonomy files - always use the command
 

@@ -76,7 +76,7 @@ themes/sleak/   # → Root of your Sleak based theme
 │   │       ├── Console/            # → ACF console commands
 │   │       ├── Fields/             # → ACF field groups
 │   │       └── FieldTypes/         # → Custom ACF field types
-│   ├── PostTypes/                  # → Flat façade models and *Type.php registrars
+│   ├── PostTypes/                  # → Built-ins, plus {Plural}/PostType.php for custom types
 │   ├── Taxonomies/                 # → Custom taxonomies (use command to generate)
 │   ├── Providers/                  # → Service providers
 │   │   ├── ThemeServiceProvider.php
@@ -247,15 +247,15 @@ Feature Livewire classes live inside the feature. Search is `app/Features/Search
 #### `App\PostTypes`
 **Location**: `app/PostTypes/`  
 **Purpose**: Façade models, and registration classes for custom types  
-**Layout**: Flat. `{Name}.php` extends `Sleak\Query\PostEntity`. `{Name}Type.php` extends `Sleak\Query\Registration\PostType` and is discovered by `sleak/query`. `Post`, `Page`, and `Attachment` stay in the theme.  
+**Layout**: `app/PostTypes/{Plural}/{Name}.php` extends `Sleak\Query\PostEntity`. `app/PostTypes/{Plural}/PostType.php` extends `Sleak\Query\Registration\PostType` and is discovered by `sleak/query`. `Post`, `Page`, and `Attachment` stay directly in `app/PostTypes`.  
 **Creation**: Use `wp acorn make:posttype {Name}`  
 **⚠️ Never**: Manually create post type files or nest them in a directory
 
 #### `App\Taxonomies`
 **Location**: `app/Taxonomies/`  
 **Purpose**: Custom taxonomies  
-**Base Class**: `{Name}.php` extends `Sleak\Query\TermEntity`. `{Name}Taxonomy.php` extends `Sleak\Query\Registration\Taxonomy`.  
-**Registration**: Discovered by `sleak/query`. `Category` and `Tag` stay in the theme.  
+**Base Class**: `app/Taxonomies/{Plural}/{Name}.php` extends `Sleak\Query\TermEntity`. `app/Taxonomies/{Plural}/Taxonomy.php` extends `Sleak\Query\Registration\Taxonomy`.  
+**Registration**: Discovered by `sleak/query`. `Category` and `Tag` stay directly in `app/Taxonomies`.  
 **Creation**: Use `wp acorn make:taxonomy {Name}`  
 **⚠️ Never**: Manually create taxonomy files - always use the command
 
@@ -290,7 +290,7 @@ All Laravel commands must be prefixed with `wp acorn` instead of `php artisan`.
 Generate custom post types, taxonomies, integrations, and Livewire components:
 
 ```bash
-# Create a new post type (flat model + registration class)
+# Create a new post type (Cars/Car.php and Cars/PostType.php)
 wp acorn make:posttype Product
 
 # Create a new taxonomy
