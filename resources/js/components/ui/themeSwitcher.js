@@ -1,3 +1,4 @@
+import { defineComponent } from '@core/alpine/registry.js';
 /**
  * Theme Switcher component for Alpine.js
  * Handles theme switching and view transitions
@@ -84,3 +85,5 @@ export function themeSwitcher() {
         }
     }
 }
+
+export const descriptor = defineComponent('themeSwitcher', themeSwitcher);

@@ -1,3 +1,4 @@
+import { defineComponent } from '@core/alpine/registry.js';
 /**
  * Tabs component for Alpine.js
  * WCAG 2.1 compliant with keyboard navigation (Arrow keys, Home, End)
@@ -64,3 +65,5 @@ export function tabs(options = {}) {
         },
     };
 }
+
+export const descriptor = defineComponent('tabs', tabs);

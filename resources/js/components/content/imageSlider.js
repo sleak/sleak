@@ -4,9 +4,12 @@ import emblaCarouselAutoHeight from 'embla-carousel-auto-height';
 import lightGallery from 'lightgallery';
 import lgZoom from 'lightgallery/plugins/zoom';
 import lgThumbnail from 'lightgallery/plugins/thumbnail';
+import { queryWithin } from '@core/alpine/query.js';
+import { defineInit } from '@core/alpine/registry.js';
 
-export function initImageSliders() {
-    const sliderElements = document.querySelectorAll('[data-component="image-slider"]');
+export function initImageSliders(root = document) {
+    const instances = [];
+    const sliderElements = queryWithin(root, '[data-component="image-slider"]');
 
     sliderElements.forEach((sliderElement) => {
         if (sliderElement.dataset.emblaInitialized) return;
@@ -58,6 +61,7 @@ export function initImageSliders() {
             plugins.push(emblaCarouselAutoHeight());
         }
         const embla = EmblaCarousel(sliderElement, options, plugins);
+        let gallery = null;
 
         // Fix 0-height when images load after init: reInit when images load (auto-height only)
         if (aspectRatio === 'auto') {
@@ -120,10 +124,25 @@ export function initImageSliders() {
         }
 
         if (lightboxEnabled) {
-            lightGallery(sliderElement, {
+            gallery = lightGallery(sliderElement, {
                 selector: '[data-lightbox-item]',
                 plugins: [lgZoom, lgThumbnail],
             });
         }
+
+        instances.push({ element: sliderElement, embla, gallery });
     });
+
+    return () => {
+        instances.forEach(({ element, embla, gallery }) => {
+            if (gallery && typeof gallery.destroy === 'function') {
+                gallery.destroy();
+            }
+
+            embla.destroy();
+            delete element.dataset.emblaInitialized;
+        });
+    };
 }
+
+export const descriptor = defineInit('imageSlider', initImageSliders);

@@ -2,7 +2,7 @@
 
 namespace App\Admin;
 
-use App\Utilities\Color;
+use Sleak\Support\Color;
 use Illuminate\Support\Facades\Vite;
 
 class Assets
@@ -142,7 +142,7 @@ class Assets
 
         foreach ($colors as $name => $hex) {
             $css_vars[] = sprintf('--wp-admin-color-%s: %s', $name, esc_attr($hex));
-            $css_vars[] = sprintf('--wp-admin-color-%s-rgb: %s', $name, esc_attr(Color::hexToRgb($hex)));
+            $css_vars[] = sprintf('--wp-admin-color-%s-rgb: %s', $name, esc_attr(Color::hexToRgbString($hex)));
         }
 
         // Precompute darker primary variants so --rgb vars are literal "R, G, B"
@@ -151,9 +151,9 @@ class Assets
         $primary_darker_20 = Color::mixWithBlack($primary_color, 0.2);
 
         $css_vars[] = sprintf('--wp-admin-color-primary-darker-10: %s', esc_attr($primary_darker_10));
-        $css_vars[] = sprintf('--wp-admin-color-primary-darker-10-rgb: %s', esc_attr(Color::hexToRgb($primary_darker_10)));
+        $css_vars[] = sprintf('--wp-admin-color-primary-darker-10-rgb: %s', esc_attr(Color::hexToRgbString($primary_darker_10)));
         $css_vars[] = sprintf('--wp-admin-color-primary-darker-20: %s', esc_attr($primary_darker_20));
-        $css_vars[] = sprintf('--wp-admin-color-primary-darker-20-rgb: %s', esc_attr(Color::hexToRgb($primary_darker_20)));
+        $css_vars[] = sprintf('--wp-admin-color-primary-darker-20-rgb: %s', esc_attr(Color::hexToRgbString($primary_darker_20)));
 
         $css_output = ':root {' . implode(';', array_map('esc_html', $css_vars)) . '}';
 

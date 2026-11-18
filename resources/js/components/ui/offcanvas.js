@@ -1,3 +1,4 @@
+import { defineComponent } from '@core/alpine/registry.js';
 /**
  * Offcanvas component for Alpine.js
  */
@@ -192,3 +193,5 @@ export function openOffcanvas(ref) {
 export function closeAllOffcanvases() {
     window.dispatchEvent(new CustomEvent('close-all-offcanvases'));
 }
+
+export const descriptor = defineComponent('offcanvas', offcanvas);

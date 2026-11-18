@@ -1,7 +1,10 @@
 import EmblaCarousel from 'embla-carousel';
+import { queryWithin } from '@core/alpine/query.js';
+import { defineInit } from '@core/alpine/registry.js';
 
-export function initCarousels() {
-    const carouselElements = document.querySelectorAll('[data-component="carousel"]');
+export function initCarousels(root = document) {
+    const instances = [];
+    const carouselElements = queryWithin(root, '[data-component="carousel"]');
 
     carouselElements.forEach((carouselElement) => {
         if (carouselElement.dataset.emblaInitialized) return;
@@ -51,6 +54,7 @@ export function initCarousels() {
         // Initialize Embla - pass the viewport (carouselElement) not the container
         // Embla expects the viewport element (overflow container) as first argument
         const embla = EmblaCarousel(carouselElement, options);
+        instances.push({ element: carouselElement, embla });
 
         // Setup navigation arrows
         if (showArrows) {
@@ -175,4 +179,13 @@ export function initCarousels() {
             }
         }
     });
+
+    return () => {
+        instances.forEach(({ element, embla }) => {
+            embla.destroy();
+            delete element.dataset.emblaInitialized;
+        });
+    };
 }
+
+export const descriptor = defineInit('carousel', initCarousels);

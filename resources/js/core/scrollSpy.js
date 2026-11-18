@@ -2,7 +2,9 @@
  * ScrollSpy Component
  * Bootstrap-like scroll spy that highlights active navigation items based on scroll position
  */
-export function initScrollSpy() {
+import { defineInit } from '@core/alpine/registry.js';
+
+export function initScrollSpy(root = document) {
     const body = document.body;
     
     // Only initialize if data-spy="scroll" exists on body
@@ -14,6 +16,16 @@ export function initScrollSpy() {
     if (!navigation) {
         return;
     }
+
+    if (root instanceof Element && root !== navigation && !root.contains(navigation)) {
+        return;
+    }
+
+    if (navigation.dataset.scrollSpyInitialized === 'true') {
+        return;
+    }
+
+    navigation.dataset.scrollSpyInitialized = 'true';
 
     // Get offset from data-offset attribute (defaults to 80px)
     const offset = parseInt(body.getAttribute('data-offset') || '80', 10);
@@ -179,9 +191,12 @@ export function initScrollSpy() {
     // Cleanup function (returned for potential cleanup needs)
     return () => {
         window.removeEventListener('scroll', handleScroll);
+        delete navigation.dataset.scrollSpyInitialized;
         if (scrollTimeout) {
             clearTimeout(scrollTimeout);
         }
     };
 }
+
+export const descriptor = defineInit('scrollSpy', initScrollSpy);
 

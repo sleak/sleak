@@ -2,6 +2,6 @@
 
 @section('content')
     @posts
-        @includeFirst(['partials.post-types.content-single-' . get_post_type(), 'partials.post-types.content-single'])
+        @includeFirst(single_views(get_post_type()))
     @endposts
 @endsection

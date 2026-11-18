@@ -5,10 +5,10 @@ namespace App\View\Components\Content;
 use Roots\Acorn\View\Component;
 use App\Integrations\FocalPointPicker\FocalPoint;
 use App\PostTypes\Attachment;
-use App\Utilities\AttributeFactory;
-use App\Utilities\ClassFactory;
-use App\Utilities\General;
-use App\Utilities\InlineStyleFactory;
+use Sleak\Support\AttributeFactory;
+use Sleak\Support\ClassFactory;
+use Sleak\Support\General;
+use Sleak\Support\InlineStyleFactory;
 
 class Image extends Component
 {

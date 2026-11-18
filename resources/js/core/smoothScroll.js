@@ -4,8 +4,19 @@
  * Works on both click events and page load (for URLs with hash anchors)
  */
 import { closeAllOffcanvases } from '@components/ui/offcanvas.js';
+import { defineInit } from '@core/alpine/registry.js';
 
-export function initSmoothScroll() {
+export function initSmoothScroll(root = document) {
+    if (root !== document && root !== document.documentElement && root !== document.body) {
+        return;
+    }
+
+    if (document.documentElement.dataset.smoothScrollInitialized === 'true') {
+        return;
+    }
+
+    document.documentElement.dataset.smoothScrollInitialized = 'true';
+
     const body = document.body;
 
     // Get offset from data-scroll-offset attribute (defaults to 80px)
@@ -307,4 +318,12 @@ export function initSmoothScroll() {
         childList: true,
         subtree: true
     });
+
+    return () => {
+        observer.disconnect();
+        delete document.documentElement.dataset.smoothScrollInitialized;
+        document.documentElement.style.scrollBehavior = '';
+    };
 }
+
+export const descriptor = defineInit('smoothScroll', initSmoothScroll);

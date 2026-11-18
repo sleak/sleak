@@ -1,3 +1,4 @@
+import { defineComponent } from '@core/alpine/registry.js';
 export function combobox(config = {}) {
     // Ensure config is an object
     if (!config || typeof config !== 'object') {
@@ -215,3 +216,5 @@ export function combobox(config = {}) {
         },
     };
 }
+
+export const descriptor = defineComponent('combobox', combobox);

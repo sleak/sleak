@@ -3,8 +3,8 @@
 namespace App\View\Composers;
 
 use Roots\Acorn\View\Composer;
-use App\Utilities\ClassFactory;
-use App\Utilities\AttributeFactory;
+use Sleak\Support\ClassFactory;
+use Sleak\Support\AttributeFactory;
 
 class Main extends Composer
 {

@@ -3,8 +3,8 @@
 namespace App\View\Composers;
 
 use App\Integrations\PolylangPro\Polylang;
-use App\Utilities\AttributeFactory;
-use App\Utilities\ClassFactory;
+use Sleak\Support\AttributeFactory;
+use Sleak\Support\ClassFactory;
 use App\View\Chrome\Header as CoreHeader;
 use Roots\Acorn\View\Composer;
 

@@ -36,6 +36,12 @@ class LegacyScanCommand extends Command
         "pill: value ? 'true' : 'false'" => "pill: Boolean(value) with block.json type boolean",
         "iconPill: value ? 'true' : 'false'" => "iconPill: Boolean(value) with block.json type boolean",
         'Icon as DslIcon' => 'Icon from @parity/components',
+        'App\\Utilities\\AttributeFactory' => 'Sleak\\Support\\AttributeFactory',
+        'App\\Utilities\\InlineStyleFactory' => 'Sleak\\Support\\InlineStyleFactory',
+        'App\\Utilities\\ClassFactory' => 'Sleak\\Support\\ClassFactory',
+        'App\\Utilities\\Slug' => 'Sleak\\Support\\Slug',
+        'App\\Utilities\\General' => 'Sleak\\Support\\General',
+        'App\\Utilities\\Color' => 'Sleak\\Support\\Color',
     ];
 
     /**

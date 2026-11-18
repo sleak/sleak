@@ -2,7 +2,7 @@
 
 namespace App;
 
-use App\Utilities\AttributeFactory;
+use Sleak\Support\AttributeFactory;
 
 if (! function_exists('add_action')) {
     return;

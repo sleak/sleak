@@ -14,6 +14,18 @@
   "keywords": [
     "wordpress"
   ],
+  "repositories": [
+    {
+      "type": "path",
+      "url": "../../../../../../Packages/support",
+      "options": {
+        "symlink": true,
+        "versions": {
+          "sleak/support": "1.0.0"
+        }
+      }
+    }
+  ],
   "support": {
     "issues": "https://github.com/roots/sage/issues",
     "forum": "https://discourse.roots.io/"
@@ -43,6 +55,7 @@
     "php-http/curl-client": "^2.0",
     "roots/acorn": "^6.0",
     "roots/acorn-prettify": "^1.0",
+    "sleak/support": "^1.0",
     "typesense/typesense-php": "^6.0"
   },
   "require-dev": {

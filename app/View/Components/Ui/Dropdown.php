@@ -2,8 +2,8 @@
 
 namespace App\View\Components\Ui;
 
-use App\Utilities\AttributeFactory;
-use App\Utilities\ClassFactory;
+use Sleak\Support\AttributeFactory;
+use Sleak\Support\ClassFactory;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Blade;
 use Roots\Acorn\View\Component;

@@ -16,8 +16,8 @@ import { segment } from '@components/ui/segment.js';
 import focus from '@alpinejs/focus';
 import mask from '@alpinejs/mask';
 import collapse from '@alpinejs/collapse';
-import { initCarousels } from '@components/organizers/carousel.js';
-import { initImageSliders } from '@components/content/imageSlider.js';
+import { runInits } from '@core/alpine/boot.js';
+import '@components/index.js';
 import { initializeIcons } from '@gutenberg/utilities/iconsInit.js';
 import { bridgeCanvasConfig, bootAlpine } from '@parity/canvas';
 
@@ -67,8 +67,7 @@ export function initBlockPreview() {
         plugins: [focus, mask, collapse],
     });
 
-    initCarousels();
-    initImageSliders();
+    runInits(document);
 }
 
 /**
@@ -85,8 +84,7 @@ export function observeBlockPreviewUpdates() {
         const observer = new MutationObserver(() => {
             clearTimeout(reinitTimer);
             reinitTimer = setTimeout(() => {
-                initCarousels();
-                initImageSliders();
+                runInits(document);
             }, 300);
         });
 

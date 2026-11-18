@@ -294,7 +294,7 @@ class Video extends ParityComponent
 
     public function getVideoWrapperClasses(): string
     {
-        $classes = new \App\Utilities\ClassFactory;
+        $classes = new \Sleak\Support\ClassFactory;
 
         $classes->add($this->background
             ? 'absolute inset-0 z-0 overflow-hidden pointer-events-none'
@@ -305,8 +305,8 @@ class Video extends ParityComponent
 
     public function getPlayerAttributes(): string
     {
-        $attr = new \App\Utilities\AttributeFactory;
-        $classes = new \App\Utilities\ClassFactory;
+        $attr = new \Sleak\Support\AttributeFactory;
+        $classes = new \Sleak\Support\ClassFactory;
         $type = $this->getVideoType();
 
         if ($type === 'youtube') {

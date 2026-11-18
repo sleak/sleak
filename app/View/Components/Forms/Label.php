@@ -3,8 +3,8 @@
 namespace App\View\Components\Forms;
 
 use Roots\Acorn\View\Component;
-use App\Utilities\ClassFactory;
-use App\Utilities\AttributeFactory;
+use Sleak\Support\ClassFactory;
+use Sleak\Support\AttributeFactory;
 
 class Label extends Component
 {

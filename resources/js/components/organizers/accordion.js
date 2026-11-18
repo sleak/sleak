@@ -1,3 +1,4 @@
+import { defineComponent } from '@core/alpine/registry.js';
 /**
  * Accordion component for Alpine.js
  */
@@ -62,3 +63,5 @@ export function accordion(options = {}) {
 }
 
 
+
+export const descriptor = defineComponent('accordion', accordion);

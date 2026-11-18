@@ -213,42 +213,42 @@
     --brand-primary-faint: var(--palette-fuchsia-50);
     --brand-primary-subtle: var(--palette-fuchsia-100);
     --brand-primary: var(--palette-fuchsia-500);
-    --brand-primary-deep: var(--palette-fuchsia-800);
+    --brand-primary-deep: var(--palette-fuchsia-600);
     --brand-primary-darker: var(--palette-fuchsia-900);
     
     /* Brand secondary. */
     --brand-secondary-faint: var(--palette-sky-50);
     --brand-secondary-subtle: var(--palette-sky-100);
     --brand-secondary: var(--palette-sky-500);
-    --brand-secondary-deep: var(--palette-sky-800);
+    --brand-secondary-deep: var(--palette-sky-600);
     --brand-secondary-darker: var(--palette-sky-900);
     
     /* Brand success. */
     --brand-success-faint: var(--palette-green-50);
     --brand-success-subtle: var(--palette-green-100);
     --brand-success: var(--palette-green-500);
-    --brand-success-deep: var(--palette-green-800);
+    --brand-success-deep: var(--palette-green-600);
     --brand-success-darker: var(--palette-green-900);
     
     /* Brand warning. */
     --brand-warning-faint: var(--palette-orange-50);
     --brand-warning-subtle: var(--palette-orange-100);
     --brand-warning: var(--palette-orange-500);
-    --brand-warning-deep: var(--palette-orange-800);
+    --brand-warning-deep: var(--palette-orange-600);
     --brand-warning-darker: var(--palette-orange-900);
     
     /* Brand info. */
     --brand-info-faint: var(--palette-blue-50);
     --brand-info-subtle: var(--palette-blue-100);
     --brand-info: var(--palette-blue-500);
-    --brand-info-deep: var(--palette-blue-800);
+    --brand-info-deep: var(--palette-blue-600);
     --brand-info-darker: var(--palette-blue-900);
     
     /* Brand error. */
     --brand-error-faint: var(--palette-red-50);
     --brand-error-subtle: var(--palette-red-100);
     --brand-error: var(--palette-red-500);
-    --brand-error-deep: var(--palette-red-800);
+    --brand-error-deep: var(--palette-red-600);
     --brand-error-darker: var(--palette-red-900);
 
     color: var(--text-primary);
@@ -286,43 +286,43 @@
     /* Brand primary. */
     --brand-primary-faint: var(--palette-fuchsia-950);
     --brand-primary-subtle: var(--palette-fuchsia-900);
-    --brand-primary: var(--palette-fuchsia-300);
-    --brand-primary-deep: var(--palette-fuchsia-100);
+    --brand-primary: var(--palette-fuchsia-400);
+    --brand-primary-deep: var(--palette-fuchsia-500);
     --brand-primary-darker: var(--palette-fuchsia-50);
 
     /* Brand secondary. */
     --brand-secondary-faint: var(--palette-sky-950);
     --brand-secondary-subtle: var(--palette-sky-950);
-    --brand-secondary: var(--palette-sky-300);
-    --brand-secondary-deep: var(--palette-sky-100);
+    --brand-secondary: var(--palette-sky-400);
+    --brand-secondary-deep: var(--palette-sky-500);
     --brand-secondary-darker: var(--palette-sky-50);
 
     /* Brand success. */
     --brand-success-faint: var(--palette-green-950);
     --brand-success-subtle: var(--palette-green-950);
     --brand-success: var(--palette-green-400);
-    --brand-success-deep: var(--palette-green-100);
+    --brand-success-deep: var(--palette-green-500);
     --brand-success-darker: var(--palette-green-100);
 
     /* Brand warning. */
     --brand-warning-faint: var(--palette-orange-950);
     --brand-warning-subtle: var(--palette-orange-950);
-    --brand-warning: var(--palette-orange-300);
-    --brand-warning-deep: var(--palette-orange-100);
+    --brand-warning: var(--palette-orange-400);
+    --brand-warning-deep: var(--palette-orange-500);
     --brand-warning-darker: var(--palette-orange-100);
 
     /* Brand info. */
     --brand-info-faint: var(--palette-blue-950);
     --brand-info-subtle: var(--palette-blue-950);
-    --brand-info: var(--palette-blue-300);
-    --brand-info-deep: var(--palette-blue-100);
+    --brand-info: var(--palette-blue-400);
+    --brand-info-deep: var(--palette-blue-500);
     --brand-info-darker: var(--palette-blue-50);
 
     /* Brand error. */
     --brand-error-faint: var(--palette-red-950);
     --brand-error-subtle: var(--palette-red-950);
-    --brand-error: var(--palette-red-300);
-    --brand-error-deep: var(--palette-red-100);
+    --brand-error: var(--palette-red-400);
+    --brand-error-deep: var(--palette-red-500);
     --brand-error-darker: var(--palette-red-50);
 
     /* Default button. */
@@ -503,6 +503,7 @@ html.dark .default {
     --radius-pill: var(--radius-full);
 
     /* Space roles. Six steps on the primitive spacing unit. */
+    --leading-none: 1;
     --spacing-none: 0px;
     --spacing-subtle: calc(var(--spacing) * 1);
     --spacing-compact: calc(var(--spacing) * 2);

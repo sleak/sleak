@@ -1,3 +1,4 @@
+import { defineComponent } from '@core/alpine/registry.js';
 /**
  * Dropdown component for Alpine.js
  */
@@ -30,3 +31,5 @@ export function dropdown() {
     };
 }
 
+
+export const descriptor = defineComponent('dropdown', dropdown);

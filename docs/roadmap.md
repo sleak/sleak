@@ -56,7 +56,7 @@ Parity (`adamalexandersson/parity`) remains the component/editor contract. This 
 
 - Extract well-scoped helpers to **`sleak/support`** (or similarly named): `AttributeFactory`, `InlineStyleFactory`, `ClassFactory` (while still needed), `Slug`, `General`.
 - **`TaxonomyFactory`** moves with the query package, not support.
-- **`Color`** stays theme/product-oriented unless a clear shared API emerges; default is keep in theme (or a later theme-kit package).
+- **`Color`** lives in `sleak/support` as the shared hex, RGB, HSL, and OKLCH helper.
 
 ### Alpine
 
@@ -117,7 +117,7 @@ Parity already follows this: engine in Composer, theme owns transforms/presets/c
 adamalexandersson/parity     # engine: component schema + editor runtime (exists)
 sleak/query                  # engine: WP_Query façade ORM, CPT/taxonomy bases, factories, make:posttype|taxonomy
 sleak/gutenberg              # engine: block scaffold + register + editor host (replaces Imagewize)
-sleak/support                # support: Attribute/InlineStyle/Class factories, Slug, General, …
+sleak/support                # support: Attribute/InlineStyle/Class factories, Color, Slug, General, …
 sleak theme                  # skin/kit: tokens, components, blocks, Features, Integrations glue, Eloquent app/Models
 ```
 
@@ -227,26 +227,26 @@ Schema-only `compose()` migration for the remaining Acorn components was deferre
 
 ### `sleak/support`
 
-- [ ] Extract `AttributeFactory`, `InlineStyleFactory`, `ClassFactory`, `Slug`, `General`
-- [ ] Document and Pest-test each public helper
-- [ ] Re-evaluate overlap with Parity factories after schema-only migration; shrink or wrap as needed
-- [ ] Keep `Color` in theme unless a shared API is clearly justified
+- [x] Extract `AttributeFactory`, `InlineStyleFactory`, `ClassFactory`, `Slug`, `General`
+- [x] Document and Pest-test each public helper
+- [ ] Re-evaluate overlap with Parity factories after schema-only migration; shrink or wrap as needed. Deferred — compared in the support package's `docs/parity-overlap.md`.
+- [x] Move `Color` into `sleak/support` with hex, RGB, HSL, OKLCH, mixing, and contrast
 
 ### Alpine pipeline
 
-- [ ] Component registry (`defineComponent` / register API)
-- [ ] Boot pipeline: plugins → data components → imperative inits
-- [ ] Livewire navigate / morph re-init hooks
-- [ ] Vitest suite for registry and lifecycle
-- [ ] Wire existing UI/organizer/content Alpine modules through the registry
+- [x] Component registry (`defineComponent` / register API)
+- [x] Boot pipeline: plugins → data components → imperative inits
+- [x] Livewire navigate / morph re-init hooks
+- The theme does not ship a JS test suite for this pipeline
+- [x] Wire existing UI/organizer/content Alpine modules through the registry
 
 ### Entry / loop templates
 
-- [ ] Ship resolver used by archives, home, taxonomy templates, and ACF Posts block
-- [ ] Config or post-type method maps variants → Parity components / partials
-- [ ] Fallback chain: `type+variant` → `type+default` → global default
-- [ ] Migrate `resources/views/partials/post-types/*` to the new system
-- [ ] Docs + styleguide (dev) examples for `featured` vs `default`
+- [x] Ship resolver used by archives, home, taxonomy templates, and ACF Posts block
+- [x] Config or post-type method maps variants → Parity components / partials
+- [x] Fallback chain: `type+variant` → `type+default` → global default
+- [x] Migrate `resources/views/partials/post-types/*` to the new system
+- [x] Docs + styleguide (dev) examples for `featured` vs `default`
 
 ### Exit criteria
 

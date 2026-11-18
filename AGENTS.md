@@ -126,12 +126,8 @@ The `app/` folder contains all autoloading classes organized by namespace:
 
 #### `App\Utilities`
 - **Location**: `app/Utilities/`
-- **Purpose**: Global theme utilities usable throughout the theme
-- **Examples**:
-  - `AttributeFactory.php` - Attribute building utilities
-  - `ClassFactory.php` - Class name building utilities
-  - `InlineStyleFactory.php` - Inline style utilities
-  - `General.php` - General utility functions
+- **Purpose**: Theme utilities that stay with WordPress: `PostQuery`, `PostFactory`, `TaxonomyFactory`, `MenuItemModelEnrichment`
+- **Shared helpers**: `AttributeFactory`, `ClassFactory`, `InlineStyleFactory`, `Color`, `Slug`, and `General` live in `sleak/support` (`Sleak\Support`). See [docs/migrating-to-3.3.md](docs/migrating-to-3.3.md).
 
 #### `App\Support`
 - **Location**: `app/Support/`
@@ -453,7 +449,8 @@ wp acorn acf:field ExampleField
 - View chrome → `App\View\Chrome`
 - View components → `App\View\Components\{Category}`
 - Features → `App\Features\{Name}`
-- Utilities → `App\Utilities`
+- Shared helpers → `sleak/support` (`Sleak\Support`)
+- Theme utilities that need WordPress → `App\Utilities`
 - Integrations → `App\Integrations\{Name}`
 
 ### 3. Use Service Providers for Registration
@@ -550,7 +547,10 @@ npm run build
 ### File Locations
 
 - **PHP Classes**: `app/{Namespace}/`
+- **Shared helpers**: `sleak/support` (`Sleak\Support`)
 - **Blade Views**: `resources/views/`
+- **Entry templates**: `resources/views/entries/` ([docs/entries.md](docs/entries.md))
+- **Alpine registry**: `resources/js/core/alpine` ([docs/alpine.md](docs/alpine.md))
 - **JavaScript**: `resources/js/`
 - **Styles**: `resources/css/`
 - **Translations**: `resources/lang/`

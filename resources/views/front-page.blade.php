@@ -1,5 +1,5 @@
 @extends('templates.app')
 
 @section('content')
-    @include('partials.post-types.content-single-page')
+    @includeFirst(single_views(get_post_type()))
 @endsection

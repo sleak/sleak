@@ -159,6 +159,8 @@ class Posts extends Block
         $numberOfPosts = Acf::getField('number_of_posts') ?: 6;
         $customPosts = Acf::getField('custom_posts') ?: [];
         $appearance = Acf::getField('appearance') ?: 'grid';
+        $variant = Acf::getField('variant') ?: 'default';
+        $featuredFirst = (bool) Acf::getField('featured_first');
 
         $queryArgs = [
             'post_type' => 'post',
@@ -178,6 +180,8 @@ class Posts extends Block
         return [
             'query_args' => $queryArgs,
             'appearance' => $appearance,
+            'variant' => $variant,
+            'featured_first' => $featuredFirst,
         ];
     }
 
@@ -211,6 +215,22 @@ class Posts extends Block
                 ])
                 ->setDefaultValue('grid')
                 ->setRequired()
+                ->setWrapper([
+                    'width' => '50%',
+                ])
+
+            ->addSelect('variant')
+                ->setLabel(__('Variant', 'sleak'))
+                ->setInstructions(__('Choose the entry template', 'sleak'))
+                ->setChoices(collect(config('entries.variants', []))->map(fn ($label) => __($label, 'sleak'))->all())
+                ->setDefaultValue('default')
+                ->setWrapper([
+                    'width' => '50%',
+                ])
+
+            ->addTrueFalse('featured_first')
+                ->setLabel(__('Feature the first post', 'sleak'))
+                ->setInstructions(__('Render the first post with the featured variant', 'sleak'))
                 ->setWrapper([
                     'width' => '50%',
                 ])

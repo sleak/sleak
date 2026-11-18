@@ -7,7 +7,7 @@ use App\Integrations\Typesense\Services\TypesenseSearchService;
 use App\Taxonomies\Category;
 use App\Utilities\PostFactory;
 use App\Utilities\PostQuery;
-use App\Utilities\Slug;
+use Sleak\Support\Slug;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 use Livewire\Attributes\Url;

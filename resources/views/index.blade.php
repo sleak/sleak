@@ -12,7 +12,7 @@
             @endnoposts
 
             @posts
-                @includeFirst(['partials.post-types.content-' . get_post_type(), 'partials.post-types.content'])
+                @includeFirst(entry_views(get_post_type()))
             @endposts
 
             {!! get_the_posts_navigation() !!}

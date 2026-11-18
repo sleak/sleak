@@ -1,3 +1,4 @@
+import { defineComponent } from '@core/alpine/registry.js';
 /**
  * Video component for Alpine.js
  * Supports MP4 and YouTube videos with play/pause control
@@ -123,3 +124,5 @@ function loadYouTubeAPI() {
 
     return window._ytApiPromise;
 }
+
+export const descriptor = defineComponent('video', video);

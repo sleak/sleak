@@ -156,67 +156,80 @@
                 {
                     "slug": "caption",
                     "name": "caption",
-                    "size": "clamp(0.6rem, 0.46rem + 0.28vw, 0.8rem)"
+                    "size": "clamp(0.6rem, 0.46rem + 0.28vw, 0.8rem)",
+                    "lineHeight": "1.35"
                 },
                 {
                     "slug": "interface",
                     "name": "interface",
-                    "size": "clamp(0.7rem, 0.48rem + 0.38vw, 0.9rem)"
+                    "size": "clamp(0.7rem, 0.48rem + 0.38vw, 0.9rem)",
+                    "lineHeight": "1.4"
                 },
                 {
                     "slug": "body",
                     "name": "body",
-                    "size": "clamp(0.8rem, 0.5rem + 0.52vw, 1.1rem)"
+                    "size": "clamp(0.8rem, 0.5rem + 0.52vw, 1.1rem)",
+                    "lineHeight": "1.5"
                 },
                 {
                     "slug": "preamble",
                     "name": "preamble",
-                    "size": "clamp(0.9rem, 0.6rem + 0.65vw, 1.2rem)"
+                    "size": "clamp(0.9rem, 0.6rem + 0.65vw, 1.2rem)",
+                    "lineHeight": "1.45"
                 },
                 {
                     "slug": "heading-sm",
                     "name": "heading-sm",
-                    "size": "clamp(1rem, 0.62rem + 0.82vw, 1.3rem)"
+                    "size": "clamp(1rem, 0.62rem + 0.82vw, 1.3rem)",
+                    "lineHeight": "1.3"
                 },
                 {
                     "slug": "heading-md",
                     "name": "heading-md",
-                    "size": "clamp(1.1rem, 0.65rem + 1.05vw, 1.4rem)"
+                    "size": "clamp(1.1rem, 0.65rem + 1.05vw, 1.4rem)",
+                    "lineHeight": "1.25"
                 },
                 {
                     "slug": "heading-lg",
                     "name": "heading-lg",
-                    "size": "clamp(1.3rem, 0.7rem + 1.35vw, 1.5rem)"
+                    "size": "clamp(1.3rem, 0.7rem + 1.35vw, 1.5rem)",
+                    "lineHeight": "1.15"
                 },
                 {
                     "slug": "heading-xl",
                     "name": "heading-xl",
-                    "size": "clamp(1.5rem, 0.75rem + 1.7vw, 2.2rem)"
+                    "size": "clamp(1.5rem, 0.75rem + 1.7vw, 2.2rem)",
+                    "lineHeight": "1.1"
                 },
                 {
                     "slug": "display-sm",
                     "name": "display-sm",
-                    "size": "clamp(1.9rem, 0.8rem + 2.15vw, 2.8rem)"
+                    "size": "clamp(1.9rem, 0.8rem + 2.15vw, 2.8rem)",
+                    "lineHeight": "1.05"
                 },
                 {
                     "slug": "display-md",
                     "name": "display-md",
-                    "size": "clamp(2.1rem, 0.9rem + 2.6vw, 3rem)"
+                    "size": "clamp(2.1rem, 0.9rem + 2.6vw, 3rem)",
+                    "lineHeight": "1.05"
                 },
                 {
                     "slug": "display-lg",
                     "name": "display-lg",
-                    "size": "clamp(2.6rem, 1rem + 3.1vw, 3.5rem)"
+                    "size": "clamp(2.6rem, 1rem + 3.1vw, 3.5rem)",
+                    "lineHeight": "1"
                 },
                 {
                     "slug": "display-xl",
                     "name": "display-xl",
-                    "size": "clamp(3.1rem, 1.2rem + 3.9vw, 4rem)"
+                    "size": "clamp(3.1rem, 1.2rem + 3.9vw, 4rem)",
+                    "lineHeight": "1"
                 },
                 {
                     "slug": "display-2xl",
                     "name": "display-2xl",
-                    "size": "clamp(4rem, 1.4rem + 5vw, 5rem)"
+                    "size": "clamp(4rem, 1.4rem + 5vw, 5rem)",
+                    "lineHeight": "1"
                 }
             ]
         }

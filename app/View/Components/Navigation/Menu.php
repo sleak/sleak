@@ -3,8 +3,8 @@
 namespace App\View\Components\Navigation;
 
 use Roots\Acorn\View\Component;
-use App\Utilities\ClassFactory;
-use App\Utilities\AttributeFactory;
+use Sleak\Support\ClassFactory;
+use Sleak\Support\AttributeFactory;
 use function App\is_iterable;
 use function App\navigationArrayStandard;
 

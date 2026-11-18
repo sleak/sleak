@@ -65,6 +65,13 @@ class DummyPostTypeNamePostType extends BasePostType
         return __('DummyPostTypePluralTitle', 'sleak');
     }
     
+    // public function entryViews(): array
+    // {
+    //     return [
+    //         'featured' => 'entries.featured',
+    //     ];
+    // }
+
     /**
      * Get custom columns configuration
      *

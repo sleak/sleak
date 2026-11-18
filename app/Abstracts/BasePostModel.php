@@ -4,7 +4,7 @@ namespace App\Abstracts;
 
 use App\Integrations\AdvancedCustomFields\Acf;
 use App\Abstracts\BaseQueryBuilder;
-use App\Utilities\General;
+use Sleak\Support\General;
 use App\Taxonomies\Category;
 use App\Taxonomies\Tag;
 use WP_Post;

@@ -1,3 +1,4 @@
+import { defineComponent } from '@core/alpine/registry.js';
 /**
  * Header component for Alpine.js
  * Handles scroll detection, header top visibility, and mobile menu state
@@ -117,3 +118,5 @@ export function header(isTransparent = false, isDark = false, hasHeaderTop = fal
         }
     }
 }
+
+export const descriptor = defineComponent('header', header);

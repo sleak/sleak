@@ -3,7 +3,7 @@
 namespace App\View\Chrome;
 
 use App\Integrations\AdvancedCustomFields\Acf;
-use App\Utilities\AttributeFactory;
+use Sleak\Support\AttributeFactory;
 
 use function Roots\view;
 

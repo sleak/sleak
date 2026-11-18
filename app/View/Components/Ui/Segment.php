@@ -2,8 +2,8 @@
 
 namespace App\View\Components\Ui;
 
-use App\Utilities\AttributeFactory;
-use App\Utilities\ClassFactory;
+use Sleak\Support\AttributeFactory;
+use Sleak\Support\ClassFactory;
 use Illuminate\View\Component;
 
 class Segment extends Component

@@ -128,7 +128,7 @@
                                 @else
                                     @set($color, method_exists($result, 'getPrimaryCategory') ? $result->getPrimaryCategory()?->color() ?? null : null)
                                     @set($highlightData, $highlights['post_' . $result->id] ?? [])
-                                    @includeFirst(['partials.post-types.content-' . $result->type, 'partials.post-types.content'], [
+                                    @includeFirst(entry_views($result->type), [
                                         'entity' => $result,
                                         'color' => $color,
                                         'custom_title' => $highlightData['title'] ?? null,

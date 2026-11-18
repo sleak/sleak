@@ -16,6 +16,8 @@ class Post extends Composer
         'partials.page-header',
         'partials.post-types.content',
         'partials.post-types.content-*',
+        'entries',
+        'entries.*',
     ];
 
     /**

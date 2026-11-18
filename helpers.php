@@ -38,3 +38,15 @@ if (! function_exists('entry_views')) {
         return EntryResolver::views($postType, $variant);
     }
 }
+
+if (! function_exists('single_views')) {
+    /**
+     * Ordered partials for a single entry.
+     *
+     * @return list<string>
+     */
+    function single_views(?string $postType = null): array
+    {
+        return EntryResolver::single($postType);
+    }
+}

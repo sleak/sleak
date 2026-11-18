@@ -2,7 +2,7 @@
 
 namespace App;
 
-use App\Utilities\ClassFactory;
+use Sleak\Support\ClassFactory;
 
 /**
  * Helper function to splice associative array

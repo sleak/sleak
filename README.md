@@ -90,10 +90,7 @@ themes/sleak/   # → Root of your Sleak based theme
 │   │   ├── IntegrationsServiceProvider.php
 │   │   └── FeaturesServiceProvider.php
 │   ├── Support/                    # → Laravel extensions
-│   ├── Utilities/                  # → Global theme utilities
-│   │   ├── AttributeFactory.php
-│   │   ├── ClassFactory.php
-│   │   └── InlineStyleFactory.php
+│   ├── Utilities/                  # → WordPress-bound helpers (query, menus)
 │   └── View/                       # → View components and composers
 │       ├── Chrome/                 # → Header, breadcrumbs, document sidebar
 │       ├── Components/             # → Blade component controllers
@@ -243,12 +240,9 @@ Feature Livewire classes live inside the feature. Search is `app/Features/Search
 
 #### `App\Utilities`
 **Location**: `app/Utilities/`  
-**Purpose**: Global theme utilities usable throughout the theme  
-**Examples**:
-- `AttributeFactory.php` - Build HTML attributes
-- `ClassFactory.php` - Build CSS class names
-- `InlineStyleFactory.php` - Build inline styles
-- `General.php` - General utility functions
+**Purpose**: Theme utilities that stay with WordPress (`PostQuery`, `PostFactory`, `TaxonomyFactory`, `MenuItemModelEnrichment`).
+
+`AttributeFactory`, `ClassFactory`, `InlineStyleFactory`, `Color`, `Slug`, and `General` are `Sleak\Support` in the `sleak/support` package. See [docs/migrating-to-3.3.md](docs/migrating-to-3.3.md).
 
 #### `App\Support`
 **Location**: `app/Support/`  

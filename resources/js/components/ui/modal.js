@@ -1,3 +1,4 @@
+import { defineComponent } from '@core/alpine/registry.js';
 /**
  * Modal component for Alpine.js
  */
@@ -124,3 +125,5 @@ export function confirmModal(ref) {
     });
 }
 
+
+export const descriptor = defineComponent('modal', modal);

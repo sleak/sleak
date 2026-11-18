@@ -4,8 +4,8 @@ namespace App\View\Components\Content;
 
 use Roots\Acorn\View\Component;
 use App\PostTypes\Attachment;
-use App\Utilities\ClassFactory;
-use App\Utilities\AttributeFactory;
+use Sleak\Support\ClassFactory;
+use Sleak\Support\AttributeFactory;
 
 class ImageSlider extends Component
 {

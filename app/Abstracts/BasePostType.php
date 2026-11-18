@@ -2,6 +2,8 @@
 
 namespace App\Abstracts;
 
+use App\View\EntryResolver;
+
 abstract class BasePostType
 {
     protected static $post_type_slug = '';
@@ -27,6 +29,8 @@ abstract class BasePostType
      */
     public function __construct()
     {
+        EntryResolver::register(static::$post_type_slug, $this->entryViews());
+
         add_action('init', [$this, 'registerPostType']);
         add_filter('manage_' . static::$post_type_slug . '_posts_columns', [$this, 'customColumns']);
         add_action('manage_' . static::$post_type_slug . '_posts_custom_column', [$this, 'customColumnContent'], 10, 2);
@@ -147,5 +151,17 @@ abstract class BasePostType
      * @return array Array of column definitions with 'slug', 'title', and 'priority'
      */
     abstract protected function getColumns();
+
+    /**
+     * Variant view overrides for this post type, keyed by variant name.
+     *
+     * A value is a Blade view name, or `component:{name}` for entries.component.
+     *
+     * @return array<string, string>
+     */
+    public function entryViews(): array
+    {
+        return [];
+    }
 }
 

@@ -5,7 +5,7 @@ namespace App\View\Components\Organizers;
 use Parity\View\Component as ParityComponent;
 use Parity\Component;
 use Parity\Node;
-use App\Utilities\ClassFactory;
+use Sleak\Support\ClassFactory;
 
 class Tabs extends ParityComponent
 {

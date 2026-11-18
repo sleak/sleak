@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4fba90099552d72416c5943f7cf7d353",
+    "content-hash": "f6e3c71ffd7cce774b6d175d6a106a75",
     "packages": [
         {
             "name": "adamalexandersson/parity",
@@ -5948,6 +5948,56 @@
             ],
             "time": "2024-05-08T21:05:03+00:00",
             "published-time": "2024-05-08T21:07:14+00:00"
+        },
+        {
+            "name": "sleak/support",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../../../../../../Packages/support",
+                "reference": "739b29ad5ea5e345b150d9d645a8d0068254e5fd"
+            },
+            "require": {
+                "illuminate/support": "^11.0|^12.0|^13.0",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "larastan/larastan": "^3.0",
+                "laravel/pint": "^1.29",
+                "orchestra/testbench": "^9.0|^10.0|^11.0",
+                "pestphp/pest": "^3.8"
+            },
+            "type": "package",
+            "autoload": {
+                "psr-4": {
+                    "Sleak\\Support\\": "src/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "pest"
+                ],
+                "analyse": [
+                    "phpstan analyse"
+                ],
+                "format": [
+                    "pint"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Adam Alexandersson",
+                    "email": "adam@alexandersson.email"
+                }
+            ],
+            "description": "Shared utilities for the Sleak theme: attribute, class, and inline-style factories, slugs, and general helpers.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "stoutlogic/acf-builder",

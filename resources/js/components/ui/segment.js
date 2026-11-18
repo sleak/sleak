@@ -1,3 +1,4 @@
+import { defineComponent } from '@core/alpine/registry.js';
 /**
  * Segmented control: sliding thumb, optional delayed navigation for links.
  */
@@ -78,3 +79,5 @@ export function segment(options = {}) {
         },
     };
 }
+
+export const descriptor = defineComponent('segment', segment);
