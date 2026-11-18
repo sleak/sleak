@@ -67,7 +67,7 @@ themes/sleak/   # → Root of your Sleak based theme
 │   │       └── CoreImage.php       # → core/image → Image component
 │   ├── Core/                       # → Theme setup (Theme, Widgets)
 │   ├── Routing/                    # → Route SEO
-│   ├── Features/                   # → Product features (Search is the reference)
+│   ├── Features/                   # → Product features (Search, TableOfContents)
 │   ├── Models/                     # → Eloquent models on the wordpress connection
 │   ├── Integrations/                # → Third-party integrations
 │   │   └── AdvancedCustomFields/   # → ACF integration
@@ -85,7 +85,7 @@ themes/sleak/   # → Root of your Sleak based theme
 │   │   └── FeaturesServiceProvider.php
 │   ├── Utilities/                  # → WordPress-bound helpers (menus)
 │   └── View/                       # → View components and composers
-│       ├── Chrome/                 # → Header, breadcrumbs, document sidebar
+│       ├── Chrome/                 # → Header, breadcrumbs
 │       ├── Components/             # → Blade component controllers
 │       │   ├── UI/                 # → UI components (Button, Modal, etc.)
 │       │   ├── Forms/              # → Form components (Input, Select, etc.)
@@ -181,11 +181,11 @@ The `app/` folder contains all autoloading classes organized by namespace. Each 
 
 #### `App\View\Chrome`
 **Location**: `app/View/Chrome/`  
-**Purpose**: Header settings, breadcrumbs, and the document sidebar
+**Purpose**: Header settings and breadcrumbs
 
 #### `App\Features`
 **Location**: `app/Features/{Name}/`  
-**Purpose**: A self-contained product feature. Search is the reference.  
+**Purpose**: A self-contained product feature. Search and TableOfContents are the references.  
 **Registration**: `FeaturesServiceProvider` loads `Init.php`  
 **Creation**: `wp acorn make:feature {Name}`
 
@@ -267,7 +267,7 @@ Service providers handle registration and booting of classes. They follow Larave
 
 **`App\Providers\ThemeServiceProvider`**
 - Registered in `functions.php`
-- Registers and boots core services (Theme, Widgets, Header, Breadcrumbs, DocumentSidebar, RouteSeo)
+- Registers and boots core services (Theme, Widgets, Header, Breadcrumbs, RouteSeo)
 - Registers other service providers:
   - `AdminServiceProvider`
   - `IntegrationsServiceProvider`

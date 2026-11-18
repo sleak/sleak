@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Integrations\AdvancedCustomFields\Fields\Settings;
+namespace App\Features\TableOfContents;
 
-use Log1x\AcfComposer\Field;
 use Log1x\AcfComposer\Builder;
+use Log1x\AcfComposer\Field;
 
 class DocumentSettings extends Field
 {
@@ -23,7 +23,7 @@ class DocumentSettings extends Field
         $documentSettings
             ->addSelect('template_document_heading_level')
                 ->setLabel(__('Heading level for table of contents', 'sleak'))
-                ->setInstructions(__('Select the heading level that will be used for the table of contents. Default is H3.', 'sleak'))  
+                ->setInstructions(__('Select the heading level that will be used for the table of contents. Default is H3.', 'sleak'))
                 ->setChoices([
                     'h2' => 'H2',
                     'h3' => 'H3',

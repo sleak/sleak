@@ -104,7 +104,6 @@ The `app/` folder contains all autoloading classes organized by namespace:
 - **Classes**:
   - `Header.php` - Header settings resolver
   - `Breadcrumbs.php` - Breadcrumb trail
-  - `DocumentSidebar.php` - Document sidebar
 
 ##### `App\View\Composers`
 - **Location**: `app/View/Composers/`
@@ -114,7 +113,7 @@ The `app/` folder contains all autoloading classes organized by namespace:
 
 #### `App\Features`
 - **Location**: `app/Features/{Name}/`
-- **Purpose**: A self-contained product feature. Search is the reference.
+- **Purpose**: A self-contained product feature. Search and TableOfContents are the references.
 - **Registration**: `FeaturesServiceProvider` loads `{Name}/Init.php` when it extends a service provider
 - **Creation**: `wp acorn make:feature {Name}`
 - **Rule**: Shared UI and blocks stay in `app/View` and `resources/js/gutenberg`. Third-party clients stay in `app/Integrations`.
@@ -156,6 +155,7 @@ The `app/` folder contains all autoloading classes organized by namespace:
 #### `resources/css/`
 - **Structure**:
   - `app.css` - Main theme styles (built with Tailwind)
+  - `features/` - Feature styles, imported into `app.css` by Vite
   - `editor.css` - Gutenberg editor styles
   - `admin.scss` - Admin area styles
   - `_admin/` - Admin SCSS partials
@@ -165,6 +165,7 @@ The `app/` folder contains all autoloading classes organized by namespace:
 #### `resources/js/`
 - **Structure**:
   - `app.js` - Main frontend JavaScript (Alpine.js components)
+  - `features/` - Feature scripts. A module that exports `descriptor` is registered when `app.js` boots
   - `admin.js` - Admin area JavaScript
   - `editor.js` - Gutenberg editor JavaScript (loads blocks)
   - `blocks/` - Native Gutenberg blocks
@@ -207,7 +208,7 @@ Service providers handle registration and booting of classes. They follow Larave
 
 **`App\Providers\ThemeServiceProvider`**
 - Registered in `functions.php`
-- Registers and boots core services (`Theme`, `Widgets`, `Header`, `Breadcrumbs`, `DocumentSidebar`, `RouteSeo`)
+- Registers and boots core services (`Theme`, `Widgets`, `Header`, `Breadcrumbs`, `RouteSeo`)
 - Listens for `Sleak\Query\Events\PostTypeRegistered` and registers entry views
 - Feeds `sleak/editor/config` from `App\Blocks\EditorConfig`
 - Registers other service providers:
@@ -247,6 +248,8 @@ resources/views/features/search/
 ```
 
 Header quick search is `<livewire:search />`. The results page is the `search.sv` route, which renders `features.search.page`.
+
+Table of contents is `<x-features.table-of-contents />` on the document page template. Register a feature Blade component from `Init` with a `features.` tag. CSS in `resources/css/features` and Alpine descriptors in `resources/js/features` load with the app bundle.
 
 ## Components
 

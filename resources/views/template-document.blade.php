@@ -11,7 +11,7 @@
                 @include('partials.page-header')
 
                 <div x-data="{ open: false }">
-                    <x-ui.button @click="openOffcanvas('offcanvas-document-template')" class="inline-flex lg:hidden" type="button" :pill="true" theme-type="outline" aria-controls="offcanvas-sidebar-navigation">
+                    <x-ui.button @click="openOffcanvas('offcanvas-table-of-contents')" class="inline-flex lg:hidden" type="button" :pill="true" theme-type="outline" aria-controls="offcanvas-table-of-contents">
                         {!! __('Menu', 'sleak') !!}
                     </x-ui.button>
                 </div>
@@ -35,7 +35,7 @@
                 </x-organizers.grid-column>
 
                 <x-organizers.grid-column size="12" size-lg="4">
-                    @action('document_template_sidebar')
+                    <x-features.table-of-contents />
                 </x-organizers.grid-column>
             </x-organizers.grid>
         </x-organizers.container>

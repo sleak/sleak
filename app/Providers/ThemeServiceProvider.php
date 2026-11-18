@@ -11,7 +11,6 @@ use App\Routing\RouteSeo;
 use App\Services\IconService;
 use App\Services\RouteService;
 use App\View\Chrome\Breadcrumbs;
-use App\View\Chrome\DocumentSidebar;
 use App\View\Chrome\Header;
 use App\View\EntryResolver;
 use Illuminate\Contracts\Debug\ExceptionHandler;
@@ -61,9 +60,6 @@ class ThemeServiceProvider extends SageServiceProvider
 
         // Register widgets service
         $this->app->singleton(Widgets::class);
-
-        // Register document sidebar service
-        $this->app->singleton(DocumentSidebar::class);
 
         // Register icon service
         $this->app->singleton(IconService::class);
@@ -123,9 +119,6 @@ class ThemeServiceProvider extends SageServiceProvider
 
         // Initialize widgets
         $this->app->make(Widgets::class);
-
-        // Initialize document sidebar
-        $this->app->make(DocumentSidebar::class);
 
         // Initialize header settings resolver
         $this->app->make(Header::class);

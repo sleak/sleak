@@ -15,7 +15,6 @@ import { descriptor as video } from '@components/content/video.js';
 import { descriptor as carousel } from '@components/organizers/carousel.js';
 import { descriptor as imageSlider } from '@components/content/imageSlider.js';
 import { descriptor as smoothScroll } from '@core/smoothScroll.js';
-import { descriptor as scrollSpy } from '@core/scrollSpy.js';
 
 registry.plugin(focus);
 registry.plugin(mask);
@@ -35,7 +34,6 @@ registry.plugin(collapse);
     carousel,
     imageSlider,
     smoothScroll,
-    scrollSpy,
 ].forEach((descriptor) => register(registry, descriptor));
 
 export { registry };
