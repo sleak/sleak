@@ -17,7 +17,7 @@
                 </x-ui.alert>
             @endnoposts
 
-            <x-organizers.grid element="ul" cols="1" cols-md="2" gap="default" gap-md="relaxed" gap-lg="large">
+            <x-organizers.grid element="ul" cols="1" cols-md="2" gap="default" gap-md="relaxed">
                 @posts
                     @includeFirst(entry_views(get_post_type()), ['element' => 'li'])
                 @endposts
