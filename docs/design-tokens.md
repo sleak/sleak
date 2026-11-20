@@ -20,8 +20,8 @@ Containers and half containers use `prose`, `content`, `page`, and `wide`. Those
 
 ## Where they live
 
-- `resources/css/_theme/primitives.css` — palette, the container step scale, the `--text-xs` to `--text-9xl` scale, and the radius scale. `:root` is at the top. These values do not change between light and dark.
-- `resources/css/_theme/semantic.css` — role bindings. `:root` is at the top. `.dark` rebinds the color roles. `@theme inline` points each utility at the role (`--color-page: var(--page)`), so there is no `--token-` prefix.
+- `resources/css/theme/_primitives.css` — palette, the container step scale, the `--text-xs` to `--text-9xl` scale, and the radius scale. `:root` is at the top. These values do not change between light and dark.
+- `resources/css/theme/_semantic.css` — role bindings. `:root` is at the top. `.dark` rebinds the color roles. `@theme inline` points each utility at the role (`--color-page: var(--page)`), so there is no `--token-` prefix.
 - `theme.json` — the editor palette and the semantic font sizes. Block color pickers read it with `useSettings('color.palette')`. A block that stores a variant name (`primary`, `gray`) maps that name to a palette slug in its editor.
 
 ## Checks

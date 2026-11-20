@@ -50,7 +50,7 @@ class Assets
         wp_admin_css_color(
             'sleak',
             __('sleak'),
-            Vite::asset('resources/css/_admin/color-profiles/sleak/sleak.scss'),
+            Vite::asset('resources/css/admin/color-profiles/sleak/sleak.scss'),
             [
                 '#c335ca',
                 '#3089ce',

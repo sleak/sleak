@@ -27,7 +27,7 @@ Parity (`sleak/parity`, PHP namespace `Sleak\Parity`) remains the component/edit
 1. **Theme = skin + kit.** Layouts, Parity components, Gutenberg block implementations, design tokens, presets, and transforms stay in the theme (copyable, fork-friendly). Reusable **engines** become packages.
 2. **One story per concern.** No undocumented dual stacks, half-migrated component layers, or scaffolding for empty folders. Where two tools coexist, each has a documented job.
 3. **WP_Query entities as the default API; Eloquent as an opt-in power lane.** Everyday CPT/taxonomy work uses `Sleak\Query\PostQuery` and `PostEntity`. `app/Models/*` stays for advanced SQL (joins, aggregates, relations) and future custom tables via Acorn migrations — not as a Corcel replacement.
-4. **Semantic tokens over raw primitives.** Markup uses `brand-*`, `text-*`, `bg-*`, and `border-*` roles. Dark mode rebinds those tokens. Primitives stay in `resources/css/_theme/primitives.css` and are not used as utilities.
+4. **Semantic tokens over raw primitives.** Markup uses `brand-*`, `text-*`, `bg-*`, and `border-*` roles. Dark mode rebinds those tokens. Primitives stay in `resources/css/theme/_primitives.css` and are not used as utilities.
 5. **Optional power.** Typesense, heavy i18n, styleguide, aggressive admin cleanup — opt-in, not default-on for a public starter story.
 6. **Features encapsulate domains, not the UI kit.** Shared components and blocks never live inside a feature. Features own Livewire screens, routes, views, and domain wiring for one product area.
 7. **Workarounds are package gaps.** Prefer fixing Parity / extracted packages over permanent theme hacks (same rule as Parity’s reference track).
@@ -98,7 +98,7 @@ Sleak resolves that with **tiers**:
 |------|-------------|---------------|----------|
 | **Engine** | Composer package | Filters, config, subclass hooks — rarely fork | Parity, `sleak/query`, `sleak/gutenberg` host |
 | **Support** | Small Composer package | Prefer config/extension points; fork only for deep changes | Attribute/Slug helpers |
-| **Skin / kit** | **Theme (copied)** | Edit freely after clone | Blade/Parity components, block JSX, `_theme/` tokens, layouts, Features |
+| **Skin / kit** | **Theme (copied)** | Edit freely after clone | Blade/Parity components, block JSX, `theme/` tokens, layouts, Features |
 | **Optional product** | Optional Composer package | Require when needed | Shared ACF field types when reused across sites |
 
 **Engines** are the right package candidates: hard to reinvent, security/bugfix value is high, projects should not drift on query hydration or block registration. They must ship **extension seams** (WordPress filters, config, documented overrides) so sites extend without forking.

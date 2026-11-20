@@ -11,19 +11,19 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@import "./_theme/_base.css";
-@import "./_theme/primitives.css";
-@import "./_theme/semantic.css";
+@import "./partials/_base.css";
+@import "./theme/_primitives.css";
+@import "./theme/_semantic.css";
 @import "./_parity-safelist.css";
-@import "./_theme/_content.css";
-@import "./_theme/_linked-cards.css";
-@import "./_theme/_link.css";
-@import "./_theme/_button.css";
-@import "./_theme/_rounded.css";
-@import "./_theme/_animations.css";
-@import "./_theme/_shadows.css";
-@import "./_theme/_html-forms.css";
-@import "./_theme/_lightgallery.css";
+@import "./partials/_content.css";
+@import "./partials/_linked-cards.css";
+@import "./partials/_link.css";
+@import "./partials/_button.css";
+@import "./partials/_rounded.css";
+@import "./partials/_animations.css";
+@import "./partials/_shadows.css";
+@import "./partials/_html-forms.css";
+@import "./partials/_lightgallery.css";
 
 /* Image slider (lightgallery) */
 @import "lightgallery/css/lightgallery.css";

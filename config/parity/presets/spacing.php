@@ -26,7 +26,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | Companion map for Gutenberg editor wrappers. Styles live in
-    | resources/css/_editor/_space-nested.scss (editor-only).
+    | resources/css/editor/_space-nested.scss (editor-only).
     |
     */
 

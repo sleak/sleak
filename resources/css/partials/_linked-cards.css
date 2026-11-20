@@ -5,7 +5,7 @@
  * flex-nowrap keeps the pseudo-element arrow on the same row as the title (no lone arrow line).
  */
 .linked-card-headings .wp-block-heading:first-of-type {
-    @apply flex w-full max-w-full min-w-0 flex-row flex-nowrap items-center gap-x-default;
+    @apply flex w-full max-w-full min-w-0 flex-row flex-nowrap items-center gap-x-compact;
 }
 
 .linked-card-headings .wp-block-heading:first-of-type::after {

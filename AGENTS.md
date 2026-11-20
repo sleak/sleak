@@ -158,9 +158,10 @@ The `app/` folder contains all autoloading classes organized by namespace:
   - `features/` - Feature styles, imported into `app.css` by Vite
   - `editor.css` - Gutenberg editor styles
   - `admin.scss` - Admin area styles
-  - `_admin/` - Admin SCSS partials
-  - `_editor/` - Editor CSS partials
-  - `_theme/` - Theme CSS partials
+  - `admin/` - Admin SCSS partials
+  - `editor/` - Editor CSS partials
+  - `partials/` - Component styles (content, links, buttons, shadows)
+  - `theme/` - Design tokens (`_primitives.css`, `_semantic.css`)
 
 #### `resources/js/`
 - **Structure**:
@@ -596,9 +597,9 @@ Upgrading a Sleak 2.x site off the old DSL: [docs/migrating-from-dsl.md](docs/mi
 Product direction for 3.2+: [docs/roadmap.md](docs/roadmap.md).
 ## Design tokens
 
-Markup uses semantic roles (`bg-page`, `text-primary`, `bg-brand-primary`, `ring-accent`, `rounded-default`), not raw palette utilities. Do not add `dark:` color utilities. Dark mode rebinds color roles in `resources/css/_theme/semantic.css`. The theme has no `dark:` utilities. `dark` in the Section and Plain Card editors is a block attribute.
+Markup uses semantic roles (`bg-page`, `text-primary`, `bg-brand-primary`, `ring-accent`, `rounded-default`), not raw palette utilities. Do not add `dark:` color utilities. Dark mode rebinds color roles in `resources/css/theme/_semantic.css`. The theme has no `dark:` utilities. `dark` in the Section and Plain Card editors is a block attribute.
 
-Primitives live in `resources/css/_theme/primitives.css`: palette, containers, `--text-xs` through `--text-9xl`, and the radius scale. Semantic roles point at those. Radius roles are `rounded-subtle`, `rounded-default`, `rounded-large`, and `rounded-pill`. `accent` is brand primary and is the focus ring. Component roles (`button`, `icon`, `alert`, `input`, `modal`) alias the color roles. The editor palette comes from `theme.json`.
+Primitives live in `resources/css/theme/_primitives.css`: palette, containers, `--text-xs` through `--text-9xl`, and the radius scale. Semantic roles point at those. Radius roles are `rounded-subtle`, `rounded-default`, `rounded-large`, and `rounded-pill`. `accent` is brand primary and is the focus ring. Component roles (`button`, `icon`, `alert`, `input`, `modal`) alias the color roles. The editor palette comes from `theme.json`.
 
 See `docs/design-tokens.md`.
 

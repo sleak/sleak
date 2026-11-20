@@ -113,9 +113,10 @@ themes/sleak/   # → Root of your Sleak based theme
 │   │   ├── app.css                 # → Main theme styles (Tailwind)
 │   │   ├── editor.css              # → Gutenberg editor styles
 │   │   ├── admin.scss              # → Admin area styles
-│   │   ├── _admin/                 # → Admin SCSS partials
-│   │   ├── _editor/                # → Editor CSS partials
-│   │   └── _theme/                 # → Theme CSS partials
+│   │   ├── admin/                  # → Admin SCSS partials
+│   │   ├── editor/                 # → Editor CSS partials
+│   │   ├── partials/               # → Component styles
+│   │   └── theme/                  # → Design tokens
 │   ├── fonts/                      # → Theme fonts
 │   ├── images/                     # → Theme images
 │   ├── js/                         # → Theme javascript
@@ -646,7 +647,7 @@ wp acorn acf:field ProductFields
 
 ### 7. Dark Mode
 
-**Never add `dark:` classes.** Dark mode rebinds color roles in `resources/css/_theme/semantic.css`. The theme has no `dark:` utilities. `dark` on Section and Plain Card is a block attribute.
+**Never add `dark:` classes.** Dark mode rebinds color roles in `resources/css/theme/_semantic.css`. The theme has no `dark:` utilities. `dark` on Section and Plain Card is a block attribute.
 
 ### 8. Testing Workflow
 

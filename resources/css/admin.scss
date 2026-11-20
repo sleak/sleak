@@ -4,6 +4,6 @@
 @use "sass:string";
 
 // Partials
-@use "_admin/partials/general";
-@use "_admin/partials/login";
-@use "_admin/partials/alpine-compability";
+@use "admin/partials/general";
+@use "admin/partials/login";
+@use "admin/partials/alpine-compability";

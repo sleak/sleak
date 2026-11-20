@@ -86,7 +86,7 @@
     --palette-white: #fff;
     --palette-black: #000;
 
-    /* Container steps. Semantic widths live in semantic.css. */
+    /* Container steps. Semantic widths live in _semantic.css. */
     --container-xs: 20rem;
     --container-sm: 24rem;
     --container-md: 28rem;
