@@ -13,7 +13,7 @@ For a post type and variant, the first view that exists wins:
 5. `entries.default`
 6. `partials.post-types.content-{type}` and `partials.post-types.content`, kept for one release so a child theme override still resolves.
 
-`post` + `featured` is mapped to `entries.featured`. `post` + `default` falls through to `entries.default`.
+This theme ships `entries.default`. `post` + `default` falls through to that view. A variant you add is resolved before the default.
 
 ## Single chain
 
@@ -56,7 +56,5 @@ public function entryViews(): array
 1. Add the label to `variants` in `config/entries.php`. The Posts block select reads that list and translates the label.
 2. Add `resources/views/entries/{variant}.blade.php`, or a type-specific `resources/views/entries/{type}/{variant}.blade.php`.
 3. Map it in config or `entryViews()` when the convention is not enough.
-
-The Posts block can also feature the first post: that item uses the `featured` variant and the rest use the selected variant.
 
 `App\View\Composers\Post` still supplies `$entity` and `$title` for `entries` and `entries.*`.

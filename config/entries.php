@@ -12,12 +12,7 @@
 return [
     'variants' => [
         'default' => 'Default',
-        'featured' => 'Featured',
     ],
 
-    'map' => [
-        'post' => [
-            'featured' => 'entries.featured',
-        ],
-    ],
+    'map' => [],
 ];
