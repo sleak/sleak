@@ -86,7 +86,7 @@ export default defineConfig({
                 'resources/js/editor-iframe.js',
                 'resources/css/admin.scss',
                 'resources/js/admin.js',
-                'resources/css/admin/color-profiles/sleak/sleak.scss',
+                'resources/css/admin/scheme.css',
             ],
             refresh: true,
             assets: ['resources/images/**', 'resources/fonts/**'],

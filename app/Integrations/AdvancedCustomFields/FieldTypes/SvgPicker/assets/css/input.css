@@ -131,7 +131,7 @@
 }
 .acf-icon-picker__popup ul li:hover{
     background-color: #fff;
-    border-color: color-mix(in srgb, var(--wp-admin-color-primary) 35%, transparent);
+    border-color: color-mix(in srgb, var(--wp-admin-theme-color) 35%, transparent);
     box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
     transform: translateY(-2px);
 }
@@ -256,19 +256,19 @@
 }
 
 .acf-icon-picker__tab:hover {
-    background-color: color-mix(in srgb, var(--wp-admin-color-primary) 10%, transparent);
+    background-color: color-mix(in srgb, var(--wp-admin-theme-color) 10%, transparent);
 }
 
 .acf-icon-picker__tab:focus-visible {
-    outline: 2px solid var(--wp-admin-color-primary);
+    outline: 2px solid var(--wp-admin-theme-color);
     outline-offset: 2px;
 }
 
 .acf-icon-picker__tab--active {
-    background-color: color-mix(in srgb, var(--wp-admin-color-primary) 10%, transparent);
-    color: var(--wp-admin-color-primary);
-    border-color: color-mix(in srgb, var(--wp-admin-color-primary) 40%, transparent);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wp-admin-color-primary) 40%, transparent);
+    background-color: color-mix(in srgb, var(--wp-admin-theme-color) 10%, transparent);
+    color: var(--wp-admin-theme-color);
+    border-color: color-mix(in srgb, var(--wp-admin-theme-color) 40%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wp-admin-theme-color) 40%, transparent);
 }
 
 .acf-icon-picker__empty {
@@ -315,14 +315,14 @@
 }
 
 .acf-icon-picker__load-more-btn:hover:not(:disabled) {
-    background-color: color-mix(in srgb, var(--wp-admin-color-primary) 10%, transparent);
-    border-color: color-mix(in srgb, var(--wp-admin-color-primary) 40%, transparent);
-    color: var(--wp-admin-color-primary);
+    background-color: color-mix(in srgb, var(--wp-admin-theme-color) 10%, transparent);
+    border-color: color-mix(in srgb, var(--wp-admin-theme-color) 40%, transparent);
+    color: var(--wp-admin-theme-color);
     box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08);
 }
 
 .acf-icon-picker__load-more-btn:focus-visible {
-    outline: 2px solid var(--wp-admin-color-primary);
+    outline: 2px solid var(--wp-admin-theme-color);
     outline-offset: 2px;
 }
 

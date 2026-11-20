@@ -2,7 +2,6 @@
 
 namespace App\Admin;
 
-use Sleak\Support\Color;
 use Illuminate\Support\Facades\Vite;
 
 class Assets
@@ -13,155 +12,93 @@ class Assets
             return;
         }
 
-        /**
-         * Register custom admin colors
-         */
-        add_action('init', [$this, 'registerAdminColors']);
-
-        /**
-         * Enqueue custom login assets
-         */
+        add_action('admin_init', [$this, 'registerAdminColors'], 20);
         add_action('login_enqueue_scripts', [$this, 'enqueueLoginAssets'], 0);
-        add_action('login_enqueue_scripts', [$this, 'enqueueColorVariables']);
-
-        /**
-         * Enqueue admin assets with CSS variables
-         */
         add_action('admin_enqueue_scripts', [$this, 'enqueueAdminAssets']);
-        add_action('admin_enqueue_scripts', [$this, 'enqueueColorVariables']);
-
-        // Set the color profile to only use the custom one
-        //add_action('user_edit_form_tag', [$this, 'removeSchemePicker']);
         add_filter('get_user_option_admin_color', [$this, 'userAdminColor'], 5);
     }
 
     /**
-     * Register custom admin colors
-     * 
+     * Register the Sleak scheme and remove the built-in ones.
+     *
+     * The scheme URL is Modern's stylesheet. scheme.css loads after it.
+     *
      * @return void
      */
-    public static function registerAdminColors():void
+    public function registerAdminColors(): void
     {
-        // Skip asset loading in CLI context
-        if (php_sapi_name() === 'cli') {
+        if (! function_exists('wp_admin_css_color')) {
             return;
         }
-        
+
+        $suffix = is_rtl() ? '-rtl' : '';
+        $suffix .= (defined('SCRIPT_DEBUG') && SCRIPT_DEBUG) ? '' : '.min';
+
         wp_admin_css_color(
             'sleak',
-            __('sleak'),
-            Vite::asset('resources/css/admin/color-profiles/sleak/sleak.scss'),
+            __('Sleak', 'sleak'),
+            admin_url("css/colors/modern/colors{$suffix}.css"),
             [
                 '#c335ca',
                 '#3089ce',
                 '#171717',
+            ],
+            [
+                'base' => '#f3f1f1',
+                'focus' => '#fff',
+                'current' => '#fff',
             ]
         );
+
+        global $_wp_admin_css_colors;
+
+        foreach (array_keys($_wp_admin_css_colors ?? []) as $key) {
+            if ($key !== 'sleak') {
+                unset($_wp_admin_css_colors[$key]);
+            }
+        }
     }
 
     /**
-     * Enqueue JavaScript and CSS assets for admin login screen.
+     * Enqueue JavaScript and CSS assets for the login screen.
      *
      * @return void
      */
-    public function enqueueLoginAssets():void
+    public function enqueueLoginAssets(): void
     {
-        // Skip asset loading in CLI context
-        if (php_sapi_name() === 'cli') {
-            return;
-        }
-
-        $style = Vite::asset('resources/css/admin.scss');
-        wp_enqueue_style('admin-css', $style, false, '');
-    }
-
-    /**
-     * Enqueue admin assets.
-     * 
-     * @param string|null $hook_suffix
-     * @return void
-     */
-    public function enqueueAdminAssets($hook_suffix = null): void
-    {
-        // Skip asset loading in CLI context
         if (php_sapi_name() === 'cli') {
             return;
         }
 
         wp_enqueue_style('admin-css', Vite::asset('resources/css/admin.scss'), false, '');
-        wp_enqueue_script('admin-js', Vite::asset('resources/js/admin.js'), false, '');
-    }
-
-        /**
-     * Remove color scheme picker
-     *
-     * @return void
-     */
-    public static function removeSchemePicker():void
-    {
-        remove_action('admin_color_scheme_picker', 'admin_color_scheme_picker');
-    }
-    
-    /**
-     * Change the admin colors to the new custom one
-     * 
-     * @param string $color_scheme
-     * @return string
-     */
-    public static function userAdminColor($color_scheme):string
-    {
-        $color_scheme = 'sleak';
-
-        return $color_scheme;
+        wp_enqueue_style('sleak-admin-scheme', Vite::asset('resources/css/admin/scheme.css'), false, '');
     }
 
     /**
-     * Enqueue admin assets with CSS variables for admin area and login pages.
+     * Enqueue admin assets.
      *
+     * @param  string|null  $hook_suffix
      * @return void
      */
-    public function enqueueColorVariables():void
+    public function enqueueAdminAssets($hook_suffix = null): void
     {
-        // Skip asset loading in CLI context
         if (php_sapi_name() === 'cli') {
             return;
         }
 
-        // Get colors from settings
-        $primary_color = '#c335ca';
-        $secondary_color = '#3089ce';
-        $tertiary_color = '#171717';
+        wp_enqueue_style('admin-css', Vite::asset('resources/css/admin.scss'), false, '');
+        wp_enqueue_style('sleak-admin-scheme', Vite::asset('resources/css/admin/scheme.css'), ['colors'], '');
+        wp_enqueue_script('admin-js', Vite::asset('resources/js/admin.js'), false, '');
+    }
 
-        $colors = [
-            'primary' => $primary_color,
-            'secondary' => $secondary_color,
-            'tertiary' => $tertiary_color,
-        ];
-
-        $css_vars = [];
-
-        foreach ($colors as $name => $hex) {
-            $css_vars[] = sprintf('--wp-admin-color-%s: %s', $name, esc_attr($hex));
-            $css_vars[] = sprintf('--wp-admin-color-%s-rgb: %s', $name, esc_attr(Color::hexToRgbString($hex)));
-        }
-
-        // Precompute darker primary variants so --rgb vars are literal "R, G, B"
-        // values that work with rgba(var(--x), alpha) (CSS color functions cannot).
-        $primary_darker_10 = Color::mixWithBlack($primary_color, 0.1);
-        $primary_darker_20 = Color::mixWithBlack($primary_color, 0.2);
-
-        $css_vars[] = sprintf('--wp-admin-color-primary-darker-10: %s', esc_attr($primary_darker_10));
-        $css_vars[] = sprintf('--wp-admin-color-primary-darker-10-rgb: %s', esc_attr(Color::hexToRgbString($primary_darker_10)));
-        $css_vars[] = sprintf('--wp-admin-color-primary-darker-20: %s', esc_attr($primary_darker_20));
-        $css_vars[] = sprintf('--wp-admin-color-primary-darker-20-rgb: %s', esc_attr(Color::hexToRgbString($primary_darker_20)));
-
-        $css_output = ':root {' . implode(';', array_map('esc_html', $css_vars)) . '}';
-
-        // Determine if we're on login page or admin page
-        if (is_admin()) {
-            wp_add_inline_style('wp-admin', $css_output);
-        } else {
-            wp_add_inline_style('admin-css', $css_output);
-        }
+    /**
+     * Force every user onto the Sleak scheme.
+     *
+     * @param  string  $color_scheme
+     * @return string
+     */
+    public static function userAdminColor($color_scheme): string
+    {
+        return 'sleak';
     }
 }
