@@ -1,6 +1,16 @@
 <?php
 
 return [
+    /*
+    |--------------------------------------------------------------------------
+    | Typesense
+    |--------------------------------------------------------------------------
+    |
+    | Search uses this connection only when enabled is true. Otherwise it
+    | falls back to PostQuery.
+    |
+    */
+
     'enabled' => env('TYPESENSE_ENABLED', false),
     'default_language' => env('TYPESENSE_DEFAULT_LANGUAGE', 'sv'),
     'host' => env('TYPESENSE_HOST', 'localhost'),

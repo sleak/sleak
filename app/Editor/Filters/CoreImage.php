@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Blocks\Filters;
+namespace App\Editor\Filters;
 
 use App\PostTypes\Attachment;
 use Illuminate\Support\Facades\Blade;

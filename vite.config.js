@@ -110,7 +110,6 @@ export default defineConfig({
             '@fonts': '/resources/fonts',
             '@images': '/resources/images',
             '@svg': '/resources/svg',
-            '@utilities': '/resources/js/utilities',
             '@gutenberg': '/resources/js/gutenberg',
             '@components': '/resources/js/components',
             '@layouts': '/resources/js/layouts',

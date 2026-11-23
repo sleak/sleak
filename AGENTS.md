@@ -63,18 +63,13 @@ The `app/` folder contains all autoloading classes organized by namespace:
 - **Registration**: Registered in `AdminServiceProvider`
 - **Usage**: Code that only runs in the WordPress admin area
 
-#### `App\Routing`
-- **Location**: `app/Routing/`
-- **Purpose**: Custom route behavior
+#### `App\Editor`
+- **Location**: `app/Editor/`
+- **Purpose**: Editor config and render filters
 - **Classes**:
-  - `RouteSeo.php` - Document title and meta tags for named routes
-
-#### `App\Blocks`
-- **Location**: `app/Blocks/`
-- **Purpose**: Gutenberg block registration and render filters
-- **Classes**:
-  - `Blocks.php` - Block registration, editor setup, orchestration
+  - `Config.php` - `window.sleak` payload
   - `Filters/CoreImage.php` - core/image render_block filter (focal point, Image component)
+  - `Filters/Tabs.php` - sleak/tabs render_block_data filter
 
 #### `App\View`
 - **Location**: `app/View/`
@@ -97,6 +92,7 @@ The `app/` folder contains all autoloading classes organized by namespace:
 - **Classes**:
   - `Header.php` - Header settings resolver
   - `Breadcrumbs.php` - Breadcrumb trail
+  - `RouteMeta.php` - Document title and meta tags for named Laravel routes
 
 ##### `App\View\Composers`
 - **Location**: `app/View/Composers/`
@@ -202,9 +198,9 @@ Service providers handle registration and booting of classes. They follow Larave
 
 **`App\Providers\ThemeServiceProvider`**
 - Registered in `functions.php`
-- Registers and boots core services (`Header`, `Breadcrumbs`, `RouteSeo`). Theme setup lives in `app/theme.php`.
+- Registers and boots core services (`Header`, `Breadcrumbs`, `RouteMeta`). Theme setup lives in `app/theme.php`.
 - Listens for `Sleak\Query\Events\PostTypeRegistered` and registers entry views
-- Feeds `sleak/editor/config` from `App\Blocks\EditorConfig`
+- Feeds `sleak/editor/config` from `App\Editor\Config`
 - Registers other service providers:
   - `AdminServiceProvider`
   - `IntegrationsServiceProvider`
@@ -435,8 +431,7 @@ wp acorn acf:field ExampleField
 
 - Admin code → `App\Admin`
 - Theme setup → `app/theme.php`
-- Routing → `App\Routing`
-- View chrome → `App\View\Chrome`
+- View chrome → `App\View\Chrome` (`Header`, `Breadcrumbs`, `RouteMeta`)
 - View components → `App\View\Components\{Category}`
 - Features → `App\Features\{Name}`
 - Shared helpers → `sleak/support` (`Sleak\Support`)
@@ -567,7 +562,7 @@ Schema-driven components use native `Sleak\Parity\View\Component` / `Sleak\Parit
 
 Theme-specific transforms live in `app/Integrations/Parity/` (`Transforms.php`), auto-loaded by `IntegrationsServiceProvider`.
 
-Parity editor schemas are injected as `window.parity.config`. Import blocks from `@parity/components` (virtual module from the Vite plugin). Canvas helpers: `bridgeCanvasConfig` / `bootAlpine` from `@parity/canvas`. Icon and AJAX config for the editor are built by `App\Blocks\EditorConfig` and injected as `window.sleak` (filter: `sleak/editor/config`).
+Parity editor schemas are injected as `window.parity.config`. Import blocks from `@parity/components` (virtual module from the Vite plugin). Canvas helpers: `bridgeCanvasConfig` / `bootAlpine` from `@parity/canvas`. Icon and AJAX config for the editor are built by `App\Editor\Config` and injected as `window.sleak` (filter: `sleak/editor/config`).
 
 **Dual-driver interactivity:** the published frontend uses Alpine from the PHP schema. The Gutenberg canvas keeps `editor.alpine = suppress` — interactive state lives in block attributes and context, driven from `editor.jsx`. Never sync Alpine from the editor (`Alpine.$data`, mirroring clicks into `x-data`).
 

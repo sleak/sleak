@@ -222,7 +222,7 @@ Also remove:
 - `apply_filters('sleak/component_configs')` / `window.componentConfig` injection
 - Thin Blade shells that only echo `{!! $content !!}` — Parity's `shell_view` covers them
 
-**Keep while unmigrated components remain:** `app/Utilities/ClassFactory.php`, `AttributeFactory.php`, `InlineStyleFactory.php`, and `resources/js/utilities/classFactory.js`. Block gap options live in `resources/js/gutenberg/utilities/gapClasses.js`.
+**Keep while unmigrated components remain:** `app/Utilities/ClassFactory.php`, `AttributeFactory.php`, and `InlineStyleFactory.php`. Block gap options live in `resources/js/gutenberg/utilities/gapClasses.js`.
 
 ## 5. Pitfalls
 
@@ -258,7 +258,7 @@ Delete that logic. Do not port it into the schema.
 
 ### Editor globals
 
-Shrink `window.sleak` to icons and AJAX only (`App\Blocks\EditorConfig`). Component schemas live in `window.parity.config`, injected by the package.
+Shrink `window.sleak` to icons and AJAX only (`App\Editor\Config`). Component schemas live in `window.parity.config`, injected by the package.
 
 ## 6. Verify
 

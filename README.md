@@ -61,12 +61,11 @@ themes/sleak/   # → Root of your Sleak based theme
 │   ├── Admin/                      # → Admin-specific functionality
 │   ├── Console/                    # → Console commands
 │   │   └── Commands/               # → Custom artisan commands
-│   ├── Blocks/                     # → Editor config and render filters
-│   │   ├── EditorConfig.php        # → window.sleak payload
+│   ├── Editor/                     # → Editor config and render filters
+│   │   ├── Config.php              # → window.sleak payload
 │   │   └── Filters/                # → Render filters (e.g. core/image)
 │   │       └── CoreImage.php       # → core/image → Image component
 │   ├── theme.php                   # → Theme setup (supports, menus, assets)
-│   ├── Routing/                    # → Route SEO
 │   ├── Features/                   # → Product features (Search, TableOfContents)
 │   ├── Models/                     # → Eloquent models on the wordpress connection
 │   ├── Integrations/                # → Third-party integrations
@@ -160,26 +159,25 @@ The `app/` folder contains all autoloading classes organized by namespace. Each 
 
 **Example**: Admin assets, cleanup, custom admin functionality
 
-#### `App\Blocks`
-**Location**: `app/Blocks/`  
-**Purpose**: Gutenberg block registration and render filters  
+#### `App\Editor`
+**Location**: `app/Editor/`  
+**Purpose**: Editor config and render filters  
 **Classes**:
-- `Blocks.php` - Block registration, editor setup, orchestration
+- `Config.php` - `window.sleak` payload
 - `Filters/CoreImage.php` - core/image render_block filter
+- `Filters/Tabs.php` - sleak/tabs render_block_data filter
 
 #### `app/theme.php`
 **Location**: `app/theme.php`  
 **Purpose**: Theme setup (supports, menus, assets). Loaded from `functions.php`, not a class.
 
-#### `App\Routing`
-**Location**: `app/Routing/`  
-**Purpose**: Custom route behavior  
-**Classes**:
-- `RouteSeo.php` - Document title and meta tags for named routes
-
 #### `App\View\Chrome`
 **Location**: `app/View/Chrome/`  
-**Purpose**: Header settings and breadcrumbs
+**Purpose**: Header settings, breadcrumbs, and route meta tags  
+**Classes**:
+- `Header.php` - Header settings resolver
+- `Breadcrumbs.php` - Breadcrumb trail
+- `RouteMeta.php` - Document title and meta tags for named Laravel routes
 
 #### `App\Features`
 **Location**: `app/Features/{Name}/`  
@@ -265,7 +263,7 @@ Service providers handle registration and booting of classes. They follow Larave
 
 **`App\Providers\ThemeServiceProvider`**
 - Registered in `functions.php`
-- Registers and boots core services (Header, Breadcrumbs, RouteSeo). Theme setup lives in `app/theme.php`.
+- Registers and boots core services (Header, Breadcrumbs, RouteMeta). Theme setup lives in `app/theme.php`.
 - Registers other service providers:
   - `AdminServiceProvider`
   - `IntegrationsServiceProvider`
@@ -609,8 +607,7 @@ wp acorn acf:field ProductFields
 
 - Admin code → `App\Admin`
 - Theme setup → `app/theme.php`
-- Routing → `App\Routing`
-- View chrome → `App\View\Chrome`
+- View chrome → `App\View\Chrome` (`Header`, `Breadcrumbs`, `RouteMeta`)
 - View components → `App\View\Components\{Category}`
 - Features → `App\Features\{Name}`
 - Utilities → `App\Utilities`

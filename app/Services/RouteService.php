@@ -40,7 +40,7 @@ class RouteService
      */
     public function getTranslatedRouteUrl(string $routeName, string $targetLanguage, array $parameters = []): ?string
     {
-        $routeMappings = config('routes', []);
+        $routeMappings = config('route-meta', []);
 
         // Find the route mapping group that contains the current route name
         $mappingGroup = null;
@@ -94,7 +94,7 @@ class RouteService
      */
     public function getRouteName(string $group, ?string $language = null): ?string
     {
-        $routeMappings = config('routes', []);
+        $routeMappings = config('route-meta', []);
 
         if (!isset($routeMappings[$group])) {
             return null;
@@ -134,7 +134,7 @@ class RouteService
             return null;
         }
 
-        $routeMappings = config('routes', []);
+        $routeMappings = config('route-meta', []);
 
         // Find which group contains this route name
         foreach ($routeMappings as $groupName => $mappings) {
@@ -166,7 +166,7 @@ class RouteService
             return null;
         }
 
-        $routeMappings = config('routes', []);
+        $routeMappings = config('route-meta', []);
 
         if (!isset($routeMappings[$routeGroup]['seo'])) {
             return null;

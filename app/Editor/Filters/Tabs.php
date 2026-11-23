@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Blocks\Filters;
+namespace App\Editor\Filters;
 
 /**
  * Filter for sleak/tabs block: injects tab metadata from inner blocks

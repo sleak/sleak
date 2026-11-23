@@ -1,15 +1,18 @@
 <?php
 
-/*
-| The `wordpress` connection is the Eloquent lane. It must be the same
-| database and table prefix WordPress uses (`DB_*` constants, or the
-| matching environment variables). Façade models in `app/PostTypes` do not
-| use this connection. Eloquent models in `app/Models` do.
-|
-| There is no migrations path. Schema changes belong to WordPress.
-*/
-
 return [
+    /*
+    |--------------------------------------------------------------------------
+    | WordPress connection
+    |--------------------------------------------------------------------------
+    |
+    | The wordpress connection is the Eloquent lane. It must use the same
+    | database and table prefix as WordPress. Facade models in app/PostTypes
+    | do not use this connection. Eloquent models in app/Models do. There is
+    | no migrations path. Schema changes belong to WordPress.
+    |
+    */
+
     'default' => env('DB_CONNECTION', 'wordpress'),
 
     'connections' => [

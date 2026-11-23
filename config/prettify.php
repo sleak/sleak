@@ -1,59 +1,28 @@
 <?php
 
 return [
-
     /*
     |--------------------------------------------------------------------------
-    | Clean Up
+    | Clean up
     |--------------------------------------------------------------------------
     |
-    | Enabling this option will remove unnecessary <link>'s, inline CSS and JS
-    | from WP emoji support, inline CSS used by the Recent Comments widget,
-    | inline CSS used by posts with galleries, and self-closing tags.
+    | Removes unnecessary link tags, inline CSS and JS from emoji support,
+    | recent comments, galleries, and self-closing tags. obscurity suppresses
+    | WordPress-related information. clean-html5-markup rewrites markup.
+    | The remaining flags turn off emojis, block library CSS, extra RSS
+    | feeds, recent comments CSS, and gallery CSS.
     |
     */
 
     'clean-up' => [
-        /**
-         * Enable clean up.
-         */
         'enabled' => true,
-
-        /**
-         * Obscure and suppress WordPress-related information.
-         */
         'obscurity' => true,
-
-        /**
-         * Clean up HTML5 markup.
-         */
         'clean-html5-markup' => false,
-
-        /**
-         * Disable WordPress emojis.
-         */
         'disable-emojis' => true,
-
-        /**
-         * Disable Gutenberg block library CSS.
-         */
         'disable-gutenberg-block-css' => false,
-
-        /**
-         * Disable extra RSS feeds.
-         */
         'disable-extra-rss' => true,
-
-        /**
-         * Disable recent comments CSS.
-         */
         'disable-recent-comments-css' => true,
-
-        /**
-         * Disable gallery CSS.
-         */
         'disable-gallery-css' => true,
-
     ],
 
     /*
@@ -61,20 +30,12 @@ return [
     | Relative URLs
     |--------------------------------------------------------------------------
     |
-    | Enabling this option will convert absolute URLs to relative URLs within
-    | the specified hooks.
+    | Converts absolute URLs to relative URLs within the hooks listed below.
     |
     */
 
     'relative-urls' => [
-        /**
-         * Enable relative URLs.
-         */
         'enabled' => false,
-
-        /**
-         * The hooks to filter.
-         */
         'hooks' => [
             'bloginfo_url',
             'the_permalink',
@@ -96,5 +57,4 @@ return [
             'parent_theme_file_uri',
         ],
     ],
-
 ];

@@ -2,10 +2,10 @@
 
 namespace App\Providers;
 
-use App\Blocks\EditorConfig;
+use App\Editor\Config;
 use App\Console\Commands\LegacyScanCommand;
 use App\Exceptions\Handler;
-use App\Routing\RouteSeo;
+use App\View\Chrome\RouteMeta;
 use App\Services\IconService;
 use App\Services\RouteService;
 use App\View\Chrome\Breadcrumbs;
@@ -68,7 +68,7 @@ class ThemeServiceProvider extends SageServiceProvider
         $this->app->singleton(Breadcrumbs::class);
 
         // Register route SEO service
-        $this->app->singleton(RouteSeo::class);
+        $this->app->singleton(RouteMeta::class);
 
         $this->app->register(AdminServiceProvider::class);
 
@@ -104,7 +104,7 @@ class ThemeServiceProvider extends SageServiceProvider
 
         if (function_exists('add_filter')) {
             add_filter('sleak/editor/config', function ($config, $withIconSvg = false) {
-                return $this->app->make(EditorConfig::class)->build((bool) $withIconSvg);
+                return $this->app->make(Config::class)->build((bool) $withIconSvg);
             }, 5, 2);
         }
 
@@ -115,6 +115,6 @@ class ThemeServiceProvider extends SageServiceProvider
         $this->app->make(Breadcrumbs::class);
 
         // Initialize route SEO (registers WordPress filters)
-        $this->app->make(RouteSeo::class);
+        $this->app->make(RouteMeta::class);
     }
 }

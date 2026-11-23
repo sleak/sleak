@@ -1,113 +1,97 @@
 <?php
 
 return [
-
     /*
     |--------------------------------------------------------------------------
-    | Icons Sets
+    | Icon sets
     |--------------------------------------------------------------------------
     |
-    | With this config option you can define a couple of
-    | default icon sets. Provide a key name for your icon
-    | set and a combination from the options below.
+    | Default icon sets. The key is the set name.
     |
     */
 
     'sets' => [
-
         'default' => [
-        
             /*
-            |-----------------------------------------------------------------
-            | Icons Path
-            |-----------------------------------------------------------------
+            |--------------------------------------------------------------------------
+            | Icons path
+            |--------------------------------------------------------------------------
             |
-            | Provide the relative path from your app root to your SVG icons
-            | directory. Icons are loaded recursively so there's no need to
-            | list every sub-directory.
-            |
-            | Relative to the disk root when the disk option is set.
+            | Relative path from the app root to the SVG directory. Icons are
+            | loaded recursively. Relative to the disk root when disk is set.
             |
             */
-        
+
             'path' => 'resources/svg',
-        
+
             /*
-            |-----------------------------------------------------------------
-            | Filesystem Disk
-            |-----------------------------------------------------------------
+            |--------------------------------------------------------------------------
+            | Filesystem disk
+            |--------------------------------------------------------------------------
             |
-            | Optionally, provide a specific filesystem disk to read
-            | icons from. When defining a disk, the "path" option
-            | starts relatively from the disk root.
+            | Optional filesystem disk to read icons from. When set, path
+            | starts from the disk root.
             |
             */
-        
+
             'disk' => '',
-        
+
             /*
-            |-----------------------------------------------------------------
-            | Default Prefix
-            |-----------------------------------------------------------------
+            |--------------------------------------------------------------------------
+            | Default prefix
+            |--------------------------------------------------------------------------
             |
-            | This config option allows you to define a default prefix for
-            | your icons. The dash separator will be applied automatically
-            | to every icon name. It's required and needs to be unique.
+            | Prefix for icon names in this set. The dash separator is applied
+            | automatically. It is required and must be unique.
             |
             */
-        
+
             'prefix' => 'icon',
-        
+
             /*
-            |-----------------------------------------------------------------
-            | Fallback Icon
-            |-----------------------------------------------------------------
+            |--------------------------------------------------------------------------
+            | Fallback icon
+            |--------------------------------------------------------------------------
             |
-            | This config option allows you to define a fallback
-            | icon when an icon in this set cannot be found.
+            | Icon used when an icon in this set cannot be found.
             |
             */
-        
+
             'fallback' => '',
-        
+
             /*
-            |-----------------------------------------------------------------
-            | Default Set Classes
-            |-----------------------------------------------------------------
+            |--------------------------------------------------------------------------
+            | Default set classes
+            |--------------------------------------------------------------------------
             |
-            | This config option allows you to define some classes which
-            | will be applied by default to all icons within this set.
+            | Classes applied to every icon in this set.
             |
             */
-        
+
             'class' => '',
-        
+
             /*
-            |-----------------------------------------------------------------
-            | Default Set Attributes
-            |-----------------------------------------------------------------
+            |--------------------------------------------------------------------------
+            | Default set attributes
+            |--------------------------------------------------------------------------
             |
-            | This config option allows you to define some attributes which
-            | will be applied by default to all icons within this set.
+            | Attributes applied to every icon in this set.
             |
             */
-        
+
             'attributes' => [
                 // 'width' => 50,
                 // 'height' => 50,
             ],
-        
         ],
-
     ],
 
     /*
     |--------------------------------------------------------------------------
-    | Global Default Classes
+    | Global default classes
     |--------------------------------------------------------------------------
     |
-    | This config option allows you to define some classes which
-    | will be applied by default to all icons.
+    | Classes applied to every icon.
     |
     */
 
@@ -115,11 +99,10 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Global Default Attributes
+    | Global default attributes
     |--------------------------------------------------------------------------
     |
-    | This config option allows you to define some attributes which
-    | will be applied by default to all icons.
+    | Attributes applied to every icon.
     |
     */
 
@@ -130,12 +113,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Global Fallback Icon
+    | Global fallback icon
     |--------------------------------------------------------------------------
     |
-    | This config option allows you to define a global fallback
-    | icon when an icon in any set cannot be found. It can
-    | reference any icon from any configured set.
+    | Icon used when an icon in any set cannot be found. It can reference
+    | any icon from any configured set.
     |
     */
 
@@ -146,38 +128,32 @@ return [
     | Components
     |--------------------------------------------------------------------------
     |
-    | These config options allow you to define some
-    | settings related to Blade Components.
+    | Settings for the Blade icon component.
     |
     */
 
     'components' => [
-
         /*
-        |----------------------------------------------------------------------
-        | Disable Components
-        |----------------------------------------------------------------------
+        |--------------------------------------------------------------------------
+        | Disable components
+        |--------------------------------------------------------------------------
         |
-        | This config option allows you to disable Blade components
-        | completely. It's useful to avoid performance problems
-        | when working with large icon libraries.
+        | Disables Blade components completely. Useful when a large icon
+        | library makes component discovery slow.
         |
         */
 
         'disabled' => false,
 
         /*
-        |----------------------------------------------------------------------
-        | Default Icon Component Name
-        |----------------------------------------------------------------------
+        |--------------------------------------------------------------------------
+        | Default icon component name
+        |--------------------------------------------------------------------------
         |
-        | This config option allows you to define the name
-        | for the default Icon class component.
+        | Name of the default Icon class component.
         |
         */
 
         'default' => 'icon',
-
     ],
-
 ];

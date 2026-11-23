@@ -84,7 +84,7 @@ Hydration uses `Sleak\Query\Contracts\FieldResolver`. `AcfFieldResolver` is the 
 
 `config/gutenberg.php` holds the block path, filter path, category, allowlist, and editor entry names. `null` for `allowed` leaves WordPress's inserter alone. The allowlist filter is `sleak/gutenberg/allowed`.
 
-`App\Blocks\EditorConfig` still builds the icon and AJAX payload. The theme adds it on `sleak/editor/config`. `build()` returns the array and does not call `apply_filters` itself. Parity injects `window.parity` at priority 20. Gutenberg injects `window.sleak` at priority 30.
+`App\Editor\Config` still builds the icon and AJAX payload. The theme adds it on `sleak/editor/config`. `build()` returns the array and does not call `apply_filters` itself. Parity injects `window.parity` at priority 20. Gutenberg injects `window.sleak` at priority 30.
 
 Vite:
 

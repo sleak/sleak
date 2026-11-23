@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Blocks;
+namespace App\Editor;
 
 use App\Services\IconService;
 
-class EditorConfig
+class Config
 {
     public function __construct(
         protected IconService $iconService,

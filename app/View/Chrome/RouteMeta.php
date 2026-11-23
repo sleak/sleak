@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Routing;
+namespace App\View\Chrome;
 
 use App\Services\RouteService;
 
-class RouteSeo
+class RouteMeta
 {
     /**
      * Initialize route SEO functionality.

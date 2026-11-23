@@ -628,7 +628,6 @@
 @source inline("space-y-subtle");
 @source inline("text-balance");
 @source inline("text-base");
-@source inline("text-baseleading-6");
 @source inline("text-body");
 @source inline("text-brand-error-darker");
 @source inline("text-brand-error-deep");
@@ -678,6 +677,7 @@
 @source inline("text-secondary");
 @source inline("text-sm");
 @source inline("text-start");
+@source inline("text-xl");
 @source inline("text-xs");
 @source inline("to-transparent");
 @source inline("tracking-tight");

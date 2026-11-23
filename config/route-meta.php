@@ -3,7 +3,7 @@
 return [
     /*
     |--------------------------------------------------------------------------
-    | Route Configuration
+    | Route meta
     |--------------------------------------------------------------------------
     |
     | Maps route names between languages for custom routes and includes
