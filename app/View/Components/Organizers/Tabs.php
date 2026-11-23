@@ -5,7 +5,7 @@ namespace App\View\Components\Organizers;
 use Sleak\Parity\View\Component as ParityComponent;
 use Sleak\Parity\Component;
 use Sleak\Parity\Node;
-use Sleak\Support\ClassFactory;
+use Sleak\Parity\Render\SchemaRenderer;
 
 class Tabs extends ParityComponent
 {
@@ -40,9 +40,10 @@ class Tabs extends ParityComponent
         }
 
         $this->activeTabId = $this->defaultTab ?? '';
-        $this->activeClasses = $this->buildActiveClasses();
-        $this->inactiveClasses = $this->buildInactiveClasses();
-        $this->tablistClasses = 'flex items-center gap-relaxed py-3 overflow-x-auto';
+        $classes = $this->classesFromSchema();
+        $this->activeClasses = $classes['active'];
+        $this->inactiveClasses = $classes['idle'];
+        $this->tablistClasses = $classes['tablist'];
 
         foreach ($this->tabs as &$tab) {
             $tab['activeClasses'] = $this->activeClasses;
@@ -96,35 +97,26 @@ class Tabs extends ParityComponent
         }
     }
 
-    protected function buildActiveClasses(): string
+    /**
+     * @return array{active: string, idle: string, tablist: string}
+     */
+    protected function classesFromSchema(): array
     {
-        $classes = new ClassFactory;
-        $classes->add('inline-flex shrink-0 items-center gap-compact px-5 py-3 rounded-subtle font-medium transition-colors duration-150 text-contrast cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0');
+        $renderer = app(SchemaRenderer::class);
+        $children = $this->schema['children'] ?? [];
+        $option = is_array($children['option'] ?? null) ? $children['option'] : [];
+        $tablist = is_array($children['tablist'] ?? null) ? $children['tablist'] : [];
 
-        $themeColors = [
-            'primary' => 'bg-brand-primary-subtle focus-visible:ring-accent',
-            'secondary' => 'bg-brand-secondary-subtle focus-visible:ring-brand-secondary',
-            'success' => 'bg-brand-success-subtle focus-visible:ring-brand-success',
-            'warning' => 'bg-brand-warning-subtle focus-visible:ring-brand-warning',
-            'danger' => 'bg-brand-error-subtle focus-visible:ring-brand-error',
-            'gray' => 'bg-subtle focus-visible:ring-border-subtle',
+        return [
+            'active' => (string) ($renderer->renderComponentAttributes($option, [
+                'selected' => true,
+                'themeColor' => $this->themeColor,
+            ])['class'] ?? ''),
+            'idle' => (string) ($renderer->renderComponentAttributes($option, [
+                'selected' => false,
+            ])['class'] ?? ''),
+            'tablist' => (string) ($renderer->renderComponentAttributes($tablist, [])['class'] ?? ''),
         ];
-
-        if ($this->themeColor && isset($themeColors[$this->themeColor])) {
-            $classes->add($themeColors[$this->themeColor]);
-        } else {
-            $classes->add('bg-subtle');
-        }
-
-        return $classes->get();
-    }
-
-    protected function buildInactiveClasses(): string
-    {
-        $classes = new ClassFactory;
-        $classes->add('inline-flex shrink-0 items-center gap-compact font-medium text-primary cursor-pointer underline underline-offset-3 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-subtle focus-visible:ring-offset-0 py-3 rounded-subtle transition-colors duration-150');
-
-        return $classes->get();
     }
 
     /** @return array<string, mixed> */
@@ -136,7 +128,26 @@ class Tabs extends ParityComponent
                 ->state('defaultTab')
                 ->end()
             ->children([
-                Node::make('tablist')->fragment()->slot('tablist'),
+                Node::make('tablist', tag: 'div')
+                    ->participates('tablist', 'tabs')
+                    ->classes('flex items-center gap-relaxed py-3 overflow-x-auto')
+                    ->attr('aria-label', __('Tabs', 'sleak'))->end()
+                    ->slot('tablist'),
+                Node::make('option', tag: 'button')
+                    ->visible('classSource')
+                    ->match('selected')
+                        ->case(false)->classes('inline-flex shrink-0 items-center gap-compact font-medium text-primary cursor-pointer underline underline-offset-3 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-subtle focus-visible:ring-offset-0 py-3 rounded-subtle transition-colors duration-150')->end()
+                        ->case(true)->classes('inline-flex shrink-0 items-center gap-compact px-5 py-3 rounded-subtle font-medium transition-colors duration-150 text-contrast cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0')->end()
+                        ->end()
+                    ->match('themeColor')->when('selected', true)
+                        ->case('primary')->classes('bg-brand-primary-subtle focus-visible:ring-accent')->end()
+                        ->case('secondary')->classes('bg-brand-secondary-subtle focus-visible:ring-brand-secondary')->end()
+                        ->case('success')->classes('bg-brand-success-subtle focus-visible:ring-brand-success')->end()
+                        ->case('warning')->classes('bg-brand-warning-subtle focus-visible:ring-brand-warning')->end()
+                        ->case('danger')->classes('bg-brand-error-subtle focus-visible:ring-brand-error')->end()
+                        ->case('gray')->classes('bg-subtle focus-visible:ring-border-subtle')->end()
+                        ->default()->classes('bg-subtle')->end()
+                        ->end(),
                 Node::make('panels', tag: 'div')
                     ->classes('mt-4')
                     ->slot(),

@@ -11,7 +11,7 @@ import { __ } from '@wordpress/i18n';
 import { PanelBody, TextControl } from '@wordpress/components';
 import CircleSwatchPicker from '@gutenberg/shared/CircleSwatchPicker';
 import { Tabs } from '@parity/components';
-import { selectionTablistProps, useSelection } from '@parity/runtime';
+import { SchemaRenderer, useSelection } from '@parity/runtime';
 
 const ALLOWED_BLOCKS = ['sleak/tab-item'];
 const template = [
@@ -27,18 +27,17 @@ const colorSlugMapping = {
     'bg-subtle': 'gray',
 };
 
-const themeColorClasses = {
-    primary: 'bg-brand-primary-subtle focus-visible:ring-accent',
-    secondary: 'bg-brand-secondary-subtle focus-visible:ring-brand-secondary',
-    success: 'bg-brand-success-subtle focus-visible:ring-brand-success',
-    warning: 'bg-brand-warning-subtle focus-visible:ring-brand-warning',
-    danger: 'bg-brand-error-subtle focus-visible:ring-brand-error',
-    gray: 'bg-subtle focus-visible:ring-border-subtle',
-};
+function optionClassName(themeColor, selected) {
+    const schema = window.parity?.config?.tabs?.children?.option;
 
-const activeBase = 'inline-flex shrink-0 items-center gap-compact px-5 py-3 rounded-subtle font-medium transition-colors duration-150 text-contrast cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0';
-const inactiveBase = 'inline-flex shrink-0 items-center gap-compact font-medium text-primary cursor-pointer underline underline-offset-3 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-subtle focus-visible:ring-offset-0 py-3 rounded-subtle transition-colors duration-150';
-const tablistBase = 'flex items-center gap-relaxed py-3 overflow-x-auto';
+    if (! schema) {
+        return '';
+    }
+
+    return new SchemaRenderer('tabs', { selected, themeColor }, schema)
+        .renderComponentAttributes()
+        .className ?? '';
+}
 
 function slugify(str) {
     if (!str || typeof str !== 'string') {
@@ -53,10 +52,14 @@ function slugify(str) {
         .replace(/^-+|-+$/g, '');
 }
 
+function stableTabId(clientId) {
+    return `tab-${String(clientId).replace(/-/g, '').slice(0, 8)}`;
+}
+
 export default function Edit({ attributes, setAttributes, clientId }) {
     const { themeColor, className, defaultTab } = attributes;
 
-    const { updateBlock } = useDispatch('core/block-editor');
+    const { updateBlock, updateBlockAttributes } = useDispatch('core/block-editor');
 
     const [wpColorPalette = []] = useSettings('color.palette');
     const tabsColorPalette = Object.keys(colorSlugMapping)
@@ -101,10 +104,39 @@ export default function Edit({ attributes, setAttributes, clientId }) {
         }
     }, [defaultTab, tabList.length]);
 
+    const missingTabIds = tabItems
+        .filter((block) => ! block.attributes?.id)
+        .map((block) => block.clientId)
+        .join(',');
+
+    useEffect(() => {
+        if (! missingTabIds) {
+            return;
+        }
+
+        let nextDefault = null;
+
+        missingTabIds.split(',').forEach((blockId) => {
+            const id = stableTabId(blockId);
+            const block = tabItems.find((item) => item.clientId === blockId);
+            const derived = slugify(block?.attributes?.label || '') || 'tab-item';
+
+            updateBlockAttributes(blockId, { id });
+
+            if (defaultTab === derived) {
+                nextDefault = id;
+            }
+        });
+
+        if (nextDefault) {
+            setAttributes({ defaultTab: nextDefault });
+        }
+    }, [missingTabIds]);
+
     useEffect(() => {
         if (tabList.length > prevTabCountRef.current && tabList.length > 0) {
             const newTab = tabListRef.current[tabList.length - 1];
-            setAttributes({ defaultTab: newTab.id });
+            setAttributes({ defaultTab: newTab.block.attributes?.id || stableTabId(newTab.clientId) });
         }
         prevTabCountRef.current = tabList.length;
     }, [tabList.length]);
@@ -125,21 +157,18 @@ export default function Edit({ attributes, setAttributes, clientId }) {
     };
 
     const blockProps = useBlockProps();
-    const activeClasses = `${activeBase} ${themeColorClasses[themeColor] || themeColorClasses.primary}`;
+    const activeClasses = optionClassName(themeColor, true);
+    const inactiveClasses = optionClassName(themeColor, false);
 
     const tablist = (
-        <div
-            {...(tabList.length > 0 ? selectionTablistProps('tabs') : {})}
-            aria-label={tabList.length > 0 ? __('Tabs', 'sleak') : undefined}
-            className={tablistBase}
-        >
+        <>
             {tabList.map((tab) => {
                 const isActive = tab.id === activeTabId;
                 return (
                     <button
-                        key={tab.id}
+                        key={tab.clientId}
                         {...optionProps(tab.id)}
-                        className={isActive ? activeClasses : inactiveBase}
+                        className={isActive ? activeClasses : inactiveClasses}
                         onClick={() => select(tab.id)}
                         onFocus={() => select(tab.id)}
                     >
@@ -156,7 +185,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
             <div className="shrink-0 ml-2 flex items-center">
                 <InnerBlocks.ButtonBlockAppender />
             </div>
-        </div>
+        </>
     );
 
     return (
