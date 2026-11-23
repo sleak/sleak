@@ -54,7 +54,7 @@ Application::configure()
 |
 */
 
-collect(['filters', 'functions'])
+collect(['theme', 'filters', 'functions'])
     ->each(function ($file) {
         if (! locate_template($file = "app/{$file}.php", true, true)) {
             wp_die(

@@ -1,0 +1,112 @@
+<?php
+
+namespace App;
+
+use Illuminate\Support\Facades\Vite;
+
+if (! function_exists('add_action')) {
+    return;
+}
+
+/**
+ * Use the generated theme.json file.
+ */
+add_filter('theme_file_path', function ($path, $file) {
+    return $file === 'theme.json'
+        ? public_path('build/assets/theme.json')
+        : $path;
+}, 10, 2);
+
+/**
+ * Register the theme assets.
+ */
+add_action('wp_enqueue_scripts', function () {
+    wp_enqueue_script('app-js', Vite::asset('resources/js/app.js'), ['wp-i18n'], null, true);
+    wp_set_script_translations('app-js', 'sleak', get_stylesheet_directory() . '/resources/lang/');
+}, 100);
+
+/**
+ * Register theme support and configuration.
+ */
+add_action('after_setup_theme', function () {
+    /**
+     * Theme localization
+     *
+     * @link https://roots.io/sage/docs/theme-localization/
+     */
+    load_theme_textdomain('sleak', get_stylesheet_directory() . '/resources/lang');
+
+    /**
+     * Disable full-site editing support.
+     *
+     * @link https://wptavern.com/gutenberg-10-5-embeds-pdfs-adds-verse-block-color-options-and-introduces-new-patterns
+     */
+    remove_theme_support('block-templates');
+
+    /**
+     * Register the navigation menus.
+     *
+     * @link https://developer.wordpress.org/reference/functions/register_nav_menus/
+     */
+    register_nav_menus([
+        'primary_navigation' => __('Primary Navigation', 'sleak'),
+        'mobile_navigation' => __('Mobile Navigation', 'sleak'),
+    ]);
+
+    /**
+     * Disable the default block patterns.
+     *
+     * @link https://developer.wordpress.org/block-editor/developers/themes/theme-support/#disabling-the-default-block-patterns
+     */
+    remove_theme_support('core-block-patterns');
+
+    /**
+     * Enable plugins to manage the document title.
+     *
+     * @link https://developer.wordpress.org/reference/functions/add_theme_support/#title-tag
+     */
+    add_theme_support('title-tag');
+
+    /**
+     * Enable post thumbnail support.
+     *
+     * @link https://developer.wordpress.org/themes/functionality/featured-images-post-thumbnails/
+     */
+    add_theme_support('post-thumbnails');
+
+    /**
+     * Enable wide alignment support.
+     *
+     * @link https://wordpress.org/gutenberg/handbook/designers-developers/developers/themes/theme-support/#wide-alignment
+     */
+    add_theme_support('align-wide');
+
+    /**
+     * Enable responsive embed support.
+     *
+     * @link https://developer.wordpress.org/block-editor/how-to-guides/themes/theme-support/#responsive-embedded-content
+     */
+    add_theme_support('responsive-embeds');
+
+    /**
+     * Enable HTML5 markup support.
+     *
+     * @link https://developer.wordpress.org/reference/functions/add_theme_support/#html5
+     */
+    add_theme_support('html5', [
+        'caption',
+        'comment-form',
+        'comment-list',
+        'gallery',
+        'search-form',
+        'script',
+        'style',
+    ]);
+
+    /**
+     * Enable excerpts for pages.
+     *
+     * @link https://developer.wordpress.org/reference/functions/add_post_type_support/
+     */
+    add_post_type_support('page', 'excerpt');
+}, 20);

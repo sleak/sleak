@@ -63,13 +63,6 @@ The `app/` folder contains all autoloading classes organized by namespace:
 - **Registration**: Registered in `AdminServiceProvider`
 - **Usage**: Code that only runs in the WordPress admin area
 
-#### `App\Core`
-- **Location**: `app/Core/`
-- **Purpose**: Theme setup
-- **Classes**:
-  - `Theme.php` - Theme setup
-  - `Widgets.php` - Widget registration
-
 #### `App\Routing`
 - **Location**: `app/Routing/`
 - **Purpose**: Custom route behavior
@@ -209,7 +202,7 @@ Service providers handle registration and booting of classes. They follow Larave
 
 **`App\Providers\ThemeServiceProvider`**
 - Registered in `functions.php`
-- Registers and boots core services (`Theme`, `Widgets`, `Header`, `Breadcrumbs`, `RouteSeo`)
+- Registers and boots core services (`Header`, `Breadcrumbs`, `RouteSeo`). Theme setup lives in `app/theme.php`.
 - Listens for `Sleak\Query\Events\PostTypeRegistered` and registers entry views
 - Feeds `sleak/editor/config` from `App\Blocks\EditorConfig`
 - Registers other service providers:
@@ -441,7 +434,7 @@ wp acorn acf:field ExampleField
 ### 2. Respect Namespace Organization
 
 - Admin code → `App\Admin`
-- Theme setup → `App\Core` (`Theme`, `Widgets`)
+- Theme setup → `app/theme.php`
 - Routing → `App\Routing`
 - View chrome → `App\View\Chrome`
 - View components → `App\View\Components\{Category}`

@@ -4,8 +4,6 @@ namespace App\Providers;
 
 use App\Blocks\EditorConfig;
 use App\Console\Commands\LegacyScanCommand;
-use App\Core\Theme;
-use App\Core\Widgets;
 use App\Exceptions\Handler;
 use App\Routing\RouteSeo;
 use App\Services\IconService;
@@ -57,12 +55,6 @@ class ThemeServiceProvider extends SageServiceProvider
             config(['parity.classes.fontSize' => $fontSize]);
         }
 
-        // Register theme service
-        $this->app->singleton(Theme::class);
-
-        // Register widgets service
-        $this->app->singleton(Widgets::class);
-
         // Register icon service
         $this->app->singleton(IconService::class);
 
@@ -110,17 +102,11 @@ class ThemeServiceProvider extends SageServiceProvider
             ]);
         }
 
-        // Initialize theme setup
-        $this->app->make(Theme::class);
-
         if (function_exists('add_filter')) {
             add_filter('sleak/editor/config', function ($config, $withIconSvg = false) {
                 return $this->app->make(EditorConfig::class)->build((bool) $withIconSvg);
             }, 5, 2);
         }
-
-        // Initialize widgets
-        $this->app->make(Widgets::class);
 
         // Initialize header settings resolver
         $this->app->make(Header::class);

@@ -1,7 +1,7 @@
 <x-organizers.container size="wide">
     <x-organizers.section element="footer" size="lg" theme-color="gray" class="rounded-large my-6" content-width="">
         <x-organizers.container size="content">
-            <x-organizers.grid gap="large">
+            <x-organizers.grid gap="default" gap-lg="large">
                 <x-organizers.grid-column size="12" size-lg="3">
                     @if ($siteName)
                         <a href="{{ home_url('/') }}" class="inline-block" aria-label="{!! $siteName !!}">
@@ -16,21 +16,34 @@
                     @endif
                 </x-organizers.grid-column>
 
-                <x-organizers.grid-column size="12" size-sm="6" size-md="3" size-lg="2">
-                    @sidebar('footer-area-1')
-                </x-organizers.grid-column>
+                @foreach ([
+                    ['sm' => '6', 'md' => '3', 'lg' => '2'],
+                    ['sm' => '6', 'md' => '3', 'lg' => '2'],
+                    ['sm' => '6', 'md' => '3', 'lg' => '2'],
+                    ['sm' => '6', 'md' => '3', 'lg' => '3'],
+                ] as $index => $span)
+                    <x-organizers.grid-column size="12" :size-sm="$span['sm']" :size-md="$span['md']" :size-lg="$span['lg']">
+                        @php($column = $footerColumns[$index] ?? ['heading' => '', 'items' => []])
 
-                <x-organizers.grid-column size="12" size-sm="6" size-md="3" size-lg="2">
-                    @sidebar('footer-area-2')
-                </x-organizers.grid-column>
+                        @if ($column['heading'])
+                            <x-ui.heading :level="3" size="heading-sm" class="text-primary">
+                                {{ $column['heading'] }}
+                            </x-ui.heading>
+                        @endif
 
-                <x-organizers.grid-column size="12" size-sm="6" size-md="3" size-lg="2">
-                    @sidebar('footer-area-3')
-                </x-organizers.grid-column>
-
-                <x-organizers.grid-column size="12" size-sm="6" size-md="3" size-lg="3">
-                    @sidebar('footer-area-4')
-                </x-organizers.grid-column>
+                        @if ($column['items'])
+                            <ul @class(['flex flex-col gap-compact', 'mt-default' => $column['heading']])>
+                                @foreach ($column['items'] as $menuItem)
+                                    <li>
+                                        <x-ui.link size="sm" arrow="right" :link="['href' => $menuItem->url, 'title' => $menuItem->title, 'target' => $menuItem->target, 'rel' => $menuItem->xfn]">
+                                            {!! $menuItem->label !!}
+                                        </x-ui.link>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    </x-organizers.grid-column>
+                @endforeach
             </x-organizers.grid>
 
             <div class="mt-12 border-t border-border-subtle contrast-more:border-contrast pt-8">

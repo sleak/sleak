@@ -65,7 +65,7 @@ themes/sleak/   # → Root of your Sleak based theme
 │   │   ├── EditorConfig.php        # → window.sleak payload
 │   │   └── Filters/                # → Render filters (e.g. core/image)
 │   │       └── CoreImage.php       # → core/image → Image component
-│   ├── Core/                       # → Theme setup (Theme, Widgets)
+│   ├── theme.php                   # → Theme setup (supports, menus, assets)
 │   ├── Routing/                    # → Route SEO
 │   ├── Features/                   # → Product features (Search, TableOfContents)
 │   ├── Models/                     # → Eloquent models on the wordpress connection
@@ -167,12 +167,9 @@ The `app/` folder contains all autoloading classes organized by namespace. Each 
 - `Blocks.php` - Block registration, editor setup, orchestration
 - `Filters/CoreImage.php` - core/image render_block filter
 
-#### `App\Core`
-**Location**: `app/Core/`  
-**Purpose**: Theme setup  
-**Classes**:
-- `Theme.php` - Theme setup (supports, menus, etc.)
-- `Widgets.php` - Widget registration
+#### `app/theme.php`
+**Location**: `app/theme.php`  
+**Purpose**: Theme setup (supports, menus, assets). Loaded from `functions.php`, not a class.
 
 #### `App\Routing`
 **Location**: `app/Routing/`  
@@ -268,7 +265,7 @@ Service providers handle registration and booting of classes. They follow Larave
 
 **`App\Providers\ThemeServiceProvider`**
 - Registered in `functions.php`
-- Registers and boots core services (Theme, Widgets, Header, Breadcrumbs, RouteSeo)
+- Registers and boots core services (Header, Breadcrumbs, RouteSeo). Theme setup lives in `app/theme.php`.
 - Registers other service providers:
   - `AdminServiceProvider`
   - `IntegrationsServiceProvider`
@@ -611,7 +608,7 @@ wp acorn acf:field ProductFields
 ### 2. Respect Namespace Organization
 
 - Admin code → `App\Admin`
-- Theme setup → `App\Core`
+- Theme setup → `app/theme.php`
 - Routing → `App\Routing`
 - View chrome → `App\View\Chrome`
 - View components → `App\View\Components\{Category}`
