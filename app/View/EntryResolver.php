@@ -14,7 +14,9 @@ class EntryResolver
     /**
      * Merge a post type's variant map on top of config.
      *
-     * @param  array<string, string>  $views
+     * @param string|null $postType
+     * @param array<string, string> $views
+     * @return void
      */
     public static function register(?string $postType, array $views): void
     {
@@ -31,6 +33,8 @@ class EntryResolver
      * A mapped view comes first, then the type variant, the type default,
      * the shared variant, the global default, and the legacy partials.
      *
+     * @param string|null $postType
+     * @param string $variant
      * @return list<string>
      */
     public static function views(?string $postType = null, string $variant = 'default'): array
@@ -70,6 +74,8 @@ class EntryResolver
     /**
      * Ordered Blade view names for a single entry.
      *
+     * @param string|null $postType
+     * @param string $variant
      * @return list<string>
      */
     public static function single(?string $postType = null): array
@@ -100,6 +106,10 @@ class EntryResolver
 
     /**
      * Component name for a `component:` map value, without the prefix.
+     * 
+     * @param string|null $postType
+     * @param string $variant
+     * @return string|null
      */
     public static function component(?string $postType, string $variant = 'default'): ?string
     {
@@ -115,6 +125,12 @@ class EntryResolver
         return $name !== '' ? $name : null;
     }
 
+    /**
+     * Get the post type from the post type argument or the current post type.
+     *
+     * @param string|null $postType
+     * @return string|null
+     */
     protected static function postType(?string $postType): ?string
     {
         if ($postType === null && function_exists('get_post_type')) {
@@ -124,6 +140,13 @@ class EntryResolver
         return $postType !== '' ? $postType : null;
     }
 
+    /**
+     * Get the mapped view name for a post type and variant.
+     *
+     * @param string|null $postType
+     * @param string $variant
+     * @return string|null
+     */
     protected static function mapped(?string $postType, string $variant): ?string
     {
         $value = self::raw($postType, $variant);
@@ -139,6 +162,13 @@ class EntryResolver
         return $value;
     }
 
+    /**
+     * Get the raw view name for a post type and variant.
+     *
+     * @param string|null $postType
+     * @param string $variant
+     * @return mixed
+     */
     protected static function raw(?string $postType, string $variant): mixed
     {
         if ($postType === null) {
