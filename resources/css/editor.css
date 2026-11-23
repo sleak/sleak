@@ -14,7 +14,6 @@
 /* Theme */
 @import "./theme/_primitives.css";
 @import "./theme/_semantic.css";
-@import "./_parity-safelist.css";
 @import "./partials/_content.css";
 @import "./partials/_linked-cards.css";
 @import "./partials/_link.css";
