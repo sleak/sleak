@@ -3,7 +3,7 @@
  * Handles smooth scrolling for all hash links with offset support and shake animation
  * Works on both click events and page load (for URLs with hash anchors)
  */
-import { closeAllOffcanvases } from '@components/ui/offcanvas.js';
+import { closeAllDrawers } from '@components/ui/drawer.js';
 import { defineInit } from '@core/alpine/registry.js';
 
 export function initSmoothScroll(root = document) {
@@ -239,8 +239,7 @@ export function initSmoothScroll(root = document) {
         // Prevent default behavior
         e.preventDefault();
 
-        // Close all offcanvases
-        closeAllOffcanvases();
+        closeAllDrawers();
 
         // Use shared scrollToHash function
         scrollToHash(href, true);

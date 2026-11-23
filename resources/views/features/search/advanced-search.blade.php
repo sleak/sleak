@@ -43,7 +43,7 @@
                                         size="sm"
                                     >
                                         <span>{!! $categoryName !!}</span>
-                                        <x-ui.badge size="xs" :theme-color="$facet->color" pill>{!! $categoryCount !!}</x-ui.badge>
+                                        <x-ui.chip size="xs" :theme-color="$facet->color" pill>{!! $categoryCount !!}</x-ui.chip>
                                     </x-forms.check-button>
                                 </div>
                             @endif

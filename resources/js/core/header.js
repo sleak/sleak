@@ -30,23 +30,23 @@ export function header(isTransparent = false, isDark = false, hasHeaderTop = fal
                 this.$nextTick(() => this.setupHeaderHeightObserver());
             }
 
-            this._onOffcanvasState = (e) => {
+            this._onDrawerState = (e) => {
                 const { ref, open } = e.detail ?? {};
 
-                if (ref === 'offcanvas-menu') {
+                if (ref === 'drawer-menu') {
                     this.mainMenuOpen = !!open;
-                } else if (ref === 'offcanvas-search') {
+                } else if (ref === 'drawer-search') {
                     this.searchOpen = !!open;
-                } else if (ref === 'offcanvas-favorites') {
+                } else if (ref === 'drawer-favorites') {
                     this.favoritesOpen = !!open;
                 }
             };
 
-            window.addEventListener('offcanvas-state-changed', this._onOffcanvasState);
+            window.addEventListener('drawer-state-changed', this._onDrawerState);
         },
 
         destroy() {
-            window.removeEventListener('offcanvas-state-changed', this._onOffcanvasState);
+            window.removeEventListener('drawer-state-changed', this._onDrawerState);
         },
 
         setupHeaderHeightObserver() {

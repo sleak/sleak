@@ -37,15 +37,15 @@
                         <div class="h-4 w-px bg-border-default hidden lg:block"></div>
 
                         <div class="items-center gap-compact hidden sm:flex">
-                            <x-ui.icon element="button" :aria-label="__('Search', 'sleak')" x-bind:aria-expanded="searchOpen ? 'true' : 'false'" aria-haspopup="dialog" aria-controls="offcanvas-search" @click="openOffcanvas('offcanvas-search')" cursor="pointer">
+                            <x-ui.icon element="button" :aria-label="__('Search', 'sleak')" x-bind:aria-expanded="searchOpen ? 'true' : 'false'" aria-haspopup="dialog" aria-controls="drawer-search" @click="openDrawer('drawer-search')" cursor="pointer">
                                 <x-heroicon-o-magnifying-glass />
                             </x-ui.icon>
 
-                            <x-ui.icon element="button" x-bind:aria-expanded="favoritesOpen ? 'true' : 'false'" aria-haspopup="dialog" aria-controls="offcanvas-favorites" @click="openOffcanvas('offcanvas-favorites')" cursor="pointer">
+                            <x-ui.icon element="button" x-bind:aria-expanded="favoritesOpen ? 'true' : 'false'" aria-haspopup="dialog" aria-controls="drawer-favorites" @click="openDrawer('drawer-favorites')" cursor="pointer">
                                 <x-heroicon-o-heart />
 
                                 <x-slot name="badge">
-                                    <x-ui.badge size="sm" theme-color="primary" theme-type="light" pill equilateral>3</x-ui.badge>
+                                    <x-ui.chip size="sm" theme-color="primary" theme-type="light" pill equilateral>3</x-ui.chip>
                                 </x-slot>
                             </x-ui.icon>
                         </div>
@@ -65,7 +65,7 @@
                         <x-ui.theme-switcher />
 
                         <div class="flex lg:hidden">
-                            <x-ui.button theme-type="outline" size="xs" element="button" :aria-label="__('Open main menu', 'sleak')" x-bind:aria-expanded="mainMenuOpen ? 'true' : 'false'" aria-haspopup="dialog" aria-controls="offcanvas-menu" @click="openOffcanvas('offcanvas-menu')">
+                            <x-ui.button theme-type="outline" size="xs" element="button" :aria-label="__('Open main menu', 'sleak')" x-bind:aria-expanded="mainMenuOpen ? 'true' : 'false'" aria-haspopup="dialog" aria-controls="drawer-menu" @click="openDrawer('drawer-menu')">
                                 <x-heroicon-o-bars-3 class="size-6" />
                             </x-ui.button>
                         </div>
@@ -75,7 +75,7 @@
         </div>
     </header>
 
-    <x-ui.offcanvas position="end" size="sm" :title="__('Menu', 'sleak')" class="lg:hidden" data-ref="offcanvas-menu">
+    <x-ui.drawer position="end" size="sm" :title="__('Menu', 'sleak')" class="lg:hidden" data-ref="drawer-menu">
         <x-modules.mobile-navigation class="-mx-2 !w-auto" />
 
         <x-slot name="footer">
@@ -87,13 +87,13 @@
                 <span>{!! __('Style guide', 'sleak') !!}</span>
             </x-ui.button>
         </x-slot>
-    </x-ui.offcanvas>
+    </x-ui.drawer>
 
-    <x-ui.offcanvas position="end" size="md" :title="__('Search', 'sleak')" data-ref="offcanvas-search">
+    <x-ui.drawer position="end" size="md" :title="__('Search', 'sleak')" data-ref="drawer-search">
         <livewire:search />
-    </x-ui.offcanvas>
+    </x-ui.drawer>
 
-    <x-ui.offcanvas position="end" data-ref="offcanvas-favorites">
+    <x-ui.drawer position="end" data-ref="drawer-favorites">
         <x-slot name="header">
             @set($titleId, $component->titleId())
             
@@ -102,7 +102,7 @@
                     <x-heroicon-o-heart />
 
                     <x-slot name="badge">
-                        <x-ui.badge size="sm" theme-color="primary" pill equilateral>3</x-ui.badge>
+                        <x-ui.chip size="sm" theme-color="primary" pill equilateral>3</x-ui.chip>
                     </x-slot>
                 </x-ui.icon>
 
@@ -113,5 +113,5 @@
         <x-ui.alert type="info">
             <p>{!! __('No favorites yet', 'sleak') !!}</p>
         </x-ui.alert>
-    </x-ui.offcanvas>
+    </x-ui.drawer>
 </div>

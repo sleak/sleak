@@ -5,8 +5,8 @@ import { parityInteractions } from '@parity/alpine';
 import { register, registry } from '@core/alpine/registry.js';
 import { descriptor as header } from '@core/header.js';
 import { descriptor as themeSwitcher } from '@components/ui/themeSwitcher.js';
-import { descriptor as offcanvas } from '@components/ui/offcanvas.js';
-import { descriptor as modal } from '@components/ui/modal.js';
+import { descriptor as drawer } from '@components/ui/drawer.js';
+import { descriptor as dialog } from '@components/ui/dialog.js';
 import { descriptor as combobox } from '@components/forms/combobox.js';
 import { descriptor as dropdown } from '@components/ui/dropdown.js';
 import { descriptor as segment } from '@components/ui/segment.js';
@@ -23,8 +23,8 @@ registry.plugin(parityInteractions);
 [
     header,
     themeSwitcher,
-    offcanvas,
-    modal,
+    drawer,
+    dialog,
     combobox,
     dropdown,
     segment,

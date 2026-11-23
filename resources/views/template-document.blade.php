@@ -11,7 +11,7 @@
                 @include('partials.page-header')
 
                 <div x-data="{ open: false }">
-                    <x-ui.button @click="openOffcanvas('offcanvas-table-of-contents')" class="inline-flex lg:hidden" type="button" :pill="true" theme-type="outline" aria-controls="offcanvas-table-of-contents">
+                    <x-ui.button @click="openDrawer('drawer-table-of-contents')" class="inline-flex lg:hidden" type="button" :pill="true" theme-type="outline" aria-controls="drawer-table-of-contents">
                         {!! __('Menu', 'sleak') !!}
                     </x-ui.button>
                 </div>

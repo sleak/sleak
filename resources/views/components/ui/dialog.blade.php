@@ -1,7 +1,8 @@
 <div
-    x-data="modal"
+    x-data="dialog"
     data-size="{{ $size }}"
     data-confirmation="{{ $confirmation ? 'true' : 'false' }}"
+    data-autofocus="{{ $autofocus ? 'true' : 'false' }}"
     {!! $attributes->merge($attr) !!}
 >
     {{ $trigger ?? '' }}
@@ -18,10 +19,11 @@
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         x-on:keydown.esc.prevent="!confirmation && (open = false)"
+        @if($dataRef) id="{{ $dataRef }}" @endif
         tabindex="-1"
         role="dialog"
         aria-labelledby="{{ $titleId }}"
-        class="z-90 fixed inset-0 flex items-center justify-center overflow-y-auto overflow-x-hidden bg-scrim p-4 will-change-auto lg:p-8"
+        class="z-90 fixed inset-0 flex items-center justify-center overflow-y-auto overflow-x-hidden bg-dialog-overlay p-4 will-change-auto lg:p-8"
     >
         <div
             x-cloak
@@ -34,21 +36,21 @@
             x-transition:leave-start="opacity-100 scale-100 translate-y-0"
             x-transition:leave-end="opacity-0 scale-125 translate-y-full"
             role="document"
-            class="mx-auto flex w-full flex-col overflow-hidden rounded-large bg-page shadow-lg will-change-auto contrast-more:ring-1 contrast-more:ring-contrast"
+            class="mx-auto flex w-full flex-col overflow-hidden rounded-large bg-dialog-bg text-dialog-body shadow-lg will-change-auto contrast-more:ring-1 contrast-more:ring-contrast"
             x-bind:class="containerClasses"
         >
             @if($title)
                 <div
-                    class="flex items-center {{ $confirmation ? 'justify-center' : 'justify-between' }} border-b border-border-subtle contrast-more:border-contrast px-5 py-4 md:px-7"
+                    class="flex items-center {{ $confirmation ? 'justify-center' : 'justify-between' }} border-b border-dialog-border contrast-more:border-contrast px-5 py-4 md:px-7"
                 >
                     @isset($header)
                         {!! $header !!}
                     @elseif($title)
-                        <h3 id="{!! $titleId !!}" class="text-lg font-semibold {{ $confirmation ? 'text-center' : '' }}">{{ $title }}</h3>
+                        <h3 id="{!! $titleId !!}" class="text-lg font-semibold text-dialog-title {{ $confirmation ? 'text-center' : '' }}">{{ $title }}</h3>
                     @endif
 
                     @if(!$confirmation)
-                        <x-ui.icon size="sm" type="boxed" element="button" x-on:click="open = false" aria-label="Close modal" pill>
+                        <x-ui.icon size="sm" type="boxed" element="button" x-on:click="open = false" aria-label="{{ __('Close dialog', 'sleak') }}" pill>
                             <x-heroicon-o-x-mark />
                         </x-ui.icon>
                     @endif
@@ -63,7 +65,7 @@
                         <x-ui.button theme-type="outline" theme-color="secondary" x-on:click="handleReject()" type="button">
                             {{ $rejectLabel }}
                         </x-ui.button>
-                        
+
                         <x-ui.button theme-type="solid" theme-color="primary" x-on:click="handleAccept()" type="button">
                             {{ $acceptLabel }}
                         </x-ui.button>
@@ -72,11 +74,10 @@
             </div>
 
             @if(isset($footer))
-                <div class="flex items-center justify-end gap-default border-t border-border-subtle contrast-more:border-contrast px-5 py-4 md:px-7">
+                <div class="flex items-center justify-end gap-default border-t border-dialog-border contrast-more:border-contrast px-5 py-4 md:px-7">
                     {{ $footer }}
                 </div>
             @endif
         </div>
     </div>
 </div>
-

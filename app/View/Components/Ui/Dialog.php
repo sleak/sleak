@@ -6,24 +6,24 @@ use Roots\Acorn\View\Component;
 use Sleak\Support\ClassFactory;
 use Sleak\Support\AttributeFactory;
 
-class Modal extends Component
+class Dialog extends Component
 {
     /**
      * Name.
      *
      * @var string
      */
-    public $name = 'modal';
+    public $name = 'dialog';
 
     /**
-     * The modal computed html attributes.
+     * The dialog computed html attributes.
      *
      * @var array
      */
     public $attr = [];
 
     /**
-     * The offcanvas title id
+     * The dialog title id
      *
      * @var string
      */
@@ -34,36 +34,36 @@ class Modal extends Component
      */
     public function __construct(
         /**
-         * The modal data ref
+         * The dialog data ref
          *
          * @var string
          */
         public $dataRef = '',
 
         /**
-         * The modal size
-         * 'xs', 'sm', 'md', 'lg', 'xl'
+         * The dialog size
+         * 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'
          *
          * @var string
          */
         public $size = 'md',
 
         /**
-         * The modal title
+         * The dialog title
          *
          * @var string
          */
         public $title = '',
 
         /**
-         * Disable page scrolling when modal is open
+         * Disable page scrolling when dialog is open
          *
          * @var bool
          */
         public $noscroll = true,
 
         /**
-         * Automatically focus first element when modal opens
+         * Automatically focus first element when dialog opens
          *
          * @var bool
          */
@@ -91,7 +91,7 @@ class Modal extends Component
         public $rejectLabel = null,
 
         /**
-         * The modal custom attributes.
+         * The dialog custom attributes.
          *
          * @var array
          */
@@ -107,8 +107,7 @@ class Modal extends Component
     {
         $classes = new ClassFactory();
 
-        // Base modal wrapper classes
-        $classes->apply('modal-wrapper');
+        $classes->apply('dialog-wrapper');
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
@@ -129,7 +128,7 @@ class Modal extends Component
      *
      * @return string
      */
-    public function titleId():string
+    public function titleId(): string
     {
         return $this->dataRef . '-title';
     }
@@ -141,7 +140,6 @@ class Modal extends Component
      */
     public function render()
     {
-        return $this->view('components.ui.modal');
+        return $this->view('components.ui.dialog');
     }
 }
-

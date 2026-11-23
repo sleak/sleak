@@ -1,7 +1,8 @@
 <div
-    x-data="offcanvas"
+    x-data="drawer"
     data-position="{{ $position }}"
     data-size="{{ $size }}"
+    data-autofocus="{{ $autofocus ? 'true' : 'false' }}"
     {!! $attributes->merge($attr) !!}
 >
     <div class="leading-normal">
@@ -9,7 +10,6 @@
     </div>
 
     <div
-        x-ref="backdrop"
         x-cloak
         x-show="open"
         x-transition:enter="transition ease-out duration-300 motion-reduce:transition-none"
@@ -19,11 +19,12 @@
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         x-on:click="open = false"
-        class="z-90 fixed inset-0 bg-scrim
+        class="z-90 fixed inset-0 bg-drawer-overlay"
         aria-hidden="true"
     ></div>
 
     <div
+        x-ref="panel"
         x-cloak
         x-show="open"
         x-bind="transitionClasses"
@@ -32,23 +33,24 @@
         x-trap.inert{{ $noscroll ? '.noscroll' : '' }}{{ !$autofocus ? '.noautofocus' : '' }}="open"
         x-on:click.outside="open = false"
         x-on:keydown.escape.prevent="open = false"
+        @if($dataRef) id="{{ $dataRef }}" @endif
         tabindex="-1"
         role="dialog"
         aria-labelledby="{{ $titleId }}"
-        class="fixed z-100 flex flex-col bg-page shadow-lg will-change-transform rounded-large contrast-more:ring-1 contrast-more:ring-contrast"
+        class="fixed z-100 flex flex-col overflow-hidden rounded-large bg-drawer-bg text-drawer-body shadow-lg will-change-transform contrast-more:ring-1 contrast-more:ring-contrast"
         x-bind:class="containerClasses"
     >
         @if($title || isset($header))
             <div
-                class="flex min-h-16 flex-none items-center justify-between border-b border-border-subtle contrast-more:border-contrast px-5 md:px-7"
+                class="flex min-h-16 flex-none items-center justify-between border-b border-drawer-border contrast-more:border-contrast px-5 md:px-7"
             >
                 @isset($header)
                     {!! $header !!}
                 @elseif($title)
-                    <x-ui.heading :level="3" size="heading-sm" id="{!! $titleId !!}">{{ $title }}</x-ui.heading>
+                    <x-ui.heading :level="3" size="heading-sm" id="{!! $titleId !!}" class="text-drawer-title">{{ $title }}</x-ui.heading>
                 @endif
-                
-                <x-ui.icon size="sm" type="boxed" element="button" x-on:click="open = false" aria-label="Close offcanvas" pill>
+
+                <x-ui.icon size="sm" type="boxed" element="button" x-on:click="open = false" aria-label="{{ __('Close drawer', 'sleak') }}" pill>
                     <x-heroicon-o-x-mark />
                 </x-ui.icon>
             </div>
@@ -59,10 +61,9 @@
         </div>
 
         @isset($footer)
-            <div class="flex items-center justify-end gap-default border-t border-border-subtle contrast-more:border-contrast px-5 py-4 md:px-7">
+            <div class="flex items-center justify-end gap-default border-t border-drawer-border contrast-more:border-contrast px-5 py-4 md:px-7">
                 {!! $footer !!}
             </div>
         @endisset
     </div>
 </div>
-

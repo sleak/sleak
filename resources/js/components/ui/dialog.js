@@ -1,0 +1,94 @@
+import { defineComponent } from '@core/alpine/registry.js';
+
+export function dialog() {
+    return {
+        open: false,
+        size: 'md',
+        confirmation: false,
+        resolveCallback: null,
+
+        init() {
+            if (this.$el.dataset.size) {
+                this.size = this.$el.dataset.size;
+            }
+
+            if (this.$el.dataset.confirmation === 'true') {
+                this.confirmation = true;
+            }
+
+            const ref = this.$el.dataset.ref;
+
+            if (ref) {
+                const open = (event) => {
+                    if (this.confirmation && event.detail && event.detail.resolve) {
+                        this.resolveCallback = event.detail.resolve;
+                    }
+
+                    this.open = true;
+                };
+
+                window.addEventListener(`open-dialog-${ref}`, open);
+                this.$el.addEventListener(`open-dialog-${ref}`, open);
+            }
+
+            this.$watch('open', (isOpen) => {
+                const backdrop = this.$refs.backdrop;
+
+                if (!isOpen || this.$el.dataset.autofocus === 'false' || !backdrop) {
+                    return;
+                }
+
+                setTimeout(() => {
+                    if (this.open) {
+                        backdrop.focus();
+                    }
+                }, 100);
+            });
+        },
+
+        handleAccept() {
+            if (this.confirmation && this.resolveCallback) {
+                this.resolveCallback(true);
+            }
+
+            this.open = false;
+            this.resolveCallback = null;
+        },
+
+        handleReject() {
+            if (this.confirmation && this.resolveCallback) {
+                this.resolveCallback(false);
+            }
+
+            this.open = false;
+            this.resolveCallback = null;
+        },
+
+        get containerClasses() {
+            const widths = {
+                xs: 'sm:max-w-xs',
+                sm: 'sm:max-w-sm',
+                md: 'sm:max-w-lg',
+                lg: 'sm:max-w-2xl',
+                xl: 'sm:max-w-3xl',
+                xxl: 'sm:max-w-4xl',
+            };
+
+            return `w-[calc(100vw-2rem)] ${widths[this.size] || widths.md}`;
+        },
+    };
+}
+
+export function openDialog(ref) {
+    window.dispatchEvent(new CustomEvent(`open-dialog-${ref}`));
+}
+
+export function confirmDialog(ref) {
+    return new Promise((resolve) => {
+        window.dispatchEvent(new CustomEvent(`open-dialog-${ref}`, {
+            detail: { resolve },
+        }));
+    });
+}
+
+export const descriptor = defineComponent('dialog', dialog);

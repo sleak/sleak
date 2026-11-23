@@ -176,12 +176,17 @@
     --input-disabled-bg: var(--disabled-bg);
     --input-disabled-border: var(--border-subtle);
 
-    /* Modal panel, type, and overlay. */
-    --modal-bg: var(--page);
-    --modal-border: var(--border-subtle);
-    --modal-title: var(--text-primary);
-    --modal-body: var(--text-primary);
-    --modal-overlay: var(--scrim);
+    /* Dialog and drawer panels, type, and overlays. */
+    --dialog-bg: var(--page);
+    --dialog-border: var(--border-subtle);
+    --dialog-title: var(--text-primary);
+    --dialog-body: var(--text-primary);
+    --dialog-overlay: var(--scrim);
+    --drawer-bg: var(--page);
+    --drawer-border: var(--border-subtle);
+    --drawer-title: var(--text-primary);
+    --drawer-body: var(--text-primary);
+    --drawer-overlay: var(--scrim);
 
     /* Surface colors for the page, panels, and fills. */
     --page: var(--palette-white);
@@ -711,12 +716,19 @@ html.dark .default {
     --color-input-disabled-bg: var(--input-disabled-bg);
     --color-input-disabled-border: var(--input-disabled-border);
 
-    /* Modal. */
-    --color-modal-bg: var(--modal-bg);
-    --color-modal-border: var(--modal-border);
-    --color-modal-title: var(--modal-title);
-    --color-modal-body: var(--modal-body);
-    --color-modal-overlay: var(--modal-overlay);
+    /* Dialog. */
+    --color-dialog-bg: var(--dialog-bg);
+    --color-dialog-border: var(--dialog-border);
+    --color-dialog-title: var(--dialog-title);
+    --color-dialog-body: var(--dialog-body);
+    --color-dialog-overlay: var(--dialog-overlay);
+
+    /* Drawer. */
+    --color-drawer-bg: var(--drawer-bg);
+    --color-drawer-border: var(--drawer-border);
+    --color-drawer-title: var(--drawer-title);
+    --color-drawer-body: var(--drawer-body);
+    --color-drawer-overlay: var(--drawer-overlay);
 
     /* Type. */
     --text-caption: var(--text-xs);

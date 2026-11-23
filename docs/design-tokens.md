@@ -12,7 +12,7 @@ Colors in markup are semantic roles. Dark mode rebinds the roles. It does not ad
 - Radius: `rounded-subtle`, `rounded-default`, `rounded-large`, and `rounded-pill`.
 - Space, for `gap`, `space-x`, and `space-y` (including `space-nested-y`): `none` (0), `subtle` (0.25rem), `compact` (0.5rem), `default` (1rem), `relaxed` (2rem), and `large` (3rem). Padding, margin, and sizing stay on the numeric scale.
 
-Component roles alias the colors: `button-*`, `icon-*`, `alert-*`, `input-*`, `modal-*`. Input focus uses `accent`.
+Component roles alias the colors: `button-*`, `icon-*`, `alert-*`, `input-*`, `dialog-*`, `drawer-*`. Input focus uses `accent`.
 
 Type roles set size and line height for content: `caption`, `interface`, `body`, `preamble`, `heading-sm` through `heading-xl`, and `display-sm` through `display-2xl`. Use them on text that is that role: a heading, a preamble, body copy, or a caption. `Heading` `size` uses those names. Weights are `font-regular`, `font-medium`, `font-semibold`, `font-bold`.
 

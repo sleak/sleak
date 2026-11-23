@@ -1,0 +1,153 @@
+import { defineComponent } from '@core/alpine/registry.js';
+
+export function drawer() {
+    return {
+        open: false,
+        position: 'end',
+        size: 'md',
+
+        init() {
+            if (this.$el.dataset.position) {
+                this.position = this.$el.dataset.position;
+            }
+
+            if (this.$el.dataset.size) {
+                this.size = this.$el.dataset.size;
+            }
+
+            const ref = this.$el.dataset.ref;
+
+            if (ref) {
+                const open = () => {
+                    this.open = true;
+                };
+
+                window.addEventListener(`open-drawer-${ref}`, open);
+                this.$el.addEventListener(`open-drawer-${ref}`, open);
+            }
+
+            window.addEventListener('close-all-drawers', () => {
+                this.open = false;
+            });
+
+            this.$watch('open', (isOpen) => {
+                if (ref) {
+                    window.dispatchEvent(new CustomEvent('drawer-state-changed', {
+                        detail: { ref, open: isOpen },
+                    }));
+                }
+
+                const panel = this.$refs.panel;
+                const search = panel?.querySelector('input[type="search"]');
+
+                if (!isOpen) {
+                    search?.blur();
+
+                    return;
+                }
+
+                if (this.$el.dataset.autofocus === 'false') {
+                    return;
+                }
+
+                setTimeout(() => {
+                    if (!this.open) {
+                        return;
+                    }
+
+                    if (search) {
+                        search.focus();
+
+                        return;
+                    }
+
+                    panel?.focus();
+                }, 100);
+            });
+        },
+
+        get transitionClasses() {
+            const classes = {
+                'x-transition:enter-start': ['opacity-0'],
+                'x-transition:enter-end': ['opacity-100'],
+                'x-transition:leave-start': ['opacity-100'],
+                'x-transition:leave-end': ['opacity-0'],
+            };
+
+            if (this.position === 'start') {
+                classes['x-transition:enter-start'].push('-translate-x-14', 'rtl:translate-x-14');
+                classes['x-transition:enter-end'].push('translate-x-0');
+                classes['x-transition:leave-start'].push('translate-x-0');
+                classes['x-transition:leave-end'].push('-translate-x-14', 'rtl:translate-x-14');
+            } else if (this.position === 'end') {
+                classes['x-transition:enter-start'].push('translate-x-14', 'rtl:-translate-x-14');
+                classes['x-transition:enter-end'].push('translate-x-0');
+                classes['x-transition:leave-start'].push('translate-x-0');
+                classes['x-transition:leave-end'].push('translate-x-14', 'rtl:-translate-x-14');
+            } else if (this.position === 'top') {
+                classes['x-transition:enter-start'].push('-translate-y-10');
+                classes['x-transition:enter-end'].push('translate-y-0');
+                classes['x-transition:leave-start'].push('translate-y-0');
+                classes['x-transition:leave-end'].push('-translate-y-10');
+            } else if (this.position === 'bottom') {
+                classes['x-transition:enter-start'].push('translate-y-10');
+                classes['x-transition:enter-end'].push('translate-y-0');
+                classes['x-transition:leave-start'].push('translate-y-0');
+                classes['x-transition:leave-end'].push('translate-y-10');
+            }
+
+            return Object.fromEntries(
+                Object.entries(classes).map(([key, value]) => [key, value.join(' ')]),
+            );
+        },
+
+        get containerClasses() {
+            const widths = {
+                xs: 'sm:max-w-sm',
+                sm: 'sm:max-w-md',
+                md: 'sm:max-w-lg',
+                lg: 'sm:max-w-xl',
+                xl: 'sm:max-w-2xl',
+                xxl: 'sm:max-w-3xl',
+            };
+            const heights = {
+                xs: 'sm:max-h-64',
+                sm: 'sm:max-h-80',
+                md: 'sm:max-h-96',
+                lg: 'sm:max-h-[32rem]',
+                xl: 'sm:max-h-[40rem]',
+                xxl: 'sm:max-h-[48rem]',
+            };
+            const vertical = this.position === 'top' || this.position === 'bottom';
+            const classes = ['leading-normal', 'w-[calc(100vw-2rem)]'];
+
+            if (vertical) {
+                classes.push('inset-x-4', 'mx-auto', 'h-auto', 'max-w-4xl');
+                classes.push(this.position === 'top' ? 'top-4 bottom-auto' : 'bottom-4 top-auto');
+
+                if (heights[this.size]) {
+                    classes.push(heights[this.size]);
+                }
+            } else {
+                classes.push('top-4', 'bottom-4', 'h-[calc(100dvh-2rem)]');
+                classes.push(this.position === 'end' ? 'end-4 start-auto' : 'start-4 end-auto');
+
+                if (widths[this.size]) {
+                    classes.push(widths[this.size]);
+                }
+            }
+
+            return classes.join(' ');
+        },
+    };
+}
+
+export function openDrawer(ref) {
+    window.dispatchEvent(new CustomEvent(`open-drawer-${ref}`));
+}
+
+export function closeAllDrawers() {
+    window.dispatchEvent(new CustomEvent('close-all-drawers'));
+}
+
+export const descriptor = defineComponent('drawer', drawer);

@@ -79,7 +79,7 @@ The `app/` folder contains all autoloading classes organized by namespace:
 - **Location**: `app/View/Components/`
 - **Purpose**: Laravel Blade component controllers
 - **Organization**: Organized into sub-namespaces:
-  - `UI/` - UI components (Button, Modal, Alert, etc.)
+  - `UI/` - UI components (Button, Dialog, Drawer, Alert, Chip, etc.)
   - `Forms/` - Form components (Input, Select, Textarea, etc.)
   - `Navigation/` - Navigation components (Menu, VerticalMenu)
   - `Content/` - Content components (Card, Media)

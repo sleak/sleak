@@ -86,7 +86,7 @@ themes/sleak/   # → Root of your Sleak based theme
 │       ├── Chrome/                 # → Header, breadcrumbs
 │       ├── Navigation/             # → Menu preparation (not Blade components)
 │       ├── Components/             # → Blade component controllers
-│       │   ├── UI/                 # → UI components (Button, Modal, etc.)
+│       │   ├── UI/                 # → UI components (Button, Dialog, Drawer, Chip, etc.)
 │       │   ├── Forms/              # → Form components (Input, Select, etc.)
 │       │   ├── Navigation/         # → Navigation components
 │       │   ├── Content/            # → Content components
@@ -200,7 +200,7 @@ The `app/` folder contains all autoloading classes organized by namespace. Each 
 **Location**: `app/View/Components/`  
 **Purpose**: Laravel Blade component controllers  
 **Organization**: Organized into sub-namespaces for better structure:
-- `UI/` - User interface components (Button, Modal, Alert, Badge, etc.)
+- `UI/` - User interface components (Button, Dialog, Drawer, Alert, Chip, etc.)
 - `Forms/` - Form elements (Input, Select, Textarea, CheckboxRadio, etc.)
 - `Navigation/` - Navigation components (Menu, VerticalMenu)
 - `Content/` - Content display components (Card, Media)
@@ -376,7 +376,7 @@ Blade components are Laravel components located in `app/View/Components/` with c
 ```blade
 {{-- UI Components --}}
 <x-ui.button>Click me</x-ui.button>
-<x-ui.modal name="example">Content</x-ui.modal>
+<x-ui.dialog data-ref="example">Content</x-ui.dialog>
 <x-ui.alert type="success">Success message</x-ui.alert>
 
 {{-- Form Components --}}

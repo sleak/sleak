@@ -32,7 +32,7 @@
     </div>
 </div>
 
-<x-ui.offcanvas position="end" size="md" :title="__('Table of contents', 'sleak')" data-ref="offcanvas-table-of-contents">
+<x-ui.drawer position="end" size="md" :title="__('Table of contents', 'sleak')" data-ref="drawer-table-of-contents">
     @if (! empty($items))
         <nav {!! $attributes->merge($attr) !!} id="on-page-navigation">
             <div class="progress-track">
@@ -54,4 +54,4 @@
             {{ __('This page does not currently have a table of contents', 'sleak') }}
         </x-ui.alert>
     @endif
-</x-ui.offcanvas>
+</x-ui.drawer>

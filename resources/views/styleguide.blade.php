@@ -698,7 +698,7 @@
             <!-- Regular Icons with Badges -->
             <div class="space-y-relaxed">
                 <div class="space-y-default">
-                    <x-ui.heading :level="3" size="heading-sm">Regular Icons with Badges</x-ui.heading>
+                    <x-ui.heading :level="3" size="heading-sm">Regular icons with chips</x-ui.heading>
                     <p class="text-sm text-muted">Regular icons in large size with badge overlays positioned at the top right.</p>
                 </div>
 
@@ -707,42 +707,42 @@
                         <x-heroicon-o-envelope/>
 
                         <x-slot name="badge">
-                            <x-ui.badge size="sm" theme-color="danger" pill equilateral>3</x-ui.badge>
+                            <x-ui.chip size="sm" theme-color="danger" pill equilateral>3</x-ui.chip>
                         </x-slot>
                     </x-ui.icon>
                     <x-ui.icon size="lg">
                         <x-heroicon-o-heart/>
 
                         <x-slot name="badge">
-                            <x-ui.badge size="sm" theme-color="primary" pill equilateral>12</x-ui.badge>
+                            <x-ui.chip size="sm" theme-color="primary" pill equilateral>12</x-ui.chip>
                         </x-slot>
                     </x-ui.icon>
                     <x-ui.icon size="lg">
                         <x-heroicon-o-shopping-bag/>
 
                         <x-slot name="badge">
-                            <x-ui.badge size="sm" theme-color="success" pill equilateral>5</x-ui.badge>
+                            <x-ui.chip size="sm" theme-color="success" pill equilateral>5</x-ui.chip>
                         </x-slot>
                     </x-ui.icon>
                     <x-ui.icon size="lg">
                         <x-heroicon-o-user/>
 
                         <x-slot name="badge">
-                            <x-ui.badge size="sm" theme-color="success" pill equilateral>10</x-ui.badge>
+                            <x-ui.chip size="sm" theme-color="success" pill equilateral>10</x-ui.chip>
                         </x-slot>
                     </x-ui.icon>
                     <x-ui.icon size="lg">
                         <x-heroicon-o-exclamation-triangle/>
 
                         <x-slot name="badge">
-                            <x-ui.badge size="sm" theme-color="warning" pill equilateral>!</x-ui.badge>
+                            <x-ui.chip size="sm" theme-color="warning" pill equilateral>!</x-ui.chip>
                         </x-slot>
                     </x-ui.icon>
                     <x-ui.icon size="lg">
                         <x-heroicon-o-star/>
 
                         <x-slot name="badge">
-                            <x-ui.badge size="sm" theme-color="secondary" pill equilateral>!</x-ui.badge>
+                            <x-ui.chip size="sm" theme-color="secondary" pill equilateral>!</x-ui.chip>
                         </x-slot>
                     </x-ui.icon>
                 </div>
@@ -909,33 +909,33 @@
 
     <x-organizers.section>
         <x-organizers.container size="content">
-            <x-ui.heading :level="2" size="heading-lg">Badge</x-ui.heading>
+            <x-ui.heading :level="2" size="heading-lg">Chip</x-ui.heading>
 
             <!-- Theme Colors -->
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Theme Colors</x-ui.heading>
-                    <p class="text-sm text-muted">Badges with different theme colors using light backgrounds with black text and darker borders.</p>
+                    <p class="text-sm text-muted">Chips with different theme colors.</p>
                 </div>
 
                 <x-ui.heading :level="4" size="heading-sm">Solid Theme Colors</x-ui.heading>
                 <div class="flex flex-wrap items-center gap-default">
-                    <x-ui.badge theme-color="primary">Primary</x-ui.badge>
-                    <x-ui.badge theme-color="secondary">Secondary</x-ui.badge>
-                    <x-ui.badge theme-color="success">Success</x-ui.badge>
-                    <x-ui.badge theme-color="warning">Warning</x-ui.badge>
-                    <x-ui.badge theme-color="danger">Danger</x-ui.badge>
-                    <x-ui.badge>Default</x-ui.badge>
+                    <x-ui.chip theme-color="primary">Primary</x-ui.chip>
+                    <x-ui.chip theme-color="secondary">Secondary</x-ui.chip>
+                    <x-ui.chip theme-color="success">Success</x-ui.chip>
+                    <x-ui.chip theme-color="warning">Warning</x-ui.chip>
+                    <x-ui.chip theme-color="danger">Danger</x-ui.chip>
+                    <x-ui.chip>Default</x-ui.chip>
                 </div>
 
                 <x-ui.heading :level="4" size="heading-sm">Light Theme Colors</x-ui.heading>
                 <div class="flex flex-wrap items-center gap-default">
-                    <x-ui.badge theme-color="primary" theme-type="light">Primary</x-ui.badge>
-                    <x-ui.badge theme-color="secondary" theme-type="light">Secondary</x-ui.badge>
-                    <x-ui.badge theme-color="success" theme-type="light">Success</x-ui.badge>
-                    <x-ui.badge theme-color="warning" theme-type="light">Warning</x-ui.badge>
-                    <x-ui.badge theme-color="danger" theme-type="light">Danger</x-ui.badge>
-                    <x-ui.badge theme-type="light">Default</x-ui.badge>
+                    <x-ui.chip theme-color="primary" theme-type="light">Primary</x-ui.chip>
+                    <x-ui.chip theme-color="secondary" theme-type="light">Secondary</x-ui.chip>
+                    <x-ui.chip theme-color="success" theme-type="light">Success</x-ui.chip>
+                    <x-ui.chip theme-color="warning" theme-type="light">Warning</x-ui.chip>
+                    <x-ui.chip theme-color="danger" theme-type="light">Danger</x-ui.chip>
+                    <x-ui.chip theme-type="light">Default</x-ui.chip>
                 </div>
             </div>
 
@@ -943,29 +943,29 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Sizes</x-ui.heading>
-                    <p class="text-sm text-muted">Badges in different sizes.</p>
+                    <p class="text-sm text-muted">Chips in different sizes.</p>
                 </div>
 
                 <div class="space-y-default">
                     <div class="flex items-center gap-default">
                         <span class="text-sm font-medium text-secondary w-16">XS:</span>
-                        <x-ui.badge size="xs" theme-color="primary">Extra Small</x-ui.badge>
+                        <x-ui.chip size="xs" theme-color="primary">Extra Small</x-ui.chip>
                     </div>
                     <div class="flex items-center gap-default">
                         <span class="text-sm font-medium text-secondary w-16">SM:</span>
-                        <x-ui.badge size="sm" theme-color="primary">Small</x-ui.badge>
+                        <x-ui.chip size="sm" theme-color="primary">Small</x-ui.chip>
                     </div>
                     <div class="flex items-center gap-default">
                         <span class="text-sm font-medium text-secondary w-16">MD:</span>
-                        <x-ui.badge size="md" theme-color="primary">Medium (Default)</x-ui.badge>
+                        <x-ui.chip size="md" theme-color="primary">Medium (Default)</x-ui.chip>
                     </div>
                     <div class="flex items-center gap-default">
                         <span class="text-sm font-medium text-secondary w-16">LG:</span>
-                        <x-ui.badge size="lg" theme-color="primary">Large</x-ui.badge>
+                        <x-ui.chip size="lg" theme-color="primary">Large</x-ui.chip>
                     </div>
                     <div class="flex items-center gap-default">
                         <span class="text-sm font-medium text-secondary w-16">XL:</span>
-                        <x-ui.badge size="xl" theme-color="primary">Extra Large</x-ui.badge>
+                        <x-ui.chip size="xl" theme-color="primary">Extra Large</x-ui.chip>
                     </div>
                 </div>
             </div>
@@ -974,31 +974,61 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Pill Style</x-ui.heading>
-                    <p class="text-sm text-muted">Badges with pill (rounded-pill) styling.</p>
+                    <p class="text-sm text-muted">Chips with pill styling.</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-default">
-                    <x-ui.badge theme-color="primary" pill>Pill Badge</x-ui.badge>
-                    <x-ui.badge theme-color="secondary" pill>Secondary Pill</x-ui.badge>
-                    <x-ui.badge theme-color="success" pill>Success Pill</x-ui.badge>
-                    <x-ui.badge theme-color="warning" pill>Warning Pill</x-ui.badge>
-                    <x-ui.badge theme-color="danger" pill>Danger Pill</x-ui.badge>
+                    <x-ui.chip theme-color="primary" pill>Pill chip</x-ui.chip>
+                    <x-ui.chip theme-color="secondary" pill>Secondary Pill</x-ui.chip>
+                    <x-ui.chip theme-color="success" pill>Success Pill</x-ui.chip>
+                    <x-ui.chip theme-color="warning" pill>Warning Pill</x-ui.chip>
+                    <x-ui.chip theme-color="danger" pill>Danger Pill</x-ui.chip>
                 </div>
             </div>
 
             <!-- Equilateral -->
             <div class="space-y-relaxed">
                 <div class="space-y-default">
-                    <x-ui.heading :level="3" size="heading-sm">Equilateral Badges</x-ui.heading>
-                    <p class="text-sm text-muted">Badges with equilateral prop set to true have the same width and height, useful for notification counts or status indicators.</p>
+                    <x-ui.heading :level="3" size="heading-sm">Dot and icon</x-ui.heading>
+                    <p class="text-sm text-muted">A dot or an icon uses the same color as the text. They are not combined with each other or with an equilateral chip.</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-default">
-                    <x-ui.badge size="xs" theme-color="primary" pill equilateral>3</x-ui.badge>
-                    <x-ui.badge size="sm" theme-color="danger" pill equilateral>12</x-ui.badge>
-                    <x-ui.badge size="md" theme-color="success" pill equilateral>5</x-ui.badge>
-                    <x-ui.badge size="lg" theme-color="warning" pill equilateral>!</x-ui.badge>
-                    <x-ui.badge size="xl" theme-color="secondary" pill equilateral>99</x-ui.badge>
+                    <x-ui.chip theme-color="primary" dot>Primary</x-ui.chip>
+                    <x-ui.chip theme-color="success" theme-type="light" dot>Ready</x-ui.chip>
+
+                    <x-ui.chip theme-color="success" pill>
+                        <x-slot name="icon">
+                            <x-ui.icon size="xs">
+                                <x-heroicon-o-check />
+                            </x-ui.icon>
+                        </x-slot>
+                        Done
+                    </x-ui.chip>
+
+                    <x-ui.chip theme-color="danger" theme-type="light" pill>
+                        <x-slot name="icon">
+                            <x-ui.icon size="xs">
+                                <x-heroicon-o-exclamation-triangle />
+                            </x-ui.icon>
+                        </x-slot>
+                        Attention
+                    </x-ui.chip>
+                </div>
+            </div>
+
+            <div class="space-y-relaxed">
+                <div class="space-y-default">
+                    <x-ui.heading :level="3" size="heading-sm">Equilateral chips</x-ui.heading>
+                    <p class="text-sm text-muted">Equilateral chips keep the same width and height, for counts and status marks.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-default">
+                    <x-ui.chip size="xs" theme-color="primary" pill equilateral>3</x-ui.chip>
+                    <x-ui.chip size="sm" theme-color="danger" pill equilateral>12</x-ui.chip>
+                    <x-ui.chip size="md" theme-color="success" pill equilateral>5</x-ui.chip>
+                    <x-ui.chip size="lg" theme-color="warning" pill equilateral>!</x-ui.chip>
+                    <x-ui.chip size="xl" theme-color="secondary" pill equilateral>99</x-ui.chip>
                 </div>
             </div>
         </x-organizers.container>
@@ -2050,7 +2080,7 @@
 
     <x-organizers.section>
         <x-organizers.container size="content">
-            <x-ui.heading :level="2" size="heading-lg">Offcanvas</x-ui.heading>
+            <x-ui.heading :level="2" size="heading-lg">Drawer</x-ui.heading>
 
             <!-- Positions -->
             <div class="space-y-default">
@@ -2059,52 +2089,52 @@
                     <div class="flex items-start gap-default">
                         <span class="text-sm font-medium text-secondary w-25 shrink-0">End:</span>
                         <div class="flex-1">
-                            <x-ui.offcanvas position="end" size="md" title="Offcanvas End" data-ref="offcanvas-end">
+                            <x-ui.drawer position="end" size="md" title="Drawer End" data-ref="drawer-end">
                                 <x-slot name="trigger">
                                     <x-ui.button @click="open = true">Open End</x-ui.button>
                                 </x-slot>
 
-                                <p class="text-secondary">This is an offcanvas that slides in from the end (right side).</p>
-                            </x-ui.offcanvas>
+                                <p class="text-secondary">This is a drawer that slides in from the end (right side).</p>
+                            </x-ui.drawer>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
                         <span class="text-sm font-medium text-secondary w-25 shrink-0">Start:</span>
                         <div class="flex-1">
-                            <x-ui.offcanvas position="start" size="md" title="Offcanvas Start" data-ref="offcanvas-start">
+                            <x-ui.drawer position="start" size="md" title="Drawer Start" data-ref="drawer-start">
                                 <x-slot name="trigger">
                                     <x-ui.button @click="open = true">Open Start</x-ui.button>
                                 </x-slot>
 
-                                <p class="text-secondary">This is an offcanvas that slides in from the start (left side).</p>
-                            </x-ui.offcanvas>
+                                <p class="text-secondary">This is a drawer that slides in from the start (left side).</p>
+                            </x-ui.drawer>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
                         <span class="text-sm font-medium text-secondary w-25 shrink-0">Top:</span>
                         <div class="flex-1">
-                            <x-ui.offcanvas position="top" title="Offcanvas Top" data-ref="offcanvas-top">
+                            <x-ui.drawer position="top" title="Drawer Top" data-ref="drawer-top">
                                 <x-slot name="trigger">
                                     <x-ui.button @click="open = true">Open Top</x-ui.button>
                                 </x-slot>
 
-                                <p class="text-secondary">This is an offcanvas that slides down from the top.</p>
-                            </x-ui.offcanvas>
+                                <p class="text-secondary">This is a drawer that slides down from the top.</p>
+                            </x-ui.drawer>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
                         <span class="text-sm font-medium text-secondary w-25 shrink-0">Bottom:</span>
                         <div class="flex-1">
-                            <x-ui.offcanvas position="bottom" title="Offcanvas Bottom" data-ref="offcanvas-bottom">
+                            <x-ui.drawer position="bottom" title="Drawer Bottom" data-ref="drawer-bottom">
                                 <x-slot name="trigger">
                                     <x-ui.button @click="open = true">Open Bottom</x-ui.button>
                                 </x-slot>
 
-                                <p class="text-secondary">This is an offcanvas that slides up from the bottom.</p>
-                            </x-ui.offcanvas>
+                                <p class="text-secondary">This is a drawer that slides up from the bottom.</p>
+                            </x-ui.drawer>
                         </div>
                     </div>
                 </div>
@@ -2118,65 +2148,76 @@
                     <div class="flex items-start gap-default">
                         <span class="text-sm font-medium text-secondary w-25 shrink-0">XS:</span>
                         <div class="flex-1">
-                            <x-ui.offcanvas position="end" size="xs" title="Small Offcanvas" data-ref="offcanvas-xs">
+                            <x-ui.drawer position="end" size="xs" title="Small Drawer" data-ref="drawer-xs">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open XS</x-ui.button>
                                 </x-slot>
 
-                                <p class="text-sm text-secondary">Extra small size offcanvas.</p>
-                            </x-ui.offcanvas>
+                                <p class="text-sm text-secondary">Extra small size drawer.</p>
+                            </x-ui.drawer>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
                         <span class="text-sm font-medium text-secondary w-25 shrink-0">SM:</span>
                         <div class="flex-1">
-                            <x-ui.offcanvas position="end" size="sm" title="Small Offcanvas" data-ref="offcanvas-sm">
+                            <x-ui.drawer position="end" size="sm" title="Small Drawer" data-ref="drawer-sm">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open SM</x-ui.button>
                                 </x-slot>
 
-                                <p class="text-sm text-secondary">Small size offcanvas.</p>
-                            </x-ui.offcanvas>
+                                <p class="text-sm text-secondary">Small size drawer.</p>
+                            </x-ui.drawer>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
                         <span class="text-sm font-medium text-secondary w-25 shrink-0">MD:</span>
                         <div class="flex-1">
-                            <x-ui.offcanvas position="end" size="md" title="Medium Offcanvas" data-ref="offcanvas-md">
+                            <x-ui.drawer position="end" size="md" title="Medium Drawer" data-ref="drawer-md">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open MD</x-ui.button>
                                 </x-slot>
 
-                                <p class="text-sm text-secondary">Medium size offcanvas (default).</p>
-                            </x-ui.offcanvas>
+                                <p class="text-sm text-secondary">Medium size drawer (default).</p>
+                            </x-ui.drawer>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
                         <span class="text-sm font-medium text-secondary w-25 shrink-0">LG:</span>
                         <div class="flex-1">
-                            <x-ui.offcanvas position="end" size="lg" title="Large Offcanvas" data-ref="offcanvas-lg">
+                            <x-ui.drawer position="end" size="lg" title="Large Drawer" data-ref="drawer-lg">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open LG</x-ui.button>
                                 </x-slot>
 
-                                <p class="text-sm text-secondary">Large size offcanvas.</p>
-                            </x-ui.offcanvas>
+                                <p class="text-sm text-secondary">Large size drawer.</p>
+                            </x-ui.drawer>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
                         <span class="text-sm font-medium text-secondary w-25 shrink-0">XL:</span>
                         <div class="flex-1">
-                            <x-ui.offcanvas position="end" size="xl" title="Extra Large Offcanvas" data-ref="offcanvas-xl">
+                            <x-ui.drawer position="end" size="xl" title="Extra Large Drawer" data-ref="drawer-xl">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open XL</x-ui.button>
                                 </x-slot>
 
-                                <p class="text-sm text-secondary">Extra large size offcanvas.</p>
-                            </x-ui.offcanvas>
+                                <p class="text-sm text-secondary">Extra large size drawer.</p>
+                            </x-ui.drawer>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-default">
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">XXL:</span>
+                        <div class="flex-1">
+                            <x-ui.drawer position="end" size="xxl" title="Extra Extra Large Drawer" data-ref="drawer-xxl">
+                                <x-slot name="trigger">
+                                    <x-ui.button size="sm" @click="open = true">Open XXL</x-ui.button>
+                                </x-slot>
+                            </x-ui.drawer>
                         </div>
                     </div>
                 </div>
@@ -2186,52 +2227,52 @@
             <div class="space-y-default">
                 <x-ui.heading :level="3" size="heading-sm">Without Title</x-ui.heading>
 
-                <x-ui.offcanvas position="end" size="md" data-ref="offcanvas-no-title">
+                <x-ui.drawer position="end" size="md" data-ref="drawer-no-title">
                     <x-slot name="trigger">
                         <x-ui.button @click="open = true">Open Without Title</x-ui.button>
                     </x-slot>
 
                     <div class="space-y-default">
                         <x-ui.heading :level="3" size="preamble" class="font-semibold text-primary">Custom Header</x-ui.heading>
-                        <p class="text-secondary">This offcanvas doesn't have a title prop, so you can create your own header structure.</p>
+                        <p class="text-secondary">This drawer doesn't have a title prop, so you can create your own header structure.</p>
                     </div>
-                </x-ui.offcanvas>
+                </x-ui.drawer>
             </div>
 
             <!-- With Footer -->
             <div class="space-y-default">
                 <x-ui.heading :level="3" size="heading-sm">With Footer</x-ui.heading>
 
-                <x-ui.offcanvas position="end" size="md" title="Offcanvas with Footer" data-ref="offcanvas-footer">
+                <x-ui.drawer position="end" size="md" title="Drawer with Footer" data-ref="drawer-footer">
                     <x-slot name="trigger">
-                        <x-ui.button @click="open = true">Open Offcanvas with Footer</x-ui.button>
+                        <x-ui.button @click="open = true">Open Drawer with Footer</x-ui.button>
                     </x-slot>
 
-                    <p class="text-secondary">This offcanvas has a footer with action buttons.</p>
+                    <p class="text-secondary">This drawer has a footer with action buttons.</p>
 
                     <x-slot name="footer">
                         <x-ui.button theme-type="outline" @click="open = false">Cancel</x-ui.button>
                         <x-ui.button theme-color="primary" @click="open = false">Apply</x-ui.button>
                     </x-slot>
-                </x-ui.offcanvas>
+                </x-ui.drawer>
             </div>
         </x-organizers.container>
     </x-organizers.section>
 
     <x-organizers.section>
         <x-organizers.container size="content">
-            <x-ui.heading :level="2" size="heading-lg">Modal</x-ui.heading>
+            <x-ui.heading :level="2" size="heading-lg">Dialog</x-ui.heading>
 
-            <!-- Basic Modal -->
+            <!-- Basic Dialog -->
             <div class="space-y-default">
-                <x-ui.heading :level="3" size="heading-sm">Basic Modal</x-ui.heading>
-                <x-ui.modal size="md" title="Modal Title" data-ref="modal-basic">
+                <x-ui.heading :level="3" size="heading-sm">Basic Dialog</x-ui.heading>
+                <x-ui.dialog size="md" title="Dialog Title" data-ref="dialog-basic">
                     <x-slot name="trigger">
-                        <x-ui.button @click="open = true">Open Modal</x-ui.button>
+                        <x-ui.button @click="open = true">Open Dialog</x-ui.button>
                     </x-slot>
 
-                    <p class="text-secondary">This is a basic modal dialog with a title and content.</p>
-                </x-ui.modal>
+                    <p class="text-secondary">This is a basic dialog with a title and content.</p>
+                </x-ui.dialog>
             </div>
 
             <!-- Sizes -->
@@ -2241,60 +2282,60 @@
                     <div class="flex items-start gap-default">
                         <span class="text-sm font-medium text-secondary w-25 shrink-0">XS:</span>
                         <div class="flex-1">
-                            <x-ui.modal size="xs" title="Small Modal" data-ref="modal-xs">
+                            <x-ui.dialog size="xs" title="Small Dialog" data-ref="dialog-xs">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open XS</x-ui.button>
                                 </x-slot>
-                                <p class="text-sm text-secondary">Extra small size modal.</p>
-                            </x-ui.modal>
+                                <p class="text-sm text-secondary">Extra small size dialog.</p>
+                            </x-ui.dialog>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
                         <span class="text-sm font-medium text-secondary w-25 shrink-0">SM:</span>
                         <div class="flex-1">
-                            <x-ui.modal size="sm" title="Small Modal" data-ref="modal-sm">
+                            <x-ui.dialog size="sm" title="Small Dialog" data-ref="dialog-sm">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open SM</x-ui.button>
                                 </x-slot>
-                                <p class="text-sm text-secondary">Small size modal.</p>
-                            </x-ui.modal>
+                                <p class="text-sm text-secondary">Small size dialog.</p>
+                            </x-ui.dialog>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
                         <span class="text-sm font-medium text-secondary w-25 shrink-0">MD:</span>
                         <div class="flex-1">
-                            <x-ui.modal size="md" title="Medium Modal" data-ref="modal-md">
+                            <x-ui.dialog size="md" title="Medium Dialog" data-ref="dialog-md">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open MD</x-ui.button>
                                 </x-slot>
-                                <p class="text-sm text-secondary">Medium size modal (default).</p>
-                            </x-ui.modal>
+                                <p class="text-sm text-secondary">Medium size dialog (default).</p>
+                            </x-ui.dialog>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
                         <span class="text-sm font-medium text-secondary w-25 shrink-0">LG:</span>
                         <div class="flex-1">
-                            <x-ui.modal size="lg" title="Large Modal" data-ref="modal-lg">
+                            <x-ui.dialog size="lg" title="Large Dialog" data-ref="dialog-lg">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open LG</x-ui.button>
                                 </x-slot>
-                                <p class="text-sm text-secondary">Large size modal.</p>
-                            </x-ui.modal>
+                                <p class="text-sm text-secondary">Large size dialog.</p>
+                            </x-ui.dialog>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
                         <span class="text-sm font-medium text-secondary w-25 shrink-0">XL:</span>
                         <div class="flex-1">
-                            <x-ui.modal size="xl" title="Extra Large Modal" data-ref="modal-xl">
+                            <x-ui.dialog size="xl" title="Extra Large Dialog" data-ref="dialog-xl">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open XL</x-ui.button>
                                 </x-slot>
-                                <p class="text-sm text-secondary">Extra large size modal.</p>
-                            </x-ui.modal>
+                                <p class="text-sm text-secondary">Extra large size dialog.</p>
+                            </x-ui.dialog>
                         </div>
                     </div>
                 </div>
@@ -2303,79 +2344,79 @@
             <!-- Without Title -->
             <div class="space-y-default">
                 <x-ui.heading :level="3" size="heading-sm">Without Title</x-ui.heading>
-                <x-ui.modal size="md" data-ref="modal-no-title">
+                <x-ui.dialog size="md" data-ref="dialog-no-title">
                     <x-slot name="trigger">
                         <x-ui.button @click="open = true">Open Without Title</x-ui.button>
                     </x-slot>
 
                     <div class="space-y-default">
                         <x-ui.heading :level="3" size="preamble" class="font-semibold text-primary">Custom Header</x-ui.heading>
-                        <p class="text-secondary">This modal doesn't have a title prop, so you can create your own header structure.</p>
+                        <p class="text-secondary">This dialog doesn't have a title prop, so you can create your own header structure.</p>
                     </div>
-                </x-ui.modal>
+                </x-ui.dialog>
             </div>
 
             <!-- With Footer -->
             <div class="space-y-default">
                 <x-ui.heading :level="3" size="heading-sm">With Footer</x-ui.heading>
-                <x-ui.modal size="md" title="Modal with Footer" data-ref="modal-footer">
+                <x-ui.dialog size="md" title="Dialog with Footer" data-ref="dialog-footer">
                     <x-slot name="trigger">
-                        <x-ui.button @click="open = true">Open Modal with Footer</x-ui.button>
+                        <x-ui.button @click="open = true">Open Dialog with Footer</x-ui.button>
                     </x-slot>
 
-                    <p class="text-secondary">This modal has a footer with action buttons.</p>
+                    <p class="text-secondary">This dialog has a footer with action buttons.</p>
 
                     <x-slot name="footer">
                         <x-ui.button theme-type="outline" @click="open = false">Cancel</x-ui.button>
                         <x-ui.button theme-color="primary" @click="open = false">Save Changes</x-ui.button>
                     </x-slot>
-                </x-ui.modal>
+                </x-ui.dialog>
             </div>
 
-            <!-- Confirmation Modal -->
+            <!-- Confirmation Dialog -->
             <div class="space-y-default">
-                <x-ui.heading :level="3" size="heading-sm">Confirmation Modal</x-ui.heading>
+                <x-ui.heading :level="3" size="heading-sm">Confirmation Dialog</x-ui.heading>
                 
                 <div class="space-y-relaxed">
                     <!-- Basic Confirmation -->
                     <div>
                         <x-ui.heading :level="4" size="heading-sm">Basic Confirmation</x-ui.heading>
-                        <p class="text-sm text-muted mb-4">A confirmation modal with default Accept/Cancel buttons centered at the bottom.</p>
+                        <p class="text-sm text-muted mb-4">A confirmation dialog with default Accept/Cancel buttons centered at the bottom.</p>
                         
-                        <x-ui.modal 
+                        <x-ui.dialog 
                             confirmation 
                             size="md" 
                             title="Confirm Action" 
-                            data-ref="modal-confirm-basic"
+                            data-ref="dialog-confirm-basic"
                         >
                             <p class="text-secondary">Are you sure you want to proceed with this action?</p>
-                        </x-ui.modal>
+                        </x-ui.dialog>
 
                         <x-ui.button 
-                            onclick="confirmModal('modal-confirm-basic').then(accepted => { if(accepted) { console.log('Action confirmed!'); } else { console.log('Action cancelled.'); } })"
+                            onclick="confirmDialog('dialog-confirm-basic').then(accepted => { if(accepted) { console.log('Action confirmed!'); } else { console.log('Action cancelled.'); } })"
                         >
-                            Open Confirmation Modal
+                            Open Confirmation Dialog
                         </x-ui.button>
                     </div>
 
                     <!-- Custom Labels -->
                     <div>
                         <x-ui.heading :level="4" size="heading-sm">Custom Button Labels</x-ui.heading>
-                        <p class="text-sm text-muted mb-4">Confirmation modal with custom accept and reject button labels.</p>
+                        <p class="text-sm text-muted mb-4">Confirmation dialog with custom accept and reject button labels.</p>
                         
-                        <x-ui.modal 
+                        <x-ui.dialog 
                             confirmation 
                             size="md" 
                             title="Delete Item" 
                             accept-label="Yes, delete it"
                             reject-label="Keep it"
-                            data-ref="modal-confirm-custom"
+                            data-ref="dialog-confirm-custom"
                         >
                             <p class="text-secondary">Are you sure you want to delete this item? This action cannot be undone.</p>
-                        </x-ui.modal>
+                        </x-ui.dialog>
 
                         <x-ui.button 
-                            onclick="confirmModal('modal-confirm-custom').then(accepted => { if(accepted) { console.log('Item deleted!'); } else { console.log('Item kept.'); } })"
+                            onclick="confirmDialog('dialog-confirm-custom').then(accepted => { if(accepted) { console.log('Item deleted!'); } else { console.log('Item kept.'); } })"
                         >
                             Delete Item
                         </x-ui.button>

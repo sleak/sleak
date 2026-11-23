@@ -33,11 +33,11 @@
                     @foreach ($element as $page => $url)
                         <li class="mx-1">
                             @if ($page == $pagi->currentPage())
-                                <x-ui.badge
+                                <x-ui.chip
                                     theme-color="primary"
                                     aria-current="page"
                                     aria-label="{{ __('Page', 'sleak') }} {{ $page }}"
-                                >{{ $page }}</x-ui.badge>
+                                >{{ $page }}</x-ui.chip>
                             @else
                                 <x-ui.link
                                     href="{{ $url }}"

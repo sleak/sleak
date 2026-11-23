@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-11-23T15:33:36+00:00",
+    "generatedAt": "2026-11-23T16:23:15+00:00",
     "schemaVersion": "1.0",
     "components": {
         "accordion": {
@@ -94,54 +94,6 @@
                     "name": "type",
                     "type": "mixed",
                     "default": "info",
-                    "required": false
-                },
-                {
-                    "name": "class",
-                    "type": "mixed",
-                    "default": false,
-                    "required": false
-                }
-            ]
-        },
-        "badge": {
-            "exportName": "Badge",
-            "class": "App\\View\\Components\\Ui\\Badge",
-            "props": [
-                {
-                    "name": "element",
-                    "type": "mixed",
-                    "default": null,
-                    "required": false
-                },
-                {
-                    "name": "size",
-                    "type": "mixed",
-                    "default": "md",
-                    "required": false
-                },
-                {
-                    "name": "themeColor",
-                    "type": "mixed",
-                    "default": "default",
-                    "required": false
-                },
-                {
-                    "name": "themeType",
-                    "type": "mixed",
-                    "default": "solid",
-                    "required": false
-                },
-                {
-                    "name": "pill",
-                    "type": "bool",
-                    "default": false,
-                    "required": false
-                },
-                {
-                    "name": "equilateral",
-                    "type": "bool",
-                    "default": false,
                     "required": false
                 },
                 {
@@ -352,6 +304,60 @@
                     "name": "sizeXl",
                     "type": "mixed",
                     "default": null,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                }
+            ]
+        },
+        "chip": {
+            "exportName": "Chip",
+            "class": "App\\View\\Components\\Ui\\Chip",
+            "props": [
+                {
+                    "name": "element",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "size",
+                    "type": "mixed",
+                    "default": "md",
+                    "required": false
+                },
+                {
+                    "name": "themeColor",
+                    "type": "mixed",
+                    "default": "default",
+                    "required": false
+                },
+                {
+                    "name": "themeType",
+                    "type": "mixed",
+                    "default": "solid",
+                    "required": false
+                },
+                {
+                    "name": "pill",
+                    "type": "bool",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "equilateral",
+                    "type": "bool",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "dot",
+                    "type": "bool",
+                    "default": false,
                     "required": false
                 },
                 {

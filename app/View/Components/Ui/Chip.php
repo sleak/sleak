@@ -2,73 +2,85 @@
 
 namespace App\View\Components\Ui;
 
+use Sleak\Parity\Builders\ConditionBuilder;
 use Sleak\Parity\View\Component as ParityComponent;
 use Sleak\Parity\Component;
 use Sleak\Parity\Node;
 
-class Badge extends ParityComponent
+class Chip extends ParityComponent
 {
     /**
      * Create the component instance.
      */
     public function __construct(
         /**
-         * The badge element.
+         * The chip element.
          *
          * @var string|null
          */
         public $element = null,
 
         /**
-         * The badge size.
+         * The chip size.
          *
          * @var string
          */
         public $size = 'md',
 
         /**
-         * The badge theme color.
+         * The chip theme color.
          *
          * @var string
          */
         public $themeColor = 'default',
 
         /**
-         * The badge theme type: 'solid' (default) or 'light'.
+         * The chip theme type: 'solid' (default) or 'light'.
          *
          * @var string
          */
         public $themeType = 'solid',
 
         /**
-         * The badge pill style.
+         * The chip pill style.
          *
          * @var bool
          */
         public bool $pill = false,
 
         /**
-         * Whether the badge should be equilateral (same width and height).
+         * Whether the chip should be equilateral (same width and height).
          *
          * @var bool
          */
         public bool $equilateral = false,
 
         /**
-         * The badge class.
+         * Show a dot in the text color before the label.
+         *
+         * @var bool
+         */
+        public bool $dot = false,
+
+        /**
+         * The chip class.
          *
          * @var string|false
          */
         public $class = false,
-    ) {}
+    ) {
+        if ($this->equilateral) {
+            $this->dot = false;
+        }
+    }
 
     /**
      * @return array<string, mixed>
      */
     public static function compose(): array
     {
-        return Component::make('badge', tag: 'span')
-            ->classes('inline-flex items-center justify-center font-medium')
+        $schema = Component::make('chip', tag: 'span')
+            ->classes('inline-flex items-center justify-center gap-compact font-medium')
             ->match('pill')
                 ->case(true)->classes('rounded-pill')->end()
                 ->case(false)->classes('rounded-subtle')->end()
@@ -102,9 +114,23 @@ class Badge extends ParityComponent
                 ->case('default', 'light')->classes('bg-subtle text-contrast')->end()
                 ->end()
             ->children([
+                Node::make('dot', tag: 'span')
+                    ->visible('dot')
+                    ->classes('size-1.5 shrink-0 rounded-full bg-current')
+                    ->attr('aria-hidden', 'true')->end(),
+                Node::make('icon', tag: 'span')
+                    ->classes('inline-flex shrink-0 text-current [&_svg]:size-[1em]')
+                    ->slot('icon'),
                 Node::make('content')->fragment()->slot(),
             ])
             ->toSchema();
+
+        $schema['children']['dot']['hidden'] = ConditionBuilder::truthy('equilateral')->toArray();
+        $schema['children']['icon']['hidden'] = ConditionBuilder::any([
+            ConditionBuilder::truthy('dot'),
+            ConditionBuilder::truthy('equilateral'),
+        ]);
+
+        return $schema;
     }
 }
-

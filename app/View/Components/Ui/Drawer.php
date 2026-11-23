@@ -6,24 +6,24 @@ use Roots\Acorn\View\Component;
 use Sleak\Support\ClassFactory;
 use Sleak\Support\AttributeFactory;
 
-class Offcanvas extends Component
+class Drawer extends Component
 {
     /**
      * Name.
      *
      * @var string
      */
-    public $name = 'offcanvas';
+    public $name = 'drawer';
 
     /**
-     * The offcanvas computed html attributes.
+     * The drawer computed html attributes.
      *
      * @var array
      */
     public $attr = [];
 
     /**
-     * The offcanvas title id
+     * The drawer title id
      *
      * @var string
      */
@@ -34,14 +34,14 @@ class Offcanvas extends Component
      */
     public function __construct(
         /**
-         * The offcanvas data ref
+         * The drawer data ref
          *
          * @var string
          */
         public $dataRef = '',
 
         /**
-         * The offcanvas position/align
+         * The drawer position/align
          * 'start', 'end', 'top', 'bottom'
          *
          * @var string
@@ -49,7 +49,7 @@ class Offcanvas extends Component
         public $position = 'end',
 
         /**
-         * The offcanvas size
+         * The drawer size
          * 'xs', 'sm', 'md', 'lg', 'xl'
          *
          * @var string
@@ -57,28 +57,28 @@ class Offcanvas extends Component
         public $size = 'md',
 
         /**
-         * The offcanvas title
+         * The drawer title
          *
          * @var string
          */
         public $title = '',
 
         /**
-         * Disable page scrolling when offcanvas is open
+         * Disable page scrolling when drawer is open
          *
          * @var bool
          */
         public $noscroll = true,
 
         /**
-         * Automatically focus first element when offcanvas opens
+         * Automatically focus first element when drawer opens
          *
          * @var bool
          */
         public $autofocus = true,
 
         /**
-         * The offcanvas custom attributes.
+         * The drawer custom attributes.
          *
          * @var array
          */
@@ -92,9 +92,7 @@ class Offcanvas extends Component
     {
         $classes = new ClassFactory();
 
-        // Base offcanvas wrapper classes
-        $classes->apply('offcanvas-wrapper');
-        $classes->apply('leading-0');
+        $classes->apply('drawer-wrapper');
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
@@ -105,7 +103,6 @@ class Offcanvas extends Component
 
         if ($this->dataRef) {
             $attr->add('data-ref', $this->dataRef);
-            $attr->add('id', $this->dataRef);
         }
 
         return $attr->toArray();
@@ -116,7 +113,7 @@ class Offcanvas extends Component
      *
      * @return string
      */
-    public function titleId():string
+    public function titleId(): string
     {
         return $this->dataRef . '-title';
     }
@@ -128,6 +125,6 @@ class Offcanvas extends Component
      */
     public function render()
     {
-        return $this->view('components.ui.offcanvas');
+        return $this->view('components.ui.drawer');
     }
 }
