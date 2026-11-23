@@ -24,7 +24,6 @@ function slugify(str) {
 export default function Edit({ attributes, setAttributes, context }) {
     const { id, label } = attributes;
     const resolvedId = id || slugify(label) || 'tab-item';
-    const baseId = slugify(resolvedId) || 'tab-item';
     const activeTabId = context?.['sleak/activeTabId'] || '';
     const isActive = ! activeTabId || activeTabId === resolvedId;
 
@@ -53,8 +52,7 @@ export default function Edit({ attributes, setAttributes, context }) {
 
             <TabItem
                 id={resolvedId}
-                panelId={`tab-panel-${baseId}`}
-                tabId={`tab-${baseId}`}
+                active={isActive}
                 blockProps={blockProps}
             >
                 <InnerBlocks

@@ -11,6 +11,7 @@ import { __ } from '@wordpress/i18n';
 import { PanelBody, TextControl } from '@wordpress/components';
 import CircleSwatchPicker from '@gutenberg/shared/CircleSwatchPicker';
 import { Tabs } from '@parity/components';
+import { selectionTablistProps, useSelection } from '@parity/runtime';
 
 const ALLOWED_BLOCKS = ['sleak/tab-item'];
 const template = [
@@ -39,6 +40,19 @@ const activeBase = 'inline-flex shrink-0 items-center gap-compact px-5 py-3 roun
 const inactiveBase = 'inline-flex shrink-0 items-center gap-compact font-medium text-primary cursor-pointer underline underline-offset-3 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-subtle focus-visible:ring-offset-0 py-3 rounded-subtle transition-colors duration-150';
 const tablistBase = 'flex items-center gap-relaxed py-3 overflow-x-auto';
 
+function slugify(str) {
+    if (!str || typeof str !== 'string') {
+        return '';
+    }
+
+    return str
+        .toLowerCase()
+        .trim()
+        .replace(/[^\w\s-]/g, '')
+        .replace(/[\s_-]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+}
+
 export default function Edit({ attributes, setAttributes, clientId }) {
     const { themeColor, className, defaultTab } = attributes;
 
@@ -64,12 +78,17 @@ export default function Edit({ attributes, setAttributes, clientId }) {
     );
 
     const tabItems = innerBlocks.filter((block) => block.name === 'sleak/tab-item');
-    const tabList = tabItems.map((block) => ({
-        block,
-        clientId: block.clientId,
-        id: block.attributes?.id || block.clientId,
-        label: block.attributes?.label || ''
-    }));
+    const tabList = tabItems.map((block) => {
+        const label = block.attributes?.label || '';
+        const id = block.attributes?.id || slugify(label) || 'tab-item';
+
+        return {
+            block,
+            clientId: block.clientId,
+            id,
+            label,
+        };
+    });
 
     const activeTabId = defaultTab || (tabList[0]?.id ?? null);
     const prevTabCountRef = useRef(tabList.length);
@@ -90,9 +109,11 @@ export default function Edit({ attributes, setAttributes, clientId }) {
         prevTabCountRef.current = tabList.length;
     }, [tabList.length]);
 
-    const setActiveTab = (tabId) => {
-        setAttributes({ defaultTab: tabId });
-    };
+    const { select, optionProps } = useSelection({
+        component: 'tabs',
+        attributes: { defaultTab: activeTabId },
+        setAttributes,
+    });
 
     const updateTabLabel = (blockClientId, newLabel) => {
         const item = tabList.find((t) => t.clientId === blockClientId);
@@ -108,25 +129,19 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
     const tablist = (
         <div
-            role={tabList.length > 0 ? 'tablist' : undefined}
+            {...(tabList.length > 0 ? selectionTablistProps('tabs') : {})}
             aria-label={tabList.length > 0 ? __('Tabs', 'sleak') : undefined}
             className={tablistBase}
         >
             {tabList.map((tab) => {
-                const tabSlug = String(tab.id).replace(/\s+/g, '-').toLowerCase();
                 const isActive = tab.id === activeTabId;
                 return (
                     <button
                         key={tab.id}
-                        type="button"
-                        id={`tab-${tabSlug}`}
-                        role="tab"
-                        aria-selected={isActive ? 'true' : 'false'}
-                        aria-controls={`tab-panel-${tabSlug}`}
-                        tabIndex={isActive ? 0 : -1}
+                        {...optionProps(tab.id)}
                         className={isActive ? activeClasses : inactiveBase}
-                        onClick={() => setActiveTab(tab.id)}
-                        onFocus={() => setActiveTab(tab.id)}
+                        onClick={() => select(tab.id)}
+                        onFocus={() => select(tab.id)}
                     >
                         <RichText
                             tagName="span"

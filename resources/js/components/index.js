@@ -1,6 +1,7 @@
 import focus from '@alpinejs/focus';
 import mask from '@alpinejs/mask';
 import collapse from '@alpinejs/collapse';
+import { parityInteractions } from '@parity/alpine';
 import { register, registry } from '@core/alpine/registry.js';
 import { descriptor as header } from '@core/header.js';
 import { descriptor as themeSwitcher } from '@components/ui/themeSwitcher.js';
@@ -9,8 +10,6 @@ import { descriptor as modal } from '@components/ui/modal.js';
 import { descriptor as combobox } from '@components/forms/combobox.js';
 import { descriptor as dropdown } from '@components/ui/dropdown.js';
 import { descriptor as segment } from '@components/ui/segment.js';
-import { descriptor as accordion } from '@components/organizers/accordion.js';
-import { descriptor as tabs } from '@components/organizers/tabs.js';
 import { descriptor as video } from '@components/content/video.js';
 import { descriptor as carousel } from '@components/organizers/carousel.js';
 import { descriptor as imageSlider } from '@components/content/imageSlider.js';
@@ -19,6 +18,7 @@ import { descriptor as smoothScroll } from '@core/smoothScroll.js';
 registry.plugin(focus);
 registry.plugin(mask);
 registry.plugin(collapse);
+registry.plugin(parityInteractions);
 
 [
     header,
@@ -28,8 +28,6 @@ registry.plugin(collapse);
     combobox,
     dropdown,
     segment,
-    accordion,
-    tabs,
     video,
     carousel,
     imageSlider,

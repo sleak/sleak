@@ -32,11 +32,15 @@ class AccordionItem extends ParityComponent
         $iconClasses = 'size-5 shrink-0 transition-transform duration-200 motion-reduce:transition-none text-current';
 
         return Component::make('accordion-item', tag: 'div')
-            ->classes('relative')
+            ->classes('group relative')
             ->attrs([
                 'data-accordion-item' => '',
                 'data-component' => 'accordion-item',
             ])
+            ->interaction('disclosure', name: 'item')
+                ->state('open')
+                ->group('accordion')
+                ->end()
             ->match('boxed')
                 ->case(true)->classes('overflow-hidden border border-border-subtle bg-page text-primary first:rounded-t-large last:rounded-b-large first:border-t last:border-b -mt-px first:mt-0 contrast-more:border-contrast')->end()
                 ->case(false)->classes('bg-transparent text-primary')->end()
@@ -48,25 +52,17 @@ class AccordionItem extends ParityComponent
                     ->attr('itemtype', 'https://schema.org/Question')
                     ->end()
                 ->end()
-            ->attr('x-init', "registerItem('{panel}', true)")->when('open')->end()
-            ->attr('x-init', "registerItem('{panel}', false)")->unless('open')->end()
             ->children([
                 Node::make('trigger', tag: 'button')
-                    ->uniqueId('trigger')
-                    ->attrs(['type' => 'button'])
+                    ->participates('trigger', 'item')
                     ->classes($triggerBase)
                     ->match('boxed')
                         ->case(true)->classes('px-5 py-4 text-secondary bg-page hover:bg-subtle focus-visible:ring-2')->end()
                         ->case(false)->classes('px-0 py-3 text-secondary hover:text-primary focus-visible:ring-offset-0')->end()
                         ->end()
-                    ->attr('aria-controls')->idRef('panel')->end()
-                    ->attr('aria-expanded', 'true')->when('open')->end()
-                    ->attr('aria-expanded', 'false')->unless('open')->end()
-                    ->xOn('click', "toggle('{panel}')")
-                    ->xBind('aria-expanded', "isOpen('{panel}') ? 'true' : 'false'")
                     ->match('boxed')
-                        ->case(true)->attr('x-bind:class', "{ 'font-bold text-primary !bg-subtle': isOpen('{panel}') }")->end()
-                        ->case(false)->attr('x-bind:class', "{ 'font-bold text-primary': isOpen('{panel}') }")->end()
+                        ->case(true)->classes('group-data-[parity-open=true]:font-bold group-data-[parity-open=true]:text-primary group-data-[parity-open=true]:!bg-subtle')->end()
+                        ->case(false)->classes('group-data-[parity-open=true]:font-bold group-data-[parity-open=true]:text-primary')->end()
                         ->end()
                     ->children([
                         Node::make('title', tag: 'span')
@@ -74,15 +70,13 @@ class AccordionItem extends ParityComponent
                             ->attr('itemprop', 'name')->when('faq')->end()
                             ->richText('title', __('Accordion item title...', 'sleak'), []),
                         Node::make('icon', tag: 'span')
-                            ->classes($iconClasses)
+                            ->classes($iconClasses.' group-data-[parity-open=true]:rotate-180')
                             ->attrs(['aria-hidden' => 'true'])
-                            ->xBind('class', "{ 'rotate-180': isOpen('{panel}') }")
                             ->component('heroicon-o-chevron-down')->end(),
                     ]),
                 Node::make('panel', tag: 'div')
-                    ->uniqueId('panel')
-                    ->attrs(['role' => 'region'])
-                    ->attr('aria-labelledby')->idRef('trigger')->end()
+                    ->participates('panel', 'item')
+                    ->attrs(['data-parity-collapse' => true])
                     ->classes('accordion-panel w-full')
                     ->match('boxed')
                         ->case(true)->classes('px-5 pt-0')->end()
@@ -95,9 +89,6 @@ class AccordionItem extends ParityComponent
                             ->attr('itemtype', 'https://schema.org/Answer')
                             ->end()
                         ->end()
-                    ->xCloak()
-                    ->xShow("isOpen('{panel}')")
-                    ->attrs(['x-collapse' => true])
                     ->children([
                         Node::make('inner', tag: 'div')
                             ->classes('leading-relaxed space-y-default space-nested-y-default')

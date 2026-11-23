@@ -214,6 +214,10 @@
 @source inline("grid-cols-8");
 @source inline("grid-cols-9");
 @source inline("group");
+@source inline("group-data-[parity-open=true]:!bg-subtle");
+@source inline("group-data-[parity-open=true]:font-bold");
+@source inline("group-data-[parity-open=true]:rotate-180");
+@source inline("group-data-[parity-open=true]:text-primary");
 @source inline("group-focus-within:[&_.wp-block-heading]:underline");
 @source inline("group-hover:[&_.wp-block-heading]:underline");
 @source inline("group-hover:scale-105");

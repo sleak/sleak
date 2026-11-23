@@ -4,9 +4,10 @@ import { PanelBody, ToggleControl } from '@wordpress/components';
 import { useInstanceId } from '@wordpress/compose';
 import { useDispatch, useSelect } from '@wordpress/data';
 import { AccordionItem } from '@parity/components';
+import { useDisclosure } from '@parity/runtime';
 
 export default function Edit({ attributes, setAttributes, context, clientId }) {
-    const { title, open, boxed } = attributes;
+    const { title, boxed } = attributes;
     const single = context?.['sleak/accordionSingle'] ?? false;
     const instanceId = useInstanceId(Edit, 'accordion-item');
 
@@ -26,15 +27,14 @@ export default function Edit({ attributes, setAttributes, context, clientId }) {
         [clientId]
     );
 
-    const setOpen = (nextOpen) => {
-        setAttributes({ open: nextOpen });
-
-        if (nextOpen && single && siblingClientIds.length > 0) {
-            siblingClientIds.forEach((siblingId) => {
-                updateBlockAttributes(siblingId, { open: false });
-            });
-        }
-    };
+    const { open, setOpen, toggle } = useDisclosure({
+        component: 'accordion-item',
+        attributes,
+        setAttributes,
+        exclusive: single,
+        siblingClientIds,
+        updateBlockAttributes,
+    });
 
     const blockProps = useBlockProps({
         className: open ? 'is-open' : undefined,
@@ -52,7 +52,7 @@ export default function Edit({ attributes, setAttributes, context, clientId }) {
             }
 
             event.preventDefault();
-            setOpen(!open);
+            toggle();
         },
     });
 

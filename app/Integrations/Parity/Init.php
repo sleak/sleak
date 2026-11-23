@@ -11,7 +11,7 @@ class Init extends ServiceProvider
         Transforms::register();
 
         // Dual-driver: keep editor.alpine = suppress (package default).
-        // Frontend Alpine owns published interaction; Gutenberg uses React /
-        // block attributes / context. Do not emit Alpine attrs into the canvas.
+        // Published pages run @parity/alpine. The canvas boots that plugin for
+        // server-rendered HTML and skips roots marked data-parity-owner="react".
     }
 }

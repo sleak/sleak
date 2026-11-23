@@ -1,4 +1,4 @@
-/* Dual-driver: React/block attrs own open state; Alpine x-show is suppressed. */
+/* Dual-driver: React block attributes own open state. The Alpine plugin skips this root. */
 .wp-block-sleak-accordion-item:not(.is-open) .accordion-panel {
     display: none;
 }

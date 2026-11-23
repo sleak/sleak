@@ -14,8 +14,6 @@ class Tabs extends ParityComponent
 
     public string $activeTabId = '';
 
-    public string $alpineData = '';
-
     public string $activeClasses = '';
 
     public string $inactiveClasses = '';
@@ -52,11 +50,6 @@ class Tabs extends ParityComponent
             $tab['iconHtml'] = $this->resolveIcon($tab['icon'] ?? null);
         }
         unset($tab);
-
-        $this->alpineData = 'tabs('.json_encode([
-            'tabIds' => $this->tabIds,
-            'initial' => $this->activeTabId,
-        ], JSON_THROW_ON_ERROR).')';
     }
 
     /**
@@ -139,7 +132,9 @@ class Tabs extends ParityComponent
     {
         return Component::make('tabs', tag: 'nav')
             ->attr('data-component', 'tabs')->end()
-            ->attr('x-data')->from('alpineData')->end()
+            ->interaction('selection', name: 'tabs')
+                ->state('defaultTab')
+                ->end()
             ->children([
                 Node::make('tablist')->fragment()->slot('tablist'),
                 Node::make('panels', tag: 'div')
