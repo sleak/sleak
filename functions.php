@@ -44,13 +44,13 @@ Application::configure()
 
 /*
 |--------------------------------------------------------------------------
-| Register Sage Theme Files
+| Register Sleak Theme Files
 |--------------------------------------------------------------------------
 |
-| Out of the box, Sage ships with categorically named theme files
+| Out of the box, Sleak ships with categorically named theme files
 | containing common functionality and setup to be bootstrapped with your
 | theme. Simply add (or remove) files from the array below to change what
-| is registered alongside Sage.
+| is registered alongside Sleak.
 |
 */
 
