@@ -94,6 +94,12 @@ The `app/` folder contains all autoloading classes organized by namespace:
   - `Breadcrumbs.php` - Breadcrumb trail
   - `RouteMeta.php` - Document title and meta tags for named Laravel routes
 
+##### `App\View\Navigation`
+- **Location**: `app/View/Navigation/`
+- **Purpose**: Menu preparation that is not a Blade component
+- **Classes**:
+  - `MenuItemEntityEnrichment.php` - Copies icon and color from the linked entity onto a menu item
+
 ##### `App\View\Composers`
 - **Location**: `app/View/Composers/`
 - **Purpose**: Provides data to views
@@ -114,7 +120,7 @@ The `app/` folder contains all autoloading classes organized by namespace:
 
 #### `App\Utilities`
 - **Location**: `app/Utilities/`
-- **Purpose**: Theme utilities that stay with WordPress: `MenuItemModelEnrichment`. Query classes live in `sleak/query` (`Sleak\Query`).
+- **Purpose**: Theme utilities that need WordPress. The folder is added with the first utility.
 - **Shared helpers**: `AttributeFactory`, `ClassFactory`, `InlineStyleFactory`, `Color`, `Slug`, and `General` live in `sleak/support` (`Sleak\Support`). See [docs/migrating-to-3.3.md](docs/migrating-to-3.3.md).
 
 #### `App\Integrations`
@@ -432,6 +438,7 @@ wp acorn acf:field ExampleField
 - Admin code → `App\Admin`
 - Theme setup → `app/theme.php`
 - View chrome → `App\View\Chrome` (`Header`, `Breadcrumbs`, `RouteMeta`)
+- Menu preparation → `App\View\Navigation` (`MenuItemEntityEnrichment`)
 - View components → `App\View\Components\{Category}`
 - Features → `App\Features\{Name}`
 - Shared helpers → `sleak/support` (`Sleak\Support`)

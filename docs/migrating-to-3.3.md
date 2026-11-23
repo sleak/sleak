@@ -27,7 +27,7 @@ composer require sleak/support:^1.0
 
 This theme's `composer.json` also has a path repository for local development, pinned to `1.0.0`, pointing at `Packages/support` next to the Valet directory. Publishing `sleak/support` to Packagist is a separate step. Until that publish, `composer install` in CI needs the same checkout path, or the path repository removed once Packagist has the tag.
 
-`PostQuery`, `PostFactory`, `TaxonomyFactory`, and `MenuItemModelEnrichment` stay in `app/Utilities`. `Color` is `Sleak\Support\Color`. `ClassFactory::get()` still calls WordPress `esc_attr()`.
+`PostQuery`, `PostFactory`, and `TaxonomyFactory` stayed in `app/Utilities` until they moved to `sleak/query`. `MenuItemEntityEnrichment` lives in `App\View\Navigation`. `Color` is `Sleak\Support\Color`. `ClassFactory::get()` still calls WordPress `esc_attr()`.
 
 Parity keeps its own factories. The differences are written up in the support package's `docs/parity-overlap.md`. Converging them waits until the remaining Acorn components use `compose()`.
 

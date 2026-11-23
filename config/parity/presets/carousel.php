@@ -3,26 +3,15 @@
 return [
     /*
     |--------------------------------------------------------------------------
-    | Carousel Slide Base Classes
+    | Slide size
     |--------------------------------------------------------------------------
     |
-    | Base classes applied to all carousel slides.
+    | Maps carousel slide size values to flex-basis utilities.
+    | responsive names the breakpoint key for each prop.
     |
     */
 
-    'base' => 'min-w-0 px-2',
-
-    /*
-    |--------------------------------------------------------------------------
-    | Carousel Slide Size Classes
-    |--------------------------------------------------------------------------
-    |
-    | Maps size values to Tailwind flex-[0_0_X%] classes.
-    | All breakpoints are nested under the main 'size' key.
-    |
-    */
-
-    'size' => [
+    'slideSize' => [
         'base' => [
             25 => 'flex-[0_0_25%]',
             33 => 'flex-[0_0_33.333%]',
@@ -91,4 +80,3 @@ return [
         ],
     ],
 ];
-

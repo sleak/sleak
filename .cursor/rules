@@ -78,7 +78,7 @@ rules:
                     livewire: "App\\Livewire - Livewire component controllers"
                     components: "App\\View\\Components - Laravel Blade component controllers, organized by namespace"
                     composers: "App\\View\\Composers - Provides data to views for post types and archives"
-                    utilities: "App\\Utilities - Global theme utilities (AttributeFactory, ClassFactory, etc.)"
+                    utilities: "App\\Utilities - Theme utilities that need WordPress. Add the folder when the first utility arrives. Shared helpers live in sleak/support."
                     support: "App\\Support - Laravel extensions (e.g., PostCollection)"
                     integrations: "App\\Integrations - Third-party integrations, registered in IntegrationsServiceProvider"
                     posttypes: "App\\PostTypes - Custom post types extending BasePostType"

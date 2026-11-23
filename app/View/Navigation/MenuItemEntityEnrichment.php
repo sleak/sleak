@@ -1,23 +1,21 @@
 <?php
 
-namespace App\Utilities;
+namespace App\View\Navigation;
 
 use App\Taxonomies\Category;
 use App\Taxonomies\Tag;
 use App\PostTypes\Page;
 
 /**
- * Service for enriching menu items with icon and color from their associated models.
- * 
- * This service extracts icon and color from taxonomy terms or post types
- * that are linked to menu items. It only sets values if they don't already exist,
- * ensuring ACF overrides take precedence.
+ * Copies icon and color from the linked post or term entity onto a menu item.
+ *
+ * Existing values stay, so field overrides win.
  */
-class MenuItemModelEnrichment
+class MenuItemEntityEnrichment
 {
     /**
-     * Recursively enrich menu items with icon and color from their models.
-     * 
+     * Recursively enrich menu items with icon and color from their entities.
+     *
      * @param array $menuItems Menu items array (will be modified)
      * @return array
      */
@@ -44,9 +42,9 @@ class MenuItemModelEnrichment
     }
 
     /**
-     * Enrich a single menu item with icon and color from its model.
+     * Enrich a single menu item with icon and color from its entity.
      * Only sets values if they don't already exist.
-     * 
+     *
      * @param object $menuItem Menu item object (will be modified)
      * @return void
      */
@@ -61,29 +59,29 @@ class MenuItemModelEnrichment
             return;
         }
 
-        // Resolve to model
-        $model = static::resolveModel($objectType, $objectId, $menuItemType);
+        // Resolve to entity
+        $entity = static::resolveEntity($objectType, $objectId, $menuItemType);
 
-        if (!$model) {
+        if (!$entity) {
             return;
         }
 
-        // Extract icon if model has icon() method and menu item doesn't have icon
+        // Extract icon if entity has icon() method and menu item doesn't have icon
         if (!isset($menuItem->icon) || empty($menuItem->icon)) {
-            if (method_exists($model, 'icon')) {
+            if (method_exists($entity, 'icon')) {
                 /** @var mixed $icon */
-                $icon = call_user_func([$model, 'icon']);
+                $icon = call_user_func([$entity, 'icon']);
                 if ($icon !== null && $icon !== '') {
                     $menuItem->icon = (string) $icon;
                 }
             }
         }
 
-        // Extract color if model has color() method and menu item doesn't have color
+        // Extract color if entity has color() method and menu item doesn't have color
         if (!isset($menuItem->color) || empty($menuItem->color)) {
-            if (method_exists($model, 'color')) {
+            if (method_exists($entity, 'color')) {
                 /** @var mixed $color */
-                $color = call_user_func([$model, 'color']);
+                $color = call_user_func([$entity, 'color']);
                 if ($color !== null && $color !== '') {
                     $menuItem->color = (string) $color;
                 }
@@ -92,13 +90,13 @@ class MenuItemModelEnrichment
     }
 
     /**
-     * Resolve object type and ID to a model instance.
-     * 
+     * Resolve object type and ID to an entity instance.
+     *
      * @param string $objectType Object type (taxonomy slug or post type)
      * @param int $objectId Object ID (term ID or post ID)
-     * @return object|null Model instance or null
+     * @return object|null Entity instance or null
      */
-    protected static function resolveModel(string $objectType, int $objectId, string $menuItemType): ?object
+    protected static function resolveEntity(string $objectType, int $objectId, string $menuItemType): ?object
     {
         // Handle WordPress built-in category taxonomy
         if ($objectType === 'category') {

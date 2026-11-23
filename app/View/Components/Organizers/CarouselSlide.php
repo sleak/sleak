@@ -2,33 +2,12 @@
 
 namespace App\View\Components\Organizers;
 
-use Roots\Acorn\View\Component;
-use Sleak\Support\ClassFactory;
-use Sleak\Support\AttributeFactory;
+use Sleak\Parity\Component;
+use Sleak\Parity\Node;
+use Sleak\Parity\View\Component as ParityComponent;
 
-class CarouselSlide extends Component
+class CarouselSlide extends ParityComponent
 {
-    /**
-     * Name.
-     *
-     * @var string
-     */
-    public $name = 'carousel-slide';
-
-    /**
-     * The carousel slide computed html attributes.
-     *
-     * @var array
-     */
-    public $attr = [];
-
-    /**
-     * The carousel slide config.
-     *
-     * @var array
-     */
-    protected $config;
-
     /**
      * Create the component instance.
      */
@@ -41,98 +20,59 @@ class CarouselSlide extends Component
         public $element = 'div',
 
         /**
-         * The carousel slide size
+         * The carousel slide size.
          *
-         * @var integer|null
+         * @var int|string|null
          */
         public $size = null,
 
         /**
-         * The carousel slide size sm
+         * The carousel slide size sm.
          *
-         * @var integer|null
+         * @var int|string|null
          */
         public $sizeSm = null,
 
         /**
-         * The carousel slide size md
+         * The carousel slide size md.
          *
-         * @var integer|null
+         * @var int|string|null
          */
         public $sizeMd = null,
 
         /**
-         * The carousel slide size lg
+         * The carousel slide size lg.
          *
-         * @var integer|null
+         * @var int|string|null
          */
         public $sizeLg = null,
 
         /**
-         * The carousel slide size xl
+         * The carousel slide size xl.
          *
-         * @var integer|null
+         * @var int|string|null
          */
         public $sizeXl = null,
 
         /**
-         * The carousel slide class
+         * Optional additional classes.
          *
-         * @var integer|false
+         * @var string|false
          */
         public $class = false,
-    ) {
-        $this->config = config('components.carousel-slide', []);
-        $this->attr = $this->buildAttributes();
-    }
-
-    public function buildAttributes()
-    {
-        $classes = new ClassFactory();
-
-        // Base class
-        if (isset($this->config['base'])) {
-            $classes->apply($this->config['base']);
-        }
-
-        // Size
-        if ($this->size !== null && isset($this->config['size']['base'][$this->size])) {
-            $classes->apply($this->config['size']['base'][$this->size]);
-        }
-
-        // Responsive sizes
-        if (isset($this->config['size']['responsive'])) {
-            foreach ($this->config['size']['responsive'] as $prop => $breakpoint) {
-                $value = $this->$prop;
-                if ($value !== null && isset($this->config['size'][$breakpoint][$value])) {
-                    $classes->apply($this->config['size'][$breakpoint][$value]);
-                }
-            }
-        }
-
-        // Class
-        if ($this->class) {
-            $classes->add($this->class);
-        }
-
-        $attr = new AttributeFactory();
-        $attr->add('class', $classes->get());
-
-        if ($this->name) {
-            $attr->add('data-component', $this->name);
-        }
-
-        return $attr->toArray();
-    }
+    ) {}
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return \Illuminate\View\View|string
+     * @return array<string, mixed>
      */
-    public function render()
+    public static function compose(): array
     {
-        return $this->view('components.organizers.carousel-slide');
+        return Component::make('carousel-slide', tag: 'div')
+            ->classes('min-w-0 px-2')
+            ->preset('slideSize', 'size')
+            ->children([
+                Node::make('content')->fragment()->slot(),
+            ])
+            ->toSchema();
     }
 }
-

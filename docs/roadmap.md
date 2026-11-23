@@ -173,7 +173,7 @@ Theme still owns infrastructure, but contradictions and dead weight go away. Fea
 ### Parity track (theme)
 
 - [ ] Continue migrating remaining components to schema-only `compose()` (moved to 3.3)
-- [x] `config/components/*` stays. `vertical-menu`, `table-of-contents`, and `carousel-slide` still read those files.
+- [x] `config/components` is gone. Carousel slide sizes live in the `slideSize` Parity preset. Vertical menu class strings live in `VerticalMenu`.
 - [x] Keep `parity:doctor` green in theme CI
 
 ### Core namespace

@@ -50,9 +50,9 @@
 
     /* Container roles. Four widths, and the same four at half width. */
     --container-prose: var(--container-3xl);
-    --container-content: var(--container-5xl);
-    --container-page: var(--container-7xl);
-    --container-wide: var(--container-8xl);
+    --container-content: var(--container-6xl);
+    --container-page: var(--container-8xl);
+    --container-wide: var(--container-9xl);
     --container-half-prose: calc(var(--container-prose) / 2);
     --container-half-content: calc(var(--container-content) / 2);
     --container-half-page: calc(var(--container-page) / 2);
@@ -287,42 +287,42 @@
     --brand-primary-faint: var(--palette-fuchsia-950);
     --brand-primary-subtle: var(--palette-fuchsia-900);
     --brand-primary: var(--palette-fuchsia-400);
-    --brand-primary-deep: var(--palette-fuchsia-500);
+    --brand-primary-deep: var(--palette-fuchsia-300);
     --brand-primary-darker: var(--palette-fuchsia-50);
 
     /* Brand secondary. */
     --brand-secondary-faint: var(--palette-sky-950);
     --brand-secondary-subtle: var(--palette-sky-950);
     --brand-secondary: var(--palette-sky-400);
-    --brand-secondary-deep: var(--palette-sky-500);
+    --brand-secondary-deep: var(--palette-sky-300);
     --brand-secondary-darker: var(--palette-sky-50);
 
     /* Brand success. */
     --brand-success-faint: var(--palette-green-950);
     --brand-success-subtle: var(--palette-green-950);
     --brand-success: var(--palette-green-400);
-    --brand-success-deep: var(--palette-green-500);
+    --brand-success-deep: var(--palette-green-300);
     --brand-success-darker: var(--palette-green-100);
 
     /* Brand warning. */
     --brand-warning-faint: var(--palette-orange-950);
     --brand-warning-subtle: var(--palette-orange-950);
     --brand-warning: var(--palette-orange-400);
-    --brand-warning-deep: var(--palette-orange-500);
+    --brand-warning-deep: var(--palette-orange-300);
     --brand-warning-darker: var(--palette-orange-100);
 
     /* Brand info. */
     --brand-info-faint: var(--palette-blue-950);
     --brand-info-subtle: var(--palette-blue-950);
     --brand-info: var(--palette-blue-400);
-    --brand-info-deep: var(--palette-blue-500);
+    --brand-info-deep: var(--palette-blue-300);
     --brand-info-darker: var(--palette-blue-50);
 
     /* Brand error. */
     --brand-error-faint: var(--palette-red-950);
     --brand-error-subtle: var(--palette-red-950);
     --brand-error: var(--palette-red-400);
-    --brand-error-deep: var(--palette-red-500);
+    --brand-error-deep: var(--palette-red-300);
     --brand-error-darker: var(--palette-red-50);
 
     /* Default button. */
@@ -512,10 +512,10 @@ html.dark .default {
     --spacing-large: calc(var(--spacing) * 12);
 
     --max-width-prose: var(--container-prose);
-    --container-prose: var(--container-3xl);
-    --container-content: var(--container-5xl);
-    --container-page: var(--container-7xl);
-    --container-wide: var(--container-8xl);
+    --container-prose: var(--container-prose);
+    --container-content: var(--container-content);
+    --container-page: var(--container-page);
+    --container-wide: var(--container-wide);
     --container-half-prose: calc(var(--container-prose) / 2);
     --container-half-content: calc(var(--container-content) / 2);
     --container-half-page: calc(var(--container-page) / 2);

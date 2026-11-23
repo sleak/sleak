@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-11-23T14:07:03+00:00",
+    "generatedAt": "2026-11-23T15:33:36+00:00",
     "schemaVersion": "1.0",
     "components": {
         "accordion": {
@@ -310,6 +310,54 @@
                     "name": "class",
                     "type": "mixed",
                     "default": null,
+                    "required": false
+                }
+            ]
+        },
+        "carousel-slide": {
+            "exportName": "CarouselSlide",
+            "class": "App\\View\\Components\\Organizers\\CarouselSlide",
+            "props": [
+                {
+                    "name": "element",
+                    "type": "mixed",
+                    "default": "div",
+                    "required": false
+                },
+                {
+                    "name": "size",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "sizeSm",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "sizeMd",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "sizeLg",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "sizeXl",
+                    "type": "mixed",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "class",
+                    "type": "mixed",
+                    "default": false,
                     "required": false
                 }
             ]

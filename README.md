@@ -82,9 +82,9 @@ themes/sleak/   # → Root of your Sleak based theme
 │   │   ├── AdminServiceProvider.php
 │   │   ├── IntegrationsServiceProvider.php
 │   │   └── FeaturesServiceProvider.php
-│   ├── Utilities/                  # → WordPress-bound helpers (menus)
 │   └── View/                       # → View components and composers
 │       ├── Chrome/                 # → Header, breadcrumbs
+│       ├── Navigation/             # → Menu preparation (not Blade components)
 │       ├── Components/             # → Blade component controllers
 │       │   ├── UI/                 # → UI components (Button, Modal, etc.)
 │       │   ├── Forms/              # → Form components (Input, Select, etc.)
@@ -179,6 +179,12 @@ The `app/` folder contains all autoloading classes organized by namespace. Each 
 - `Breadcrumbs.php` - Breadcrumb trail
 - `RouteMeta.php` - Document title and meta tags for named Laravel routes
 
+#### `App\View\Navigation`
+**Location**: `app/View/Navigation/`  
+**Purpose**: Menu preparation that is not a Blade component  
+**Classes**:
+- `MenuItemEntityEnrichment.php` - Copies icon and color from the linked entity onto a menu item
+
 #### `App\Features`
 **Location**: `app/Features/{Name}/`  
 **Purpose**: A self-contained product feature. Search and TableOfContents are the references.  
@@ -224,10 +230,6 @@ Feature Livewire classes live inside the feature. Search is `app/Features/Search
 ```blade
 <livewire:search />
 ```
-
-#### `App\Utilities`
-**Location**: `app/Utilities/`  
-**Purpose**: Theme utilities that stay with WordPress (`MenuItemModelEnrichment`). Query classes are `Sleak\Query` in `sleak/query`.
 
 `AttributeFactory`, `ClassFactory`, `InlineStyleFactory`, `Color`, `Slug`, and `General` are `Sleak\Support` in the `sleak/support` package. See [docs/migrating-to-3.3.md](docs/migrating-to-3.3.md).
 
@@ -608,9 +610,9 @@ wp acorn acf:field ProductFields
 - Admin code → `App\Admin`
 - Theme setup → `app/theme.php`
 - View chrome → `App\View\Chrome` (`Header`, `Breadcrumbs`, `RouteMeta`)
+- Menu preparation → `App\View\Navigation` (`MenuItemEntityEnrichment`)
 - View components → `App\View\Components\{Category}`
 - Features → `App\Features\{Name}`
-- Utilities → `App\Utilities`
 - Integrations → `App\Integrations\{Name}`
 
 ### 3. Use Service Providers for Registration

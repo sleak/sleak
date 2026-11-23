@@ -2,9 +2,10 @@
 
 namespace App\View\Components\Navigation;
 
+use Roots\Acorn\View\Component;
 use Sleak\Support\AttributeFactory;
 use Sleak\Support\ClassFactory;
-use Roots\Acorn\View\Component;
+
 use function App\is_iterable;
 use function App\navigationArrayStandard;
 
@@ -32,13 +33,6 @@ class VerticalMenu extends Component
     public $listAttr = '';
 
     /**
-     * The vertical menu config.
-     *
-     * @var array
-     */
-    protected array $config = [];
-
-    /**
      * Create the component instance.
      */
     public function __construct(
@@ -64,9 +58,6 @@ class VerticalMenu extends Component
          */
         public ?string $size = null,
     ) {
-        // Load config once
-        $this->config = config('components.vertical-menu', []);
-
         $this->attr = $this->buildAttributes();
         $this->listAttr = $this->buildListAttributes();
         $this->items = $this->normaliseItems($this->items);
@@ -74,18 +65,14 @@ class VerticalMenu extends Component
 
     protected function buildAttributes(): array
     {
-        $classes = new ClassFactory();
-
-        // Base classes from config
-        if (isset($this->config['base'])) {
-            $classes->apply($this->config['base']);
-        }
+        $classes = new ClassFactory;
+        $classes->apply('flex flex-col space-y-compact w-full');
 
         if ($this->class) {
             $classes->add($this->class);
         }
 
-        $attr = new AttributeFactory();
+        $attr = new AttributeFactory;
         $attr->add('class', $classes->get());
 
         if ($this->name) {
@@ -97,11 +84,11 @@ class VerticalMenu extends Component
 
     protected function buildListAttributes(): string
     {
-        $classes = new ClassFactory();
+        $classes = new ClassFactory;
         $classes->apply('flex flex-col w-auto');
         $classes->apply($this->size === 'sm' ? 'space-y-compact' : 'space-y-default');
 
-        $attr = new AttributeFactory();
+        $attr = new AttributeFactory;
         $attr->add('role', 'list');
         $attr->add('class', $classes->get());
 
@@ -119,6 +106,7 @@ class VerticalMenu extends Component
         foreach ($array as &$item) {
             if (is_array($item)) {
                 $this->normaliseItems($item, $depth);
+
                 continue;
             }
 
@@ -160,11 +148,11 @@ class VerticalMenu extends Component
         $item->hasChildren = $this->itemHasChildren($item);
         $item->depth = $depth;
         $item->size = $this->determineItemSize($depth);
-        
+
         $item->href = $item->link['href'] ?? $item->url ?? '#';
         $item->target = $item->link['target'] ?? ($item->target ?? null);
         $item->titleAttribute = $item->link['title'] ?? ($item->title ?? null);
-        
+
         $item->isCurrent = (bool) ($item->current ?? false);
         $item->isAncestor = (bool) ($item->current_item_ancestor ?? false);
         $item->active = (bool) ($item->active ?? $item->isCurrent);
@@ -178,7 +166,7 @@ class VerticalMenu extends Component
         if ($this->size === 'sm') {
             return 'sm';
         }
-        
+
         return $depth === 0 ? 'default' : 'sm';
     }
 
@@ -187,10 +175,10 @@ class VerticalMenu extends Component
      */
     protected function buildWrapperClasses($item): string
     {
-        $classes = new ClassFactory();
-        $classes->apply($this->config['item']['wrapper'] ?? 'flex flex-col');
+        $classes = new ClassFactory;
+        $classes->apply('flex flex-col');
         $classes->apply($item->wrapperClasses ?? '');
-        
+
         return $classes->get();
     }
 
@@ -199,17 +187,16 @@ class VerticalMenu extends Component
      */
     protected function buildContentWrapperClasses($item, int $depth): string
     {
-        $classes = new ClassFactory();
-
-        // Base classes from config based on size
-        $baseClasses = $this->config['contentWrapper'][$item->size] ?? '';
-        $classes->apply($baseClasses);
+        $classes = new ClassFactory;
+        $classes->apply($item->size === 'sm'
+            ? 'relative group flex w-full items-center gap-x-compact py-0.5 text-base font-medium transition-colors duration-150 underline-offset-3 hover:underline focus-within:underline'
+            : 'relative group flex w-full items-center gap-x-default rounded-large pl-2 py-2 pr-4 text-lg font-semibold text-primary transition-colors duration-150 contrast-more:ring-1 contrast-more:ring-contrast underline-offset-3 hover:underline focus-within:underline');
 
         // Sm size: no background, use underline and activeSm color for active
         if ($item->size === 'sm') {
             if ($item->active) {
                 $classes->apply('underline');
-                $classes->apply($this->config['toggle']['activeSm'] ?? 'text-primary');
+                $classes->apply('text-contrast');
             } else {
                 $classes->apply('text-muted');
             }
@@ -234,27 +221,28 @@ class VerticalMenu extends Component
     }
 
     /**
-     * Build link classes (stretch hit area via ::after; see vertical-menu link config).
+     * Build link classes.
+     *
+     * The anchor stretches its hit area with ::after. The parent content wrapper
+     * stays `relative`; do not add `relative` on the anchor.
      */
     protected function buildLinkClasses($item): string
     {
-        $classes = new ClassFactory();
-        
-        // Base link classes from config
-        $classes->apply($this->config['link']['base'] ?? '');
-        
+        $classes = new ClassFactory;
+        $classes->apply('flex-1 min-w-0 after:absolute after:inset-0 after:z-10 after:rounded-large after:bg-transparent underline-offset-3 hover:underline focus-visible:outline-none focus-visible:underline focus-visible:after:ring-2 focus-visible:after:ring-offset-2');
+
         // Get color classes for focus outline
         $colorClasses = $this->getColorClasses($item->color ?? null);
         $classes->apply($colorClasses['focus']);
-        
+
         // Active state focus outline
         if ($item->active) {
-            $classes->apply($this->config['link']['activeFocus'] ?? '');
+            $classes->apply('focus-visible:after:ring-contrast');
         }
-        
+
         // Apply any custom link classes
         $classes->apply($item->linkClasses ?? '');
-        
+
         return $classes->get();
     }
 
@@ -263,16 +251,16 @@ class VerticalMenu extends Component
      */
     protected function buildArrowIconClasses($item): string
     {
-        $classes = new ClassFactory();
+        $classes = new ClassFactory;
         $classes->apply('flex-none ml-auto');
 
         if ($item->size === 'sm') {
             $classes->apply($item->active
-                ? ($this->config['toggle']['activeSm'] ?? 'text-primary')
-                : ($this->config['link']['arrowSm'] ?? 'text-muted'));
+                ? 'text-contrast'
+                : 'text-faint contrast-more:text-contrast');
         }
 
-        if (!empty($item->target)) {
+        if (! empty($item->target)) {
             $classes->apply('-rotate-45');
         }
 
@@ -284,10 +272,12 @@ class VerticalMenu extends Component
      */
     protected function buildToggleClasses($item): string
     {
-        $classes = new ClassFactory();
-        $classes->apply($this->config['toggle'][$item->size] ?? '');
+        $classes = new ClassFactory;
+        $classes->apply($item->size === 'sm'
+            ? 'ml-auto -mr-1.5 z-20 flex-none transition-transform duration-200'
+            : 'ml-auto z-20 flex-none transition-transform duration-200 group-hover:text-on-inverse');
         $classes->apply($item->toggleIconClasses ?? '');
-        
+
         return $classes->get();
     }
 
@@ -296,10 +286,12 @@ class VerticalMenu extends Component
      */
     protected function buildChildrenWrapperClasses($item): string
     {
-        $classes = new ClassFactory();
-        $classes->apply($this->config['children']['wrapper'][$item->size] ?? '');
+        $classes = new ClassFactory;
+        $classes->apply($item->size === 'sm'
+            ? 'mt-3 mb-2 flex flex-col space-y-compact'
+            : 'mt-4 mb-3 pr-4 flex flex-col space-y-compact');
         $classes->apply($item->childrenWrapperClasses ?? '');
-        
+
         return $classes->get();
     }
 
@@ -308,10 +300,10 @@ class VerticalMenu extends Component
      */
     protected function buildChildrenListClasses($item): string
     {
-        $classes = new ClassFactory();
-        $classes->apply($this->config['children']['list'] ?? '');
+        $classes = new ClassFactory;
+        $classes->apply('flex flex-col space-y-compact pl-5');
         $classes->apply($item->childrenListClasses ?? '');
-        
+
         return $classes->get();
     }
 
@@ -320,7 +312,7 @@ class VerticalMenu extends Component
      */
     protected function getToggleInactiveClasses(): string
     {
-        return $this->config['toggle']['inactive'] ?? 'text-primary';
+        return 'text-primary';
     }
 
     /**
@@ -329,10 +321,10 @@ class VerticalMenu extends Component
     protected function getToggleActiveClasses($item): string
     {
         if ($item->size === 'sm') {
-            return $this->config['toggle']['activeSm'] ?? 'text-primary';
+            return 'text-contrast';
         }
 
-        return $this->config['toggle']['active'] ?? 'text-on-inverse';
+        return 'text-on-inverse';
     }
 
     public function render()
@@ -383,52 +375,84 @@ class VerticalMenu extends Component
     /**
      * Get Tailwind color classes for menu items based on color name.
      *
-     * @param string|null $color Color name (primary, secondary, success, warning, danger, gray) or null for gray
+     * @param  string|null  $color  Color name (primary, secondary, success, warning, danger, gray) or null for gray
      * @return array Array with keys: base, hover, active, focus
      */
     protected function getColorClasses(?string $color): array
     {
-        $color = $color ?: 'gray'; // Default to gray
+        $colors = [
+            'primary' => [
+                'base' => 'bg-brand-primary-subtle',
+                'hover' => 'hover:bg-brand-primary hover:text-on-inverse',
+                'active' => 'bg-brand-primary-deep hover:bg-brand-primary-darker',
+                'focus' => 'focus-visible:after:ring-accent',
+            ],
+            'secondary' => [
+                'base' => 'bg-brand-secondary-subtle',
+                'hover' => 'hover:bg-brand-secondary hover:text-on-inverse',
+                'active' => 'bg-brand-secondary-deep hover:bg-brand-secondary-darker',
+                'focus' => 'focus-visible:after:ring-brand-secondary',
+            ],
+            'success' => [
+                'base' => 'bg-brand-success-subtle',
+                'hover' => 'hover:bg-brand-success hover:text-on-inverse',
+                'active' => 'bg-brand-success-deep hover:bg-brand-success-darker',
+                'focus' => 'focus-visible:after:ring-brand-success',
+            ],
+            'warning' => [
+                'base' => 'bg-brand-warning-subtle',
+                'hover' => 'hover:bg-brand-warning hover:text-on-inverse',
+                'active' => 'bg-brand-warning-deep hover:bg-brand-warning-darker',
+                'focus' => 'focus-visible:after:ring-brand-warning',
+            ],
+            'danger' => [
+                'base' => 'bg-brand-error-subtle',
+                'hover' => 'hover:bg-brand-error hover:text-on-inverse',
+                'active' => 'bg-brand-error-deep hover:bg-brand-error-darker',
+                'focus' => 'focus-visible:after:ring-brand-error',
+            ],
+            'gray' => [
+                'base' => 'bg-subtle',
+                'hover' => 'hover:bg-muted',
+                'active' => 'bg-inverse hover:bg-inverse',
+                'focus' => 'focus-visible:after:ring-border-subtle',
+            ],
+        ];
 
-        // Get color classes from config
-        $colors = $this->config['colors'] ?? [];
-        
-        return $colors[$color] ?? $colors['gray'];
+        return $colors[$color ?: 'gray'] ?? $colors['gray'];
     }
 
     /**
      * Build link attributes using AttributeFactory.
      *
-     * @param object $item
-     * @return string
+     * @param  object  $item
      */
     protected function buildLinkAttributes($item): string
     {
-        $attr = new AttributeFactory();
-        
+        $attr = new AttributeFactory;
+
         // Add class
         $attr->add('class', $item->linkClasses ?? '');
 
         // Add href
-        if (!empty($item->href)) {
+        if (! empty($item->href)) {
             $attr->add('href', esc_url($item->href));
         }
 
         // Add target if present
-        if (!empty($item->target)) {
+        if (! empty($item->target)) {
             $attr->add('target', esc_attr($item->target));
         }
 
         // Add title if present
-        if (!empty($item->titleAttribute)) {
+        if (! empty($item->titleAttribute)) {
             $attr->add('title', esc_attr($item->titleAttribute));
         }
 
-        if (!empty($item->isCurrent)) {
+        if (! empty($item->isCurrent)) {
             $attr->add('aria-current', 'page');
         }
 
         return $attr->get();
     }
 }
-

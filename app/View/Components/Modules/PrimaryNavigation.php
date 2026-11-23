@@ -5,7 +5,7 @@ namespace App\View\Components\Modules;
 use Roots\Acorn\View\Component;
 use Log1x\Navi\Facades\Navi;
 use App\Integrations\AdvancedCustomFields\Acf;
-use App\Utilities\MenuItemModelEnrichment;
+use App\View\Navigation\MenuItemEntityEnrichment;
 
 class PrimaryNavigation extends Component
 {
@@ -63,7 +63,7 @@ class PrimaryNavigation extends Component
         $this->applyAcfMenuFields($menu);
 
         // Enrich menu items with icon and color from their associated models
-        MenuItemModelEnrichment::enrichRecursive($menu);
+        MenuItemEntityEnrichment::enrichRecursive($menu);
 
         return $menu;
     }

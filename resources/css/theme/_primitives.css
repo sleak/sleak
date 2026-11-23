@@ -99,7 +99,8 @@
     --container-6xl: 75rem;
     --container-7xl: 80rem;
     --container-8xl: 85rem;
-    --container-9xl: 120rem;
+    --container-9xl: 90rem;
+    --container-10xl: 120rem;
 
     /* Type scale. Line heights are unitless ratios, so they track the fluid size.
        A number cannot be added to vw, which made the old clamps invalid and
