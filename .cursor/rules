@@ -64,7 +64,7 @@ rules:
                     - wp acorn tinker
                     - wp acorn acf:field ExampleField
                     - wp acorn acf:block ExampleBlock
-                    - wp acorn sage-native-block:create sleak/example
+                    - wp acorn make:block example
 
     - description: "File Organization - App Folder Structure"
         applies_to: "*.php"
@@ -106,7 +106,7 @@ rules:
                     acf_partial: "wp acorn acf:partial {Name}"
                     acf_block: "wp acorn acf:block {Name} [--localize]"
                     acf_widget: "wp acorn acf:widget {Name}"
-                    native_block: "wp acorn sage-native-block:create sleak/{name}"
+                    native_block: "wp acorn make:block {name}"
                 notes: |
                     NEVER manually create boilerplate files.
                     ALWAYS use the appropriate wp acorn command for scaffolding.
