@@ -240,27 +240,27 @@ class Input extends Component
 
         switch ($this->size) {
             case 'xs':
-                $classes->apply('py-1.5 sm:text-caption');
+                $classes->apply('py-1.5 sm:text-xs');
                 $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-2');
                 $classes->apply($hasTrailing ? 'pr-10' : 'pr-2');
                 break;
             case 'sm':
-                $classes->apply('py-2 sm:text-interface');
+                $classes->apply('py-2 sm:text-sm');
                 $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-3');
                 $classes->apply($hasTrailing ? 'pr-10' : 'pr-3');
                 break;
             case 'md':
-                $classes->apply('py-2.5 sm:text-interface');
+                $classes->apply('py-2.5 sm:text-sm');
                 $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-4');
                 $classes->apply($hasTrailing ? 'pr-10' : 'pr-4');
                 break;
             case 'lg':
-                $classes->apply('py-3 sm:text-body');
+                $classes->apply('py-3 sm:text-base');
                 $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-5');
                 $classes->apply($hasTrailing ? 'pr-10' : 'pr-5');
                 break;
             case 'xl':
-                $classes->apply('py-3.5 sm:text-preamble');
+                $classes->apply('py-3.5 sm:text-lg');
                 $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-7');
                 $classes->apply($hasTrailing ? 'pr-10' : 'pr-7');
                 break;

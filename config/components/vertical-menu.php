@@ -35,8 +35,8 @@ return [
     */
 
     'contentWrapper' => [
-        'default' => 'relative group flex w-full items-center gap-x-default rounded-large pl-2 py-2 pr-4 text-preamble font-semibold text-primary transition-colors duration-150 contrast-more:ring-1 contrast-more:ring-contrast underline-offset-3 hover:underline focus-within:underline',
-        'sm' => 'relative group flex w-full items-center gap-x-compact py-0.5 text-body font-medium transition-colors duration-150 underline-offset-3 hover:underline focus-within:underline',
+        'default' => 'relative group flex w-full items-center gap-x-default rounded-large pl-2 py-2 pr-4 text-lg font-semibold text-primary transition-colors duration-150 contrast-more:ring-1 contrast-more:ring-contrast underline-offset-3 hover:underline focus-within:underline',
+        'sm' => 'relative group flex w-full items-center gap-x-compact py-0.5 text-base font-medium transition-colors duration-150 underline-offset-3 hover:underline focus-within:underline',
     ],
 
     /*

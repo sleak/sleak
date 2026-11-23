@@ -49,32 +49,32 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Heading Levels</x-ui.heading>
-                    <p class="text-interface text-muted">Default heading styles for each level (h1-h6).</p>
+                    <p class="text-sm text-muted">Default heading styles for each level (h1-h6).</p>
                 </div>
                 
                 <div class="space-y-default">
                     <div>
-                        <span class="text-caption font-mono text-muted">h1</span>
+                        <span class="text-xs font-mono text-muted">h1</span>
                         <x-ui.heading :level="1">Heading Level 1</x-ui.heading>
                     </div>
                     <div>
-                        <span class="text-caption font-mono text-muted">h2</span>
+                        <span class="text-xs font-mono text-muted">h2</span>
                         <x-ui.heading :level="2">Heading Level 2</x-ui.heading>
                     </div>
                     <div>
-                        <span class="text-caption font-mono text-muted">h3</span>
+                        <span class="text-xs font-mono text-muted">h3</span>
                         <x-ui.heading :level="3">Heading Level 3</x-ui.heading>
                     </div>
                     <div>
-                        <span class="text-caption font-mono text-muted">h4</span>
+                        <span class="text-xs font-mono text-muted">h4</span>
                         <x-ui.heading :level="4">Heading Level 4</x-ui.heading>
                     </div>
                     <div>
-                        <span class="text-caption font-mono text-muted">h5</span>
+                        <span class="text-xs font-mono text-muted">h5</span>
                         <x-ui.heading :level="5">Heading Level 5</x-ui.heading>
                     </div>
                     <div>
-                        <span class="text-caption font-mono text-muted">h6</span>
+                        <span class="text-xs font-mono text-muted">h6</span>
                         <x-ui.heading :level="6">Heading Level 6</x-ui.heading>
                     </div>
                 </div>
@@ -84,32 +84,32 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Heading Sizes</x-ui.heading>
-                    <p class="text-interface text-muted">All available sizes applied to h2 level. You can combine any level with any size.</p>
+                    <p class="text-sm text-muted">All available sizes applied to h2 level. You can combine any level with any size.</p>
                 </div>
                 
                 <div class="space-y-default">
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Heading sm:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">Heading sm:</span>
                         <x-ui.heading :level="2" size="heading-sm">Heading small</x-ui.heading>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Heading md:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">Heading md:</span>
                         <x-ui.heading :level="2" size="heading-md">Heading medium</x-ui.heading>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Heading lg:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">Heading lg:</span>
                         <x-ui.heading :level="2" size="heading-lg">Heading large</x-ui.heading>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Heading xl:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">Heading xl:</span>
                         <x-ui.heading :level="2" size="heading-xl">Heading extra large</x-ui.heading>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Display sm:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">Display sm:</span>
                         <x-ui.heading :level="2" size="display-sm">Display small</x-ui.heading>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Display md:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">Display md:</span>
                         <x-ui.heading :level="2" size="display-md">Display medium</x-ui.heading>
                     </div>
                 </div>
@@ -119,24 +119,24 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Level and Size Combinations</x-ui.heading>
-                    <p class="text-interface text-muted">Examples of combining different heading levels with custom sizes.</p>
+                    <p class="text-sm text-muted">Examples of combining different heading levels with custom sizes.</p>
                 </div>
                 
                 <div class="space-y-default">
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">h1:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">h1:</span>
                         <x-ui.heading :level="1" size="heading-md">H1 with heading medium</x-ui.heading>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">h3:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">h3:</span>
                         <x-ui.heading :level="3" size="heading-sm">H3 with heading small</x-ui.heading>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">h4:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">h4:</span>
                         <x-ui.heading :level="4" size="preamble">H4 with preamble</x-ui.heading>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">h6:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">h6:</span>
                         <x-ui.heading :level="6" size="caption">H6 with caption</x-ui.heading>
                     </div>
                 </div>
@@ -146,32 +146,32 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Paragraphs</x-ui.heading>
-                    <p class="text-interface text-muted">Standard paragraph styles and text sizes.</p>
+                    <p class="text-sm text-muted">Standard paragraph styles and text sizes.</p>
                 </div>
                 
                 <div class="space-y-default">
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Caption:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">Caption:</span>
                         <p class="text-caption text-secondary">Caption</p>
                     </div>
 
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Interface:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">Interface:</span>
                         <p class="text-interface text-secondary">Interface</p>
                     </div>
 
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Body:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">Body:</span>
                         <p class="text-body text-secondary">Body</p>
                     </div>
 
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Preamble:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">Preamble:</span>
                         <p class="text-preamble text-secondary">Preamble</p>
                     </div>
 
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Multiple:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">Multiple:</span>
                         <div class="space-y-default">
                             <p class="text-secondary">This is the first paragraph in a series. It demonstrates how multiple paragraphs work together to create readable content blocks.</p>
                             <p class="text-secondary">This is the second paragraph. It shows proper spacing between paragraphs, making the content easy to scan and read.</p>
@@ -205,66 +205,66 @@
             <div class="space-y-default">
                 <x-ui.heading :level="4" size="heading-sm">Primary</x-ui.heading>
                 <x-organizers.grid cols="2" cols-md="5" gap="compact">
-                    <div class="bg-brand-primary-faint aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-primary-darker">Faint</div>
-                    <div class="bg-brand-primary-subtle aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-primary-darker">Subtle</div>
-                    <div class="bg-brand-primary aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-primary-faint">Default</div>
-                    <div class="bg-brand-primary-deep aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-primary-faint">Deep</div>
-                    <div class="bg-brand-primary-darker aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-primary-faint">Darker</div>
+                    <div class="bg-brand-primary-faint aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-primary-darker">Faint</div>
+                    <div class="bg-brand-primary-subtle aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-primary-darker">Subtle</div>
+                    <div class="bg-brand-primary aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-primary-faint">Default</div>
+                    <div class="bg-brand-primary-deep aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-primary-faint">Deep</div>
+                    <div class="bg-brand-primary-darker aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-primary-faint">Darker</div>
                 </x-organizers.grid>
             </div>
 
             <div class="space-y-default">
                 <x-ui.heading :level="4" size="heading-sm">Secondary</x-ui.heading>
                 <x-organizers.grid cols="2" cols-md="5" gap="compact">
-                    <div class="bg-brand-secondary-faint aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-secondary-darker">Faint</div>
-                    <div class="bg-brand-secondary-subtle aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-secondary-darker">Subtle</div>
-                    <div class="bg-brand-secondary aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-secondary-faint">Default</div>
-                    <div class="bg-brand-secondary-deep aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-secondary-faint">Deep</div>
-                    <div class="bg-brand-secondary-darker aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-secondary-faint">Darker</div>
+                    <div class="bg-brand-secondary-faint aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-secondary-darker">Faint</div>
+                    <div class="bg-brand-secondary-subtle aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-secondary-darker">Subtle</div>
+                    <div class="bg-brand-secondary aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-secondary-faint">Default</div>
+                    <div class="bg-brand-secondary-deep aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-secondary-faint">Deep</div>
+                    <div class="bg-brand-secondary-darker aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-secondary-faint">Darker</div>
                 </x-organizers.grid>
             </div>
 
             <div class="space-y-default">
                 <x-ui.heading :level="4" size="heading-sm">Success</x-ui.heading>
                 <x-organizers.grid cols="2" cols-md="5" gap="compact">
-                    <div class="bg-brand-success-faint aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-success-darker">Faint</div>
-                    <div class="bg-brand-success-subtle aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-success-darker">Subtle</div>
-                    <div class="bg-brand-success aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-success-faint">Default</div>
-                    <div class="bg-brand-success-deep aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-success-faint">Deep</div>
-                    <div class="bg-brand-success-darker aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-success-faint">Darker</div>
+                    <div class="bg-brand-success-faint aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-success-darker">Faint</div>
+                    <div class="bg-brand-success-subtle aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-success-darker">Subtle</div>
+                    <div class="bg-brand-success aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-success-faint">Default</div>
+                    <div class="bg-brand-success-deep aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-success-faint">Deep</div>
+                    <div class="bg-brand-success-darker aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-success-faint">Darker</div>
                 </x-organizers.grid>
             </div>
 
             <div class="space-y-default">
                 <x-ui.heading :level="4" size="heading-sm">Warning</x-ui.heading>
                 <x-organizers.grid cols="2" cols-md="5" gap="compact">
-                    <div class="bg-brand-warning-faint aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-warning-darker">Faint</div>
-                    <div class="bg-brand-warning-subtle aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-warning-darker">Subtle</div>
-                    <div class="bg-brand-warning aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-warning-faint">Default</div>
-                    <div class="bg-brand-warning-deep aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-warning-faint">Deep</div>
-                    <div class="bg-brand-warning-darker aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-warning-faint">Darker</div>
+                    <div class="bg-brand-warning-faint aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-warning-darker">Faint</div>
+                    <div class="bg-brand-warning-subtle aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-warning-darker">Subtle</div>
+                    <div class="bg-brand-warning aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-warning-faint">Default</div>
+                    <div class="bg-brand-warning-deep aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-warning-faint">Deep</div>
+                    <div class="bg-brand-warning-darker aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-warning-faint">Darker</div>
                 </x-organizers.grid>
             </div>
 
             <div class="space-y-default">
                 <x-ui.heading :level="4" size="heading-sm">Info</x-ui.heading>
                 <x-organizers.grid cols="2" cols-md="5" gap="compact">
-                    <div class="bg-brand-info-faint aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-info-darker">Faint</div>
-                    <div class="bg-brand-info-subtle aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-info-darker">Subtle</div>
-                    <div class="bg-brand-info aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-info-faint">Default</div>
-                    <div class="bg-brand-info-deep aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-info-faint">Deep</div>
-                    <div class="bg-brand-info-darker aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-info-faint">Darker</div>
+                    <div class="bg-brand-info-faint aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-info-darker">Faint</div>
+                    <div class="bg-brand-info-subtle aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-info-darker">Subtle</div>
+                    <div class="bg-brand-info aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-info-faint">Default</div>
+                    <div class="bg-brand-info-deep aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-info-faint">Deep</div>
+                    <div class="bg-brand-info-darker aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-info-faint">Darker</div>
                 </x-organizers.grid>
             </div>
 
             <div class="space-y-default">
                 <x-ui.heading :level="4" size="heading-sm">Error</x-ui.heading>
                 <x-organizers.grid cols="2" cols-md="5" gap="compact">
-                    <div class="bg-brand-error-faint aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-error-darker">Faint</div>
-                    <div class="bg-brand-error-subtle aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-error-darker">Subtle</div>
-                    <div class="bg-brand-error aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-error-faint">Default</div>
-                    <div class="bg-brand-error-deep aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-error-faint">Deep</div>
-                    <div class="bg-brand-error-darker aspect-square rounded-default flex items-center justify-center text-caption font-medium text-brand-error-faint">Darker</div>
+                    <div class="bg-brand-error-faint aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-error-darker">Faint</div>
+                    <div class="bg-brand-error-subtle aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-error-darker">Subtle</div>
+                    <div class="bg-brand-error aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-error-faint">Default</div>
+                    <div class="bg-brand-error-deep aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-error-faint">Deep</div>
+                    <div class="bg-brand-error-darker aspect-square rounded-default flex items-center justify-center text-xs font-medium text-brand-error-faint">Darker</div>
                 </x-organizers.grid>
             </div>
         </x-organizers.container>
@@ -328,23 +328,23 @@
                 <x-ui.heading :level="3" size="heading-sm">Sizes</x-ui.heading>
                 <div class="space-y-default">
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">XS:</span>
+                        <span class="text-sm font-medium text-secondary w-16">XS:</span>
                         <x-ui.button size="xs" theme-color="primary">Extra Small</x-ui.button>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">SM:</span>
+                        <span class="text-sm font-medium text-secondary w-16">SM:</span>
                         <x-ui.button size="sm" theme-color="primary">Small</x-ui.button>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">MD:</span>
+                        <span class="text-sm font-medium text-secondary w-16">MD:</span>
                         <x-ui.button theme-color="primary">Medium (Default)</x-ui.button>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">LG:</span>
+                        <span class="text-sm font-medium text-secondary w-16">LG:</span>
                         <x-ui.button size="lg" theme-color="primary">Large</x-ui.button>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">XL:</span>
+                        <span class="text-sm font-medium text-secondary w-16">XL:</span>
                         <x-ui.button size="xl" theme-color="primary">Extra Large</x-ui.button>
                     </div>
                 </div>
@@ -471,23 +471,23 @@
                 <x-ui.heading :level="3" size="heading-sm">Sizes</x-ui.heading>
                 <div class="space-y-compact">
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">XS:</span>
+                        <span class="text-sm font-medium text-secondary w-16">XS:</span>
                         <x-ui.link size="xs" :link="['href' => '#']">Extra Small Link</x-ui.link>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">SM:</span>
+                        <span class="text-sm font-medium text-secondary w-16">SM:</span>
                         <x-ui.link size="sm" :link="['href' => '#']">Small Link</x-ui.link>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">MD:</span>
+                        <span class="text-sm font-medium text-secondary w-16">MD:</span>
                         <x-ui.link :link="['href' => '#']">Medium Link (Default)</x-ui.link>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">LG:</span>
+                        <span class="text-sm font-medium text-secondary w-16">LG:</span>
                         <x-ui.link size="lg" :link="['href' => '#']">Large Link</x-ui.link>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">XL:</span>
+                        <span class="text-sm font-medium text-secondary w-16">XL:</span>
                         <x-ui.link size="xl" :link="['href' => '#']">Extra Large Link</x-ui.link>
                     </div>
                 </div>
@@ -503,12 +503,12 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Boxed Icons</x-ui.heading>
-                    <p class="text-interface text-muted">Boxed icons with different sizes and theme colors.</p>
+                    <p class="text-sm text-muted">Boxed icons with different sizes and theme colors.</p>
                 </div>
 
                 <div class="space-y-default">
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">XS:</span>
+                        <span class="text-sm font-medium text-secondary w-16">XS:</span>
                         <div class="flex items-center gap-default">
                             <x-ui.icon size="xs" type="boxed">
                                 <x-heroicon-o-home/>
@@ -531,7 +531,7 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">SM:</span>
+                        <span class="text-sm font-medium text-secondary w-16">SM:</span>
                         <div class="flex items-center gap-default">
                             <x-ui.icon size="sm" type="boxed">
                                 <x-heroicon-o-home/>
@@ -554,7 +554,7 @@
                         </div> 
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">MD:</span>
+                        <span class="text-sm font-medium text-secondary w-16">MD:</span>
                         <div class="flex items-center gap-default">
                             <x-ui.icon size="md" type="boxed">
                                 <x-heroicon-o-home/>
@@ -577,7 +577,7 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">LG:</span>
+                        <span class="text-sm font-medium text-secondary w-16">LG:</span>
                         <div class="flex items-center gap-default">
                             <x-ui.icon size="lg" type="boxed">
                                 <x-heroicon-o-home/>
@@ -600,7 +600,7 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">XL:</span>
+                        <span class="text-sm font-medium text-secondary w-16">XL:</span>
                         <div class="flex items-center gap-default">
                             <x-ui.icon size="xl" type="boxed">
                                 <x-heroicon-o-home/>
@@ -629,7 +629,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Boxed Icons - Pill Style</x-ui.heading>
-                    <p class="text-interface text-muted">Boxed icons with pill (rounded-pill) styling.</p>
+                    <p class="text-sm text-muted">Boxed icons with pill (rounded-pill) styling.</p>
                 </div>
 
                 <div class="flex flex-wrap gap-default">
@@ -658,36 +658,36 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Regular Icons - Sizes</x-ui.heading>
-                    <p class="text-interface text-muted">Regular icons without boxed styling in different sizes.</p>
+                    <p class="text-sm text-muted">Regular icons without boxed styling in different sizes.</p>
                 </div>
 
                 <div class="space-y-default">
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">XS:</span>
+                        <span class="text-sm font-medium text-secondary w-16">XS:</span>
                         <x-ui.icon size="xs">
                             <x-heroicon-o-home/>
                         </x-ui.icon>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">SM:</span>
+                        <span class="text-sm font-medium text-secondary w-16">SM:</span>
                         <x-ui.icon size="sm">
                             <x-heroicon-o-home/>
                         </x-ui.icon>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">MD:</span>
+                        <span class="text-sm font-medium text-secondary w-16">MD:</span>
                         <x-ui.icon size="md">
                             <x-heroicon-o-home/>
                         </x-ui.icon>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">LG:</span>
+                        <span class="text-sm font-medium text-secondary w-16">LG:</span>
                         <x-ui.icon size="lg">
                             <x-heroicon-o-home/>
                         </x-ui.icon>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">XL:</span>
+                        <span class="text-sm font-medium text-secondary w-16">XL:</span>
                         <x-ui.icon size="xl">
                             <x-heroicon-o-home/>
                         </x-ui.icon>
@@ -699,7 +699,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Regular Icons with Badges</x-ui.heading>
-                    <p class="text-interface text-muted">Regular icons in large size with badge overlays positioned at the top right.</p>
+                    <p class="text-sm text-muted">Regular icons in large size with badge overlays positioned at the top right.</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-default">
@@ -752,7 +752,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Icons as Buttons and Links</x-ui.heading>
-                    <p class="text-interface text-muted">Icons with element="button" or link prop automatically get cursor pointer, hover zoom effect, and focus ring for keyboard accessibility.</p>
+                    <p class="text-sm text-muted">Icons with element="button" or link prop automatically get cursor pointer, hover zoom effect, and focus ring for keyboard accessibility.</p>
                 </div>
 
                 <!-- Regular Icons as Buttons -->
@@ -847,7 +847,7 @@
             <div class="space-y-default">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Heroicons Examples</x-ui.heading>
-                    <p class="text-interface text-muted">Examples of using heroicons with the icon component. Heroicons can be used alongside local SVG icons.</p>
+                    <p class="text-sm text-muted">Examples of using heroicons with the icon component. Heroicons can be used alongside local SVG icons.</p>
                 </div>
 
                 <div class="flex flex-wrap gap-default">
@@ -915,7 +915,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Theme Colors</x-ui.heading>
-                    <p class="text-interface text-muted">Badges with different theme colors using light backgrounds with black text and darker borders.</p>
+                    <p class="text-sm text-muted">Badges with different theme colors using light backgrounds with black text and darker borders.</p>
                 </div>
 
                 <x-ui.heading :level="4" size="heading-sm">Solid Theme Colors</x-ui.heading>
@@ -943,28 +943,28 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Sizes</x-ui.heading>
-                    <p class="text-interface text-muted">Badges in different sizes.</p>
+                    <p class="text-sm text-muted">Badges in different sizes.</p>
                 </div>
 
                 <div class="space-y-default">
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">XS:</span>
+                        <span class="text-sm font-medium text-secondary w-16">XS:</span>
                         <x-ui.badge size="xs" theme-color="primary">Extra Small</x-ui.badge>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">SM:</span>
+                        <span class="text-sm font-medium text-secondary w-16">SM:</span>
                         <x-ui.badge size="sm" theme-color="primary">Small</x-ui.badge>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">MD:</span>
+                        <span class="text-sm font-medium text-secondary w-16">MD:</span>
                         <x-ui.badge size="md" theme-color="primary">Medium (Default)</x-ui.badge>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">LG:</span>
+                        <span class="text-sm font-medium text-secondary w-16">LG:</span>
                         <x-ui.badge size="lg" theme-color="primary">Large</x-ui.badge>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">XL:</span>
+                        <span class="text-sm font-medium text-secondary w-16">XL:</span>
                         <x-ui.badge size="xl" theme-color="primary">Extra Large</x-ui.badge>
                     </div>
                 </div>
@@ -974,7 +974,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Pill Style</x-ui.heading>
-                    <p class="text-interface text-muted">Badges with pill (rounded-pill) styling.</p>
+                    <p class="text-sm text-muted">Badges with pill (rounded-pill) styling.</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-default">
@@ -990,7 +990,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Equilateral Badges</x-ui.heading>
-                    <p class="text-interface text-muted">Badges with equilateral prop set to true have the same width and height, useful for notification counts or status indicators.</p>
+                    <p class="text-sm text-muted">Badges with equilateral prop set to true have the same width and height, useful for notification counts or status indicators.</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-default">
@@ -1029,31 +1029,31 @@
                 <x-ui.heading :level="3" size="heading-sm">Input Sizes</x-ui.heading>
                 <div class="space-y-default">
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">XS:</span>
+                        <span class="text-sm font-medium text-secondary w-16">XS:</span>
                         <div class="flex-1 max-w-md">
                             <x-forms.input size="xs" placeholder="Extra small input" />
                         </div>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">SM:</span>
+                        <span class="text-sm font-medium text-secondary w-16">SM:</span>
                         <div class="flex-1 max-w-md">
                             <x-forms.input size="sm" placeholder="Small input" />
                         </div>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">MD:</span>
+                        <span class="text-sm font-medium text-secondary w-16">MD:</span>
                         <div class="flex-1 max-w-md">
                             <x-forms.input placeholder="Medium input (default)" />
                         </div>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">LG:</span>
+                        <span class="text-sm font-medium text-secondary w-16">LG:</span>
                         <div class="flex-1 max-w-md">
                             <x-forms.input size="lg" placeholder="Large input" />
                         </div>
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">XL:</span>
+                        <span class="text-sm font-medium text-secondary w-16">XL:</span>
                         <div class="flex-1 max-w-md">
                             <x-forms.input size="xl" placeholder="Extra large input" />
                         </div>
@@ -1095,7 +1095,7 @@
             <!-- Input with Icons -->
             <div class="space-y-default">
                 <x-ui.heading :level="3" size="heading-sm">Input with Icons</x-ui.heading>
-                <p class="text-interface text-muted">Inputs can have leading and trailing icons using heroicons.</p>
+                <p class="text-sm text-muted">Inputs can have leading and trailing icons using heroicons.</p>
                 <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="default">
                     <x-organizers.grid-column>
                         <div class="space-y-compact">
@@ -1138,7 +1138,7 @@
             <!-- Password Fields -->
             <div class="space-y-default">
                 <x-ui.heading :level="3" size="heading-sm">Password Fields</x-ui.heading>
-                <p class="text-interface text-muted">Password inputs automatically include a visibility toggle button. Click the eye icon to show/hide the password.</p>
+                <p class="text-sm text-muted">Password inputs automatically include a visibility toggle button. Click the eye icon to show/hide the password.</p>
                 <div class="space-y-default max-w-md">
                     <div class="space-y-compact">
                         <x-forms.label for="input-password">Password</x-forms.label>
@@ -1157,7 +1157,7 @@
             <!-- Input Masks -->
             <div class="space-y-default">
                 <x-ui.heading :level="3" size="heading-sm">Input Masks</x-ui.heading>
-                <p class="text-interface text-muted">Input masks use Alpine.js mask plugin to format input values as the user types. Works with any input type.</p>
+                <p class="text-sm text-muted">Input masks use Alpine.js mask plugin to format input values as the user types. Works with any input type.</p>
                 <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="default">
                     <x-organizers.grid-column>
                         <div class="space-y-compact">
@@ -1170,7 +1170,7 @@
                                 mask="(999) 999-9999"
                                 autocomplete="tel-national"
                             />
-                            <p class="text-caption text-muted">Mask: (999) 999-9999</p>
+                            <p class="text-xs text-muted">Mask: (999) 999-9999</p>
                         </div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column>
@@ -1183,7 +1183,7 @@
                                 placeholder="MM/DD/YYYY"
                                 mask="99/99/9999"
                             />
-                            <p class="text-caption text-muted">Mask: 99/99/9999</p>
+                            <p class="text-xs text-muted">Mask: 99/99/9999</p>
                         </div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column>
@@ -1196,7 +1196,7 @@
                                 placeholder="9999 9999 9999 9999"
                                 mask="9999 9999 9999 9999"
                             />
-                            <p class="text-caption text-muted">Mask: 9999 9999 9999 9999</p>
+                            <p class="text-xs text-muted">Mask: 9999 9999 9999 9999</p>
                         </div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column>
@@ -1209,7 +1209,7 @@
                                 placeholder="999 99"
                                 mask="999 99"
                             />
-                            <p class="text-caption text-muted">Mask: 999 99</p>
+                            <p class="text-xs text-muted">Mask: 999 99</p>
                         </div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column>
@@ -1222,7 +1222,7 @@
                                 placeholder="99:99"
                                 mask="99:99"
                             />
-                            <p class="text-caption text-muted">Mask: 99:99</p>
+                            <p class="text-xs text-muted">Mask: 99:99</p>
                         </div>
                     </x-organizers.grid-column>
                 </x-organizers.grid>
@@ -1233,31 +1233,31 @@
                 <x-ui.heading :level="3" size="heading-sm">Textarea Sizes</x-ui.heading>
                 <div class="space-y-default">
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-16 pt-3">XS:</span>
+                        <span class="text-sm font-medium text-secondary w-16 pt-3">XS:</span>
                         <div class="flex-1 max-w-md">
                             <x-forms.textarea size="xs" placeholder="Extra small textarea" rows="2" />
                         </div>
                     </div>
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-16 pt-3">SM:</span>
+                        <span class="text-sm font-medium text-secondary w-16 pt-3">SM:</span>
                         <div class="flex-1 max-w-md">
                             <x-forms.textarea size="sm" placeholder="Small textarea" rows="2" />
                         </div>
                     </div>
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-16 pt-3">MD:</span>
+                        <span class="text-sm font-medium text-secondary w-16 pt-3">MD:</span>
                         <div class="flex-1 max-w-md">
                             <x-forms.textarea placeholder="Medium textarea (default)" rows="3" />
                         </div>
                     </div>
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-16 pt-3">LG:</span>
+                        <span class="text-sm font-medium text-secondary w-16 pt-3">LG:</span>
                         <div class="flex-1 max-w-md">
                             <x-forms.textarea size="lg" placeholder="Large textarea" rows="3" />
                         </div>
                     </div>
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-16 pt-3">XL:</span>
+                        <span class="text-sm font-medium text-secondary w-16 pt-3">XL:</span>
                         <div class="flex-1 max-w-md">
                             <x-forms.textarea size="xl" placeholder="Extra large textarea" rows="3" />
                         </div>
@@ -1301,23 +1301,23 @@
                 <x-ui.heading :level="3" size="heading-sm">Checkbox Sizes</x-ui.heading>
                 <div class="space-y-default">
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">XS:</span>
+                        <span class="text-sm font-medium text-secondary w-16">XS:</span>
                         <x-forms.checkbox-radio type="checkbox" size="xs" id="checkbox-xs-1" input-name="checkbox-xs" label="Extra small checkbox" />
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">SM:</span>
+                        <span class="text-sm font-medium text-secondary w-16">SM:</span>
                         <x-forms.checkbox-radio type="checkbox" size="sm" id="checkbox-sm-1" input-name="checkbox-sm" label="Small checkbox" />
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">MD:</span>
+                        <span class="text-sm font-medium text-secondary w-16">MD:</span>
                         <x-forms.checkbox-radio type="checkbox" id="checkbox-md-1" input-name="checkbox-md" label="Medium checkbox (default)" />
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">LG:</span>
+                        <span class="text-sm font-medium text-secondary w-16">LG:</span>
                         <x-forms.checkbox-radio type="checkbox" size="lg" id="checkbox-lg-1" input-name="checkbox-lg" label="Large checkbox" />
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">XL:</span>
+                        <span class="text-sm font-medium text-secondary w-16">XL:</span>
                         <x-forms.checkbox-radio type="checkbox" size="xl" id="checkbox-xl-1" input-name="checkbox-xl" label="Extra large checkbox" />
                     </div>
                 </div>
@@ -1328,23 +1328,23 @@
                 <x-ui.heading :level="3" size="heading-sm">Radio Sizes</x-ui.heading>
                 <div class="space-y-default">
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">XS:</span>
+                        <span class="text-sm font-medium text-secondary w-16">XS:</span>
                         <x-forms.checkbox-radio type="radio" size="xs" id="radio-xs-1" input-name="radio-size" label="Extra small radio" />
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">SM:</span>
+                        <span class="text-sm font-medium text-secondary w-16">SM:</span>
                         <x-forms.checkbox-radio type="radio" size="sm" id="radio-sm-1" input-name="radio-size" label="Small radio" />
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">MD:</span>
+                        <span class="text-sm font-medium text-secondary w-16">MD:</span>
                         <x-forms.checkbox-radio type="radio" id="radio-md-1" input-name="radio-size" label="Medium radio (default)" />
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">LG:</span>
+                        <span class="text-sm font-medium text-secondary w-16">LG:</span>
                         <x-forms.checkbox-radio type="radio" size="lg" id="radio-lg-1" input-name="radio-size" label="Large radio" />
                     </div>
                     <div class="flex items-center gap-default">
-                        <span class="text-interface font-medium text-secondary w-16">XL:</span>
+                        <span class="text-sm font-medium text-secondary w-16">XL:</span>
                         <x-forms.checkbox-radio type="radio" size="xl" id="radio-xl-1" input-name="radio-size" label="Extra large radio" />
                     </div>
                 </div>
@@ -1432,7 +1432,7 @@
             <!-- Combobox -->
             <div class="space-y-default">
                 <x-ui.heading :level="3" size="heading-sm">Combobox</x-ui.heading>
-                <p class="text-interface text-muted">A combobox component that supports single and multi-select modes, with optional search functionality.</p>
+                <p class="text-sm text-muted">A combobox component that supports single and multi-select modes, with optional search functionality.</p>
                 
                 <!-- Basic Examples Grid -->
                 <div class="space-y-default mt-8">
@@ -1508,7 +1508,7 @@
                 <!-- Multi-Select Combobox with Search -->
                 <div class="space-y-default">
                     <x-ui.heading :level="4" size="preamble">Multi-Select Combobox with Search</x-ui.heading>
-                    <p class="text-interface text-muted">Multi-select combobox with search functionality enabled.</p>
+                    <p class="text-sm text-muted">Multi-select combobox with search functionality enabled.</p>
                     <div class="space-y-default max-w-md">
                         <x-forms.combobox 
                             label="Interests"
@@ -1539,10 +1539,10 @@
                 <!-- Combobox Sizes -->
                 <div class="space-y-default">
                     <x-ui.heading :level="4" size="preamble">Combobox Sizes</x-ui.heading>
-                    <p class="text-interface text-muted">Different size variants of the combobox component.</p>
+                    <p class="text-sm text-muted">Different size variants of the combobox component.</p>
                     <div class="space-y-default max-w-md">
                         <div class="flex items-center gap-default">
-                            <span class="text-interface font-medium text-secondary w-16">XS:</span>
+                            <span class="text-sm font-medium text-secondary w-16">XS:</span>
                             <div class="flex-1">
                                 <x-forms.combobox 
                                     size="xs"
@@ -1555,7 +1555,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-default">
-                            <span class="text-interface font-medium text-secondary w-16">SM:</span>
+                            <span class="text-sm font-medium text-secondary w-16">SM:</span>
                             <div class="flex-1">
                                 <x-forms.combobox 
                                     size="sm"
@@ -1568,7 +1568,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-default">
-                            <span class="text-interface font-medium text-secondary w-16">MD:</span>
+                            <span class="text-sm font-medium text-secondary w-16">MD:</span>
                             <div class="flex-1">
                                 <x-forms.combobox 
                                     size="md"
@@ -1581,7 +1581,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-default">
-                            <span class="text-interface font-medium text-secondary w-16">LG:</span>
+                            <span class="text-sm font-medium text-secondary w-16">LG:</span>
                             <div class="flex-1">
                                 <x-forms.combobox 
                                     size="lg"
@@ -1594,7 +1594,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-default">
-                            <span class="text-interface font-medium text-secondary w-16">XL:</span>
+                            <span class="text-sm font-medium text-secondary w-16">XL:</span>
                             <div class="flex-1">
                                 <x-forms.combobox 
                                     size="xl"
@@ -1612,7 +1612,7 @@
                 <!-- Combobox States -->
                 <div class="space-y-default">
                     <x-ui.heading :level="4" size="preamble">Combobox States</x-ui.heading>
-                    <p class="text-interface text-muted">Different state variants of the combobox component.</p>
+                    <p class="text-sm text-muted">Different state variants of the combobox component.</p>
                     <x-organizers.grid gap="default">
                         <x-organizers.grid-column size="12" size-md="6">
                             <div class="space-y-compact">
@@ -1683,11 +1683,11 @@
             <!-- Segment -->
             <div class="space-y-default">
                 <x-ui.heading :level="3" size="heading-sm">Segment</x-ui.heading>
-                <p class="text-interface text-muted">A segmented control with a sliding thumb for a small set of options (for example language codes). Supports multiple segments, sizes, and a pill shape.</p>
+                <p class="text-sm text-muted">A segmented control with a sliding thumb for a small set of options (for example language codes). Supports multiple segments, sizes, and a pill shape.</p>
 
                 <div class="space-y-default mt-8">
                     <x-ui.heading :level="4" size="preamble">Default</x-ui.heading>
-                    <p class="text-interface text-muted">Rounded corners (pill off). Clicking a segment animates the thumb before navigation.</p>
+                    <p class="text-sm text-muted">Rounded corners (pill off). Clicking a segment animates the thumb before navigation.</p>
                     <div class="flex flex-wrap items-center gap-default">
                         <x-ui.segment
                             :items="[
@@ -1703,7 +1703,7 @@
 
                 <div class="space-y-default">
                     <x-ui.heading :level="4" size="preamble">Pill</x-ui.heading>
-                    <p class="text-interface text-muted">Same as the header language switcher: rounded-pill track and thumb.</p>
+                    <p class="text-sm text-muted">Same as the header language switcher: rounded-pill track and thumb.</p>
                     <div class="flex flex-wrap items-center gap-default">
                         <x-ui.segment
                             :items="[
@@ -1720,10 +1720,10 @@
 
                 <div class="space-y-default">
                     <x-ui.heading :level="4" size="preamble">Segment sizes</x-ui.heading>
-                    <p class="text-interface text-muted">Size follows the same scale as buttons.</p>
+                    <p class="text-sm text-muted">Size follows the same scale as buttons.</p>
                     <div class="space-y-default max-w-xl">
                         <div class="flex items-center gap-default">
-                            <span class="text-interface font-bold text-secondary w-16 shrink-0">XS:</span>
+                            <span class="text-sm font-bold text-secondary w-16 shrink-0">XS:</span>
                             <x-ui.segment
                                 class="flex-1 min-w-0"
                                 size="xs"
@@ -1738,7 +1738,7 @@
                             />
                         </div>
                         <div class="flex items-center gap-default">
-                            <span class="text-interface font-bold text-secondary w-16 shrink-0">SM:</span>
+                            <span class="text-sm font-bold text-secondary w-16 shrink-0">SM:</span>
                             <x-ui.segment
                                 class="flex-1 min-w-0"
                                 size="sm"
@@ -1753,7 +1753,7 @@
                             />
                         </div>
                         <div class="flex items-center gap-default">
-                            <span class="text-interface font-bold text-secondary w-16 shrink-0">MD:</span>
+                            <span class="text-sm font-bold text-secondary w-16 shrink-0">MD:</span>
                             <x-ui.segment
                                 class="flex-1 min-w-0"
                                 size="md"
@@ -1768,7 +1768,7 @@
                             />
                         </div>
                         <div class="flex items-center gap-default">
-                            <span class="text-interface font-bold text-secondary w-16 shrink-0">LG:</span>
+                            <span class="text-sm font-bold text-secondary w-16 shrink-0">LG:</span>
                             <x-ui.segment
                                 class="flex-1 min-w-0"
                                 size="lg"
@@ -1783,7 +1783,7 @@
                             />
                         </div>
                         <div class="flex items-center gap-default">
-                            <span class="text-interface font-bold text-secondary w-16 shrink-0">XL:</span>
+                            <span class="text-sm font-bold text-secondary w-16 shrink-0">XL:</span>
                             <x-ui.segment
                                 class="flex-1 min-w-0"
                                 size="xl"
@@ -1804,15 +1804,15 @@
             <!-- Select -->
             <div class="space-y-default">
                 <x-ui.heading :level="3" size="heading-sm">Select</x-ui.heading>
-                <p class="text-interface text-muted">A regular HTML select component styled like the combobox, with a chevron-down icon on the right.</p>
+                <p class="text-sm text-muted">A regular HTML select component styled like the combobox, with a chevron-down icon on the right.</p>
 
                 <!-- Select Sizes -->
                 <div class="space-y-default">
                     <x-ui.heading :level="4" size="preamble">Select Sizes</x-ui.heading>
-                    <p class="text-interface text-muted">Different size variants of the select component.</p>
+                    <p class="text-sm text-muted">Different size variants of the select component.</p>
                     <div class="space-y-default max-w-md">
                         <div class="flex items-center gap-default">
-                            <span class="text-interface font-medium text-secondary w-16">XS:</span>
+                            <span class="text-sm font-medium text-secondary w-16">XS:</span>
                             <div class="flex-1">
                                 <x-forms.select
                                     size="xs"
@@ -1825,7 +1825,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-default">
-                            <span class="text-interface font-medium text-secondary w-16">SM:</span>
+                            <span class="text-sm font-medium text-secondary w-16">SM:</span>
                             <div class="flex-1">
                                 <x-forms.select
                                     size="sm"
@@ -1838,7 +1838,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-default">
-                            <span class="text-interface font-medium text-secondary w-16">MD:</span>
+                            <span class="text-sm font-medium text-secondary w-16">MD:</span>
                             <div class="flex-1">
                                 <x-forms.select
                                     size="md"
@@ -1851,7 +1851,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-default">
-                            <span class="text-interface font-medium text-secondary w-16">LG:</span>
+                            <span class="text-sm font-medium text-secondary w-16">LG:</span>
                             <div class="flex-1">
                                 <x-forms.select
                                     size="lg"
@@ -1864,7 +1864,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-default">
-                            <span class="text-interface font-medium text-secondary w-16">XL:</span>
+                            <span class="text-sm font-medium text-secondary w-16">XL:</span>
                             <div class="flex-1">
                                 <x-forms.select
                                     size="xl"
@@ -1882,7 +1882,7 @@
                 <!-- Select States -->
                 <div class="space-y-default">
                     <x-ui.heading :level="4" size="preamble">Select States</x-ui.heading>
-                    <p class="text-interface text-muted">Different state variants of the select component.</p>
+                    <p class="text-sm text-muted">Different state variants of the select component.</p>
                     <x-organizers.grid gap="default">
                         <x-organizers.grid-column size="12" size-md="6">
                             <div class="space-y-compact">
@@ -1952,7 +1952,7 @@
                 <!-- Multiple Selection -->
                 <div class="space-y-default">
                     <x-ui.heading :level="4" size="preamble">Multiple Selection</x-ui.heading>
-                    <p class="text-interface text-muted">Select component with multiple selection enabled.</p>
+                    <p class="text-sm text-muted">Select component with multiple selection enabled.</p>
                     <div class="space-y-default max-w-md">
                         <x-forms.select
                             label="Languages"
@@ -2057,7 +2057,7 @@
                 <x-ui.heading :level="3" size="heading-sm">Positions</x-ui.heading>
                 <div class="space-y-default">
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">End:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">End:</span>
                         <div class="flex-1">
                             <x-ui.offcanvas position="end" size="md" title="Offcanvas End" data-ref="offcanvas-end">
                                 <x-slot name="trigger">
@@ -2070,7 +2070,7 @@
                     </div>
 
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Start:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">Start:</span>
                         <div class="flex-1">
                             <x-ui.offcanvas position="start" size="md" title="Offcanvas Start" data-ref="offcanvas-start">
                                 <x-slot name="trigger">
@@ -2083,7 +2083,7 @@
                     </div>
 
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Top:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">Top:</span>
                         <div class="flex-1">
                             <x-ui.offcanvas position="top" title="Offcanvas Top" data-ref="offcanvas-top">
                                 <x-slot name="trigger">
@@ -2096,7 +2096,7 @@
                     </div>
 
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">Bottom:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">Bottom:</span>
                         <div class="flex-1">
                             <x-ui.offcanvas position="bottom" title="Offcanvas Bottom" data-ref="offcanvas-bottom">
                                 <x-slot name="trigger">
@@ -2116,66 +2116,66 @@
 
                 <div class="space-y-default">
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">XS:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">XS:</span>
                         <div class="flex-1">
                             <x-ui.offcanvas position="end" size="xs" title="Small Offcanvas" data-ref="offcanvas-xs">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open XS</x-ui.button>
                                 </x-slot>
 
-                                <p class="text-interface text-secondary">Extra small size offcanvas.</p>
+                                <p class="text-sm text-secondary">Extra small size offcanvas.</p>
                             </x-ui.offcanvas>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">SM:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">SM:</span>
                         <div class="flex-1">
                             <x-ui.offcanvas position="end" size="sm" title="Small Offcanvas" data-ref="offcanvas-sm">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open SM</x-ui.button>
                                 </x-slot>
 
-                                <p class="text-interface text-secondary">Small size offcanvas.</p>
+                                <p class="text-sm text-secondary">Small size offcanvas.</p>
                             </x-ui.offcanvas>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">MD:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">MD:</span>
                         <div class="flex-1">
                             <x-ui.offcanvas position="end" size="md" title="Medium Offcanvas" data-ref="offcanvas-md">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open MD</x-ui.button>
                                 </x-slot>
 
-                                <p class="text-interface text-secondary">Medium size offcanvas (default).</p>
+                                <p class="text-sm text-secondary">Medium size offcanvas (default).</p>
                             </x-ui.offcanvas>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">LG:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">LG:</span>
                         <div class="flex-1">
                             <x-ui.offcanvas position="end" size="lg" title="Large Offcanvas" data-ref="offcanvas-lg">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open LG</x-ui.button>
                                 </x-slot>
 
-                                <p class="text-interface text-secondary">Large size offcanvas.</p>
+                                <p class="text-sm text-secondary">Large size offcanvas.</p>
                             </x-ui.offcanvas>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">XL:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">XL:</span>
                         <div class="flex-1">
                             <x-ui.offcanvas position="end" size="xl" title="Extra Large Offcanvas" data-ref="offcanvas-xl">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open XL</x-ui.button>
                                 </x-slot>
 
-                                <p class="text-interface text-secondary">Extra large size offcanvas.</p>
+                                <p class="text-sm text-secondary">Extra large size offcanvas.</p>
                             </x-ui.offcanvas>
                         </div>
                     </div>
@@ -2239,61 +2239,61 @@
                 <x-ui.heading :level="3" size="heading-sm">Sizes</x-ui.heading>
                 <div class="space-y-default">
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">XS:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">XS:</span>
                         <div class="flex-1">
                             <x-ui.modal size="xs" title="Small Modal" data-ref="modal-xs">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open XS</x-ui.button>
                                 </x-slot>
-                                <p class="text-interface text-secondary">Extra small size modal.</p>
+                                <p class="text-sm text-secondary">Extra small size modal.</p>
                             </x-ui.modal>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">SM:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">SM:</span>
                         <div class="flex-1">
                             <x-ui.modal size="sm" title="Small Modal" data-ref="modal-sm">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open SM</x-ui.button>
                                 </x-slot>
-                                <p class="text-interface text-secondary">Small size modal.</p>
+                                <p class="text-sm text-secondary">Small size modal.</p>
                             </x-ui.modal>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">MD:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">MD:</span>
                         <div class="flex-1">
                             <x-ui.modal size="md" title="Medium Modal" data-ref="modal-md">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open MD</x-ui.button>
                                 </x-slot>
-                                <p class="text-interface text-secondary">Medium size modal (default).</p>
+                                <p class="text-sm text-secondary">Medium size modal (default).</p>
                             </x-ui.modal>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">LG:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">LG:</span>
                         <div class="flex-1">
                             <x-ui.modal size="lg" title="Large Modal" data-ref="modal-lg">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open LG</x-ui.button>
                                 </x-slot>
-                                <p class="text-interface text-secondary">Large size modal.</p>
+                                <p class="text-sm text-secondary">Large size modal.</p>
                             </x-ui.modal>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-default">
-                        <span class="text-interface font-medium text-secondary w-25 shrink-0">XL:</span>
+                        <span class="text-sm font-medium text-secondary w-25 shrink-0">XL:</span>
                         <div class="flex-1">
                             <x-ui.modal size="xl" title="Extra Large Modal" data-ref="modal-xl">
                                 <x-slot name="trigger">
                                     <x-ui.button size="sm" @click="open = true">Open XL</x-ui.button>
                                 </x-slot>
-                                <p class="text-interface text-secondary">Extra large size modal.</p>
+                                <p class="text-sm text-secondary">Extra large size modal.</p>
                             </x-ui.modal>
                         </div>
                     </div>
@@ -2340,7 +2340,7 @@
                     <!-- Basic Confirmation -->
                     <div>
                         <x-ui.heading :level="4" size="heading-sm">Basic Confirmation</x-ui.heading>
-                        <p class="text-interface text-muted mb-4">A confirmation modal with default Accept/Cancel buttons centered at the bottom.</p>
+                        <p class="text-sm text-muted mb-4">A confirmation modal with default Accept/Cancel buttons centered at the bottom.</p>
                         
                         <x-ui.modal 
                             confirmation 
@@ -2361,7 +2361,7 @@
                     <!-- Custom Labels -->
                     <div>
                         <x-ui.heading :level="4" size="heading-sm">Custom Button Labels</x-ui.heading>
-                        <p class="text-interface text-muted mb-4">Confirmation modal with custom accept and reject button labels.</p>
+                        <p class="text-sm text-muted mb-4">Confirmation modal with custom accept and reject button labels.</p>
                         
                         <x-ui.modal 
                             confirmation 
@@ -2392,7 +2392,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Default Boxed</x-ui.heading>
-                    <p class="text-interface text-muted">Accordion with the default boxed styling and the first item expanded on load.</p>
+                    <p class="text-sm text-muted">Accordion with the default boxed styling and the first item expanded on load.</p>
 
                     <x-organizers.accordion>
                         <x-organizers.accordion-item title="What browsers are supported?" open>
@@ -2411,7 +2411,7 @@
 
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Single Item Mode</x-ui.heading>
-                    <p class="text-interface text-muted">Enable single-item mode to ensure only one panel stays open at a time.</p>
+                    <p class="text-sm text-muted">Enable single-item mode to ensure only one panel stays open at a time.</p>
 
                     <x-organizers.accordion :single="true">
                         <x-organizers.accordion-item title="Step 1 — Plan" open>
@@ -2428,7 +2428,7 @@
 
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Clean Layout</x-ui.heading>
-                    <p class="text-interface text-muted">Set <code class="bg-subtle px-1 py-0.5 rounded-subtle">boxed="false"</code> for a minimal accordion without borders or background.</p>
+                    <p class="text-sm text-muted">Set <code class="bg-subtle px-1 py-0.5 rounded-subtle">boxed="false"</code> for a minimal accordion without borders or background.</p>
 
                     <x-organizers.accordion>
                         <x-organizers.accordion-item title="Can I customise the icons?" :boxed="false" open>
@@ -2450,7 +2450,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Default</x-ui.heading>
-                    <p class="text-interface text-muted">Tabs with primary theme color. First tab selected by default.</p>
+                    <p class="text-sm text-muted">Tabs with primary theme color. First tab selected by default.</p>
 
                     @set($styleguideTabs, [
                        ['id' => 'home', 'label' => 'Home'],
@@ -2460,22 +2460,22 @@
 
                     <x-organizers.tabs :tabs="$styleguideTabs" theme-color="primary">
                         <x-organizers.tab-item id="home">
-                            <h4 class="mb-2 text-preamble font-bold">Welcome to your dashboard</h4>
-                            <p class="text-interface leading-relaxed text-secondary">
+                            <h4 class="mb-2 text-lg font-bold">Welcome to your dashboard</h4>
+                            <p class="text-sm leading-relaxed text-secondary">
                                 The Home tab serves as the primary landing page, providing an overview and quick access to the most essential features and information. It typically includes a welcome message, a summary of recent activity, and shortcuts to frequently used functions.
                             </p>
                         </x-organizers.tab-item>
 
                         <x-organizers.tab-item id="profile">
-                            <h4 class="mb-2 text-preamble font-bold">Manage your account</h4>
-                            <p class="text-interface leading-relaxed text-secondary">
+                            <h4 class="mb-2 text-lg font-bold">Manage your account</h4>
+                            <p class="text-sm leading-relaxed text-secondary">
                                 The Profile tab allows you to view and manage your personal information and account settings. Here you can update contact details, change your password, and upload a profile picture.
                             </p>
                         </x-organizers.tab-item>
 
                         <x-organizers.tab-item id="settings">
-                            <h4 class="mb-2 text-preamble font-bold">Manage your application</h4>
-                            <p class="text-interface leading-relaxed text-secondary">
+                            <h4 class="mb-2 text-lg font-bold">Manage your application</h4>
+                            <p class="text-sm leading-relaxed text-secondary">
                                 The Settings tab provides access to configuration options, enabling you to customize your experience. It includes notification settings, privacy options, and application themes.
                             </p>
                         </x-organizers.tab-item>
@@ -2484,19 +2484,19 @@
 
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Theme Colors</x-ui.heading>
-                    <p class="text-interface text-muted">Tabs support theme colors: primary, secondary, success, warning, danger, gray.</p>
+                    <p class="text-sm text-muted">Tabs support theme colors: primary, secondary, success, warning, danger, gray.</p>
 
                     <div class="grid gap-relaxed sm:grid-cols-2 lg:grid-cols-3">
                         <div>
                             <x-organizers.tabs :tabs="$styleguideTabs" theme-color="primary">
                                 <x-organizers.tab-item id="home">
-                                    <p class="text-interface text-secondary">Home content.</p>
+                                    <p class="text-sm text-secondary">Home content.</p>
                                 </x-organizers.tab-item>
                                 <x-organizers.tab-item id="profile">
-                                    <p class="text-interface text-secondary">Profile content.</p>
+                                    <p class="text-sm text-secondary">Profile content.</p>
                                 </x-organizers.tab-item>
                                 <x-organizers.tab-item id="settings">
-                                    <p class="text-interface text-secondary">Settings content.</p>
+                                    <p class="text-sm text-secondary">Settings content.</p>
                                 </x-organizers.tab-item>
                             </x-organizers.tabs>
                         </div>
@@ -2504,13 +2504,13 @@
                         <div>
                             <x-organizers.tabs :tabs="$styleguideTabs" theme-color="success">
                                 <x-organizers.tab-item id="home">
-                                    <p class="text-interface text-secondary">Home content.</p>
+                                    <p class="text-sm text-secondary">Home content.</p>
                                 </x-organizers.tab-item>
                                 <x-organizers.tab-item id="profile">
-                                    <p class="text-interface text-secondary">Profile content.</p>
+                                    <p class="text-sm text-secondary">Profile content.</p>
                                 </x-organizers.tab-item>
                                 <x-organizers.tab-item id="settings">
-                                    <p class="text-interface text-secondary">Settings content.</p>
+                                    <p class="text-sm text-secondary">Settings content.</p>
                                 </x-organizers.tab-item>
                             </x-organizers.tabs>
                         </div>
@@ -2518,13 +2518,13 @@
                         <div>
                             <x-organizers.tabs :tabs="$styleguideTabs" theme-color="warning">
                                 <x-organizers.tab-item id="home">
-                                    <p class="text-interface text-secondary">Home content.</p>
+                                    <p class="text-sm text-secondary">Home content.</p>
                                 </x-organizers.tab-item>
                                 <x-organizers.tab-item id="profile">
-                                    <p class="text-interface text-secondary">Profile content.</p>
+                                    <p class="text-sm text-secondary">Profile content.</p>
                                 </x-organizers.tab-item>
                                 <x-organizers.tab-item id="settings">
-                                    <p class="text-interface text-secondary">Settings content.</p>
+                                    <p class="text-sm text-secondary">Settings content.</p>
                                 </x-organizers.tab-item>
                             </x-organizers.tabs>
                         </div>
@@ -2533,7 +2533,7 @@
 
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">With Icons</x-ui.heading>
-                    <p class="text-interface text-muted">Add an <code class="bg-subtle px-1 py-0.5 rounded-subtle">icon</code> key to each tab in the config. Use Font Awesome icon names (e.g. <code class="bg-subtle px-1 py-0.5 rounded-subtle">far-home</code>, <code class="bg-subtle px-1 py-0.5 rounded-subtle">far-user</code>).</p>
+                    <p class="text-sm text-muted">Add an <code class="bg-subtle px-1 py-0.5 rounded-subtle">icon</code> key to each tab in the config. Use Font Awesome icon names (e.g. <code class="bg-subtle px-1 py-0.5 rounded-subtle">far-home</code>, <code class="bg-subtle px-1 py-0.5 rounded-subtle">far-user</code>).</p>
 
                     @set($styleguideTabsWithIcons, [
                         ['id' => 'home', 'label' => 'Home', 'icon' => 'heroicon-o-home'],
@@ -2543,30 +2543,30 @@
 
                     <x-organizers.tabs :tabs="$styleguideTabsWithIcons" theme-color="primary">
                         <x-organizers.tab-item id="home">
-                            <p class="text-interface text-secondary">Home tab with home icon.</p>
+                            <p class="text-sm text-secondary">Home tab with home icon.</p>
                         </x-organizers.tab-item>
                         <x-organizers.tab-item id="profile">
-                            <p class="text-interface text-secondary">Profile tab with user icon.</p>
+                            <p class="text-sm text-secondary">Profile tab with user icon.</p>
                         </x-organizers.tab-item>
                         <x-organizers.tab-item id="settings">
-                            <p class="text-interface text-secondary">Settings tab with gear icon.</p>
+                            <p class="text-sm text-secondary">Settings tab with gear icon.</p>
                         </x-organizers.tab-item>
                     </x-organizers.tabs>
                 </div>
 
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Initial Tab</x-ui.heading>
-                    <p class="text-interface text-muted">Use the <code class="bg-subtle px-1 py-0.5 rounded-subtle">default-tab</code> prop to open a specific tab on load.</p>
+                    <p class="text-sm text-muted">Use the <code class="bg-subtle px-1 py-0.5 rounded-subtle">default-tab</code> prop to open a specific tab on load.</p>
 
                     <x-organizers.tabs :tabs="$styleguideTabs" default-tab="settings" theme-color="primary">
                         <x-organizers.tab-item id="home">
-                            <p class="text-interface text-secondary">Home content. This tab is not selected by default.</p>
+                            <p class="text-sm text-secondary">Home content. This tab is not selected by default.</p>
                         </x-organizers.tab-item>
                         <x-organizers.tab-item id="profile">
-                            <p class="text-interface text-secondary">Profile content. This tab is not selected by default.</p>
+                            <p class="text-sm text-secondary">Profile content. This tab is not selected by default.</p>
                         </x-organizers.tab-item>
                         <x-organizers.tab-item id="settings">
-                            <p class="text-interface text-secondary">Settings content. This tab is selected on load via <code class="bg-subtle px-1 py-0.5 rounded-subtle">default-tab="settings"</code>.</p>
+                            <p class="text-sm text-secondary">Settings content. This tab is selected on load via <code class="bg-subtle px-1 py-0.5 rounded-subtle">default-tab="settings"</code>.</p>
                         </x-organizers.tab-item>
                     </x-organizers.tabs>
                 </div>
@@ -2617,21 +2617,21 @@
                 <div class="grid gap-relaxed sm:grid-cols-2 lg:grid-cols-3">
                     <div class="space-y-default">
                         <x-ui.heading :level="3" size="heading-sm">Default Alignment</x-ui.heading>
-                        <p class="text-interface text-muted">Trigger uses combobox styling and menu items come from the <code class="bg-subtle px-1 py-0.5 rounded-subtle">menuItems</code> array.</p>
+                        <p class="text-sm text-muted">Trigger uses combobox styling and menu items come from the <code class="bg-subtle px-1 py-0.5 rounded-subtle">menuItems</code> array.</p>
 
                         <x-ui.dropdown :menu-items="$primaryMenu" trigger-label="Actions Menu" />
                     </div>
 
                     <div class="space-y-default">
                         <x-ui.heading :level="3" size="heading-sm">Centered Menu</x-ui.heading>
-                        <p class="text-interface text-muted">Use the <code class="bg-subtle px-1 py-0.5 rounded-subtle">align</code> prop to center the dropdown beneath its trigger.</p>
+                        <p class="text-sm text-muted">Use the <code class="bg-subtle px-1 py-0.5 rounded-subtle">align</code> prop to center the dropdown beneath its trigger.</p>
 
                         <x-ui.dropdown :menu-items="$compactMenu" align="center" trigger-label="Aligned Center" />
                     </div>
 
                     <div class="space-y-default">
                         <x-ui.heading :level="3" size="heading-sm">Right Alignment</x-ui.heading>
-                        <p class="text-interface text-muted">Pass <code class="bg-subtle px-1 py-0.5 rounded-subtle">align="end"</code> when the dropdown should match the right edge of the trigger.</p>
+                        <p class="text-sm text-muted">Pass <code class="bg-subtle px-1 py-0.5 rounded-subtle">align="end"</code> when the dropdown should match the right edge of the trigger.</p>
 
                         <x-ui.dropdown :menu-items="$compactMenu" align="end" trigger-label="Aligned End" />
                     </div>
@@ -2639,14 +2639,14 @@
 
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Clean Trigger (No Border)</x-ui.heading>
-                    <p class="text-interface text-muted">Set <code class="bg-subtle px-1 py-0.5 rounded-subtle">show-border-padding="false"</code> to remove the border and padding from the default trigger button.</p>
+                    <p class="text-sm text-muted">Set <code class="bg-subtle px-1 py-0.5 rounded-subtle">show-border-padding="false"</code> to remove the border and padding from the default trigger button.</p>
 
                     <x-ui.dropdown :menu-items="$compactMenu" :show-border-padding="false" trigger-label="Account Menu" />
                 </div>
 
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Custom Trigger &amp; Slot Content</x-ui.heading>
-                    <p class="text-interface text-muted">Disable the trigger border/padding to wrap the dropdown around buttons and use the default slot to supply fully custom markup.</p>
+                    <p class="text-sm text-muted">Disable the trigger border/padding to wrap the dropdown around buttons and use the default slot to supply fully custom markup.</p>
 
                     <x-ui.dropdown :menu-items="$compactMenu" :show-border-padding="false">
                         <x-slot name="trigger">
@@ -2657,9 +2657,9 @@
                         </x-slot>
 
                         <div class="flex flex-col gap-subtle py-1.5" role="menu">
-                            <div class="px-4 py-2 text-interface text-muted">Use the slot to add additional sections, toggles, or descriptive content.</div>
+                            <div class="px-4 py-2 text-sm text-muted">Use the slot to add additional sections, toggles, or descriptive content.</div>
                             <div class="flex items-center justify-between px-4 py-2">
-                                <span class="text-interface font-medium text-primary">Dark Mode</span>
+                                <span class="text-sm font-medium text-primary">Dark Mode</span>
                                 <x-forms.checkbox-radio type="checkbox" size="sm" id="dropdown-darkmode" input-name="dropdown-darkmode" />
                             </div>
                         </div>
@@ -2732,7 +2732,7 @@
                         <x-organizers.section size="xs" theme-color="gray">
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-brand-info rounded-large p-4 text-center">
-                                    <p class="text-interface text-secondary">Extra small padding (py-4)</p>
+                                    <p class="text-sm text-secondary">Extra small padding (py-4)</p>
                                 </div>
                             </x-organizers.container>
                         </x-organizers.section>
@@ -2743,7 +2743,7 @@
                         <x-organizers.section size="sm" theme-color="gray">
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-brand-info rounded-large p-4 text-center">
-                                    <p class="text-interface text-secondary">Small padding (py-6)</p>
+                                    <p class="text-sm text-secondary">Small padding (py-6)</p>
                                 </div>
                             </x-organizers.container>
                         </x-organizers.section>
@@ -2754,7 +2754,7 @@
                         <x-organizers.section size="md" theme-color="gray">
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-brand-info rounded-large p-4 text-center">
-                                    <p class="text-interface text-secondary">Medium padding (py-8)</p>
+                                    <p class="text-sm text-secondary">Medium padding (py-8)</p>
                                 </div>
                             </x-organizers.container>
                         </x-organizers.section>
@@ -2765,7 +2765,7 @@
                         <x-organizers.section size="lg" theme-color="gray">
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-brand-info rounded-large p-4 text-center">
-                                    <p class="text-interface text-secondary">Large padding (py-12)</p>
+                                    <p class="text-sm text-secondary">Large padding (py-12)</p>
                                 </div>
                             </x-organizers.container>
                         </x-organizers.section>
@@ -2776,7 +2776,7 @@
                         <x-organizers.section size="xl" theme-color="gray">
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-brand-info rounded-large p-4 text-center">
-                                    <p class="text-interface text-secondary">Extra large padding (py-16)</p>
+                                    <p class="text-sm text-secondary">Extra large padding (py-16)</p>
                                 </div>
                             </x-organizers.container>
                         </x-organizers.section>
@@ -2787,7 +2787,7 @@
                         <x-organizers.section size="2xl" theme-color="gray">
                             <x-organizers.container size="content">
                                 <div class="border-2 border-dashed border-brand-info rounded-large p-4 text-center">
-                                    <p class="text-interface text-secondary">2XL padding (py-20)</p>
+                                    <p class="text-sm text-secondary">2XL padding (py-20)</p>
                                 </div>
                             </x-organizers.container>
                         </x-organizers.section>
@@ -2837,7 +2837,7 @@
                 <div class="space-y-compact">
                     <x-organizers.container size="prose">
                         <div class="px-6 py-12 text-center border-2 border-dashed border-border-strong rounded-large">
-                            <p class="text-interface text-secondary">Prose container</p>
+                            <p class="text-sm text-secondary">Prose container</p>
                         </div>
                     </x-organizers.container>
                 </div>
@@ -2845,7 +2845,7 @@
                 <div class="space-y-compact">
                     <x-organizers.container size="content">
                         <div class="px-6 py-12 text-center border-2 border-dashed border-border-strong rounded-large">
-                            <p class="text-interface text-secondary">Content container</p>
+                            <p class="text-sm text-secondary">Content container</p>
                         </div>
                     </x-organizers.container>
                 </div>
@@ -2853,7 +2853,7 @@
                 <div class="space-y-compact">
                     <x-organizers.container size="page">
                         <div class="px-6 py-12 text-center border-2 border-dashed border-border-strong rounded-large">
-                            <p class="text-interface text-secondary">Page container</p>
+                            <p class="text-sm text-secondary">Page container</p>
                         </div>
                     </x-organizers.container>
                 </div>
@@ -2861,7 +2861,7 @@
                 <div class="space-y-compact">
                     <x-organizers.container size="wide">
                         <div class="px-6 py-12 text-center border-2 border-dashed border-border-strong rounded-large">
-                            <p class="text-interface text-secondary">Wide container</p>
+                            <p class="text-sm text-secondary">Wide container</p>
                         </div>
                     </x-organizers.container>
                 </div>
@@ -2869,7 +2869,7 @@
                 <div class="space-y-compact">
                     <x-organizers.container fluid>
                         <div class="px-6 py-12 text-center border-2 border-dashed border-border-strong rounded-large">
-                            <p class="text-interface text-secondary">Fluid container (full width with padding)</p>
+                            <p class="text-sm text-secondary">Fluid container (full width with padding)</p>
                         </div>
                     </x-organizers.container>
                 </div>
@@ -2885,7 +2885,7 @@
                     
                     <x-organizers.container size="content" text-align="left" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="py-6">
-                            <p class="text-interface text-secondary">Container with left-aligned text</p>
+                            <p class="text-sm text-secondary">Container with left-aligned text</p>
                         </div>
                     </x-organizers.container>
                 </div>
@@ -2895,7 +2895,7 @@
                     
                     <x-organizers.container size="content" text-align="center" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="py-6">
-                            <p class="text-interface text-secondary">Container with center-aligned text</p>
+                            <p class="text-sm text-secondary">Container with center-aligned text</p>
                         </div>
                     </x-organizers.container>
                 </div>
@@ -2905,7 +2905,7 @@
                     
                     <x-organizers.container size="content" text-align="right" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="py-6">
-                            <p class="text-interface text-secondary">Container with right-aligned text</p>
+                            <p class="text-sm text-secondary">Container with right-aligned text</p>
                         </div>
                     </x-organizers.container>
                 </div>
@@ -2915,7 +2915,7 @@
                     
                     <x-organizers.container size="content" text-align="justify" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="py-6">
-                            <p class="text-interface text-secondary">Container with justified text. This is a longer paragraph to demonstrate how justified text alignment works within the container component. The text will be spread evenly across the width of the container.</p>
+                            <p class="text-sm text-secondary">Container with justified text. This is a longer paragraph to demonstrate how justified text alignment works within the container component. The text will be spread evenly across the width of the container.</p>
                         </div>
                     </x-organizers.container>
                 </div>
@@ -2930,13 +2930,13 @@
                     <x-ui.heading :level="4" size="heading-sm">No Vertical Spacing</x-ui.heading>
                     <x-organizers.container size="content" no-vertical-spacing class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">First item</p>
+                            <p class="text-sm text-secondary">First item</p>
                         </div>
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">Second item (no spacing)</p>
+                            <p class="text-sm text-secondary">Second item (no spacing)</p>
                         </div>
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">Third item</p>
+                            <p class="text-sm text-secondary">Third item</p>
                         </div>
                     </x-organizers.container>
                 </div>
@@ -2945,13 +2945,13 @@
                     <x-ui.heading :level="4" size="heading-sm">Compact</x-ui.heading>
                     <x-organizers.container size="content" vertical-spacing="compact" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">First item</p>
+                            <p class="text-sm text-secondary">First item</p>
                         </div>
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">Second item (space-y-compact)</p>
+                            <p class="text-sm text-secondary">Second item (space-y-compact)</p>
                         </div>
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">Third item</p>
+                            <p class="text-sm text-secondary">Third item</p>
                         </div>
                     </x-organizers.container>
                 </div>
@@ -2960,13 +2960,13 @@
                     <x-ui.heading :level="4" size="heading-sm">Default</x-ui.heading>
                     <x-organizers.container size="content" vertical-spacing="default" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">First item</p>
+                            <p class="text-sm text-secondary">First item</p>
                         </div>
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">Second item (space-y-default)</p>
+                            <p class="text-sm text-secondary">Second item (space-y-default)</p>
                         </div>
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">Third item</p>
+                            <p class="text-sm text-secondary">Third item</p>
                         </div>
                     </x-organizers.container>
                 </div>
@@ -2975,13 +2975,13 @@
                     <x-ui.heading :level="4" size="heading-sm">Relaxed</x-ui.heading>
                     <x-organizers.container size="content" vertical-spacing="relaxed" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">First item</p>
+                            <p class="text-sm text-secondary">First item</p>
                         </div>
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">Second item (space-y-relaxed, default)</p>
+                            <p class="text-sm text-secondary">Second item (space-y-relaxed, default)</p>
                         </div>
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">Third item</p>
+                            <p class="text-sm text-secondary">Third item</p>
                         </div>
                     </x-organizers.container>
                 </div>
@@ -2991,16 +2991,16 @@
         <!-- Flexbox Alignment -->
         <x-organizers.container size="content">
             <x-ui.heading :level="3" size="heading-sm">Flexbox Alignment</x-ui.heading>
-            <p class="text-interface text-muted mb-4">Note: Container justify/align props require adding <code class="bg-subtle px-1 py-0.5 rounded-subtle">flex</code> class manually.</p>
+            <p class="text-sm text-muted mb-4">Note: Container justify/align props require adding <code class="bg-subtle px-1 py-0.5 rounded-subtle">flex</code> class manually.</p>
             <div class="space-y-relaxed">
                 <div class="space-y-compact">
                     <x-ui.heading :level="4" size="heading-sm">Justify: Start</x-ui.heading>
                     <x-organizers.container size="content" justify="start" vertical-spacing="none" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">Item 1</p>
+                            <p class="text-sm text-secondary">Item 1</p>
                         </div>
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">Item 2</p>
+                            <p class="text-sm text-secondary">Item 2</p>
                         </div>
                     </x-organizers.container>
                 </div>
@@ -3009,10 +3009,10 @@
                     <x-ui.heading :level="4" size="heading-sm">Justify: Center</x-ui.heading>
                     <x-organizers.container size="content" justify="center" vertical-spacing="none" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">Item 1</p>
+                            <p class="text-sm text-secondary">Item 1</p>
                         </div>
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">Item 2</p>
+                            <p class="text-sm text-secondary">Item 2</p>
                         </div>
                     </x-organizers.container>
                 </div>
@@ -3021,10 +3021,10 @@
                     <x-ui.heading :level="4" size="heading-sm">Justify: End</x-ui.heading>
                     <x-organizers.container size="content" justify="end" vertical-spacing="none" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">Item 1</p>
+                            <p class="text-sm text-secondary">Item 1</p>
                         </div>
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">Item 2</p>
+                            <p class="text-sm text-secondary">Item 2</p>
                         </div>
                     </x-organizers.container>
                 </div>
@@ -3033,10 +3033,10 @@
                     <x-ui.heading :level="4" size="heading-sm">Justify: Between</x-ui.heading>
                     <x-organizers.container size="content" justify="between" vertical-spacing="none" class="border-2 border-dashed border-border-strong rounded-large">
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">Item 1</p>
+                            <p class="text-sm text-secondary">Item 1</p>
                         </div>
                         <div class="border-2 border-dashed border-brand-info rounded-large p-4">
-                            <p class="text-interface text-secondary">Item 2</p>
+                            <p class="text-sm text-secondary">Item 2</p>
                         </div>
                     </x-organizers.container>
                 </div>
@@ -3052,39 +3052,39 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Default 12-Column Grid</x-ui.heading>
-                    <p class="text-interface text-muted">By default, the grid uses 12 columns. Each column can span 1-12 columns.</p>
+                    <p class="text-sm text-muted">By default, the grid uses 12 columns. Each column can span 1-12 columns.</p>
                 </div>
                 
                 <x-organizers.grid gap="default">
                     <x-organizers.grid-column size="12">
-                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-interface text-secondary">Full width (12 columns)</div>
+                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-sm text-secondary">Full width (12 columns)</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="6">
-                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-interface text-secondary">Half width (6 columns)</div>
+                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-sm text-secondary">Half width (6 columns)</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="6">
-                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-interface text-secondary">Half width (6 columns)</div>
+                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-sm text-secondary">Half width (6 columns)</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="4">
-                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-interface text-secondary">4 columns</div>
+                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-sm text-secondary">4 columns</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="4">
-                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-interface text-secondary">4 columns</div>
+                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-sm text-secondary">4 columns</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="4">
-                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-interface text-secondary">4 columns</div>
+                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-sm text-secondary">4 columns</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="3">
-                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-interface text-secondary">3 columns</div>
+                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-sm text-secondary">3 columns</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="3">
-                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-interface text-secondary">3 columns</div>
+                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-sm text-secondary">3 columns</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="3">
-                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-interface text-secondary">3 columns</div>
+                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-sm text-secondary">3 columns</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="3">
-                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-interface text-secondary">3 columns</div>
+                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-sm text-secondary">3 columns</div>
                     </x-organizers.grid-column>
                 </x-organizers.grid>
             </div>
@@ -3093,20 +3093,20 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Custom Column Counts</x-ui.heading>
-                    <p class="text-interface text-muted">You can specify a custom number of columns. Child elements will automatically be sized relative to the grid.</p>
+                    <p class="text-sm text-muted">You can specify a custom number of columns. Child elements will automatically be sized relative to the grid.</p>
                 </div>
                 <div class="space-y-large">
                     <div class="space-y-compact">
                         <x-ui.heading :level="4" size="heading-sm">6-Column Grid</x-ui.heading>
                         <x-organizers.grid cols="6" gap="default">
                             <x-organizers.grid-column size="2">
-                                <div class="p-4 border-2 border-dashed border-brand-success rounded-large text-center text-interface text-secondary">2/6 columns</div>
+                                <div class="p-4 border-2 border-dashed border-brand-success rounded-large text-center text-sm text-secondary">2/6 columns</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="2">
-                                <div class="p-4 border-2 border-dashed border-brand-success rounded-large text-center text-interface text-secondary">2/6 columns</div>
+                                <div class="p-4 border-2 border-dashed border-brand-success rounded-large text-center text-sm text-secondary">2/6 columns</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="2">
-                                <div class="p-4 border-2 border-dashed border-brand-success rounded-large text-center text-interface text-secondary">2/6 columns</div>
+                                <div class="p-4 border-2 border-dashed border-brand-success rounded-large text-center text-sm text-secondary">2/6 columns</div>
                             </x-organizers.grid-column>
                         </x-organizers.grid>
                     </div>
@@ -3115,16 +3115,16 @@
                         <x-ui.heading :level="4" size="heading-sm">4-Column Grid</x-ui.heading>
                         <x-organizers.grid cols="4" gap="default">
                             <x-organizers.grid-column size="1">
-                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">1/4 columns</div>
+                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary">1/4 columns</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="1">
-                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">1/4 columns</div>
+                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary">1/4 columns</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="1">
-                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">1/4 columns</div>
+                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary">1/4 columns</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="1">
-                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">1/4 columns</div>
+                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary">1/4 columns</div>
                             </x-organizers.grid-column>
                         </x-organizers.grid>
                     </div>
@@ -3133,13 +3133,13 @@
                         <x-ui.heading :level="4" size="heading-sm">3-Column Grid</x-ui.heading>
                         <x-organizers.grid cols="3" cols-md="" gap="default">
                             <x-organizers.grid-column size="1">
-                                <div class="p-4 border-2 border-dashed border-brand-warning rounded-large text-center text-interface text-secondary">1/3 columns</div>
+                                <div class="p-4 border-2 border-dashed border-brand-warning rounded-large text-center text-sm text-secondary">1/3 columns</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="1">
-                                <div class="p-4 border-2 border-dashed border-brand-warning rounded-large text-center text-interface text-secondary">1/3 columns</div>
+                                <div class="p-4 border-2 border-dashed border-brand-warning rounded-large text-center text-sm text-secondary">1/3 columns</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="1">
-                                <div class="p-4 border-2 border-dashed border-brand-warning rounded-large text-center text-interface text-secondary">1/3 columns</div>
+                                <div class="p-4 border-2 border-dashed border-brand-warning rounded-large text-center text-sm text-secondary">1/3 columns</div>
                             </x-organizers.grid-column>
                         </x-organizers.grid>
                     </div>
@@ -3150,26 +3150,26 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Responsive Column Counts</x-ui.heading>
-                    <p class="text-interface text-muted">Change the number of columns at different breakpoints.</p>
+                    <p class="text-sm text-muted">Change the number of columns at different breakpoints.</p>
                 </div>
                 <x-organizers.grid cols="1" cols-md="3" cols-lg="6" gap="default">
                     <x-organizers.grid-column size="1">
-                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-interface text-secondary">1 column on mobile, 1/3 on md, 1/6 on lg</div>
+                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-sm text-secondary">1 column on mobile, 1/3 on md, 1/6 on lg</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="1">
-                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-interface text-secondary">1 column on mobile, 1/3 on md, 1/6 on lg</div>
+                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-sm text-secondary">1 column on mobile, 1/3 on md, 1/6 on lg</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="1">
-                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-interface text-secondary">1 column on mobile, 1/3 on md, 1/6 on lg</div>
+                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-sm text-secondary">1 column on mobile, 1/3 on md, 1/6 on lg</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="1">
-                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-interface text-secondary">1 column on mobile, 1/3 on md, 1/6 on lg</div>
+                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-sm text-secondary">1 column on mobile, 1/3 on md, 1/6 on lg</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="1">
-                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-interface text-secondary">1 column on mobile, 1/3 on md, 1/6 on lg</div>
+                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-sm text-secondary">1 column on mobile, 1/3 on md, 1/6 on lg</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="1">
-                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-interface text-secondary">1 column on mobile, 1/3 on md, 1/6 on lg</div>
+                        <div class="p-4 border-2 border-dashed border-brand-info rounded-large text-center text-sm text-secondary">1 column on mobile, 1/3 on md, 1/6 on lg</div>
                     </x-organizers.grid-column>
                 </x-organizers.grid>
             </div>
@@ -3178,7 +3178,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Gap Variations</x-ui.heading>
-                    <p class="text-interface text-muted">Control the spacing between grid items.</p>
+                    <p class="text-sm text-muted">Control the spacing between grid items.</p>
                 </div>
                 
                 <div class="space-y-large">
@@ -3186,13 +3186,13 @@
                         <x-ui.heading :level="4" size="heading-sm">Compact</x-ui.heading>
                         <x-organizers.grid gap="compact">
                             <x-organizers.grid-column size="4">
-                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-interface text-secondary">Column 1</div>
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-sm text-secondary">Column 1</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-interface text-secondary">Column 2</div>
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-sm text-secondary">Column 2</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-interface text-secondary">Column 3</div>
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-sm text-secondary">Column 3</div>
                             </x-organizers.grid-column>
                         </x-organizers.grid>
                     </div>
@@ -3201,13 +3201,13 @@
                         <x-ui.heading :level="4" size="heading-sm">Default</x-ui.heading>
                         <x-organizers.grid gap="default">
                             <x-organizers.grid-column size="4">
-                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-interface text-secondary">Column 1</div>
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-sm text-secondary">Column 1</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-interface text-secondary">Column 2</div>
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-sm text-secondary">Column 2</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-interface text-secondary">Column 3</div>
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-sm text-secondary">Column 3</div>
                             </x-organizers.grid-column>
                         </x-organizers.grid>
                     </div>
@@ -3216,13 +3216,13 @@
                         <x-ui.heading :level="4" size="heading-sm">Large</x-ui.heading>
                         <x-organizers.grid gap="large">
                             <x-organizers.grid-column size="4">
-                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-interface text-secondary">Column 1</div>
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-sm text-secondary">Column 1</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-interface text-secondary">Column 2</div>
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-sm text-secondary">Column 2</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-interface text-secondary">Column 3</div>
+                                <div class="p-4 border-2 border-dashed border-pink-400 rounded-large text-center text-sm text-secondary">Column 3</div>
                             </x-organizers.grid-column>
                         </x-organizers.grid>
                     </div>
@@ -3233,26 +3233,26 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">GridColumn Size Examples</x-ui.heading>
-                    <p class="text-interface text-muted">Control how many columns each grid item spans.</p>
+                    <p class="text-sm text-muted">Control how many columns each grid item spans.</p>
                 </div>
                 <x-organizers.grid gap="default">
                     <x-organizers.grid-column size="12">
-                        <div class="p-4 border-2 border-dashed border-teal-400 rounded-large text-center text-interface text-secondary">Full width (size="12")</div>
+                        <div class="p-4 border-2 border-dashed border-teal-400 rounded-large text-center text-sm text-secondary">Full width (size="12")</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="8">
-                        <div class="p-4 border-2 border-dashed border-teal-400 rounded-large text-center text-interface text-secondary">8 columns (size="8")</div>
+                        <div class="p-4 border-2 border-dashed border-teal-400 rounded-large text-center text-sm text-secondary">8 columns (size="8")</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="4">
-                        <div class="p-4 border-2 border-dashed border-teal-400 rounded-large text-center text-interface text-secondary">4 columns (size="4")</div>
+                        <div class="p-4 border-2 border-dashed border-teal-400 rounded-large text-center text-sm text-secondary">4 columns (size="4")</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="6">
-                        <div class="p-4 border-2 border-dashed border-teal-400 rounded-large text-center text-interface text-secondary">6 columns (size="6")</div>
+                        <div class="p-4 border-2 border-dashed border-teal-400 rounded-large text-center text-sm text-secondary">6 columns (size="6")</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="3">
-                        <div class="p-4 border-2 border-dashed border-teal-400 rounded-large text-center text-interface text-secondary">3 columns (size="3")</div>
+                        <div class="p-4 border-2 border-dashed border-teal-400 rounded-large text-center text-sm text-secondary">3 columns (size="3")</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="3">
-                        <div class="p-4 border-2 border-dashed border-teal-400 rounded-large text-center text-interface text-secondary">3 columns (size="3")</div>
+                        <div class="p-4 border-2 border-dashed border-teal-400 rounded-large text-center text-sm text-secondary">3 columns (size="3")</div>
                     </x-organizers.grid-column>
                 </x-organizers.grid>
             </div>
@@ -3261,23 +3261,23 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">GridColumn Start Examples (Offset)</x-ui.heading>
-                    <p class="text-interface text-muted">Use the start prop to offset columns or position them at specific grid lines.</p>
+                    <p class="text-sm text-muted">Use the start prop to offset columns or position them at specific grid lines.</p>
                 </div>
                 <x-organizers.grid gap="default">
                     <x-organizers.grid-column size="4" start="1">
-                        <div class="p-4 border-2 border-dashed border-brand-warning rounded-large text-center text-interface text-secondary">Starts at column 1</div>
+                        <div class="p-4 border-2 border-dashed border-brand-warning rounded-large text-center text-sm text-secondary">Starts at column 1</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="4" start="5">
-                        <div class="p-4 border-2 border-dashed border-brand-warning rounded-large text-center text-interface text-secondary">Starts at column 5</div>
+                        <div class="p-4 border-2 border-dashed border-brand-warning rounded-large text-center text-sm text-secondary">Starts at column 5</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="4" start="9">
-                        <div class="p-4 border-2 border-dashed border-brand-warning rounded-large text-center text-interface text-secondary">Starts at column 9</div>
+                        <div class="p-4 border-2 border-dashed border-brand-warning rounded-large text-center text-sm text-secondary">Starts at column 9</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="6" start="2">
-                        <div class="p-4 border-2 border-dashed border-brand-warning rounded-large text-center text-interface text-secondary">6 columns starting at column 2</div>
+                        <div class="p-4 border-2 border-dashed border-brand-warning rounded-large text-center text-sm text-secondary">6 columns starting at column 2</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="3" start="9">
-                        <div class="p-4 border-2 border-dashed border-brand-warning rounded-large text-center text-interface text-secondary">3 columns starting at column 9</div>
+                        <div class="p-4 border-2 border-dashed border-brand-warning rounded-large text-center text-sm text-secondary">3 columns starting at column 9</div>
                     </x-organizers.grid-column>
                 </x-organizers.grid>
             </div>
@@ -3286,17 +3286,17 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Responsive GridColumn Sizes</x-ui.heading>
-                    <p class="text-interface text-muted">Change column spans at different breakpoints.</p>
+                    <p class="text-sm text-muted">Change column spans at different breakpoints.</p>
                 </div>
                 <x-organizers.grid gap="default">
                     <x-organizers.grid-column size="12" size-md="6" size-lg="4">
-                        <div class="p-4 border-2 border-dashed border-cyan-400 rounded-large text-center text-interface text-secondary">Full on mobile, half on md, 1/3 on lg</div>
+                        <div class="p-4 border-2 border-dashed border-cyan-400 rounded-large text-center text-sm text-secondary">Full on mobile, half on md, 1/3 on lg</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="12" size-md="6" size-lg="4">
-                        <div class="p-4 border-2 border-dashed border-cyan-400 rounded-large text-center text-interface text-secondary">Full on mobile, half on md, 1/3 on lg</div>
+                        <div class="p-4 border-2 border-dashed border-cyan-400 rounded-large text-center text-sm text-secondary">Full on mobile, half on md, 1/3 on lg</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="12" size-md="12" size-lg="4">
-                        <div class="p-4 border-2 border-dashed border-cyan-400 rounded-large text-center text-interface text-secondary">Full on mobile and md, 1/3 on lg</div>
+                        <div class="p-4 border-2 border-dashed border-cyan-400 rounded-large text-center text-sm text-secondary">Full on mobile and md, 1/3 on lg</div>
                     </x-organizers.grid-column>
                 </x-organizers.grid>
             </div>
@@ -3305,20 +3305,20 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Align Examples</x-ui.heading>
-                    <p class="text-interface text-muted">Control vertical alignment of grid items within their grid cells.</p>
+                    <p class="text-sm text-muted">Control vertical alignment of grid items within their grid cells.</p>
                 </div>
                 <div class="space-y-large">
                     <div class="space-y-compact">
                         <x-ui.heading :level="4" size="heading-sm">Align: Start (Default)</x-ui.heading>
                         <x-organizers.grid gap="default" align="start">
                             <x-organizers.grid-column size="4">
-                                <div class="p-8 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">Tall Item</div>
+                                <div class="p-8 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary">Tall Item</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">Short Item</div>
+                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary">Short Item</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-6 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">Medium Item</div>
+                                <div class="p-6 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary">Medium Item</div>
                             </x-organizers.grid-column>
                         </x-organizers.grid>
                     </div>
@@ -3327,13 +3327,13 @@
                         <x-ui.heading :level="4" size="heading-sm">Align: Center</x-ui.heading>
                         <x-organizers.grid gap="default" align="center">
                             <x-organizers.grid-column size="4">
-                                <div class="p-8 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">Tall Item</div>
+                                <div class="p-8 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary">Tall Item</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">Short Item</div>
+                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary">Short Item</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-6 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">Medium Item</div>
+                                <div class="p-6 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary">Medium Item</div>
                             </x-organizers.grid-column>
                         </x-organizers.grid>
                     </div>
@@ -3342,13 +3342,13 @@
                         <x-ui.heading :level="4" size="heading-sm">Align: End</x-ui.heading>
                         <x-organizers.grid gap="default" align="end">
                             <x-organizers.grid-column size="4">
-                                <div class="p-8 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">Tall Item</div>
+                                <div class="p-8 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary">Tall Item</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">Short Item</div>
+                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary">Short Item</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-6 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">Medium Item</div>
+                                <div class="p-6 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary">Medium Item</div>
                             </x-organizers.grid-column>
                         </x-organizers.grid>
                     </div>
@@ -3357,13 +3357,13 @@
                         <x-ui.heading :level="4" size="heading-sm">Align: Stretch</x-ui.heading>
                         <x-organizers.grid gap="default" align="stretch">
                             <x-organizers.grid-column size="4">
-                                <div class="p-8 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary h-full">Tall Item</div>
+                                <div class="p-8 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary h-full">Tall Item</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary h-full">Short Item</div>
+                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary h-full">Short Item</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-6 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary h-full">Medium Item</div>
+                                <div class="p-6 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary h-full">Medium Item</div>
                             </x-organizers.grid-column>
                         </x-organizers.grid>
                     </div>
@@ -3372,13 +3372,13 @@
                         <x-ui.heading :level="4" size="heading-sm">Align: Baseline</x-ui.heading>
                         <x-organizers.grid gap="default" align="baseline">
                             <x-organizers.grid-column size="4">
-                                <div class="p-8 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">Tall Item</div>
+                                <div class="p-8 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary">Tall Item</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">Short Item</div>
+                                <div class="p-4 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary">Short Item</div>
                             </x-organizers.grid-column>
                             <x-organizers.grid-column size="4">
-                                <div class="p-6 border-2 border-dashed border-brand-secondary rounded-large text-center text-interface text-secondary">Medium Item</div>
+                                <div class="p-6 border-2 border-dashed border-brand-secondary rounded-large text-center text-sm text-secondary">Medium Item</div>
                             </x-organizers.grid-column>
                         </x-organizers.grid>
                     </div>
@@ -3389,18 +3389,18 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Order Examples</x-ui.heading>
-                    <p class="text-interface text-muted">Change the visual order of grid items without changing the HTML structure.</p>
+                    <p class="text-sm text-muted">Change the visual order of grid items without changing the HTML structure.</p>
                 </div>
 
                 <x-organizers.grid gap="default">
                     <x-organizers.grid-column size="4" order="3">
-                        <div class="p-4 border-2 border-dashed border-violet-400 rounded-large text-center text-interface text-secondary">Item 1 (order="3")</div>
+                        <div class="p-4 border-2 border-dashed border-violet-400 rounded-large text-center text-sm text-secondary">Item 1 (order="3")</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="4" order="1">
-                        <div class="p-4 border-2 border-dashed border-violet-400 rounded-large text-center text-interface text-secondary">Item 2 (order="1")</div>
+                        <div class="p-4 border-2 border-dashed border-violet-400 rounded-large text-center text-sm text-secondary">Item 2 (order="1")</div>
                     </x-organizers.grid-column>
                     <x-organizers.grid-column size="4" order="2">
-                        <div class="p-4 border-2 border-dashed border-violet-400 rounded-large text-center text-interface text-secondary">Item 3 (order="2")</div>
+                        <div class="p-4 border-2 border-dashed border-violet-400 rounded-large text-center text-sm text-secondary">Item 3 (order="2")</div>
                     </x-organizers.grid-column>
                 </x-organizers.grid>
             </div>
@@ -3415,7 +3415,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Basic Examples</x-ui.heading>
-                    <p class="text-interface text-muted">Card component with different slot combinations.</p>
+                    <p class="text-sm text-muted">Card component with different slot combinations.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="default">
@@ -3433,7 +3433,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Theme Colors</x-ui.heading>
-                    <p class="text-interface text-muted">Card component with different theme color variants.</p>
+                    <p class="text-sm text-muted">Card component with different theme color variants.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="default">
@@ -3497,7 +3497,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Image Aspect Ratios</x-ui.heading>
-                    <p class="text-interface text-muted">Card component with different image aspect ratios.</p>
+                    <p class="text-sm text-muted">Card component with different image aspect ratios.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="2" cols-lg="4" gap="default">
@@ -3543,7 +3543,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Stretch in Columns</x-ui.heading>
-                    <p class="text-interface text-muted">Cards with stretch prop set to true will fill the full height in column layouts.</p>
+                    <p class="text-sm text-muted">Cards with stretch prop set to true will fill the full height in column layouts.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="3" gap="default">
@@ -3589,7 +3589,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Stretched Links</x-ui.heading>
-                    <p class="text-interface text-muted">Cards can have stretched links via the after slot, or buttons/links in slots can be stretched.</p>
+                    <p class="text-sm text-muted">Cards can have stretched links via the after slot, or buttons/links in slots can be stretched.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="default">
@@ -3685,7 +3685,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Basic Examples</x-ui.heading>
-                    <p class="text-interface text-muted">Image card component with image positioned behind the content as a background.</p>
+                    <p class="text-sm text-muted">Image card component with image positioned behind the content as a background.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="default">
@@ -3728,7 +3728,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Stretched Links</x-ui.heading>
-                    <p class="text-interface text-muted">Image cards can have stretched links via the after slot.</p>
+                    <p class="text-sm text-muted">Image cards can have stretched links via the after slot.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="default">
@@ -3786,7 +3786,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Clickable with Image Zoom</x-ui.heading>
-                    <p class="text-interface text-muted">When clickable is enabled, the image zooms on hover instead of scaling the entire card.</p>
+                    <p class="text-sm text-muted">When clickable is enabled, the image zooms on hover instead of scaling the entire card.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="default">
@@ -3832,7 +3832,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Stretch in Columns</x-ui.heading>
-                    <p class="text-interface text-muted">Image cards with stretch prop set to true will fill the full height in column layouts.</p>
+                    <p class="text-sm text-muted">Image cards with stretch prop set to true will fill the full height in column layouts.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="3" gap="default">
@@ -3884,20 +3884,20 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Primary Mode</x-ui.heading>
-                    <p class="text-interface text-muted">Video as main content with native controls. No overlay or custom play button.</p>
+                    <p class="text-sm text-muted">Video as main content with native controls. No overlay or custom play button.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="2" gap="default">
                     <x-organizers.grid-column>
                         <div class="space-y-compact">
-                            <span class="text-caption font-mono text-muted">MP4 (WordPress media ID)</span>
+                            <span class="text-xs font-mono text-muted">MP4 (WordPress media ID)</span>
                             <x-content.video src="https://lorem.video/720p" aspect-ratio="video" poster="https://picsum.photos/800/600?random=116"></x-content.video>
                         </div>
                     </x-organizers.grid-column>
 
                     <x-organizers.grid-column>
                         <div class="space-y-compact">
-                            <span class="text-caption font-mono text-muted">YouTube (video ID)</span>
+                            <span class="text-xs font-mono text-muted">YouTube (video ID)</span>
                             <x-content.video src="dQw4w9WgXcQ" aspect-ratio="video"></x-content.video>
                         </div>
                     </x-organizers.grid-column>
@@ -3908,13 +3908,13 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Background Mode</x-ui.heading>
-                    <p class="text-interface text-muted">Full-bleed video with overlay, slot content, and custom play/pause button.</p>
+                    <p class="text-sm text-muted">Full-bleed video with overlay, slot content, and custom play/pause button.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="2" gap="default">
                     <x-organizers.grid-column>
                         <div class="space-y-compact">
-                            <span class="text-caption font-mono text-muted">MP4 with overlay, autoplay</span>
+                            <span class="text-xs font-mono text-muted">MP4 with overlay, autoplay</span>
                             <x-content.video src="https://lorem.video/720p" :background="true" overlay="default" aspect-ratio="video" autoplay>
                                 <div class="space-y-compact text-center">
                                     <x-ui.heading :level="4" size="heading-md">Background Video</x-ui.heading>
@@ -3926,7 +3926,7 @@
 
                     <x-organizers.grid-column>
                         <div class="space-y-compact">
-                            <span class="text-caption font-mono text-muted">YouTube with overlay</span>
+                            <span class="text-xs font-mono text-muted">YouTube with overlay</span>
                             <x-content.video src="dQw4w9WgXcQ" :background="true" overlay="default" aspect-ratio="video">
                                 <div class="space-y-compact text-center">
                                     <x-ui.heading :level="4" size="heading-md">YouTube Background</x-ui.heading>
@@ -3942,27 +3942,27 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Aspect Ratios</x-ui.heading>
-                    <p class="text-interface text-muted">Video component with different aspect ratio variants.</p>
+                    <p class="text-sm text-muted">Video component with different aspect ratio variants.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="3" gap="default">
                     <x-organizers.grid-column>
                         <div class="space-y-compact">
-                            <span class="text-caption font-mono text-muted">16:9 (video)</span>
+                            <span class="text-xs font-mono text-muted">16:9 (video)</span>
                             <x-content.video src="dQw4w9WgXcQ" aspect-ratio="video"></x-content.video>
                         </div>
                     </x-organizers.grid-column>
 
                     <x-organizers.grid-column>
                         <div class="space-y-compact">
-                            <span class="text-caption font-mono text-muted">4:3</span>
+                            <span class="text-xs font-mono text-muted">4:3</span>
                             <x-content.video src="dQw4w9WgXcQ" aspect-ratio="4/3"></x-content.video>
                         </div>
                     </x-organizers.grid-column>
 
                     <x-organizers.grid-column>
                         <div class="space-y-compact">
-                            <span class="text-caption font-mono text-muted">Square</span>
+                            <span class="text-xs font-mono text-muted">Square</span>
                             <x-content.video src="dQw4w9WgXcQ" aspect-ratio="square"></x-content.video>
                         </div>
                     </x-organizers.grid-column>
@@ -3973,20 +3973,20 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">YouTube from URL</x-ui.heading>
-                    <p class="text-interface text-muted">YouTube videos can be loaded from full URLs (youtube.com/watch?v=..., youtu.be/...) in addition to the 11-character ID.</p>
+                    <p class="text-sm text-muted">YouTube videos can be loaded from full URLs (youtube.com/watch?v=..., youtu.be/...) in addition to the 11-character ID.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="2" gap="default">
                     <x-organizers.grid-column>
                         <div class="space-y-compact">
-                            <span class="text-caption font-mono text-muted">src with URL</span>
+                            <span class="text-xs font-mono text-muted">src with URL</span>
                             <x-content.video src="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aspect-ratio="video"></x-content.video>
                         </div>
                     </x-organizers.grid-column>
 
                     <x-organizers.grid-column>
                         <div class="space-y-compact">
-                            <span class="text-caption font-mono text-muted">youtu.be short link</span>
+                            <span class="text-xs font-mono text-muted">youtu.be short link</span>
                             <x-content.video src="https://youtu.be/dQw4w9WgXcQ" aspect-ratio="video"></x-content.video>
                         </div>
                     </x-organizers.grid-column>
@@ -4003,7 +4003,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Basic Examples</x-ui.heading>
-                    <p class="text-interface text-muted">Media component with image and body slots.</p>
+                    <p class="text-sm text-muted">Media component with image and body slots.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="2" gap="default">
@@ -4037,7 +4037,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Theme Colors</x-ui.heading>
-                    <p class="text-interface text-muted">Media component with different theme color variants.</p>
+                    <p class="text-sm text-muted">Media component with different theme color variants.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="2" gap="default">
@@ -4095,7 +4095,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Sizes</x-ui.heading>
-                    <p class="text-interface text-muted">Media component with different size variants. Similar sizes are grouped together in a grid.</p>
+                    <p class="text-sm text-muted">Media component with different size variants. Similar sizes are grouped together in a grid.</p>
                 </div>
 
                 <!-- Extra Small Size -->
@@ -4109,7 +4109,7 @@
                                 </x-slot>
                                 <div class="space-y-subtle">
                                     <x-ui.heading :level="5" size="heading-sm">Extra Small Media Card</x-ui.heading>
-                                    <p class="text-secondary text-caption">Extra small size with minimal padding.</p>
+                                    <p class="text-secondary text-xs">Extra small size with minimal padding.</p>
                                 </div>
                             </x-content.media>
                         </x-organizers.grid-column>
@@ -4120,7 +4120,7 @@
                                 </x-slot>
                                 <div class="space-y-subtle">
                                     <x-ui.heading :level="5" size="heading-sm">Primary XS Card</x-ui.heading>
-                                    <p class="text-secondary text-caption">With primary theme color.</p>
+                                    <p class="text-secondary text-xs">With primary theme color.</p>
                                 </div>
                             </x-content.media>
                         </x-organizers.grid-column>
@@ -4131,7 +4131,7 @@
                                 </x-slot>
                                 <div class="space-y-subtle">
                                     <x-ui.heading :level="5" size="heading-sm">Right Image XS</x-ui.heading>
-                                    <p class="text-secondary text-caption">Image on the right side.</p>
+                                    <p class="text-secondary text-xs">Image on the right side.</p>
                                 </div>
                             </x-content.media>
                         </x-organizers.grid-column>
@@ -4149,7 +4149,7 @@
                                 </x-slot>
                                 <div class="space-y-subtle">
                                     <x-ui.heading :level="5" size="body">Small Media Card</x-ui.heading>
-                                    <p class="text-secondary text-interface">Small size with compact padding.</p>
+                                    <p class="text-secondary text-sm">Small size with compact padding.</p>
                                 </div>
                             </x-content.media>
                         </x-organizers.grid-column>
@@ -4160,7 +4160,7 @@
                                 </x-slot>
                                 <div class="space-y-subtle">
                                     <x-ui.heading :level="5" size="body">Green SM Card</x-ui.heading>
-                                    <p class="text-secondary text-interface">With green theme color.</p>
+                                    <p class="text-secondary text-sm">With green theme color.</p>
                                 </div>
                             </x-content.media>
                         </x-organizers.grid-column>
@@ -4171,7 +4171,7 @@
                                 </x-slot>
                                 <div class="space-y-subtle">
                                     <x-ui.heading :level="5" size="body">Right Image SM</x-ui.heading>
-                                    <p class="text-secondary text-interface">Image on the right side.</p>
+                                    <p class="text-secondary text-sm">Image on the right side.</p>
                                 </div>
                             </x-content.media>
                         </x-organizers.grid-column>
@@ -4242,7 +4242,7 @@
                                 </x-slot>
                                 <div class="space-y-subtle">
                                     <x-ui.heading :level="4" size="heading-sm">Large Media Card</x-ui.heading>
-                                    <p class="text-secondary  text-preamble">Large size with generous padding and larger text.</p>
+                                    <p class="text-secondary  text-lg">Large size with generous padding and larger text.</p>
                                 </div>
                             </x-content.media>
                         </x-organizers.grid-column>
@@ -4253,7 +4253,7 @@
                                 </x-slot>
                                 <div class="space-y-subtle">
                                     <x-ui.heading :level="4" size="heading-sm">Large Media Right Image</x-ui.heading>
-                                    <p class="text-secondary  text-preamble">Large size with right image direction.</p>
+                                    <p class="text-secondary  text-lg">Large size with right image direction.</p>
                                 </div>
                             </x-content.media>
                         </x-organizers.grid-column>
@@ -4266,7 +4266,7 @@
                                 </x-slot>
                                 <div class="space-y-subtle">
                                     <x-ui.heading :level="4" size="heading-sm">Blue LG Card</x-ui.heading>
-                                    <p class="text-secondary  text-preamble">With blue theme color and larger text.</p>
+                                    <p class="text-secondary  text-lg">With blue theme color and larger text.</p>
                                 </div>
                             </x-content.media>
                         </x-organizers.grid-column>
@@ -4277,7 +4277,7 @@
                                 </x-slot>
                                 <div class="space-y-subtle">
                                     <x-ui.heading :level="4" size="heading-sm">Blue LG Right Image</x-ui.heading>
-                                    <p class="text-secondary  text-preamble">Blue themed large size with right image direction.</p>
+                                    <p class="text-secondary  text-lg">Blue themed large size with right image direction.</p>
                                 </div>
                             </x-content.media>
                         </x-organizers.grid-column>
@@ -4290,7 +4290,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Alignment</x-ui.heading>
-                    <p class="text-interface text-muted">Media component with different vertical alignment options.</p>
+                    <p class="text-sm text-muted">Media component with different vertical alignment options.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="3" gap="default">
@@ -4336,7 +4336,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Stretch in Columns</x-ui.heading>
-                    <p class="text-interface text-muted">Media cards with stretch prop set to true will fill the full height in column layouts.</p>
+                    <p class="text-sm text-muted">Media cards with stretch prop set to true will fill the full height in column layouts.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="2" gap="default">
@@ -4370,7 +4370,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Stretched Links</x-ui.heading>
-                    <p class="text-interface text-muted">Media components can have stretched links via the after slot, or buttons/links in slots can be stretched.</p>
+                    <p class="text-sm text-muted">Media components can have stretched links via the after slot, or buttons/links in slots can be stretched.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="default">
@@ -4469,7 +4469,7 @@
 
                 <div class="space-y-default">
                     <x-ui.heading :level="4" size="preamble">Title as Stretched Link</x-ui.heading>
-                    <p class="text-interface text-muted">Example where the title itself is the stretched link.</p>
+                    <p class="text-sm text-muted">Example where the title itself is the stretched link.</p>
                     <x-organizers.grid cols="1" cols-md="2" cols-lg="3" gap="default">
                         <x-organizers.grid-column>
                             <x-content.media size="sm" clickable>
@@ -4520,7 +4520,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Basic Carousel</x-ui.heading>
-                    <p class="text-interface text-muted">Default carousel with arrows and dots navigation.</p>
+                    <p class="text-sm text-muted">Default carousel with arrows and dots navigation.</p>
                 </div>
 
                 <x-organizers.carousel :options="['loop' => false, 'align' => 'start']">
@@ -4555,7 +4555,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Carousel with Offset</x-ui.heading>
-                    <p class="text-interface text-muted">Carousel with partial visibility of next items using custom slide widths.</p>
+                    <p class="text-sm text-muted">Carousel with partial visibility of next items using custom slide widths.</p>
                 </div>
 
                 <x-organizers.carousel :options="['containScroll' => 'trimSnaps', 'slidesToScroll' => 1, 'align' => 'start']">
@@ -4596,44 +4596,44 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Carousel with Drag Free</x-ui.heading>
-                    <p class="text-interface text-muted">Carousel with dragFree enabled, showing 3 slides with partial visibility of next items. Users can freely drag without snapping to specific positions.</p>
+                    <p class="text-sm text-muted">Carousel with dragFree enabled, showing 3 slides with partial visibility of next items. Users can freely drag without snapping to specific positions.</p>
                 </div>
 
                 <x-organizers.carousel :options="['dragFree' => true, 'containScroll' => 'trimSnaps', 'align' => 'start']">
                     <x-organizers.carousel-slide :size="33">
                         <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                             <x-ui.placeholder-pattern />
-                            <p class="relative text-muted text-interface">Slide 1</p>
+                            <p class="relative text-muted text-sm">Slide 1</p>
                         </div>
                     </x-organizers.carousel-slide>
                     <x-organizers.carousel-slide :size="33">
                         <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                             <x-ui.placeholder-pattern />
-                            <p class="relative text-muted text-interface">Slide 2</p>
+                            <p class="relative text-muted text-sm">Slide 2</p>
                         </div>
                     </x-organizers.carousel-slide>
                     <x-organizers.carousel-slide :size="33">
                         <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                             <x-ui.placeholder-pattern />
-                            <p class="relative text-muted text-interface">Slide 3</p>
+                            <p class="relative text-muted text-sm">Slide 3</p>
                         </div>
                     </x-organizers.carousel-slide>
                     <x-organizers.carousel-slide :size="33">
                         <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                             <x-ui.placeholder-pattern />
-                            <p class="relative text-muted text-interface">Slide 4</p>
+                            <p class="relative text-muted text-sm">Slide 4</p>
                         </div>
                     </x-organizers.carousel-slide>
                     <x-organizers.carousel-slide :size="33">
                         <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                             <x-ui.placeholder-pattern />
-                            <p class="relative text-muted text-interface">Slide 5</p>
+                            <p class="relative text-muted text-sm">Slide 5</p>
                         </div>
                     </x-organizers.carousel-slide>
                     <x-organizers.carousel-slide :size="33">
                         <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                             <x-ui.placeholder-pattern />
-                            <p class="relative text-muted text-interface">Slide 6</p>
+                            <p class="relative text-muted text-sm">Slide 6</p>
                         </div>
                     </x-organizers.carousel-slide>
                 </x-organizers.carousel>
@@ -4643,7 +4643,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Carousel Alignment</x-ui.heading>
-                    <p class="text-interface text-muted">Different alignment options for carousel slides.</p>
+                    <p class="text-sm text-muted">Different alignment options for carousel slides.</p>
                 </div>
 
                 <div class="space-y-large">
@@ -4653,19 +4653,19 @@
                             <x-organizers.carousel-slide :size="80">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Start aligned slide 1</p>
+                                    <p class="relative text-muted text-sm">Start aligned slide 1</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="80">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Start aligned slide 2</p>
+                                    <p class="relative text-muted text-sm">Start aligned slide 2</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="80">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Start aligned slide 3</p>
+                                    <p class="relative text-muted text-sm">Start aligned slide 3</p>
                                 </div>
                             </x-organizers.carousel-slide>
                         </x-organizers.carousel>
@@ -4677,19 +4677,19 @@
                             <x-organizers.carousel-slide :size="80">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Center aligned slide 1</p>
+                                    <p class="relative text-muted text-sm">Center aligned slide 1</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="80">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Center aligned slide 2</p>
+                                    <p class="relative text-muted text-sm">Center aligned slide 2</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="80">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Center aligned slide 3</p>
+                                    <p class="relative text-muted text-sm">Center aligned slide 3</p>
                                 </div>
                             </x-organizers.carousel-slide>
                         </x-organizers.carousel>
@@ -4701,19 +4701,19 @@
                             <x-organizers.carousel-slide :size="80">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">End aligned slide 1</p>
+                                    <p class="relative text-muted text-sm">End aligned slide 1</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="80">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">End aligned slide 2</p>
+                                    <p class="relative text-muted text-sm">End aligned slide 2</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="80">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">End aligned slide 3</p>
+                                    <p class="relative text-muted text-sm">End aligned slide 3</p>
                                 </div>
                             </x-organizers.carousel-slide>
                         </x-organizers.carousel>
@@ -4725,7 +4725,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Carousel with Arrows Only</x-ui.heading>
-                    <p class="text-interface text-muted">Carousel with navigation arrows but no dot indicators.</p>
+                    <p class="text-sm text-muted">Carousel with navigation arrows but no dot indicators.</p>
                 </div>
 
                 <x-organizers.carousel :options="['loop' => false, 'align' => 'start']" :show-dots="false">
@@ -4754,7 +4754,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Carousel with Dots Only</x-ui.heading>
-                    <p class="text-interface text-muted">Carousel with dot indicators but no navigation arrows.</p>
+                    <p class="text-sm text-muted">Carousel with dot indicators but no navigation arrows.</p>
                 </div>
 
                 <x-organizers.carousel :options="['loop' => false, 'align' => 'start']" :show-arrows="false">
@@ -4783,7 +4783,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Carousel with Progress Indicator</x-ui.heading>
-                    <p class="text-interface text-muted">Carousel with a progress bar showing scroll progress instead of dots.</p>
+                    <p class="text-sm text-muted">Carousel with a progress bar showing scroll progress instead of dots.</p>
                 </div>
 
                 <x-organizers.carousel :options="['loop' => false, 'align' => 'start']" :show-dots="false" :show-progress="true">
@@ -4824,7 +4824,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Carousel with Loop and Progress Indicator</x-ui.heading>
-                    <p class="text-interface text-muted">Carousel with loop enabled and a progress bar showing scroll progress instead of dots.</p>
+                    <p class="text-sm text-muted">Carousel with loop enabled and a progress bar showing scroll progress instead of dots.</p>
                 </div>
 
                 <x-organizers.carousel :options="['loop' => true, 'align' => 'start']" :show-dots="false" :show-progress="true">
@@ -4843,7 +4843,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Carousel without Navigation</x-ui.heading>
-                    <p class="text-interface text-muted">Carousel with no navigation controls - users can swipe/drag to navigate.</p>
+                    <p class="text-sm text-muted">Carousel with no navigation controls - users can swipe/drag to navigate.</p>
                 </div>
 
                 <x-organizers.carousel :options="['loop' => false, 'align' => 'start', 'draggable' => true]" :show-arrows="false" :show-dots="false">
@@ -4872,7 +4872,7 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Multiple Slides Visible</x-ui.heading>
-                    <p class="text-interface text-muted">Show multiple slides at once by adjusting slide widths. Use slidesToScroll to control how many slides scroll at a time.</p>
+                    <p class="text-sm text-muted">Show multiple slides at once by adjusting slide widths. Use slidesToScroll to control how many slides scroll at a time.</p>
                 </div>
 
                 <div class="space-y-large">
@@ -4882,31 +4882,31 @@
                             <x-organizers.carousel-slide :size="50">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 1</p>
+                                    <p class="relative text-muted text-sm">Slide 1</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="50">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 2</p>
+                                    <p class="relative text-muted text-sm">Slide 2</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="50">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 3</p>
+                                    <p class="relative text-muted text-sm">Slide 3</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="50">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 4</p>
+                                    <p class="relative text-muted text-sm">Slide 4</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="50">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 5</p>
+                                    <p class="relative text-muted text-sm">Slide 5</p>
                                 </div>
                             </x-organizers.carousel-slide>
                         </x-organizers.carousel>
@@ -4918,37 +4918,37 @@
                             <x-organizers.carousel-slide :size="50">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 1</p>
+                                    <p class="relative text-muted text-sm">Slide 1</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="50">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 2</p>
+                                    <p class="relative text-muted text-sm">Slide 2</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="50">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 3</p>
+                                    <p class="relative text-muted text-sm">Slide 3</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="50">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 4</p>
+                                    <p class="relative text-muted text-sm">Slide 4</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="50">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 5</p>
+                                    <p class="relative text-muted text-sm">Slide 5</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="50">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 6</p>
+                                    <p class="relative text-muted text-sm">Slide 6</p>
                                 </div>
                             </x-organizers.carousel-slide>
                         </x-organizers.carousel>
@@ -4960,37 +4960,37 @@
                             <x-organizers.carousel-slide :size="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 1</p>
+                                    <p class="relative text-muted text-sm">Slide 1</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 2</p>
+                                    <p class="relative text-muted text-sm">Slide 2</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 3</p>
+                                    <p class="relative text-muted text-sm">Slide 3</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 4</p>
+                                    <p class="relative text-muted text-sm">Slide 4</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 5</p>
+                                    <p class="relative text-muted text-sm">Slide 5</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 6</p>
+                                    <p class="relative text-muted text-sm">Slide 6</p>
                                 </div>
                             </x-organizers.carousel-slide>
                         </x-organizers.carousel>
@@ -5002,37 +5002,37 @@
                             <x-organizers.carousel-slide :size="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 1</p>
+                                    <p class="relative text-muted text-sm">Slide 1</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 2</p>
+                                    <p class="relative text-muted text-sm">Slide 2</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 3</p>
+                                    <p class="relative text-muted text-sm">Slide 3</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 4</p>
+                                    <p class="relative text-muted text-sm">Slide 4</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 5</p>
+                                    <p class="relative text-muted text-sm">Slide 5</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 6</p>
+                                    <p class="relative text-muted text-sm">Slide 6</p>
                                 </div>
                             </x-organizers.carousel-slide>
                         </x-organizers.carousel>
@@ -5044,13 +5044,13 @@
             <div class="space-y-relaxed">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Carousel with Breakpoints</x-ui.heading>
-                    <p class="text-interface text-muted">Responsive carousel that changes behavior at different screen sizes using Tailwind breakpoints (sm: 640px, md: 768px, lg: 1024px, xl: 1280px).</p>
+                    <p class="text-sm text-muted">Responsive carousel that changes behavior at different screen sizes using Tailwind breakpoints (sm: 640px, md: 768px, lg: 1024px, xl: 1280px).</p>
                 </div>
 
                 <div class="space-y-large">
                     <div class="space-y-compact">
                         <x-ui.heading :level="4" size="preamble">Responsive Slides Per View</x-ui.heading>
-                        <p class="text-interface text-muted">1 slide on mobile, 2 on tablet (md), 3 on desktop (lg).</p>
+                        <p class="text-sm text-muted">1 slide on mobile, 2 on tablet (md), 3 on desktop (lg).</p>
                         <x-organizers.carousel 
                             :options="['loop' => false, 'align' => 'start']"
                             :md="['slidesToScroll' => 2]"
@@ -5059,37 +5059,37 @@
                             <x-organizers.carousel-slide :size="100" :size-md="50" :size-lg="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 1</p>
+                                    <p class="relative text-muted text-sm">Slide 1</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="100" :size-md="50" :size-lg="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 2</p>
+                                    <p class="relative text-muted text-sm">Slide 2</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="100" :size-md="50" :size-lg="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 3</p>
+                                    <p class="relative text-muted text-sm">Slide 3</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="100" :size-md="50" :size-lg="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 4</p>
+                                    <p class="relative text-muted text-sm">Slide 4</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="100" :size-md="50" :size-lg="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 5</p>
+                                    <p class="relative text-muted text-sm">Slide 5</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="100" :size-md="50" :size-lg="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 6</p>
+                                    <p class="relative text-muted text-sm">Slide 6</p>
                                 </div>
                             </x-organizers.carousel-slide>
                         </x-organizers.carousel>
@@ -5097,7 +5097,7 @@
 
                     <div class="space-y-compact">
                         <x-ui.heading :level="4" size="preamble">Responsive Loop Behavior</x-ui.heading>
-                        <p class="text-interface text-muted">Loop disabled on mobile, enabled on tablet (md) and up.</p>
+                        <p class="text-sm text-muted">Loop disabled on mobile, enabled on tablet (md) and up.</p>
                         <x-organizers.carousel 
                             :options="['loop' => false, 'align' => 'start']"
                             :md="['loop' => true]"
@@ -5125,7 +5125,7 @@
 
                     <div class="space-y-compact">
                         <x-ui.heading :level="4" size="preamble">Responsive Alignment</x-ui.heading>
-                        <p class="text-interface text-muted">Start aligned on mobile, center on tablet (md), end on desktop (lg).</p>
+                        <p class="text-sm text-muted">Start aligned on mobile, center on tablet (md), end on desktop (lg).</p>
                         <x-organizers.carousel 
                             :options="['loop' => false, 'align' => 'start']"
                             :md="['align' => 'center']"
@@ -5134,19 +5134,19 @@
                             <x-organizers.carousel-slide :size="80">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 1</p>
+                                    <p class="relative text-muted text-sm">Slide 1</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="80">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 2</p>
+                                    <p class="relative text-muted text-sm">Slide 2</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="80">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 3</p>
+                                    <p class="relative text-muted text-sm">Slide 3</p>
                                 </div>
                             </x-organizers.carousel-slide>
                         </x-organizers.carousel>
@@ -5154,7 +5154,7 @@
 
                     <div class="space-y-compact">
                         <x-ui.heading :level="4" size="preamble">Responsive Slides to Scroll</x-ui.heading>
-                        <p class="text-interface text-muted">Scroll 1 at a time on mobile, 2 on tablet (md), 3 on desktop (lg).</p>
+                        <p class="text-sm text-muted">Scroll 1 at a time on mobile, 2 on tablet (md), 3 on desktop (lg).</p>
                         <x-organizers.carousel 
                             :options="['loop' => false, 'align' => 'start', 'slidesToScroll' => 1]"
                             :md="['slidesToScroll' => 2]"
@@ -5163,37 +5163,37 @@
                             <x-organizers.carousel-slide :size="100" :size-md="50" :size-lg="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 1</p>
+                                    <p class="relative text-muted text-sm">Slide 1</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="100" :size-md="50" :size-lg="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 2</p>
+                                    <p class="relative text-muted text-sm">Slide 2</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="100" :size-md="50" :size-lg="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 3</p>
+                                    <p class="relative text-muted text-sm">Slide 3</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="100" :size-md="50" :size-lg="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 4</p>
+                                    <p class="relative text-muted text-sm">Slide 4</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="100" :size-md="50" :size-lg="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 5</p>
+                                    <p class="relative text-muted text-sm">Slide 5</p>
                                 </div>
                             </x-organizers.carousel-slide>
                             <x-organizers.carousel-slide :size="100" :size-md="50" :size-lg="33">
                                 <div class="relative border-2 border-dashed border-border-default contrast-more:border-contrast rounded-default px-6 py-12 text-center">
                                     <x-ui.placeholder-pattern />
-                                    <p class="relative text-muted text-interface">Slide 6</p>
+                                    <p class="relative text-muted text-sm">Slide 6</p>
                                 </div>
                             </x-organizers.carousel-slide>
                         </x-organizers.carousel>
@@ -5205,7 +5205,7 @@
             <div class="space-y-relaxed mt-16">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Images</x-ui.heading>
-                    <p class="text-interface text-muted">The Image component supports focal point, aspect ratios, captions, links, and rounded corners. Use with attachment ID or URL.</p>
+                    <p class="text-sm text-muted">The Image component supports focal point, aspect ratios, captions, links, and rounded corners. Use with attachment ID or URL.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-md="2" cols-lg="4" gap="relaxed">
@@ -5258,7 +5258,7 @@
             <div class="space-y-relaxed mt-16">
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm">Image Slider</x-ui.heading>
-                    <p class="text-interface text-muted">Image slider with fade transition, lightbox support, and progress bar. Uses Embla Carousel and lightgallery.</p>
+                    <p class="text-sm text-muted">Image slider with fade transition, lightbox support, and progress bar. Uses Embla Carousel and lightgallery.</p>
                 </div>
 
                 <x-organizers.grid cols="1" cols-lg="3" gap="relaxed">

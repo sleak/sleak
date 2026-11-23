@@ -107,7 +107,7 @@ export default function Edit({ attributes, setAttributes }) {
                     style={objectPosition ? { objectPosition } : undefined}
                 />
             ) : (
-                <div className="flex h-full w-full items-center justify-center bg-subtle text-interface text-muted">
+                <div className="flex h-full w-full items-center justify-center bg-subtle text-sm text-muted">
                     {__('Select image', 'sleak')}
                 </div>
             )}

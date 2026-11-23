@@ -173,9 +173,9 @@ class Dropdown extends Component
         $classes->apply('inline-flex items-center whitespace-nowrap transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2');
 
         if ($this->showBorderPadding) {
-            $classes->apply('border border-border-default gap-compact contrast-more:border-contrast rounded-default bg-page px-4 py-2.5 text-interface text-primary hover:bg-page focus-visible:ring-accent focus-visible:ring-2 focus-visible:ring-offset-1 ring-offset-page');
+            $classes->apply('border border-border-default gap-compact contrast-more:border-contrast rounded-default bg-page px-4 py-2.5 text-sm text-primary hover:bg-page focus-visible:ring-accent focus-visible:ring-2 focus-visible:ring-offset-1 ring-offset-page');
         } else {
-            $classes->apply('px-0 py-0 text-interface gap-subtle font-bold text-contrast');
+            $classes->apply('px-0 py-0 text-sm gap-subtle font-bold text-contrast');
         }
 
         $attr = new AttributeFactory();

@@ -601,6 +601,8 @@ Markup uses semantic roles (`bg-page`, `text-primary`, `bg-brand-primary`, `ring
 
 Primitives live in `resources/css/theme/_primitives.css`: palette, containers, `--text-xs` through `--text-9xl`, and the radius scale. Semantic roles point at those. Radius roles are `rounded-subtle`, `rounded-default`, `rounded-large`, and `rounded-pill`. `accent` is brand primary and is the focus ring. Component roles (`button`, `icon`, `alert`, `input`, `modal`) alias the color roles. The editor palette comes from `theme.json`.
 
+Type roles (`text-caption`, `text-interface`, `text-body`, `text-preamble`, `text-heading-*`, `text-display-*`) are for content that is that role. Component chrome uses `text-xs` through `text-9xl`. `text-primary` and `text-secondary` are colors. Space roles stay on gap and stack. Padding stays on the numeric scale.
+
 See `docs/design-tokens.md`.
 
 ## Summary

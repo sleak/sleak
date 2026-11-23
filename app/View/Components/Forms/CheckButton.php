@@ -154,13 +154,13 @@ class CheckButton extends Component
         // Size variants
         switch ($this->size) {
             case 'sm':
-                $buttonClasses->apply('px-4 py-1.5 text-interface');
+                $buttonClasses->apply('px-4 py-1.5 text-sm');
                 break;
             case 'md':
-                $buttonClasses->apply('px-5 py-2.5 text-body');
+                $buttonClasses->apply('px-5 py-2.5 text-base');
                 break;
             case 'lg':
-                $buttonClasses->apply('px-6 py-3 text-body');
+                $buttonClasses->apply('px-6 py-3 text-base');
                 break;
         }
 

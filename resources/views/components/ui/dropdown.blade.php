@@ -44,7 +44,7 @@
                 @foreach($menuSections as $section)
                     @if(!empty($section['label']))
                         <li role="none" aria-hidden="true" class="px-2 pb-1 pt-1">
-                            <span class="px-2 text-caption font-bold uppercase tracking-wide text-muted">{{ $section['label'] }}</span>
+                            <span class="px-2 text-xs font-bold uppercase tracking-wide text-muted">{{ $section['label'] }}</span>
                         </li>
                     @endif
 
@@ -65,7 +65,7 @@
                                 @if(!empty($target)) target="{{ $target }}" @endif
                                 @if(!empty($rel)) rel="{{ $rel }}" @endif
                                 @if(!empty($ariaLabel)) aria-label="{{ $ariaLabel }}" @else aria-label="{{ $item['label'] }}" @endif
-                                class="flex items-center gap-compact px-4 py-2 text-body text-primary hover:bg-page hover:bg-subtle focus-visible:bg-page focus-visible:bg-inverse focus-visible:outline-none cursor-pointer rounded-subtle"
+                                class="flex items-center gap-compact px-4 py-2 text-base text-primary hover:bg-page hover:bg-subtle focus-visible:bg-page focus-visible:bg-inverse focus-visible:outline-none cursor-pointer rounded-subtle"
                                 role="menuitem"
                                 tabindex="0"
                             >

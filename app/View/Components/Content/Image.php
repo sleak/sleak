@@ -237,7 +237,7 @@ class Image extends Component
         }
 
         $classes = new ClassFactory();
-        $classes->apply('absolute bottom-3 z-10 max-w-[min(85%,20rem)] rounded-default bg-scrim text-on-inverse px-3 py-2 text-interface');
+        $classes->apply('absolute bottom-3 z-10 max-w-[min(85%,20rem)] rounded-default bg-scrim text-on-inverse px-3 py-2 text-caption');
         $classes->apply('[&_a]:text-on-inverse [&_a]:underline');
 
         if ($this->captionIsInsideLeft) {

@@ -233,12 +233,12 @@ class Combobox extends Component
 
         // Size variants
         $sizeClasses = match ($this->size) {
-            'xs' => 'text-caption',
-            'sm' => 'text-interface',
-            'md' => 'text-interface',
-            'lg' => 'text-body',
-            'xl' => 'text-preamble',
-            default => 'text-interface',
+            'xs' => 'text-xs',
+            'sm' => 'text-sm',
+            'md' => 'text-sm',
+            'lg' => 'text-base',
+            'xl' => 'text-lg',
+            default => 'text-sm',
         };
         $classes->apply($sizeClasses);
 
@@ -261,12 +261,12 @@ class Combobox extends Component
 
         // Size variants for wrapper
         $sizeClasses = match ($this->size) {
-            'xs' => 'text-caption',
-            'sm' => 'text-interface',
-            'md' => 'text-interface',
-            'lg' => 'text-body',
-            'xl' => 'text-preamble',
-            default => 'text-interface',
+            'xs' => 'text-xs',
+            'sm' => 'text-sm',
+            'md' => 'text-sm',
+            'lg' => 'text-base',
+            'xl' => 'text-lg',
+            default => 'text-sm',
         };
         
         $classes->apply($sizeClasses);
@@ -309,23 +309,23 @@ class Combobox extends Component
         // Size variants - padding based on size (matching Input)
         switch ($this->size) {
             case 'xs':
-                $classes->apply('py-1.5 text-caption');
+                $classes->apply('py-1.5 text-xs');
                 $classes->apply('pl-2 pr-2');
                 break;
             case 'sm':
-                $classes->apply('py-2 text-interface');
+                $classes->apply('py-2 text-sm');
                 $classes->apply('pl-3 pr-3');
                 break;
             case 'md':
-                $classes->apply('py-2.5 text-interface');
+                $classes->apply('py-2.5 text-sm');
                 $classes->apply('pl-4 pr-4');
                 break;
             case 'lg':
-                $classes->apply('py-3 text-body');
+                $classes->apply('py-3 text-base');
                 $classes->apply('pl-5 pr-5');
                 break;
             case 'xl':
-                $classes->apply('py-3.5 text-preamble');
+                $classes->apply('py-3.5 text-lg');
                 $classes->apply('pl-6 pr-6');
                 break;
         }

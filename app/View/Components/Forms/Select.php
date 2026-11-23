@@ -191,27 +191,27 @@ class Select extends Component
         // For multiple selects, use standard padding (no extra right padding for icon)
         switch ($this->size) {
             case 'xs':
-                $classes->apply('py-1.5 sm:text-caption');
+                $classes->apply('py-1.5 sm:text-xs');
                 $classes->apply('pl-2');
                 $classes->apply($this->multiple ? 'pr-2' : 'pr-8');
                 break;
             case 'sm':
-                $classes->apply('py-2 sm:text-interface');
+                $classes->apply('py-2 sm:text-sm');
                 $classes->apply('pl-3');
                 $classes->apply($this->multiple ? 'pr-3' : 'pr-8');
                 break;
             case 'md':
-                $classes->apply('py-2.5 sm:text-interface');
+                $classes->apply('py-2.5 sm:text-sm');
                 $classes->apply('pl-4');
                 $classes->apply($this->multiple ? 'pr-4' : 'pr-10');
                 break;
             case 'lg':
-                $classes->apply('py-3 sm:text-body');
+                $classes->apply('py-3 sm:text-base');
                 $classes->apply('pl-5');
                 $classes->apply($this->multiple ? 'pr-5' : 'pr-10');
                 break;
             case 'xl':
-                $classes->apply('py-3.5 sm:text-preamble');
+                $classes->apply('py-3.5 sm:text-lg');
                 $classes->apply('pl-6');
                 $classes->apply($this->multiple ? 'pr-6' : 'pr-12');
                 break;

@@ -13,14 +13,14 @@
     </div>
 
     @if($label)
-        <label @if($id) for="{{ $id }}" @endif class="text-interface {{ $state === 'error' ? 'text-brand-error-deep' : ($state === 'success' ? 'text-brand-success-deep' : 'text-secondary') }} {{ $state === 'disabled' ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer' }}">
+        <label @if($id) for="{{ $id }}" @endif class="text-sm {{ $state === 'error' ? 'text-brand-error-deep' : ($state === 'success' ? 'text-brand-success-deep' : 'text-secondary') }} {{ $state === 'disabled' ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer' }}">
             {!! $label !!}
         </label>
     @endif
 </div>
 
 @if($message && ($state === 'error' || $state === 'success'))
-    <p class="mt-1 text-interface {{ $state === 'error' ? 'text-brand-error-deep' : 'text-brand-success-deep' }}">
+    <p class="mt-1 text-sm {{ $state === 'error' ? 'text-brand-error-deep' : 'text-brand-success-deep' }}">
         {!! $message !!}
     </p>
 @endif

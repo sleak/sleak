@@ -30,9 +30,11 @@ class ThemeServiceProvider extends SageServiceProvider
     {
         parent::register();
 
-        // Semantic spacing, radius, and type names have to stay in their own
-        // groups. Otherwise text-body is treated as a text color and dropped
-        // when a button also sets text-button-*-text.
+        // Classify type roles as font size so Tailwind Merge keeps them
+        // next to a text color such as text-button-*-text. The classification
+        // does not allow those roles on component chrome. Buttons, fields,
+        // and links use the Tailwind steps text-xs through text-9xl.
+        // Type roles belong on content: headings, preamble, body, and captions.
         if (class_exists(TailwindMergeConfig::class)) {
             $fontSize = [
                 'caption', 'interface', 'body', 'preamble',

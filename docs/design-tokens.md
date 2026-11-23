@@ -14,7 +14,9 @@ Colors in markup are semantic roles. Dark mode rebinds the roles. It does not ad
 
 Component roles alias the colors: `button-*`, `icon-*`, `alert-*`, `input-*`, `modal-*`. Input focus uses `accent`.
 
-Type roles set size and line height: `caption`, `interface`, `body`, `preamble`, `heading-sm` through `heading-xl`, and `display-sm` through `display-2xl`. Heading `size` uses those names. Weights are `font-regular`, `font-medium`, `font-semibold`, `font-bold`.
+Type roles set size and line height for content: `caption`, `interface`, `body`, `preamble`, `heading-sm` through `heading-xl`, and `display-sm` through `display-2xl`. Use them on text that is that role: a heading, a preamble, body copy, or a caption. `Heading` `size` uses those names. Weights are `font-regular`, `font-medium`, `font-semibold`, `font-bold`.
+
+Buttons, fields, links, badges, menus, and other chrome use the primitive steps `text-xs` through `text-9xl`. A component size does not point at `body` or `interface`. `text-primary` and `text-secondary` are colors, not sizes.
 
 Containers and half containers use `prose`, `content`, `page`, and `wide`. Those roles live in `semantic.css` and point at primitive steps: prose is 3xl, content is 5xl, page is 7xl, and wide is 8xl. Half widths are half of the same roles. Padding, margin, and sizing stay on steps 0–12. Vertical spacing, gap, and stack spacing use `none`, `subtle`, `compact`, `default`, `relaxed`, and `large`.
 

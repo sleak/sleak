@@ -102,19 +102,19 @@ class Textarea extends Component
         // Size variants matching Button sizes
         switch ($this->size) {
             case 'xs':
-                $classes->apply('px-2 py-1.5 sm:text-caption');
+                $classes->apply('px-2 py-1.5 sm:text-xs');
                 break;
             case 'sm':
-                $classes->apply('px-3 py-2.5 sm:text-interface');
+                $classes->apply('px-3 py-2.5 sm:text-sm');
                 break;
             case 'md':
-                $classes->apply('px-4 py-3 sm:text-interface');
+                $classes->apply('px-4 py-3 sm:text-sm');
                 break;
             case 'lg':
-                $classes->apply('px-5 py-3.5 sm:text-body');
+                $classes->apply('px-5 py-3.5 sm:text-base');
                 break;
             case 'xl':
-                $classes->apply('px-7 py-4 sm:text-preamble');
+                $classes->apply('px-7 py-4 sm:text-lg');
                 break;
         }
 

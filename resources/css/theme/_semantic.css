@@ -330,8 +330,8 @@
     --button-default-solid-text: var(--on-inverse);
     --button-default-solid-border: var(--inverse);
     --button-default-solid-hover-bg: var(--text-secondary);
-    --button-default-outline-text: var(--text-secondary);
-    --button-default-outline-border: var(--text-secondary);
+    --button-default-outline-text: var(--text-primary);
+    --button-default-outline-border: var(--text-primary);
     --button-default-outline-hover-bg: color-mix(in oklch, var(--text-secondary) 20%, transparent);
 
     color: var(--text-primary);
