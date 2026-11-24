@@ -1,21 +1,22 @@
-# Copyright (C) 2026 Consid Borås AB
+# Copyright (C) 2026 Adam Alexandersson
 # This file is distributed under the same license as the Sleak theme.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sleak 2.0.2\n"
+"Project-Id-Version: Sleak 3.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sleak\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-10T21:25:46+00:00\n"
+"POT-Creation-Date: 2026-11-24T14:25:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sleak\n"
 
 #. Theme Name of the theme
 #: style.css
+#: app/Admin/Assets.php:39
 msgid "Sleak"
 msgstr ""
 
@@ -26,12 +27,12 @@ msgstr ""
 
 #. Author of the theme
 #: style.css
-msgid "Consid Borås AB"
+msgid "Adam Alexandersson"
 msgstr ""
 
 #. Author URI of the theme
 #: style.css
-msgid "https://consid.se"
+msgid "#"
 msgstr ""
 
 #: app/Admin/IconAjax.php:54
@@ -54,55 +55,33 @@ msgstr ""
 msgid "Too many icons requested. Maximum 100 icons per request."
 msgstr ""
 
-#: app/Blocks/Blocks.php:184
-msgid "sleak"
-msgstr ""
-
-#: app/Blocks/Filters/Tabs.php:40
+#: app/Editor/Filters/Tabs.php:40
 #, php-format
 msgid "Flik %d"
 msgstr ""
 
-#: app/Core/Breadcrumbs.php:56
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:113
-msgid "Start"
+#: app/Features/Search/Livewire/AdvancedSearch.php:469
+msgid "Relevance"
 msgstr ""
 
-#: app/Core/Breadcrumbs.php:156
-#: resources/views/partials/taxonomies/content-category.blade.php:25
-msgid "Category"
+#: app/Features/Search/Livewire/AdvancedSearch.php:470
+msgid "Newest first"
 msgstr ""
 
-#: app/Core/Breadcrumbs.php:203
-msgid "Tag"
+#: app/Features/Search/Livewire/AdvancedSearch.php:471
+msgid "Oldest first"
 msgstr ""
 
-#: app/Core/DocumentSidebar.php:209
+#: app/Features/TableOfContents/DocumentSettings.php:25
+msgid "Heading level for table of contents"
+msgstr ""
+
+#: app/Features/TableOfContents/DocumentSettings.php:26
+msgid "Select the heading level that will be used for the table of contents. Default is H3."
+msgstr ""
+
+#: app/Features/TableOfContents/TableOfContents.php:63
 msgid "On this page:"
-msgstr ""
-
-#: app/Core/Theme.php:76
-msgid "Primary Navigation"
-msgstr ""
-
-#: app/Core/Theme.php:77
-msgid "Mobile Navigation"
-msgstr ""
-
-#: app/Core/Widgets.php:49
-msgid "Footer - Column 1"
-msgstr ""
-
-#: app/Core/Widgets.php:54
-msgid "Footer - Column 2"
-msgstr ""
-
-#: app/Core/Widgets.php:59
-msgid "Footer - Column 3"
-msgstr ""
-
-#: app/Core/Widgets.php:64
-msgid "Footer - Column 4"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Blocks/ImageGallery.php:139
@@ -201,55 +180,63 @@ msgstr ""
 msgid "A block that displays posts in a grid or carousel"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:193
-#: resources/js/gutenberg/blocks/icon/editor.jsx:121
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:195
+#: resources/js/gutenberg/blocks/icon/editor.jsx:118
 #: resources/js/gutenberg/blocks/media/editor.jsx:453
 msgid "Type"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:194
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:196
 msgid "Choose how to select posts"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:196
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:198
 msgid "Latest posts"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:197
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:199
 msgid "Custom"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:206
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:208
 #: resources/js/gutenberg/blocks/media/editor.jsx:239
 #: resources/js/gutenberg/blocks/plain-card/editor.jsx:57
 msgid "Appearance"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:207
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:209
 msgid "Choose how to display the posts"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:209
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:211
 msgid "Grid"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:210
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:212
 msgid "Carousel"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:219
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:221
+msgid "Variant"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:222
+msgid "Choose the entry template"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:230
 msgid "Number of posts"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:220
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:231
 msgid "How many posts to display"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:228
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:239
 msgid "Custom posts"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:229
+#: app/Integrations/AdvancedCustomFields/Blocks/Posts.php:240
 msgid "Select specific posts to display"
 msgstr ""
 
@@ -341,26 +328,27 @@ msgstr ""
 #: app/Integrations/AdvancedCustomFields/Blocks/Video.php:267
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:63
 #: resources/js/gutenberg/blocks/card/editor.jsx:300
-#: resources/js/gutenberg/blocks/container/editor.jsx:108
-#: resources/js/gutenberg/blocks/container/editor.jsx:123
-#: resources/js/gutenberg/blocks/container/editor.jsx:140
-#: resources/js/gutenberg/blocks/grid/editor.jsx:151
-#: resources/js/gutenberg/blocks/half-container/editor.jsx:101
+#: resources/js/gutenberg/blocks/container/editor.jsx:98
+#: resources/js/gutenberg/blocks/container/editor.jsx:113
+#: resources/js/gutenberg/blocks/container/editor.jsx:130
+#: resources/js/gutenberg/blocks/grid/editor.jsx:142
+#: resources/js/gutenberg/blocks/half-container/editor.jsx:91
 #: resources/js/gutenberg/blocks/image-card/editor.jsx:272
 #: resources/js/gutenberg/blocks/link/editor.jsx:141
-#: resources/js/gutenberg/blocks/section/editor.jsx:255
-#: resources/js/gutenberg/blocks/section/editor.jsx:269
-#: resources/js/gutenberg/blocks/section/editor.jsx:283
-#: resources/js/gutenberg/blocks/section/editor.jsx:297
-#: resources/js/gutenberg/blocks/section/editor.jsx:311
+#: resources/js/gutenberg/blocks/section/editor.jsx:251
+#: resources/js/gutenberg/blocks/section/editor.jsx:265
+#: resources/js/gutenberg/blocks/section/editor.jsx:279
+#: resources/js/gutenberg/blocks/section/editor.jsx:293
+#: resources/js/gutenberg/blocks/section/editor.jsx:307
 msgid "None"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Video.php:268
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:37
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:64
-#: resources/js/gutenberg/blocks/icon/editor.jsx:124
-#: resources/js/gutenberg/blocks/icon/editor.jsx:164
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PanelSettings.php:40
+#: resources/js/gutenberg/blocks/icon/editor.jsx:121
+#: resources/js/gutenberg/blocks/icon/editor.jsx:161
 #: resources/js/gutenberg/blocks/media/editor.jsx:457
 msgid "Default"
 msgstr ""
@@ -398,8 +386,8 @@ msgid "Apply rounded corners to the video"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Blocks/Video.php:303
-#: resources/js/gutenberg/blocks/section/editor.jsx:249
-#: resources/js/gutenberg/blocks/section/editor.jsx:252
+#: resources/js/gutenberg/blocks/section/editor.jsx:245
+#: resources/js/gutenberg/blocks/section/editor.jsx:248
 msgid "Min Height"
 msgstr ""
 
@@ -459,14 +447,6 @@ msgstr ""
 msgid "Select color to be connected to the menu item"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/DocumentSettings.php:25
-msgid "Heading level for table of contents"
-msgstr ""
-
-#: app/Integrations/AdvancedCustomFields/Fields/Settings/DocumentSettings.php:26
-msgid "Select the heading level that will be used for the table of contents. Default is H3."
-msgstr ""
-
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:24
 msgid "Header Type"
 msgstr ""
@@ -476,7 +456,7 @@ msgid "Select header type for the page"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:28
-#: resources/js/gutenberg/blocks/button/editor.jsx:94
+#: resources/js/gutenberg/blocks/button/editor.jsx:92
 msgid "Solid"
 msgstr ""
 
@@ -505,34 +485,23 @@ msgid "Select content width for the page"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:46
-#: resources/js/gutenberg/blocks/card/editor.jsx:309
-msgid "Extra small"
+msgid "Prose"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:47
-#: resources/js/gutenberg/blocks/button/editor.jsx:127
-#: resources/js/gutenberg/blocks/card/editor.jsx:310
-#: resources/js/gutenberg/blocks/icon/editor.jsx:112
-#: resources/js/gutenberg/blocks/link/editor.jsx:129
-#: resources/js/gutenberg/blocks/media/editor.jsx:269
-#: resources/js/gutenberg/blocks/media/editor.jsx:441
-#: resources/js/gutenberg/blocks/plain-card/editor.jsx:83
-msgid "Small"
+msgid "Content"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:48
-msgid "Medium (Standard)"
+#: resources/views/partials/pagination.blade.php:42
+#: resources/views/partials/pagination.blade.php:47
+msgid "Page"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:49
-#: resources/js/gutenberg/blocks/button/editor.jsx:129
-#: resources/js/gutenberg/blocks/card/editor.jsx:312
-#: resources/js/gutenberg/blocks/icon/editor.jsx:114
-#: resources/js/gutenberg/blocks/link/editor.jsx:131
-#: resources/js/gutenberg/blocks/media/editor.jsx:271
-#: resources/js/gutenberg/blocks/media/editor.jsx:443
-#: resources/js/gutenberg/blocks/plain-card/editor.jsx:85
-msgid "Large"
+#: resources/js/gutenberg/blocks/card/editor.jsx:299
+#: resources/js/gutenberg/blocks/image-card/editor.jsx:270
+msgid "Wide"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:50
@@ -557,6 +526,86 @@ msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Settings/PageSettings.php:65
 msgid "Right image"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PanelSettings.php:18
+msgid "Panel"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PanelSettings.php:28
+#: app/PostTypes/Panels/PostType.php:100
+msgid "Presentation"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PanelSettings.php:31
+#: app/PostTypes/Panels/PostType.php:122
+#: resources/js/gutenberg/shared/PanelPicker.jsx:21
+msgid "Dialog"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PanelSettings.php:32
+#: app/PostTypes/Panels/PostType.php:122
+#: resources/js/gutenberg/shared/PanelPicker.jsx:20
+msgid "Drawer"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PanelSettings.php:36
+#: resources/js/gutenberg/blocks/button/editor.jsx:120
+#: resources/js/gutenberg/blocks/card/editor.jsx:306
+#: resources/js/gutenberg/blocks/container/editor.jsx:48
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:71
+#: resources/js/gutenberg/blocks/half-container/editor.jsx:45
+#: resources/js/gutenberg/blocks/icon/editor.jsx:105
+#: resources/js/gutenberg/blocks/link/editor.jsx:125
+#: resources/js/gutenberg/blocks/media/editor.jsx:265
+#: resources/js/gutenberg/blocks/media/editor.jsx:434
+#: resources/js/gutenberg/blocks/plain-card/editor.jsx:79
+#: resources/js/gutenberg/blocks/section/editor.jsx:175
+msgid "Size"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PanelSettings.php:39
+#: resources/js/gutenberg/blocks/button/editor.jsx:124
+#: resources/js/gutenberg/blocks/card/editor.jsx:310
+#: resources/js/gutenberg/blocks/icon/editor.jsx:109
+#: resources/js/gutenberg/blocks/link/editor.jsx:129
+#: resources/js/gutenberg/blocks/media/editor.jsx:269
+#: resources/js/gutenberg/blocks/media/editor.jsx:441
+#: resources/js/gutenberg/blocks/plain-card/editor.jsx:83
+msgid "Small"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PanelSettings.php:41
+#: resources/js/gutenberg/blocks/button/editor.jsx:126
+#: resources/js/gutenberg/blocks/card/editor.jsx:312
+#: resources/js/gutenberg/blocks/icon/editor.jsx:111
+#: resources/js/gutenberg/blocks/link/editor.jsx:131
+#: resources/js/gutenberg/blocks/media/editor.jsx:271
+#: resources/js/gutenberg/blocks/media/editor.jsx:443
+#: resources/js/gutenberg/blocks/plain-card/editor.jsx:85
+msgid "Large"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PanelSettings.php:45
+msgid "Position"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PanelSettings.php:48
+#: app/View/Chrome/Breadcrumbs.php:54
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:114
+msgid "Start"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PanelSettings.php:49
+msgid "End"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PanelSettings.php:50
+msgid "Top"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Fields/Settings/PanelSettings.php:51
+msgid "Bottom"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/Fields/Taxonomies/TaxonomyFields.php:27
@@ -584,6 +633,7 @@ msgid "Error!"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/Fields/FieldSvgPicker.php:174
+#: resources/js/gutenberg/shared/PanelPicker.jsx:92
 msgid "Remove"
 msgstr ""
 
@@ -649,7 +699,7 @@ msgid "Color Mapping"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/FieldTypes/ThemeColorPicker/Fields/FieldThemeColorPicker.php:107
-msgid "Map custom names to color slugs. Can be set as an array in code or entered as text (one per line). Format: custom-name: color-slug. Example: primary: primary-500"
+msgid "Map custom names to color slugs. Can be set as an array in code or entered as text (one per line). Format: custom-name: color-slug. Example: primary: brand-primary"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/FieldTypes/ThemeColorPicker/Fields/FieldThemeColorPicker.php:114
@@ -657,7 +707,7 @@ msgid "Default Color"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/FieldTypes/ThemeColorPicker/Fields/FieldThemeColorPicker.php:115
-msgid "Default color slug or mapped name (e.g., red-500 or primary)"
+msgid "Default color slug or mapped name (e.g., brand-error or primary)"
 msgstr ""
 
 #: app/Integrations/AdvancedCustomFields/FieldTypes/ThemeColorPicker/Fields/FieldThemeColorPicker.php:335
@@ -673,6 +723,21 @@ msgstr ""
 msgid "Footer"
 msgstr ""
 
+#. translators: %d: footer column number
+#: app/Integrations/AdvancedCustomFields/Options/Partials/Footer.php:25
+#, php-format
+msgid "Column %d"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Options/Partials/Footer.php:29
+msgid "Heading"
+msgstr ""
+
+#: app/Integrations/AdvancedCustomFields/Options/Partials/Footer.php:33
+#: resources/views/template-document.blade.php:15
+msgid "Menu"
+msgstr ""
+
 #: app/Integrations/AdvancedCustomFields/Options/Partials/Header.php:17
 msgid "Header"
 msgstr ""
@@ -681,29 +746,139 @@ msgstr ""
 msgid "Focal point from focal-point-picker plugin."
 msgstr ""
 
-#: app/Livewire/AdvancedSearch.php:479
-msgid "Relevance"
+#: app/PostTypes/Panels/PostType.php:57
+msgctxt "Post type general name"
+msgid "Panels"
 msgstr ""
 
-#: app/Livewire/AdvancedSearch.php:480
-msgid "Newest first"
+#: app/PostTypes/Panels/PostType.php:58
+msgctxt "Post type singular name"
+msgid "Panel"
 msgstr ""
 
-#: app/Livewire/AdvancedSearch.php:481
-msgid "Oldest first"
+#: app/PostTypes/Panels/PostType.php:59
+msgctxt "Admin Menu text"
+msgid "Panels"
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:60
+msgctxt "Add New on Toolbar"
+msgid "Panel"
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:61
+msgid "Add New"
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:62
+msgid "Add New Panel"
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:63
+msgid "New Panel"
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:64
+msgid "Edit Panel"
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:65
+msgid "View Panel"
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:66
+msgid "Panels"
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:67
+msgid "Search Panels"
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:68
+msgid "Parent Panels:"
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:69
+#: resources/js/gutenberg/shared/PanelPicker.jsx:111
+msgid "No panels found."
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:70
+msgid "No panels found in Trash."
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:71
+msgid "Panel archives"
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:72
+msgid "Insert into panel"
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:73
+msgid "Uploaded to this panel"
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:74
+msgid "Filter panels list"
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:75
+msgid "Panels list navigation"
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:76
+msgid "Panels list"
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:87
+msgid "Panel content opened from a button, link, icon, card, or media block."
+msgstr ""
+
+#: app/PostTypes/Panels/PostType.php:105
+msgid "Reference"
 msgstr ""
 
 #: app/Services/IconService.php:273
 msgid "Custom Icons"
 msgstr ""
 
-#: app/View/Components/Organizers/Tabs.php:202
-#: resources/js/gutenberg/components/Tabs.jsx:46
+#: app/theme.php:52
+msgid "Primary Navigation"
+msgstr ""
+
+#: app/theme.php:53
+msgid "Mobile Navigation"
+msgstr ""
+
+#: app/View/Chrome/Breadcrumbs.php:146
+#: resources/views/partials/taxonomies/content-category.blade.php:25
+msgid "Category"
+msgstr ""
+
+#: app/View/Chrome/Breadcrumbs.php:193
+msgid "Tag"
+msgstr ""
+
+#: app/View/Components/Organizers/AccordionItem.php:71
+msgid "Accordion item title..."
+msgstr ""
+
+#: app/View/Components/Organizers/Tabs.php:134
+#: resources/views/components/organizers/tabs.blade.php:6
 msgid "Tabs"
 msgstr ""
 
-#: app/View/Components/Ui/Button.php:165
+#: app/View/Components/Ui/Button.php:136
 msgid "Button text..."
+msgstr ""
+
+#: app/View/Components/Ui/Dialog.php:101
+msgid "Accept"
+msgstr ""
+
+#: app/View/Components/Ui/Dialog.php:102
+msgid "Cancel"
 msgstr ""
 
 #: app/View/Components/Ui/Dropdown.php:90
@@ -714,35 +889,33 @@ msgstr ""
 msgid "Dropdown menu"
 msgstr ""
 
-#: app/View/Components/Ui/Link.php:156
+#: app/View/Components/Ui/Link.php:138
 msgid "Link text..."
-msgstr ""
-
-#: app/View/Components/Ui/Modal.php:101
-msgid "Accept"
-msgstr ""
-
-#: app/View/Components/Ui/Modal.php:102
-msgid "Cancel"
 msgstr ""
 
 #: app/View/Components/Ui/Segment.php:79
 msgid "Options"
 msgstr ""
 
-#: app/View/Composers/Post.php:48
+#: app/View/Composers/Post.php:50
 msgid "Latest Posts"
 msgstr ""
 
 #. translators: %s is replaced with the search query
-#: app/View/Composers/Post.php:58
+#: app/View/Composers/Post.php:60
 #, php-format
 msgid "Search Results for %s"
 msgstr ""
 
-#: app/View/Composers/Post.php:64
+#: app/View/Composers/Post.php:66
 #: resources/views/404.blade.php:12
 msgid "Page not found"
+msgstr ""
+
+#: resources/js/gutenberg/blocks/card/render.php:23
+#: resources/js/gutenberg/blocks/media/render.php:17
+#: resources/js/gutenberg/shared/PanelPicker.jsx:198
+msgid "Open panel"
 msgstr ""
 
 #: resources/js/gutenberg/blocks/tabs/render.php:17
@@ -817,12 +990,84 @@ msgstr ""
 msgid "Open submenu"
 msgstr ""
 
+#: resources/views/components/ui/dialog.blade.php:50
+#: resources/views/components/ui/dialog.blade.php:68
+msgid "Close dialog"
+msgstr ""
+
+#: resources/views/components/ui/drawer.blade.php:51
+#: resources/views/components/ui/drawer.blade.php:68
+msgid "Close drawer"
+msgstr ""
+
 #: resources/views/components/ui/video-play-toggle.blade.php:7
 msgid "Pause video"
 msgstr ""
 
 #: resources/views/components/ui/video-play-toggle.blade.php:7
 msgid "Play video"
+msgstr ""
+
+#: resources/views/features/search/advanced-search.blade.php:5
+#, php-format
+msgid "Search results for \"%s\""
+msgstr ""
+
+#: resources/views/features/search/advanced-search.blade.php:10
+#: resources/views/features/search/advanced-search.blade.php:17
+#: resources/views/features/search/search.blade.php:4
+#: resources/views/features/search/search.blade.php:6
+#: resources/views/features/search/search.blade.php:13
+msgid "Search"
+msgstr ""
+
+#: resources/views/features/search/advanced-search.blade.php:27
+msgid "Filter by category"
+msgstr ""
+
+#: resources/views/features/search/advanced-search.blade.php:64
+msgid "Clear filters"
+msgstr ""
+
+#: resources/views/features/search/advanced-search.blade.php:65
+msgid "Clearing..."
+msgstr ""
+
+#: resources/views/features/search/advanced-search.blade.php:102
+#, php-format
+msgid "Showing %s of %s results"
+msgstr ""
+
+#: resources/views/features/search/advanced-search.blade.php:106
+#, php-format
+msgid "query time: %s ms"
+msgstr ""
+
+#: resources/views/features/search/advanced-search.blade.php:150
+msgid "Show more"
+msgstr ""
+
+#: resources/views/features/search/advanced-search.blade.php:151
+msgid "Loading..."
+msgstr ""
+
+#: resources/views/features/search/advanced-search.blade.php:157
+#: resources/views/features/search/search.blade.php:88
+#, php-format
+msgid "Nothing found for \"%s\""
+msgstr ""
+
+#: resources/views/features/search/advanced-search.blade.php:162
+msgid "Enter a search query to begin"
+msgstr ""
+
+#: resources/views/features/search/search.blade.php:71
+msgid "Read More"
+msgstr ""
+
+#: resources/views/features/table-of-contents/table-of-contents.blade.php:30
+#: resources/views/features/table-of-contents/table-of-contents.blade.php:58
+msgid "This page does not currently have a table of contents"
 msgstr ""
 
 #: resources/views/forms/contactform.blade.php:5
@@ -849,7 +1094,7 @@ msgstr ""
 msgid "Submit Form"
 msgstr ""
 
-#: resources/views/layouts/footer.blade.php:39
+#: resources/views/layouts/footer.blade.php:51
 msgid "All rights reserved."
 msgstr ""
 
@@ -870,162 +1115,92 @@ msgstr ""
 msgid "No favorites yet"
 msgstr ""
 
-#: resources/views/livewire/advanced-search.blade.php:5
-#, php-format
-msgid "Search results for \"%s\""
-msgstr ""
-
-#: resources/views/livewire/advanced-search.blade.php:10
-#: resources/views/livewire/advanced-search.blade.php:17
-#: resources/views/livewire/search.blade.php:4
-#: resources/views/livewire/search.blade.php:6
-#: resources/views/livewire/search.blade.php:13
-msgid "Search"
-msgstr ""
-
-#: resources/views/livewire/advanced-search.blade.php:27
-msgid "Filter by category"
-msgstr ""
-
-#: resources/views/livewire/advanced-search.blade.php:64
-msgid "Clear filters"
-msgstr ""
-
-#: resources/views/livewire/advanced-search.blade.php:65
-msgid "Clearing..."
-msgstr ""
-
-#: resources/views/livewire/advanced-search.blade.php:102
-#, php-format
-msgid "Showing %s of %s results"
-msgstr ""
-
-#: resources/views/livewire/advanced-search.blade.php:106
-#, php-format
-msgid "query time: %s ms"
-msgstr ""
-
-#: resources/views/livewire/advanced-search.blade.php:150
-msgid "Show more"
-msgstr ""
-
-#: resources/views/livewire/advanced-search.blade.php:151
-msgid "Loading..."
-msgstr ""
-
-#: resources/views/livewire/advanced-search.blade.php:157
-#: resources/views/livewire/search.blade.php:88
-#, php-format
-msgid "Nothing found for \"%s\""
-msgstr ""
-
-#: resources/views/livewire/advanced-search.blade.php:162
-msgid "Enter a search query to begin"
-msgstr ""
-
-#: resources/views/livewire/search.blade.php:71
-msgid "Read More"
-msgstr ""
-
 #: resources/views/partials/pagination.blade.php:2
 msgid "Pagination"
 msgstr ""
 
-#: resources/views/partials/pagination.blade.php:43
-#: resources/views/partials/pagination.blade.php:48
-msgid "Page"
-msgstr ""
-
-#: resources/views/partials/pagination.blade.php:69
+#: resources/views/partials/pagination.blade.php:67
 msgid "Next page"
-msgstr ""
-
-#: resources/views/template-document.blade.php:15
-msgid "Menu"
 msgstr ""
 
 #: resources/views/template-document.blade.php:29
 msgid "No content was found"
 msgstr ""
 
-#: resources/js/components/ui/themeSwitcher.js:66
+#: resources/js/components/ui/themeSwitcher.js:67
 msgid "Light theme"
 msgstr ""
 
-#: resources/js/components/ui/themeSwitcher.js:67
+#: resources/js/components/ui/themeSwitcher.js:68
 msgid "Dark theme"
 msgstr ""
 
-#: resources/js/components/ui/themeSwitcher.js:68
+#: resources/js/components/ui/themeSwitcher.js:69
 msgid "Auto theme"
 msgstr ""
 
-#: resources/js/components/ui/themeSwitcher.js:78
+#: resources/js/components/ui/themeSwitcher.js:79
 msgid "Switch to dark theme"
 msgstr ""
 
-#: resources/js/components/ui/themeSwitcher.js:79
+#: resources/js/components/ui/themeSwitcher.js:80
 msgid "Switch to auto theme"
 msgstr ""
 
-#: resources/js/components/ui/themeSwitcher.js:80
+#: resources/js/components/ui/themeSwitcher.js:81
 msgid "Switch to light theme"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/accordion-item/editor.jsx:24
+#: resources/js/gutenberg/blocks/accordion-item/editor.jsx:66
 msgid "Accordion Item Settings"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/accordion-item/editor.jsx:26
+#: resources/js/gutenberg/blocks/accordion-item/editor.jsx:68
 msgid "Open by default"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/accordion-item/editor.jsx:29
+#: resources/js/gutenberg/blocks/accordion-item/editor.jsx:71
 msgid "Whether this item should be expanded when the page loads."
 msgstr ""
 
-#: resources/js/gutenberg/blocks/accordion-item/editor.jsx:32
+#: resources/js/gutenberg/blocks/accordion-item/editor.jsx:74
 msgid "Boxed style"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/accordion-item/editor.jsx:35
+#: resources/js/gutenberg/blocks/accordion-item/editor.jsx:77
 msgid "Render item with boxed styling (borders, background)."
-msgstr ""
-
-#: resources/js/gutenberg/blocks/accordion-item/editor.jsx:53
-msgid "Accordion item title..."
 msgstr ""
 
 #: resources/js/gutenberg/blocks/accordion/editor.jsx:14
 msgid "Accordion Item"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/accordion/editor.jsx:26
+#: resources/js/gutenberg/blocks/accordion/editor.jsx:25
 msgid "Accordion Settings"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/accordion/editor.jsx:28
+#: resources/js/gutenberg/blocks/accordion/editor.jsx:27
 msgid "Single item open only"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/accordion/editor.jsx:31
+#: resources/js/gutenberg/blocks/accordion/editor.jsx:30
 msgid "When enabled, only one accordion item can be open at a time."
 msgstr ""
 
-#: resources/js/gutenberg/blocks/accordion/editor.jsx:34
+#: resources/js/gutenberg/blocks/accordion/editor.jsx:33
 msgid "Render as FAQ"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/accordion/editor.jsx:37
+#: resources/js/gutenberg/blocks/accordion/editor.jsx:36
 msgid "Add FAQ schema markup for search engine rich results. Only enable for Q&A content."
 msgstr ""
 
-#: resources/js/gutenberg/blocks/accordion/editor.jsx:40
-#: resources/js/gutenberg/blocks/tabs/editor.jsx:113
+#: resources/js/gutenberg/blocks/accordion/editor.jsx:39
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:209
 msgid "Additional CSS class"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/accordion/editor.jsx:43
+#: resources/js/gutenberg/blocks/accordion/editor.jsx:42
 msgid "Add custom CSS classes to the accordion wrapper."
 msgstr ""
 
@@ -1034,7 +1209,7 @@ msgid "Alert Settings"
 msgstr ""
 
 #: resources/js/gutenberg/blocks/alert/editor.jsx:29
-#: resources/js/gutenberg/blocks/icon/editor.jsx:134
+#: resources/js/gutenberg/blocks/icon/editor.jsx:131
 #: resources/js/gutenberg/blocks/media/editor.jsx:497
 msgid "Theme"
 msgstr ""
@@ -1055,128 +1230,110 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/button/editor.jsx:89
-#: resources/js/gutenberg/blocks/buttons/editor.jsx:34
+#: resources/js/gutenberg/blocks/button/editor.jsx:87
+#: resources/js/gutenberg/blocks/buttons/editor.jsx:35
 msgid "Button Settings"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/button/editor.jsx:91
+#: resources/js/gutenberg/blocks/button/editor.jsx:89
 msgid "Theme Type"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/button/editor.jsx:95
-msgid "Light"
-msgstr ""
-
-#: resources/js/gutenberg/blocks/button/editor.jsx:96
+#: resources/js/gutenberg/blocks/button/editor.jsx:93
 msgid "Outline"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/button/editor.jsx:103
+#: resources/js/gutenberg/blocks/button/editor.jsx:100
 #: resources/js/gutenberg/blocks/link/editor.jsx:106
 msgid "Theme Color"
 msgstr ""
 
 #: resources/js/gutenberg/blocks/button/editor.jsx:123
-#: resources/js/gutenberg/blocks/card/editor.jsx:306
-#: resources/js/gutenberg/blocks/container/editor.jsx:48
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:70
-#: resources/js/gutenberg/blocks/half-container/editor.jsx:45
 #: resources/js/gutenberg/blocks/icon/editor.jsx:108
-#: resources/js/gutenberg/blocks/link/editor.jsx:125
-#: resources/js/gutenberg/blocks/media/editor.jsx:265
-#: resources/js/gutenberg/blocks/media/editor.jsx:434
-#: resources/js/gutenberg/blocks/plain-card/editor.jsx:79
-#: resources/js/gutenberg/blocks/section/editor.jsx:169
-msgid "Size"
-msgstr ""
-
-#: resources/js/gutenberg/blocks/button/editor.jsx:126
-#: resources/js/gutenberg/blocks/icon/editor.jsx:111
 #: resources/js/gutenberg/blocks/link/editor.jsx:128
 #: resources/js/gutenberg/blocks/media/editor.jsx:438
 msgid "Extra Small"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/button/editor.jsx:128
+#: resources/js/gutenberg/blocks/button/editor.jsx:125
 #: resources/js/gutenberg/blocks/link/editor.jsx:130
 msgid "Standard"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/button/editor.jsx:130
-#: resources/js/gutenberg/blocks/icon/editor.jsx:115
+#: resources/js/gutenberg/blocks/button/editor.jsx:127
+#: resources/js/gutenberg/blocks/icon/editor.jsx:112
 #: resources/js/gutenberg/blocks/link/editor.jsx:132
 #: resources/js/gutenberg/blocks/media/editor.jsx:445
 msgid "Extra Large"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/button/editor.jsx:136
+#: resources/js/gutenberg/blocks/button/editor.jsx:133
 #: resources/js/gutenberg/blocks/link/editor.jsx:138
 msgid "Arrow"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/button/editor.jsx:142
-#: resources/js/gutenberg/blocks/icon/editor.jsx:153
+#: resources/js/gutenberg/blocks/button/editor.jsx:139
+#: resources/js/gutenberg/blocks/icon/editor.jsx:150
 #: resources/js/gutenberg/blocks/media/editor.jsx:520
 msgid "Pill"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/button/toolbar.jsx:67
-#: resources/js/gutenberg/blocks/card/toolbar.jsx:60
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:70
-#: resources/js/gutenberg/blocks/link/toolbar.jsx:59
-#: resources/js/gutenberg/blocks/media/toolbar.jsx:87
+#: resources/js/gutenberg/blocks/button/toolbar.jsx:69
+#: resources/js/gutenberg/blocks/card/toolbar.jsx:62
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:74
+#: resources/js/gutenberg/blocks/link/toolbar.jsx:61
+#: resources/js/gutenberg/blocks/media/toolbar.jsx:89
 msgid "Edit Link"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/button/toolbar.jsx:68
-#: resources/js/gutenberg/blocks/card/toolbar.jsx:61
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:71
-#: resources/js/gutenberg/blocks/link/toolbar.jsx:60
-#: resources/js/gutenberg/blocks/media/toolbar.jsx:88
+#: resources/js/gutenberg/blocks/button/toolbar.jsx:70
+#: resources/js/gutenberg/blocks/card/toolbar.jsx:63
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:75
+#: resources/js/gutenberg/blocks/link/toolbar.jsx:62
+#: resources/js/gutenberg/blocks/media/toolbar.jsx:90
 msgid "Insert Link"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/button/toolbar.jsx:78
-#: resources/js/gutenberg/blocks/card/toolbar.jsx:69
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:81
-#: resources/js/gutenberg/blocks/link/toolbar.jsx:70
-#: resources/js/gutenberg/blocks/media/toolbar.jsx:96
+#: resources/js/gutenberg/blocks/button/toolbar.jsx:90
+#: resources/js/gutenberg/blocks/card/toolbar.jsx:81
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:86
+#: resources/js/gutenberg/blocks/link/toolbar.jsx:82
+#: resources/js/gutenberg/blocks/media/toolbar.jsx:108
 msgid "Remove Link"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/button/toolbar.jsx:92
-#: resources/js/gutenberg/blocks/card/toolbar.jsx:89
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:103
-#: resources/js/gutenberg/blocks/link/toolbar.jsx:90
-#: resources/js/gutenberg/blocks/media/toolbar.jsx:116
+#: resources/js/gutenberg/blocks/button/toolbar.jsx:104
+#: resources/js/gutenberg/blocks/card/toolbar.jsx:101
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:123
+#: resources/js/gutenberg/blocks/link/toolbar.jsx:102
+#: resources/js/gutenberg/blocks/media/toolbar.jsx:128
 msgid "Search or type URL"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/button/toolbar.jsx:111
-#: resources/js/gutenberg/blocks/card/toolbar.jsx:110
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:122
-#: resources/js/gutenberg/blocks/link/toolbar.jsx:109
-#: resources/js/gutenberg/blocks/media/toolbar.jsx:137
+#: resources/js/gutenberg/blocks/button/toolbar.jsx:123
+#: resources/js/gutenberg/blocks/card/toolbar.jsx:122
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:142
+#: resources/js/gutenberg/blocks/link/toolbar.jsx:121
+#: resources/js/gutenberg/blocks/media/toolbar.jsx:149
 msgid "Open in new tab"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/buttons/editor.jsx:36
+#: resources/js/gutenberg/blocks/buttons/editor.jsx:37
 msgid "Wrap buttons"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/buttons/editor.jsx:41
-#: resources/js/gutenberg/blocks/grid/editor.jsx:67
+#: resources/js/gutenberg/blocks/buttons/editor.jsx:42
+#: resources/js/gutenberg/blocks/grid/editor.jsx:68
 #: resources/js/gutenberg/blocks/row/editor.jsx:31
 #: resources/js/gutenberg/blocks/stack/editor.jsx:30
 msgid "Gap"
 msgstr ""
 
 #: resources/js/gutenberg/blocks/card/editor.jsx:49
-#: resources/js/gutenberg/blocks/card/toolbar.jsx:132
+#: resources/js/gutenberg/blocks/card/toolbar.jsx:144
 #: resources/js/gutenberg/blocks/image-card/editor.jsx:38
 #: resources/js/gutenberg/blocks/media/editor.jsx:551
-#: resources/js/gutenberg/blocks/media/toolbar.jsx:159
+#: resources/js/gutenberg/blocks/media/toolbar.jsx:171
 msgid "Title"
 msgstr ""
 
@@ -1197,14 +1354,14 @@ msgstr ""
 #: resources/js/gutenberg/blocks/card/editor.jsx:225
 #: resources/js/gutenberg/blocks/image-card/editor.jsx:200
 #: resources/js/gutenberg/blocks/media/editor.jsx:375
-#: resources/js/gutenberg/blocks/section/editor.jsx:392
+#: resources/js/gutenberg/blocks/section/editor.jsx:388
 msgid "Replace image"
 msgstr ""
 
 #: resources/js/gutenberg/blocks/card/editor.jsx:241
 #: resources/js/gutenberg/blocks/image-card/editor.jsx:216
 #: resources/js/gutenberg/blocks/media/editor.jsx:391
-#: resources/js/gutenberg/blocks/section/editor.jsx:401
+#: resources/js/gutenberg/blocks/section/editor.jsx:397
 msgid "Remove image"
 msgstr ""
 
@@ -1221,14 +1378,14 @@ msgid "Set the focal point for the image. This controls which part is prioritize
 msgstr ""
 
 #: resources/js/gutenberg/blocks/card/editor.jsx:277
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:227
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:228
 #: resources/js/gutenberg/blocks/image-card/editor.jsx:252
 msgid "Layout"
 msgstr ""
 
 #: resources/js/gutenberg/blocks/card/editor.jsx:283
 #: resources/js/gutenberg/blocks/media/editor.jsx:255
-#: resources/js/gutenberg/blocks/tabs/editor.jsx:101
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:197
 msgid "Theme color"
 msgstr ""
 
@@ -1247,13 +1404,12 @@ msgstr ""
 msgid "Portrait"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/card/editor.jsx:299
-#: resources/js/gutenberg/blocks/image-card/editor.jsx:270
-msgid "Wide"
+#: resources/js/gutenberg/blocks/card/editor.jsx:309
+msgid "Extra small"
 msgstr ""
 
 #: resources/js/gutenberg/blocks/card/editor.jsx:311
-#: resources/js/gutenberg/blocks/icon/editor.jsx:113
+#: resources/js/gutenberg/blocks/icon/editor.jsx:110
 #: resources/js/gutenberg/blocks/media/editor.jsx:270
 #: resources/js/gutenberg/blocks/media/editor.jsx:442
 #: resources/js/gutenberg/blocks/plain-card/editor.jsx:84
@@ -1278,8 +1434,8 @@ msgstr ""
 msgid "Rounded container and padding. Theme color fills the card when boxed. Turn off for a minimal layout."
 msgstr ""
 
-#: resources/js/gutenberg/blocks/card/toolbar.jsx:133
-#: resources/js/gutenberg/blocks/media/toolbar.jsx:160
+#: resources/js/gutenberg/blocks/card/toolbar.jsx:145
+#: resources/js/gutenberg/blocks/media/toolbar.jsx:172
 msgid "Accessible name for the link (aria-label)."
 msgstr ""
 
@@ -1287,132 +1443,139 @@ msgstr ""
 msgid "Container Settings"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/container/editor.jsx:71
+#: resources/js/gutenberg/blocks/container/editor.jsx:62
 msgid "Fluid (no max-width)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/container/editor.jsx:79
-#: resources/js/gutenberg/blocks/section/editor.jsx:207
+#: resources/js/gutenberg/blocks/container/editor.jsx:70
+#: resources/js/gutenberg/blocks/section/editor.jsx:204
 msgid "No horizontal padding"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/container/editor.jsx:87
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:237
-#: resources/js/gutenberg/blocks/half-container/editor.jsx:80
-#: resources/js/gutenberg/blocks/section/editor.jsx:215
+#: resources/js/gutenberg/blocks/container/editor.jsx:78
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:238
+#: resources/js/gutenberg/blocks/half-container/editor.jsx:71
+#: resources/js/gutenberg/blocks/section/editor.jsx:212
 msgid "No Vertical Spacing"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/container/editor.jsx:94
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:243
-#: resources/js/gutenberg/blocks/half-container/editor.jsx:87
-#: resources/js/gutenberg/blocks/section/editor.jsx:222
+#: resources/js/gutenberg/blocks/container/editor.jsx:85
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:244
+#: resources/js/gutenberg/blocks/half-container/editor.jsx:78
+#: resources/js/gutenberg/blocks/section/editor.jsx:219
 msgid "Vertical Spacing"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/container/editor.jsx:105
-#: resources/js/gutenberg/blocks/half-container/editor.jsx:98
+#: resources/js/gutenberg/blocks/container/editor.jsx:95
+#: resources/js/gutenberg/blocks/half-container/editor.jsx:88
 msgid "Text Align"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/container/editor.jsx:120
+#: resources/js/gutenberg/blocks/container/editor.jsx:110
 msgid "Justify Content"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/container/editor.jsx:137
+#: resources/js/gutenberg/blocks/container/editor.jsx:127
 msgid "Vertical Align"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:68
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:69
 msgid "Size Settings"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:78
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:79
 msgid "Size (Small)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:86
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:87
 msgid "Size (Medium)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:94
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:95
 msgid "Size (Large)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:102
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:103
 msgid "Size (Extra Large)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:111
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:112
 msgid "Start Position"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:121
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:122
 msgid "Start (Small)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:129
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:130
 msgid "Start (Medium)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:137
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:138
 msgid "Start (Large)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:145
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:146
 msgid "Start (Extra Large)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:154
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:156
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:155
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:157
 msgid "Order"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:170
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:171
 msgid "Order (Small)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:184
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:185
 msgid "Order (Medium)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:198
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:199
 msgid "Order (Large)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:212
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:213
 msgid "Order (Extra Large)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:229
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:230
 msgid "Position relative"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid-column/editor.jsx:235
+#: resources/js/gutenberg/blocks/grid-column/editor.jsx:236
 msgid "Spacing"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid/editor.jsx:65
+#: resources/js/gutenberg/blocks/grid/editor.jsx:66
 msgid "Gap Settings"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid/editor.jsx:75
+#: resources/js/gutenberg/blocks/grid/editor.jsx:74
 msgid "Gap (Small)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid/editor.jsx:83
+#: resources/js/gutenberg/blocks/grid/editor.jsx:76
+#: resources/js/gutenberg/blocks/grid/editor.jsx:82
+#: resources/js/gutenberg/blocks/grid/editor.jsx:88
+#: resources/js/gutenberg/blocks/grid/editor.jsx:94
+msgid "Inherit"
+msgstr ""
+
+#: resources/js/gutenberg/blocks/grid/editor.jsx:80
 msgid "Gap (Medium)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid/editor.jsx:91
+#: resources/js/gutenberg/blocks/grid/editor.jsx:86
 msgid "Gap (Large)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid/editor.jsx:99
+#: resources/js/gutenberg/blocks/grid/editor.jsx:92
 msgid "Gap (Extra Large)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/grid/editor.jsx:118
+#: resources/js/gutenberg/blocks/grid/editor.jsx:109
 msgid "Choose a layout"
 msgstr ""
 
@@ -1511,76 +1674,76 @@ msgstr ""
 msgid "Half Container Settings"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/half-container/editor.jsx:68
+#: resources/js/gutenberg/blocks/half-container/editor.jsx:59
 msgid "Alignment"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/editor.jsx:106
+#: resources/js/gutenberg/blocks/icon/editor.jsx:103
 msgid "Icon Settings"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/editor.jsx:125
+#: resources/js/gutenberg/blocks/icon/editor.jsx:122
 #: resources/js/gutenberg/blocks/media/editor.jsx:461
 msgid "Boxed"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/editor.jsx:161
+#: resources/js/gutenberg/blocks/icon/editor.jsx:158
 msgid "Cursor"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/editor.jsx:165
+#: resources/js/gutenberg/blocks/icon/editor.jsx:162
 msgid "Pointer"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/editor.jsx:166
+#: resources/js/gutenberg/blocks/icon/editor.jsx:163
 msgid "Not Allowed"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/editor.jsx:167
+#: resources/js/gutenberg/blocks/icon/editor.jsx:164
 msgid "Wait"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/editor.jsx:168
+#: resources/js/gutenberg/blocks/icon/editor.jsx:165
 msgid "Grab"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/editor.jsx:169
+#: resources/js/gutenberg/blocks/icon/editor.jsx:166
 msgid "Grabbing"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/editor.jsx:175
+#: resources/js/gutenberg/blocks/icon/editor.jsx:172
 msgid "Element"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/editor.jsx:178
+#: resources/js/gutenberg/blocks/icon/editor.jsx:175
 msgid "Div"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/editor.jsx:179
+#: resources/js/gutenberg/blocks/icon/editor.jsx:176
 msgid "Link"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/editor.jsx:202
+#: resources/js/gutenberg/blocks/icon/editor.jsx:199
 msgid "Custom Class"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/editor.jsx:205
+#: resources/js/gutenberg/blocks/icon/editor.jsx:202
 msgid "Add custom CSS classes"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:146
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:166
 msgid "Accessible name (aria-label)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:159
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:179
 msgid "Describe the link for assistive technologies (recommended for icon-only links)."
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:165
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:185
 msgid "Title (tooltip)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/icon/toolbar.jsx:175
+#: resources/js/gutenberg/blocks/icon/toolbar.jsx:195
 msgid "Shown as a native tooltip on hover."
 msgstr ""
 
@@ -1651,12 +1814,12 @@ msgid "Stretch the icon to the full width and height of the image area (default 
 msgstr ""
 
 #: resources/js/gutenberg/blocks/plain-card/editor.jsx:60
-#: resources/js/gutenberg/blocks/section/editor.jsx:326
+#: resources/js/gutenberg/blocks/section/editor.jsx:322
 msgid "Dark Mode"
 msgstr ""
 
 #: resources/js/gutenberg/blocks/plain-card/editor.jsx:68
-#: resources/js/gutenberg/blocks/section/editor.jsx:335
+#: resources/js/gutenberg/blocks/section/editor.jsx:331
 msgid "Background Color"
 msgstr ""
 
@@ -1668,71 +1831,71 @@ msgstr ""
 msgid "Wrap"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:157
+#: resources/js/gutenberg/blocks/section/editor.jsx:163
 msgid "General Settings"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:160
+#: resources/js/gutenberg/blocks/section/editor.jsx:166
 msgid "Anchor ID"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:163
+#: resources/js/gutenberg/blocks/section/editor.jsx:169
 msgid "Add an ID for anchor links (e.g., #section-1)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:186
+#: resources/js/gutenberg/blocks/section/editor.jsx:192
 msgid "Container Size"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:233
+#: resources/js/gutenberg/blocks/section/editor.jsx:229
 msgid "Full Height"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:240
+#: resources/js/gutenberg/blocks/section/editor.jsx:236
 msgid "Respect Header"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:266
+#: resources/js/gutenberg/blocks/section/editor.jsx:262
 msgid "Min Height (Small)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:280
+#: resources/js/gutenberg/blocks/section/editor.jsx:276
 msgid "Min Height (Medium)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:294
+#: resources/js/gutenberg/blocks/section/editor.jsx:290
 msgid "Min Height (Large)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:308
+#: resources/js/gutenberg/blocks/section/editor.jsx:304
 msgid "Min Height (Extra Large)"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:323
+#: resources/js/gutenberg/blocks/section/editor.jsx:319
 msgid "Background Settings"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:359
+#: resources/js/gutenberg/blocks/section/editor.jsx:355
 msgid "Set background image"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:415
+#: resources/js/gutenberg/blocks/section/editor.jsx:411
 msgid "Background Focal Point"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:427
+#: resources/js/gutenberg/blocks/section/editor.jsx:423
 msgid "Set the focal point for the background image. This controls which part of the image is prioritized when cropped."
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:433
+#: resources/js/gutenberg/blocks/section/editor.jsx:429
 msgid "Background Size"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:444
+#: resources/js/gutenberg/blocks/section/editor.jsx:440
 msgid "Background Repeat"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/section/editor.jsx:456
+#: resources/js/gutenberg/blocks/section/editor.jsx:452
 msgid "Overlay"
 msgstr ""
 
@@ -1744,40 +1907,40 @@ msgstr ""
 msgid "Tab content..."
 msgstr ""
 
-#: resources/js/gutenberg/blocks/tab-item/editor.jsx:36
+#: resources/js/gutenberg/blocks/tab-item/editor.jsx:42
 msgid "Tab item settings"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/tab-item/editor.jsx:38
+#: resources/js/gutenberg/blocks/tab-item/editor.jsx:44
 msgid "ID"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/tab-item/editor.jsx:41
+#: resources/js/gutenberg/blocks/tab-item/editor.jsx:47
 msgid "tab-1"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/tab-item/editor.jsx:42
+#: resources/js/gutenberg/blocks/tab-item/editor.jsx:48
 msgid "Unique ID for the tab (edit the label in the tab button above)."
 msgstr ""
 
-#: resources/js/gutenberg/blocks/tabs/editor.jsx:17
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:18
 msgid "Tab 1"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/tabs/editor.jsx:98
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:179
+msgid "Tab label..."
+msgstr ""
+
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:194
 msgid "Tab settings"
 msgstr ""
 
-#: resources/js/gutenberg/blocks/tabs/editor.jsx:109
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:205
 msgid "Color for the active tab."
 msgstr ""
 
-#: resources/js/gutenberg/blocks/tabs/editor.jsx:116
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:212
 msgid "Add custom CSS classes to the tab container."
-msgstr ""
-
-#: resources/js/gutenberg/blocks/tabs/editor.jsx:134
-msgid "Tab label..."
 msgstr ""
 
 #: resources/js/gutenberg/filters/image.jsx:92
@@ -1803,6 +1966,23 @@ msgstr ""
 
 #: resources/js/gutenberg/shared/IconPicker.jsx:572
 msgid "No icons available"
+msgstr ""
+
+#: resources/js/gutenberg/shared/PanelPicker.jsx:25
+msgid "(no title)"
+msgstr ""
+
+#: resources/js/gutenberg/shared/PanelPicker.jsx:80
+msgid "Select panel"
+msgstr ""
+
+#: resources/js/gutenberg/shared/PanelPicker.jsx:100
+msgid "Search panels…"
+msgstr ""
+
+#: resources/js/gutenberg/shared/PanelPicker.jsx:196
+#: resources/js/gutenberg/shared/PanelPicker.jsx:197
+msgid "Edit panel"
 msgstr ""
 
 #: resources/js/gutenberg/blocks/accordion-item/block.json
@@ -2006,511 +2186,211 @@ msgid "Ett block för att visa flikar med innehåll."
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Red (50)"
+msgid "Primary"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Red (100)"
+msgid "Accent"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Red (200)"
+msgid "Secondary"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Red (300)"
+msgid "Info"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Red (400)"
+msgid "Success"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Red (500)"
+msgid "Warning"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Red (600)"
+msgid "Error"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Red (700)"
+msgid "Primary subtle"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Red (800)"
+msgid "Secondary subtle"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Red (900)"
+msgid "Info subtle"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Red (950)"
+msgid "Success subtle"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Orange (50)"
+msgid "Warning subtle"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Orange (100)"
+msgid "Error subtle"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Orange (200)"
+msgid "Primary darker"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Orange (300)"
+msgid "Secondary darker"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Orange (400)"
+msgid "Success darker"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Orange (500)"
+msgid "Warning darker"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Orange (600)"
+msgid "Error darker"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Orange (700)"
+msgid "Subtle"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Orange (800)"
+msgid "Inverse"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Orange (900)"
+msgid "Text"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Color name"
-msgid "Orange (950)"
+msgid "Muted"
 msgstr ""
 
 #: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Yellow (400)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Yellow (500)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Green (50)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Green (100)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Green (200)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Green (300)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Green (400)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Green (500)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Green (600)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Green (700)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Green (800)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Green (900)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Green (950)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Teal (400)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Cyan (400)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Blue (50)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Blue (100)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Blue (200)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Blue (300)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Blue (400)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Blue (500)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Blue (600)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Blue (700)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Blue (800)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Blue (900)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Blue (950)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Indigo (400)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Violet (400)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Purple (400)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Pink (400)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Gray (50)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Gray (100)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Gray (200)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Gray (300)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Gray (400)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Gray (500)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Gray (600)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Gray (700)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Gray (800)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Gray (900)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Gray (950)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Black"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "White"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Primary (50)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Primary (100)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Primary (200)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Primary (300)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Primary (400)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Primary (500)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Primary (600)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Primary (700)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Primary (800)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Primary (900)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Primary (950)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Secondary (50)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Secondary (100)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Secondary (200)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Secondary (300)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Secondary (400)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Secondary (500)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Secondary (600)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Secondary (700)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Secondary (800)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Secondary (900)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Color name"
-msgid "Secondary (950)"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Font family name"
-msgid "sans"
-msgstr ""
-
-#: public/build/assets/theme.json
-msgctxt "Font family name"
-msgid "mono"
-msgstr ""
-
-#: public/build/assets/theme.json
+#: theme.json
 msgctxt "Font size name"
-msgid "xs"
+msgid "caption"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Font size name"
-msgid "sm"
+msgid "interface"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Font size name"
-msgid "base"
+msgid "body"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Font size name"
-msgid "lg"
+msgid "preamble"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Font size name"
-msgid "xl"
+msgid "heading-sm"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Font size name"
-msgid "2xl"
+msgid "heading-md"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Font size name"
-msgid "3xl"
+msgid "heading-lg"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Font size name"
-msgid "4xl"
+msgid "heading-xl"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Font size name"
-msgid "5xl"
+msgid "display-sm"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Font size name"
-msgid "6xl"
+msgid "display-md"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Font size name"
-msgid "7xl"
+msgid "display-lg"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Font size name"
-msgid "8xl"
+msgid "display-xl"
 msgstr ""
 
 #: public/build/assets/theme.json
+#: theme.json
 msgctxt "Font size name"
-msgid "9xl"
+msgid "display-2xl"
 msgstr ""

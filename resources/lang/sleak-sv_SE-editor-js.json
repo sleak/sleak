@@ -97,6 +97,9 @@
       "None": [
         "Ingen"
       ],
+      "Inherit": [
+        ""
+      ],
       "Button Settings": [
         "Knappinställningar"
       ],
@@ -169,9 +172,6 @@
       "Gradient overlay": [
         "Gradientöverlägg"
       ],
-      "Tabs": [
-        "Flikar"
-      ],
       "Size": [
         "Storlek"
       ],
@@ -237,9 +237,6 @@
       ],
       "Render item with boxed styling (borders, background).": [
         "Rendera objekt med inramad stil (kantlinjer, bakgrund)."
-      ],
-      "Accordion item title...": [
-        "Titel på dragspelsartikel..."
       ],
       "Theme": [
         "Tema"
@@ -342,9 +339,6 @@
       ],
       "Standard": [
         "Standard"
-      ],
-      "Light": [
-        "Ljus"
       ],
       "Arrow": [
         "Pil"
@@ -453,6 +447,33 @@
       ],
       "Position relative": [
         "Position relativ"
+      ],
+      "Remove": [
+        "Ta bort"
+      ],
+      "Dialog": [
+        "Dialog"
+      ],
+      "Drawer": [
+        "Låda"
+      ],
+      "No panels found.": [
+        "Inga paneler hittades."
+      ],
+      "Open panel": [
+        "Öppna panel"
+      ],
+      "(no title)": [
+        "(ingen rubrik)"
+      ],
+      "Select panel": [
+        "Välj panel"
+      ],
+      "Search panels…": [
+        "Sök paneler…"
+      ],
+      "Edit panel": [
+        "Redigera panel"
       ],
       "Link Settings": [
         "Länkinställningar"
