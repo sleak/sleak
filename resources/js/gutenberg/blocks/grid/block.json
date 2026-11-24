@@ -40,7 +40,7 @@
         },
         "gap": {
             "type": "string",
-            "default": "relaxed"
+            "default": "default"
         },
         "gapSm": {
             "type": "string",
