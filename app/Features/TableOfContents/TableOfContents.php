@@ -3,6 +3,7 @@
 namespace App\Features\TableOfContents;
 
 use App\Integrations\AdvancedCustomFields\Acf;
+use App\PostTypes\Page;
 use Roots\Acorn\View\Component;
 use Sleak\Support\AttributeFactory;
 use Sleak\Support\ClassFactory;
@@ -135,55 +136,52 @@ class TableOfContents extends Component
     {
         $items = [];
 
-        $args = [
-            'post_type' => 'page',
-            'posts_per_page' => -1,
-            'post_parent' => $parentId,
-            'order' => 'DESC',
-            'orderby' => 'title',
-        ];
+        $subpages = Page::query()
+            ->where('post_parent', $parentId)
+            ->orderBy('title', 'DESC')
+            ->published()
+            ->withFields(false)
+            ->withMeta(false)
+            ->all();
 
-        $subpages = new \WP_Query($args);
+        foreach ($subpages as $page) {
+            $id = $page->id;
+            $firstLevel = $depth === 1;
 
-        if ($subpages->have_posts()) {
-            while ($subpages->have_posts()) {
-                $subpages->the_post();
+            $childrenIds = Page::query()
+                ->where('post_parent', $id)
+                ->published()
+                ->withFields(false)
+                ->withMeta(false)
+                ->all()
+                ->pluck('id')
+                ->all();
 
-                $id = get_the_ID();
-                $title = get_the_title();
-                $permalink = get_permalink();
-                $firstLevel = $depth === 1;
+            if ($childrenIds) {
+                $subPages = $this->getSubPages($id, $currentId, $depth + 1);
 
-                $childrenIds = get_children(['post_parent' => $id, 'post_type' => 'page', 'fields' => 'ids']);
-
-                if ($childrenIds) {
-                    $subPages = $this->getSubPages($id, $currentId, $depth + 1);
-
-                    if ($currentId === $id) {
-                        $scrollSpy = $this->scrollSpy($id);
-                        $children = array_merge($scrollSpy, $subPages);
-                    } else {
-                        $children = $subPages;
-                    }
+                if ($currentId === $id) {
+                    $scrollSpy = $this->scrollSpy($id);
+                    $children = array_merge($scrollSpy, $subPages);
                 } else {
-                    $children = $currentId === $id ? $this->scrollSpy($id) : [];
+                    $children = $subPages;
                 }
-
-                array_push($items, (object) [
-                    'label' => $title,
-                    'url' => $permalink,
-                    'target' => false,
-                    'title' => false,
-                    'children' => $children,
-                    'classes' => '',
-                    'linkClasses' => '',
-                    'parent' => $firstLevel,
-                    'active' => in_array($currentId, $childrenIds) || $currentId === $id ? true : false,
-                ]);
+            } else {
+                $children = $currentId === $id ? $this->scrollSpy($id) : [];
             }
-        }
 
-        wp_reset_postdata();
+            $items[] = (object) [
+                'label' => $page->title,
+                'url' => $page->permalink(),
+                'target' => false,
+                'title' => false,
+                'children' => $children,
+                'classes' => '',
+                'linkClasses' => '',
+                'parent' => $firstLevel,
+                'active' => in_array($currentId, $childrenIds) || $currentId === $id,
+            ];
+        }
 
         return $items;
     }
