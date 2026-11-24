@@ -2,6 +2,7 @@
 
 namespace App\Integrations\Parity;
 
+use App\PostTypes\Panels\Support\Link;
 use App\Integrations\FocalPointPicker\FocalPoint;
 use Sleak\Parity\Facades\Parity;
 
@@ -31,6 +32,10 @@ class Transforms
             }
 
             return null;
+        });
+
+        Parity::transforms()->register('panelOpen', function ($value) {
+            return Link::clickExpression($value);
         });
     }
 }

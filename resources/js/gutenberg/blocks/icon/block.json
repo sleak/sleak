@@ -55,7 +55,8 @@
                 "ariaLabel": "",
                 "target": "",
                 "rel": "",
-                "download": ""
+                "download": "",
+                "panel": 0
             }
         },
         "class": {

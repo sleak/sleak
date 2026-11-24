@@ -2,6 +2,7 @@
 
 namespace App\View\Components\Ui;
 
+use App\PostTypes\Panels\Support\Link;
 use Sleak\Parity\View\Component as ParityComponent;
 use Sleak\Parity\Component;
 use Sleak\Parity\Node;
@@ -72,6 +73,7 @@ class Button extends ParityComponent
             'target' => false,
             'rel' => false,
             'download' => false,
+            'panel' => false,
         ],
 
         /**
@@ -126,6 +128,7 @@ class Button extends ParityComponent
             ->attr('target')->from('link.target')->cast('string')->end()
             ->attr('rel')->from('link.rel')->cast('string')->end()
             ->attr('download')->from('link.download')->cast('string')->end()
+            ->attr('x-on:click')->from('link.panel')->cast('panelOpen')->end()
             ->attr('data-arrow')->from('arrow')->cast('bool')->end()
             ->children([
                 Node::make('content')->fragment()->slot()->children([
@@ -134,5 +137,10 @@ class Button extends ParityComponent
                 ]),
             ])
             ->toSchema();
+    }
+
+    protected function prepare(): void
+    {
+        Link::apply($this);
     }
 }

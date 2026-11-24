@@ -78,6 +78,8 @@ class ThemeServiceProvider extends SageServiceProvider
         // Register features service provider (auto-loads all feature service providers)
         $this->app->register(FeaturesServiceProvider::class);
 
+        $this->app->register(\App\PostTypes\Panels\Support\Init::class);
+
         // Register custom exception handler
         $this->app->singleton(ExceptionHandler::class, Handler::class);
 

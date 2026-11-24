@@ -1,16 +1,28 @@
 <?php
 
+use App\PostTypes\Panels\Support\Link;
 use Illuminate\Support\Facades\Blade;
 
 $attrs = (array) $attributes;
 $link = $attrs['link'] ?? [];
 $href = $link['href'] ?? ($link['url'] ?? '');
-$hasLink = !empty($href);
+$panel = Link::target($link);
+$hasLink = !empty($href) || $panel !== null;
 
-$linkHref = $hasLink ? esc_url($href) : '';
+$linkHref = !empty($href) ? esc_url($href) : '';
 $linkTarget = !empty($link['target']) ? (string) $link['target'] : null;
 $linkRel = !empty($link['rel']) ? (string) $link['rel'] : null;
 $linkTitle = !empty($link['title']) ? (string) $link['title'] : null;
+$panelTrigger = $panel ? Link::triggerAttribute($panel) : '';
+$panelLabel = '';
+
+if ($panel) {
+    $panelLabel = trim((string) ($panel->title ?? ''));
+
+    if ($panelLabel === '') {
+        $panelLabel = __('Open panel', 'sleak');
+    }
+}
 
 $imageId = isset($attrs['imageId']) ? (int) $attrs['imageId'] : 0;
 
@@ -50,7 +62,16 @@ echo Blade::render(
             @endif
         </x-slot>
 
-        @if($hasLink)
+        @if($panelTrigger)
+            <x-slot name="after">
+                <button
+                    type="button"
+                    {!! $panelTrigger !!}
+                    aria-label="{{ $panelLabel }}"
+                    class="pointer-events-auto absolute inset-0 z-20 cursor-pointer {{ $linkRoundedClass }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+                ></button>
+            </x-slot>
+        @elseif($linkHref)
             <x-slot name="after">
                 <a
                     href="{{ $linkHref }}"
@@ -84,6 +105,8 @@ echo Blade::render(
         'linkRel' => $linkRel,
         'linkTitle' => $linkTitle,
         'linkRoundedClass' => $linkRoundedClass,
+        'panelTrigger' => $panelTrigger,
+        'panelLabel' => $panelLabel,
         'content' => $content,
     ]
 );

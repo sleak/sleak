@@ -3,7 +3,7 @@
     data-position="{{ $position }}"
     data-size="{{ $size }}"
     data-autofocus="{{ $autofocus ? 'true' : 'false' }}"
-    {!! $attributes->merge($attr) !!}
+    {!! $attributes->except('aria-label')->merge($attr) !!}
 >
     <div class="leading-normal">
         {{ $trigger ?? '' }}
@@ -36,10 +36,22 @@
         @if($dataRef) id="{{ $dataRef }}" @endif
         tabindex="-1"
         role="dialog"
-        aria-labelledby="{{ $titleId }}"
-        class="fixed z-100 flex flex-col overflow-hidden rounded-large bg-drawer-bg text-drawer-body shadow-lg will-change-transform contrast-more:ring-1 contrast-more:ring-contrast"
+        @if($title)
+            aria-labelledby="{{ $titleId }}"
+        @elseif($attributes->get('aria-label'))
+            aria-label="{{ $attributes->get('aria-label') }}"
+        @endif
+        class="fixed z-100 flex flex-col overflow-hidden rounded-large bg-drawer-bg text-drawer-body shadow-lg will-change-transform contrast-more:ring-1 contrast-more:ring-contrast {{ ($title || isset($header)) ? '' : 'min-h-16' }}"
         x-bind:class="containerClasses"
     >
+        @unless($title || isset($header))
+            <div class="absolute end-3 top-3 z-10 md:end-4 md:top-4">
+                <x-ui.icon size="sm" type="boxed" element="button" x-on:click="open = false" aria-label="{{ __('Close drawer', 'sleak') }}" pill>
+                    <x-heroicon-o-x-mark />
+                </x-ui.icon>
+            </div>
+        @endunless
+
         @if($title || isset($header))
             <div
                 class="flex min-h-16 flex-none items-center justify-between border-b border-drawer-border contrast-more:border-contrast px-5 md:px-7"
@@ -56,7 +68,7 @@
             </div>
         @endif
 
-        <div class="flex grow flex-col overflow-y-auto p-5 md:p-7 space-y-default">
+        <div x-ref="body" class="flex min-h-0 grow flex-col overflow-y-auto p-5 space-y-default md:p-7">
             {!! $slot !!}
         </div>
 

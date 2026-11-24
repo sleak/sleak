@@ -2,6 +2,12 @@ import { ToolbarGroup, ToolbarButton, Popover, TextControl } from '@wordpress/co
 import { BlockControls, LinkControl } from '@wordpress/block-editor';
 import { useState, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
+import {
+    PanelPickerToolbarButton,
+    emptyLink,
+    linkForPanel,
+    panelIdFromLink,
+} from '@gutenberg/shared/PanelPicker.jsx';
 
 const CardToolbar = ({ attributes, setAttributes }) => {
     const { link } = attributes;
@@ -9,6 +15,7 @@ const CardToolbar = ({ attributes, setAttributes }) => {
     const linkButtonRef = useRef(null);
 
     const isLink = link?.href || link?.url ? true : false;
+    const isPanel = panelIdFromLink(link) > 0;
 
     const onChangeLink = (newLink) => {
         const url = newLink?.url;
@@ -31,6 +38,7 @@ const CardToolbar = ({ attributes, setAttributes }) => {
                 target: newLink.opensInNewTab ? '_blank' : '',
                 rel: newLink.opensInNewTab ? 'noopener noreferrer' : '',
                 download: '',
+                panel: 0,
             },
         });
         setIsLinkPickerVisible(false);
@@ -38,13 +46,7 @@ const CardToolbar = ({ attributes, setAttributes }) => {
 
     const removeLink = () => {
         setAttributes({
-            link: {
-                href: '',
-                title: '',
-                target: '',
-                rel: '',
-                download: '',
-            },
+            link: emptyLink(),
         });
     };
 
@@ -60,8 +62,18 @@ const CardToolbar = ({ attributes, setAttributes }) => {
                                 ? __('Edit Link', 'sleak')
                                 : __('Insert Link', 'sleak')
                         }
+                        disabled={isPanel}
                         onClick={() => setIsLinkPickerVisible((prev) => !prev)}
                         isPressed={isLinkPickerVisible}
+                    />
+                    <PanelPickerToolbarButton
+                        value={panelIdFromLink(link)}
+                        disabled={isLink}
+                        onChange={(id) => {
+                            setAttributes({
+                                link: linkForPanel(attributes.link, id),
+                            });
+                        }}
                     />
                     {isLink && (
                         <ToolbarButton
@@ -73,7 +85,7 @@ const CardToolbar = ({ attributes, setAttributes }) => {
                 </ToolbarGroup>
             </BlockControls>
 
-            {isLinkPickerVisible && (
+            {isLinkPickerVisible && !isPanel && (
                 <Popover
                     anchor={linkButtonRef.current}
                     position="bottom center"

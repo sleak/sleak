@@ -2,6 +2,7 @@
 
 namespace App\View\Components\Ui;
 
+use App\PostTypes\Panels\Support\Link;
 use Sleak\Parity\View\Component as ParityComponent;
 use Sleak\Parity\Component;
 use Sleak\Parity\Node;
@@ -65,7 +66,8 @@ class Icon extends ParityComponent
             'ariaLabel' => false,
             'target' => false,
             'rel' => false,
-            'download' => false
+            'download' => false,
+            'panel' => false,
         ],
 
         /**
@@ -149,6 +151,8 @@ class Icon extends ParityComponent
             ->attr('target')->from('link.target')->cast('string')->end()
             ->attr('rel')->from('link.rel')->cast('string')->end()
             ->attr('download')->from('link.download')->cast('string')->end()
+            ->attr('type', 'button')->when('element', 'button')->end()
+            ->attr('x-on:click')->from('link.panel')->cast('panelOpen')->end()
             ->classes('transition-colors transition-transform duration-200 hover:scale-105 hover:underline hover:underline-offset-4 cursor-pointer')->when('isInteractive')
             ->children([
                 Node::make('wrapper', tag: 'span')
@@ -174,6 +178,7 @@ class Icon extends ParityComponent
 
     protected function prepare(): void
     {
+        Link::apply($this);
         $this->isInteractive = $this->element === 'button' || $this->element === 'a';
     }
 }

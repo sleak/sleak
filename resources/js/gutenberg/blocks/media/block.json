@@ -95,7 +95,8 @@
                 "title": "",
                 "target": "",
                 "rel": "",
-                "download": ""
+                "download": "",
+                "panel": 0
             }
         }
     },

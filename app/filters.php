@@ -27,6 +27,7 @@ add_action('body_attributes', function($attr) {
 
     $attributes->add('class', implode(' ', get_body_class()));
     $attributes->add('data-scroll-offset', '100');
+    $attributes->add('x-data', '{}');
 
     return $attributes;
 }, PHP_INT_MAX, 1);

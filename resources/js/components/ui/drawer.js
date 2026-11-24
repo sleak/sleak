@@ -106,23 +106,23 @@ export function drawer() {
                 xs: 'sm:max-w-sm',
                 sm: 'sm:max-w-md',
                 md: 'sm:max-w-lg',
-                lg: 'sm:max-w-xl',
-                xl: 'sm:max-w-2xl',
-                xxl: 'sm:max-w-3xl',
+                lg: 'sm:max-w-2xl',
+                xl: 'sm:max-w-4xl',
+                xxl: 'sm:max-w-5xl',
             };
             const heights = {
-                xs: 'sm:max-h-64',
-                sm: 'sm:max-h-80',
-                md: 'sm:max-h-96',
-                lg: 'sm:max-h-[32rem]',
-                xl: 'sm:max-h-[40rem]',
-                xxl: 'sm:max-h-[48rem]',
+                xs: 'sm:max-h-[min(16rem,calc(100dvh-2rem))]',
+                sm: 'sm:max-h-[min(20rem,calc(100dvh-2rem))]',
+                md: 'sm:max-h-[min(24rem,calc(100dvh-2rem))]',
+                lg: 'sm:max-h-[min(40rem,calc(100dvh-2rem))]',
+                xl: 'sm:max-h-[min(48rem,calc(100dvh-2rem))]',
+                xxl: 'sm:max-h-[min(56rem,calc(100dvh-2rem))]',
             };
             const vertical = this.position === 'top' || this.position === 'bottom';
             const classes = ['leading-normal', 'w-[calc(100vw-2rem)]'];
 
             if (vertical) {
-                classes.push('inset-x-4', 'mx-auto', 'h-auto', 'max-w-4xl');
+                classes.push('inset-x-4', 'mx-auto', 'h-auto', 'max-h-[calc(100dvh-2rem)]', 'max-w-4xl');
                 classes.push(this.position === 'top' ? 'top-4 bottom-auto' : 'bottom-4 top-auto');
 
                 if (heights[this.size]) {

@@ -1,17 +1,28 @@
 <?php
 
+use App\PostTypes\Panels\Support\Link;
 use Illuminate\Support\Facades\Blade;
 
 $attrs = (array) $attributes;
 $link = $attrs['link'] ?? [];
 $href = $link['href'] ?? ($link['url'] ?? '');
+$panel = Link::target($link);
 $after = '';
+$overlayClass = 'pointer-events-auto absolute inset-0 z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent rounded-default';
 
-if (!empty($href)) {
+if ($panel) {
+    $panelLabel = trim((string) ($panel->title ?? ''));
+
+    if ($panelLabel === '') {
+        $panelLabel = __('Open panel', 'sleak');
+    }
+
+    $after = '<button type="button" ' . Link::triggerAttribute($panel) . ' aria-label="' . esc_attr($panelLabel) . '" class="' . $overlayClass . ' cursor-pointer"></button>';
+} elseif (!empty($href)) {
     $target = !empty($link['target']) ? ' target="' . esc_attr($link['target']) . '"' : '';
     $rel = !empty($link['rel']) ? ' rel="' . esc_attr($link['rel']) . '"' : '';
     $ariaLabel = !empty($link['title']) ? ' aria-label="' . esc_attr((string) $link['title']) . '"' : '';
-    $after = '<a href="' . esc_url($href) . '"' . $target . $rel . $ariaLabel . ' class="pointer-events-auto absolute inset-0 z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent rounded-default"></a>';
+    $after = '<a href="' . esc_url($href) . '"' . $target . $rel . $ariaLabel . ' class="' . $overlayClass . '"></a>';
 }
 
 $imageId = isset($attrs['imageId']) ? (int) $attrs['imageId'] : 0;
@@ -98,7 +109,7 @@ echo Blade::render(
         'themeColor' => $attrs['themeColor'] ?? null,
         'size' => $attrs['size'] ?? 'md',
         'align' => $attrs['verticalAlign'] ?? false,
-        'hasLink' => ! empty($href),
+        'hasLink' => $panel !== null || ! empty($href),
         'imageDirection' => $attrs['imageDirection'] ?? 'left',
         'stretch' => $stretchBool,
         'clickable' => !empty($attrs['clickable']),

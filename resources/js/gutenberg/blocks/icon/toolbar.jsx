@@ -3,6 +3,12 @@ import { BlockControls, LinkControl } from '@wordpress/block-editor';
 import { useState, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { IconPickerToolbarButton } from '@gutenberg/shared/IconPicker.jsx';
+import {
+    PanelPickerToolbarButton,
+    emptyLink,
+    linkForPanel,
+    panelIdFromLink,
+} from '@gutenberg/shared/PanelPicker.jsx';
 
 const IconToolbar = ({ attributes, setAttributes }) => {
     const { iconName, element, link } = attributes;
@@ -10,17 +16,14 @@ const IconToolbar = ({ attributes, setAttributes }) => {
     const linkButtonRef = useRef(null);
 
     const isLink = (link?.href || link?.url) ? true : false;
-    const showLinkControl = element === 'a' || element === 'button' || isLink;
+    const isPanel = panelIdFromLink(link) > 0;
+    const showLinkControl = element === 'a' || element === 'button' || isLink || isPanel;
 
     const removeLink = () => {
         setAttributes({
             link: {
-                href: '',
-                title: '',
+                ...emptyLink(),
                 ariaLabel: '',
-                target: '',
-                rel: '',
-                download: '',
             },
         });
         setIsLinkPickerVisible(false);
@@ -46,6 +49,7 @@ const IconToolbar = ({ attributes, setAttributes }) => {
                 target: newLink.opensInNewTab ? '_blank' : '',
                 rel: newLink.opensInNewTab ? 'noopener noreferrer' : '',
                 download: '',
+                panel: 0,
             },
         });
     };
@@ -70,6 +74,7 @@ const IconToolbar = ({ attributes, setAttributes }) => {
                                         ? __('Edit Link', 'sleak')
                                         : __('Insert Link', 'sleak')
                                 }
+                                disabled={isPanel}
                                 onClick={() =>
                                     setIsLinkPickerVisible((prev) => !prev)
                                 }
@@ -84,10 +89,25 @@ const IconToolbar = ({ attributes, setAttributes }) => {
                             )}
                         </>
                     )}
+                    <PanelPickerToolbarButton
+                        value={panelIdFromLink(link)}
+                        disabled={isLink}
+                        onChange={(id) => {
+                            const next = {
+                                link: linkForPanel(attributes.link, id),
+                            };
+
+                            if (id > 0) {
+                                next.element = 'button';
+                            }
+
+                            setAttributes(next);
+                        }}
+                    />
                 </ToolbarGroup>
             </BlockControls>
 
-            {isLinkPickerVisible && (
+            {isLinkPickerVisible && !isPanel && (
                 <Popover
                     anchor={linkButtonRef.current}
                     position="bottom center"

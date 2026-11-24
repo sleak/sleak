@@ -2,6 +2,7 @@
 
 namespace App\View\Components\Ui;
 
+use App\PostTypes\Panels\Support;
 use Sleak\Parity\View\Component as ParityComponent;
 use Sleak\Parity\Component;
 use Sleak\Parity\Node;
@@ -72,6 +73,7 @@ class Link extends ParityComponent
             'target' => false,
             'rel' => false,
             'download' => false,
+            'panel' => false,
         ],
 
         /**
@@ -97,6 +99,7 @@ class Link extends ParityComponent
         return Component::make('link', tag: 'a')
             ->linkable('link')
             ->classes('inline-flex items-center font-bold focus:outline-none focus-visible:outline-none')
+            ->classes('cursor-pointer')->when('element', 'button')
             ->match('themeColor')
                 ->case('primary')->classes('text-brand-primary-deep hover:text-brand-primary-darker !decoration-brand-primary hover:decoration-brand-primary-deep')->end()
                 ->case('secondary')->classes('text-brand-secondary-deep hover:text-brand-secondary-darker !decoration-brand-secondary hover:decoration-brand-secondary-deep')->end()
@@ -126,6 +129,8 @@ class Link extends ParityComponent
             ->attr('target')->from('link.target')->cast('string')->end()
             ->attr('rel')->from('link.rel')->cast('string')->end()
             ->attr('download')->from('link.download')->cast('string')->end()
+            ->attr('type', 'button')->when('element', 'button')->end()
+            ->attr('x-on:click')->from('link.panel')->cast('panelOpen')->end()
             ->attr('data-arrow-left')->from('arrowLeft')->cast('bool')->end()
             ->attr('data-arrow-right')->from('arrowRight')->cast('bool')->end()
             ->children([
@@ -138,6 +143,7 @@ class Link extends ParityComponent
 
     protected function prepare(): void
     {
+        Support\Link::apply($this);
         $this->normalizeArrow();
         $this->hasArrow = $this->arrowLeft || $this->arrowRight;
     }

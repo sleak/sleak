@@ -3,7 +3,7 @@
     data-size="{{ $size }}"
     data-confirmation="{{ $confirmation ? 'true' : 'false' }}"
     data-autofocus="{{ $autofocus ? 'true' : 'false' }}"
-    {!! $attributes->merge($attr) !!}
+    {!! $attributes->except('aria-label')->merge($attr) !!}
 >
     {{ $trigger ?? '' }}
 
@@ -22,7 +22,11 @@
         @if($dataRef) id="{{ $dataRef }}" @endif
         tabindex="-1"
         role="dialog"
-        aria-labelledby="{{ $titleId }}"
+        @if($title)
+            aria-labelledby="{{ $titleId }}"
+        @elseif($attributes->get('aria-label'))
+            aria-label="{{ $attributes->get('aria-label') }}"
+        @endif
         class="z-90 fixed inset-0 flex items-center justify-center overflow-y-auto overflow-x-hidden bg-dialog-overlay p-4 will-change-auto lg:p-8"
     >
         <div
@@ -36,10 +40,18 @@
             x-transition:leave-start="opacity-100 scale-100 translate-y-0"
             x-transition:leave-end="opacity-0 scale-125 translate-y-full"
             role="document"
-            class="mx-auto flex w-full flex-col overflow-hidden rounded-large bg-dialog-bg text-dialog-body shadow-lg will-change-auto contrast-more:ring-1 contrast-more:ring-contrast"
+            class="relative mx-auto flex w-full max-h-[calc(100dvh-2rem)] flex-col overflow-hidden rounded-large bg-dialog-bg text-dialog-body shadow-lg will-change-auto contrast-more:ring-1 contrast-more:ring-contrast lg:max-h-[calc(100dvh-4rem)] {{ ($title || isset($header)) ? '' : 'min-h-16' }}"
             x-bind:class="containerClasses"
         >
-            @if($title)
+            @unless($title || isset($header))
+                <div class="absolute end-3 top-3 z-10 md:end-4 md:top-4">
+                    <x-ui.icon size="sm" type="boxed" element="button" x-on:click="open = false" aria-label="{{ __('Close dialog', 'sleak') }}" pill>
+                        <x-heroicon-o-x-mark />
+                    </x-ui.icon>
+                </div>
+            @endunless
+
+            @if($title || isset($header))
                 <div
                     class="flex items-center {{ $confirmation ? 'justify-center' : 'justify-between' }} border-b border-dialog-border contrast-more:border-contrast px-5 py-4 md:px-7"
                 >
@@ -57,7 +69,7 @@
                 </div>
             @endif
 
-            <div class="flex grow flex-col overflow-y-auto p-5 md:p-7 space-y-default {{ $confirmation ? 'items-center justify-center text-center' : '' }}">
+            <div x-ref="body" class="flex min-h-0 grow flex-col overflow-y-auto p-5 space-y-default md:p-7 {{ $confirmation ? 'items-center justify-center text-center' : '' }}">
                 {{ $slot }}
 
                 @if($confirmation)
