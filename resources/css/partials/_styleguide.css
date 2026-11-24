@@ -1,0 +1,7 @@
+[data-styleguide-nav] [data-nested] {
+    display: none;
+}
+
+[data-styleguide-nav] [data-active-trail] > [data-nested] {
+    display: block;
+}

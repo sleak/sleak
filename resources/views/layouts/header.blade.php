@@ -45,13 +45,13 @@
                                 <x-heroicon-o-heart />
 
                                 <x-slot name="badge">
-                                    <x-ui.chip size="sm" theme-color="primary" theme-type="light" pill equilateral>3</x-ui.chip>
+                                    <x-ui.chip size="sm" color="primary" variant="soft" pill equilateral>3</x-ui.chip>
                                 </x-slot>
                             </x-ui.icon>
                         </div>
 
                         <div class="hidden lg:block">
-                            <x-ui.button theme-color="primary" :link="['href' => route('styleguide')]">
+                            <x-ui.button color="primary" :link="['href' => route('styleguide')]">
                                 <x-ui.icon size="xs" class="mr-2">
                                     <x-heroicon-o-paint-brush />
                                 </x-ui.icon>
@@ -65,7 +65,7 @@
                         <x-ui.theme-switcher />
 
                         <div class="flex lg:hidden">
-                            <x-ui.button theme-type="outline" size="xs" element="button" :aria-label="__('Open main menu', 'sleak')" x-bind:aria-expanded="mainMenuOpen ? 'true' : 'false'" aria-haspopup="dialog" aria-controls="drawer-menu" @click="openDrawer('drawer-menu')">
+                            <x-ui.button variant="outline" size="xs" element="button" :aria-label="__('Open main menu', 'sleak')" x-bind:aria-expanded="mainMenuOpen ? 'true' : 'false'" aria-haspopup="dialog" aria-controls="drawer-menu" @click="openDrawer('drawer-menu')">
                                 <x-heroicon-o-bars-3 class="size-6" />
                             </x-ui.button>
                         </div>
@@ -79,7 +79,7 @@
         <x-modules.mobile-navigation class="-mx-2 !w-auto" />
 
         <x-slot name="footer">
-            <x-ui.button theme-type="outline" class="w-full" :link="['href' => route('styleguide')]">
+            <x-ui.button variant="outline" class="w-full" :link="['href' => route('styleguide')]">
                 <x-ui.icon size="xs" class="mr-2">
                     <x-heroicon-o-paint-brush class="size-4" />
                 </x-ui.icon>
@@ -102,7 +102,7 @@
                     <x-heroicon-o-heart />
 
                     <x-slot name="badge">
-                        <x-ui.chip size="sm" theme-color="primary" pill equilateral>3</x-ui.chip>
+                        <x-ui.chip size="sm" color="primary" pill equilateral>3</x-ui.chip>
                     </x-slot>
                 </x-ui.icon>
 

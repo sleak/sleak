@@ -1,8 +1,24 @@
+@aware(['fieldId', 'fieldDescribedBy', 'fieldInvalid'])
+@php
+    $controlId = ($id !== '' && $id !== null) ? $id : ($fieldId ?? '');
+
+    if ($controlId !== '') {
+        $attr['id'] = $controlId;
+    }
+
+    if (! empty($fieldDescribedBy)) {
+        $attr['aria-describedby'] = $fieldDescribedBy;
+    }
+
+    if (! empty($fieldInvalid)) {
+        $attr['aria-invalid'] = 'true';
+    }
+@endphp
 <div {!! $wrapperAttr !!}>
     <div class="relative">
         <input {!! $attributes->merge($attr) !!}>
         <div class="{{ $customClasses }}"></div>
-        
+
         @if($type === 'checkbox')
             <x-heroicon-o-check class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] text-on-inverse pointer-events-none opacity-0 transition-opacity duration-200 peer-checked:opacity-100" stroke-width="3" aria-hidden="true" />
         @elseif($type === 'radio')
@@ -12,16 +28,9 @@
         @endif
     </div>
 
-    @if($label)
-        <label @if($id) for="{{ $id }}" @endif class="text-sm {{ $state === 'error' ? 'text-brand-error-deep' : ($state === 'success' ? 'text-brand-success-deep' : 'text-secondary') }} {{ $state === 'disabled' ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer' }}">
-            {!! $label !!}
+    @if($label !== '')
+        <label @if($controlId !== '') for="{{ $controlId }}" @endif class="text-sm {{ $invalid || !empty($fieldInvalid) ? 'text-brand-error-deep' : 'text-secondary' }} {{ $disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer' }}">
+            {{ $label }}
         </label>
     @endif
 </div>
-
-@if($message && ($state === 'error' || $state === 'success'))
-    <p class="mt-1 text-sm {{ $state === 'error' ? 'text-brand-error-deep' : 'text-brand-success-deep' }}">
-        {!! $message !!}
-    </p>
-@endif
-

@@ -50,7 +50,7 @@ const colorSlugMappingIcon = {
     'brand-success': 'success',
     'brand-warning': 'warning',
     'brand-error': 'danger',
-    'text-primary': null,
+    'text-primary': 'neutral',
 };
 
 export default function Edit({ attributes, setAttributes }) {
@@ -72,8 +72,8 @@ export default function Edit({ attributes, setAttributes }) {
         mediaType = 'image',
         iconName = '',
         iconSize = 'md',
-        iconType = 'default',
-        iconTheme = 'default',
+        iconVariant = 'plain',
+        iconColor = 'neutral',
         iconPill = false,
         iconFillSlot = false,
     } = attributes;
@@ -134,7 +134,7 @@ export default function Edit({ attributes, setAttributes }) {
     };
 
     const getIconThemeColorHex = (value) => {
-        if (!value || value === 'default') {
+        if (!value || value === 'neutral') {
             const text = iconColorPalette.find((c) => c.wpSlug === 'text-primary');
             return text ? text.color : null;
         }
@@ -168,15 +168,15 @@ export default function Edit({ attributes, setAttributes }) {
     const selectedIcon = iconName ? getIcon(iconName) : null;
     const normalizedIconPreview = {
         size: iconSize || 'md',
-        type: iconType || 'default',
-        theme: iconTheme || 'default',
+        variant: iconVariant || 'plain',
+        color: iconColor || 'neutral',
         pill: Boolean(iconPill),
         element: 'div',
     };
 
     const iconFillActive =
         effectiveMediaType === 'icon' &&
-        (iconType || 'default') === 'default' &&
+        (iconVariant || 'plain') === 'plain' &&
         !!iconFillSlot;
 
     const imagePreview =
@@ -450,27 +450,31 @@ export default function Edit({ attributes, setAttributes }) {
                         />
 
                         <SelectControl
-                            label={__('Type', 'sleak')}
-                            value={iconType}
+                            label={__('Variant', 'sleak')}
+                            value={iconVariant}
                             options={[
                                 {
-                                    label: __('Default', 'sleak'),
-                                    value: 'default',
+                                    label: __('Plain', 'sleak'),
+                                    value: 'plain',
                                 },
                                 {
-                                    label: __('Boxed', 'sleak'),
-                                    value: 'boxed',
+                                    label: __('Soft', 'sleak'),
+                                    value: 'soft',
+                                },
+                                {
+                                    label: __('Outline', 'sleak'),
+                                    value: 'outline',
                                 },
                             ]}
                             onChange={(value) =>
                                 setAttributes({
-                                    iconType: value,
-                                    ...(value !== 'default' ? { iconFillSlot: false } : {}),
+                                    iconVariant: value,
+                                    ...(value !== 'plain' ? { iconFillSlot: false } : {}),
                                 })
                             }
                         />
 
-                        {iconType === 'default' && (
+                        {iconVariant === 'plain' && (
                             <ToggleControl
                                 label={__('Fill media column', 'sleak')}
                                 checked={!!iconFillSlot}
@@ -478,13 +482,13 @@ export default function Edit({ attributes, setAttributes }) {
                                     setAttributes({ iconFillSlot: value })
                                 }
                                 help={__(
-                                    'Stretch the icon to the full width and height of the image area (default type only).',
+                                    'Stretch the icon to the full width and height of the image area (plain variant only).',
                                     'sleak',
                                 )}
                             />
                         )}
 
-                        {iconType === 'boxed' && (
+                        {iconVariant !== 'plain' && (
                             <>
                                 <div style={{ marginBottom: '1rem' }}>
                                     <label
@@ -494,21 +498,21 @@ export default function Edit({ attributes, setAttributes }) {
                                             marginBottom: '0.5rem',
                                         }}
                                     >
-                                        {__('Theme', 'sleak')}
+                                        {__('Color', 'sleak')}
                                     </label>
                                     <ColorPalette
                                         colors={iconColorPalette.map(({ name, color }) => ({
                                             name,
                                             color,
                                         }))}
-                                        value={getIconThemeColorHex(iconTheme)}
-                                        onChange={(color) => {
-                                            if (!color) {
-                                                setAttributes({ iconTheme: 'default' });
+                                        value={getIconThemeColorHex(iconColor)}
+                                        onChange={(swatch) => {
+                                            if (!swatch) {
+                                                setAttributes({ iconColor: 'neutral' });
                                             } else {
-                                                const value = getIconThemeColorValue(color);
+                                                const value = getIconThemeColorValue(swatch);
                                                 setAttributes({
-                                                    iconTheme: value || 'default',
+                                                    iconColor: value || 'neutral',
                                                 });
                                             }
                                         }}

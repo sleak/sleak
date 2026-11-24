@@ -9,13 +9,6 @@ use Sleak\Support\AttributeFactory;
 class Textarea extends Component
 {
     /**
-     * Name.
-     *
-     * @var string
-     */
-    public $name = 'textarea';
-
-    /**
      * The textarea computed html attributes.
      *
      * @var array
@@ -34,11 +27,18 @@ class Textarea extends Component
         public $size = 'md',
 
         /**
-         * The textarea state.
+         * Whether the textarea is disabled.
          *
-         * @var string
+         * @var bool
          */
-        public $state = 'default',
+        public $disabled = false,
+
+        /**
+         * Whether the textarea is invalid.
+         *
+         * @var bool
+         */
+        public $invalid = false,
 
         /**
          * The textarea placeholder.
@@ -52,7 +52,7 @@ class Textarea extends Component
          *
          * @var string
          */
-        public $inputName = '',
+        public $name = '',
 
         /**
          * The textarea id.
@@ -81,13 +81,6 @@ class Textarea extends Component
          * @var string
          */
         public $class = false,
-
-        /**
-         * The validation message.
-         *
-         * @var string
-         */
-        public $message = '',
     ) {
         $this->attr = $this->buildAttributes();
     }
@@ -118,20 +111,12 @@ class Textarea extends Component
                 break;
         }
 
-        // State variants
-        switch ($this->state) {
-            case 'error':
-                $classes->apply('border-brand-error text-brand-error-deep contrast-more:placeholder-brand-error focus:ring-accent');
-                break;
-            case 'success':
-                $classes->apply('border-brand-success text-brand-success-deep contrast-more:placeholder-brand-success focus:ring-accent');
-                break;
-            case 'disabled':
-                $classes->apply('opacity-50 cursor-not-allowed bg-subtle');
-                break;
-            default:
-                $classes->apply('border-border-default text-primary contrast-more:placeholder:text-secondary focus:ring-accent contrast-more:border-contrast');
-                break;
+        if ($this->invalid) {
+            $classes->apply('border-brand-error text-brand-error-deep contrast-more:placeholder-brand-error focus:ring-accent');
+        } elseif ($this->disabled) {
+            $classes->apply('border-border-default opacity-50 cursor-not-allowed bg-subtle');
+        } else {
+            $classes->apply('border-border-default text-primary contrast-more:placeholder:text-secondary focus:ring-accent contrast-more:border-contrast');
         }
 
         if ($this->class) {
@@ -141,8 +126,8 @@ class Textarea extends Component
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
 
-        if ($this->inputName) {
-            $attr->add('name', $this->inputName);
+        if ($this->name) {
+            $attr->add('name', $this->name);
         }
 
         if ($this->id) {
@@ -157,13 +142,16 @@ class Textarea extends Component
             $attr->add('placeholder', $this->placeholder);
         }
 
-        if ($this->state === 'disabled') {
+        if ($this->disabled) {
             $attr->add('disabled', 'disabled');
         }
 
-        if ($this->name) {
-            $attr->add('data-component', $this->name);
+        if ($this->invalid) {
+            $attr->add('aria-invalid', 'true');
         }
+
+        $attr->add('data-component', 'textarea');
+        $attr->add('data-control', 'true');
 
         return $attr->toArray();
     }

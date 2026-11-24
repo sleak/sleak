@@ -337,7 +337,7 @@ class Image extends Component
         $href = $link->href ?? $link->url ?? null;
 
         if ($href) {
-            $attr->add('href', esc_url($href));
+            $attr->add('href', esc_url_raw($href));
         }
 
         if (!empty($link->title)) {

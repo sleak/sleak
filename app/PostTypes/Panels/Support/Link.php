@@ -49,7 +49,7 @@ final class Link
      */
     public static function triggerAttribute(Panel $panel): string
     {
-        return 'x-on:click="' . static::expression($panel) . '"';
+        return '@click="' . static::expression($panel) . '"';
     }
 
     /**

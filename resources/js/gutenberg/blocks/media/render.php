@@ -39,11 +39,11 @@ if ($mediaType === 'image' && !$stretchBool && $imageAspectRaw !== '') {
 
 $iconName = $attrs['iconName'] ?? '';
 $iconSize = $attrs['iconSize'] ?? 'md';
-$iconType = $attrs['iconType'] ?? 'default';
-$iconTheme = $attrs['iconTheme'] ?? 'default';
+$iconVariant = $attrs['iconVariant'] ?? 'plain';
+$iconColor = $attrs['iconColor'] ?? 'neutral';
 $iconPill = !empty($attrs['iconPill']);
 $iconFillSlot = !empty($attrs['iconFillSlot']);
-$iconFillActive = $mediaType === 'icon' && $iconFillSlot && $iconType === 'default';
+$iconFillActive = $mediaType === 'icon' && $iconFillSlot && $iconVariant === 'plain';
 
 $iconLink = [
     'href' => false,
@@ -83,7 +83,7 @@ echo Blade::render(
                     </div>
                 @else
                     <div class="flex h-full w-full min-h-0 items-center justify-center aspect-square">
-                        <x-ui.icon :size="$iconSize" :type="$iconType" :theme="$iconTheme" :pill="$iconPill" :cursor="false" element="div" :link="$iconLink" :class="false">
+                        <x-ui.icon :size="$iconSize" :variant="$iconVariant" :color="$iconColor" :pill="$iconPill" :cursor="false" element="div" :link="$iconLink" :class="false">
                             @if($iconName !== '')
                                 @svg($iconName, '')
                             @endif
@@ -122,8 +122,8 @@ echo Blade::render(
         'aspectRatioForImage' => $aspectRatioForImage,
         'iconName' => $iconName,
         'iconSize' => $iconSize,
-        'iconType' => $iconType,
-        'iconTheme' => $iconTheme,
+        'iconVariant' => $iconVariant,
+        'iconColor' => $iconColor,
         'iconPill' => $iconPill,
         'iconLink' => $iconLink,
         'iconFillActive' => $iconFillActive,

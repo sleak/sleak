@@ -196,7 +196,7 @@ export function combobox(config = {}) {
             
             if (option) {
                 const index = this.displayOptions.indexOf(option);
-                const allOptions = document.querySelectorAll('.combobox-option');
+                const allOptions = this.$el.querySelectorAll('.combobox-option');
                 if (allOptions[index]) {
                     allOptions[index].focus();
                 }

@@ -32,7 +32,7 @@ function textAlignToClass(textAlign) {
  */
 export default function Edit({ attributes, setAttributes }) {
     const {
-        themeColor,
+        color,
         size,
         arrow,
         underline,
@@ -53,7 +53,7 @@ export default function Edit({ attributes, setAttributes }) {
         'brand-success': 'success',
         'brand-warning': 'warning',
         'brand-error': 'danger',
-        'text-primary': null,
+        'text-primary': 'neutral',
     };
 
     const linkColorPalette = Object.keys(colorSlugMapping)
@@ -75,11 +75,11 @@ export default function Edit({ attributes, setAttributes }) {
 
         const colorObj = linkColorPalette.find(c => c.color === selectedColor);
 
-        return colorObj ? colorObj.slug : null;
+        return colorObj ? colorObj.slug : 'neutral';
     };
 
     const getColorFromValue = (value) => {
-        if (!value) {
+        if (!value || value === 'neutral') {
             const text = linkColorPalette.find(c => c.wpSlug === 'text-primary');
 
             return text ? text.color : null;
@@ -103,19 +103,14 @@ export default function Edit({ attributes, setAttributes }) {
                 <PanelBody title={__('Link Settings', 'sleak')} initialOpen={true}>
                     <div style={{ marginBottom: '1rem' }}>
                         <label className="components-base-control__label" style={{ display: 'block', marginBottom: '0.5rem' }}>
-                            {__('Theme Color', 'sleak')}
+                            {__('Color', 'sleak')}
                         </label>
 
                         <ColorPalette
-                            colors={linkColorPalette.map(({ name, color }) => ({ name, color }))}
-                            value={getColorFromValue(themeColor)}
-                            onChange={(color) => {
-                                if (!color) {
-                                    setAttributes({ themeColor: null });
-                                } else {
-                                    const value = getColorValue(color);
-                                    setAttributes({ themeColor: value || null });
-                                }
+                            colors={linkColorPalette.map(({ name, color: swatch }) => ({ name, color: swatch }))}
+                            value={getColorFromValue(color)}
+                            onChange={(swatch) => {
+                                setAttributes({ color: swatch ? getColorValue(swatch) : 'neutral' });
                             }}
                             clearable={true}
                         />

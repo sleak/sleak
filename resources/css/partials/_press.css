@@ -1,0 +1,39 @@
+/*
+ * Press feedback for [data-press] controls. data-pressed comes from resources/js/core/press.js,
+ * which also covers keyboard presses and iOS Safari, where :active needs a touch listener.
+ * Menu and listbox triggers answer with color only, because their popup is positioned against the trigger.
+ */
+@layer components {
+    [data-press] {
+        --press-duration: var(--duration-spring);
+        --press-ease: var(--ease-spring);
+
+        transition:
+            scale var(--press-duration) var(--press-ease),
+            color var(--duration-fast) var(--ease-standard),
+            background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard);
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+    }
+
+    [data-press]:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"], [aria-haspopup="menu"], [aria-haspopup="true"]) {
+        --press-duration: var(--duration-instant);
+        --press-ease: var(--ease-standard);
+
+        scale: var(--press-scale);
+    }
+
+    [data-component="icon"][data-press] {
+        --press-scale: 0.92;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-press],
+        [data-component="icon"][data-press] {
+            --press-scale: 1;
+        }
+    }
+}

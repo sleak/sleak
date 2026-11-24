@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Editor\Config;
 use App\Console\Commands\LegacyScanCommand;
 use App\Exceptions\Handler;
+use App\Styleguide\Catalog;
 use App\View\Chrome\RouteMeta;
 use App\Services\IconService;
 use App\Services\RouteService;
@@ -13,6 +14,7 @@ use App\View\Chrome\Header;
 use App\View\EntryResolver;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Route;
 use Sleak\Query\Events\PostTypeRegistered;
 use Roots\Acorn\Sage\SageServiceProvider;
 use TailwindMerge\Support\Config as TailwindMergeConfig;
@@ -98,6 +100,8 @@ class ThemeServiceProvider extends SageServiceProvider
     {
         parent::boot();
 
+        $this->registerStyleguide();
+
         if ($this->app->runningInConsole()) {
             $this->commands([
                 LegacyScanCommand::class,
@@ -118,5 +122,25 @@ class ThemeServiceProvider extends SageServiceProvider
 
         // Initialize route SEO (registers WordPress filters)
         $this->app->make(RouteMeta::class);
+    }
+
+    /**
+     * The styleguide is core theme chrome, available outside production.
+     */
+    protected function registerStyleguide(): void
+    {
+        if ($this->app->routesAreCached()) {
+            return;
+        }
+
+        if (function_exists('wp_get_environment_type') && wp_get_environment_type() === 'production') {
+            return;
+        }
+
+        Route::get('styleguide', function () {
+            return view('styleguide.page', [
+                'catalog' => Catalog::groups(),
+            ]);
+        })->name('styleguide');
     }
 }

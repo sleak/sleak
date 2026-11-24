@@ -57,13 +57,13 @@
             "type": "string",
             "default": "md"
         },
-        "iconType": {
+        "iconVariant": {
             "type": "string",
-            "default": "default"
+            "default": "plain"
         },
-        "iconTheme": {
+        "iconColor": {
             "type": "string",
-            "default": "default"
+            "default": "neutral"
         },
         "iconPill": {
             "type": "boolean",

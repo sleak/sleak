@@ -1,6 +1,6 @@
 <x-ui.icon
     size="xs"
-    type="boxed-outline"
+    variant="outline"
     element="button"
     pill="true"
     x-on:click="$dispatch('video-toggle')"

@@ -9,13 +9,6 @@ use Sleak\Support\AttributeFactory;
 class CheckButton extends Component
 {
     /**
-     * Name.
-     *
-     * @var string
-     */
-    public $name = 'check-button';
-
-    /**
      * The input computed html attributes.
      *
      * @var array
@@ -48,25 +41,25 @@ class CheckButton extends Component
         public $size = 'md',
 
         /**
-         * The theme color.
+         * Brand color: neutral, primary, secondary, success, warning, or danger.
          *
          * @var string
          */
-        public $themeColor = 'default',
+        public $color = 'neutral',
 
         /**
-         * The theme type ('solid' or 'outline').
+         * Visual weight: solid, outline, or dark.
          *
          * @var string
          */
-        public $themeType = 'solid',
+        public $variant = 'solid',
 
         /**
          * The input name attribute.
          *
          * @var string
          */
-        public $inputName = '',
+        public $name = '',
 
         /**
          * The input id.
@@ -125,8 +118,8 @@ class CheckButton extends Component
             $attr->add('type', $this->type);
         }
 
-        if ($this->inputName) {
-            $attr->add('name', $this->inputName);
+        if ($this->name) {
+            $attr->add('name', $this->name);
         }
 
         if ($this->id) {
@@ -165,10 +158,10 @@ class CheckButton extends Component
         }
 
         // Theme color and type combinations
-        if ($this->themeType === 'solid') {
+        if ($this->variant === 'solid') {
             $buttonClasses->apply('contrast-more:ring-1 contrast-more:ring-contrast');
-            
-            switch ($this->themeColor) {
+
+            switch ($this->color) {
                 case 'primary':
                     $buttonClasses->apply('bg-brand-primary-subtle text-contrast peer-checked:bg-brand-primary-deep peer-checked:text-on-inverse peer-focus:outline-brand-primary-deep');
                     break;
@@ -188,8 +181,8 @@ class CheckButton extends Component
                     $buttonClasses->apply('bg-muted text-contrast peer-checked:bg-inverse peer-checked:text-on-inverse peer-focus:outline-border-strong');
                     break;
             }
-        } else if ($this->themeType === 'dark') {
-            switch ($this->themeColor) {
+        } elseif ($this->variant === 'dark') {
+            switch ($this->color) {
                 case 'primary':
                     $buttonClasses->apply('bg-brand-primary-darker text-brand-primary-subtle peer-checked:bg-brand-primary-darker peer-checked:text-on-inverse peer-focus:outline-brand-primary-deep');
                     break;
@@ -209,9 +202,8 @@ class CheckButton extends Component
                     $buttonClasses->apply('bg-inverse text-faint peer-checked:bg-inverse peer-checked:text-on-inverse peer-focus:outline-border-strong');
                     break;
             }
-        }
-        else {            
-            switch ($this->themeColor) {
+        } else {
+            switch ($this->color) {
                 case 'primary':
                     $buttonClasses->apply('border-2 border-brand-primary-deep text-brand-primary-deep bg-transparent peer-checked:bg-brand-primary-deep peer-checked:text-on-inverse peer-checked:border-brand-primary-deep peer-focus:outline-brand-primary-deep');
                     break;
@@ -236,9 +228,8 @@ class CheckButton extends Component
         $attr = new AttributeFactory();
         $attr->add('class', $buttonClasses->get());
 
-        if ($this->name) {
-            $attr->add('data-component', $this->name);
-        }
+        $attr->add('data-component', 'check-button');
+        $attr->add('data-press', 'true');
 
         if ($this->id) {
             $attr->add('for', $this->id);

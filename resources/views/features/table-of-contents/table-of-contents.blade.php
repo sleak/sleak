@@ -8,7 +8,7 @@
 
         <div class="p-4 rounded-large border border-border-subtle contrast-more:border-contrast">
             @if (! empty($items))
-                <nav {!! $attributes->merge($attr) !!} id="on-page-navigation">
+                <nav {!! $attributes->merge($attr) !!}>
                     <div class="progress-track">
                         <div class="progress-handle"></div>
                     </div>
@@ -34,7 +34,7 @@
 
 <x-ui.drawer position="end" size="md" :title="__('Table of contents', 'sleak')" data-ref="drawer-table-of-contents">
     @if (! empty($items))
-        <nav {!! $attributes->merge($attr) !!} id="on-page-navigation">
+        <nav {!! $attributes->merge($attr) !!}>
             <div class="progress-track">
                 <div class="progress-handle"></div>
             </div>

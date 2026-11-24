@@ -1,10 +1,18 @@
-<div class="w-full flex flex-col gap-subtle">
-    @if($label)
-        <x-forms.label for="{{ $uniqueId }}">
-            {!! $label !!}
-        </x-forms.label>
-    @endif
+@aware(['fieldId', 'fieldDescribedBy', 'fieldInvalid'])
+@php
+    $controlId = ($id !== '' && $id !== null) ? $id : ($fieldId ?? $uniqueId);
 
+    $attr['id'] = $controlId;
+
+    if (! empty($fieldDescribedBy)) {
+        $attr['aria-describedby'] = $fieldDescribedBy;
+    }
+
+    if (! empty($fieldInvalid)) {
+        $attr['aria-invalid'] = 'true';
+    }
+@endphp
+<div class="w-full">
     <div {!! $wrapperAttrHtml !!}>
         <select {{ $attributes->merge($attr) }}>
             @if($placeholder && !$multiple)
@@ -22,7 +30,7 @@
                     if ($multiple) {
                         $isSelected = is_array($value) && in_array($optionValue, $value);
                     } else {
-                        $isSelected = $value === $optionValue || (string)$value === (string)$optionValue;
+                        $isSelected = $value === $optionValue || (string) $value === (string) $optionValue;
                     }
                 @endphp
                 <option value="{{ $optionValue }}" {{ $isSelected ? 'selected' : '' }}>
@@ -38,10 +46,3 @@
         @endif
     </div>
 </div>
-
-@if($message && ($state === 'error' || $state === 'success'))
-    <p class="mt-1 text-sm {{ $state === 'error' ? 'text-brand-error-deep' : 'text-brand-success-deep' }}">
-        {!! $message !!}
-    </p>
-@endif
-

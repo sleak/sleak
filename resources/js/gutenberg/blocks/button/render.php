@@ -2,11 +2,8 @@
 
 use Illuminate\Support\Facades\Blade;
 
-// Map buttonType to type if type is not set
-$buttonType = !empty($attributes['type']) ? $attributes['type'] : (!empty($attributes['buttonType']) ? $attributes['buttonType'] : null);
-
-// Get label - use content if available (from saved HTML), otherwise use label attribute
-$buttonLabel = !empty($content) ? $content : (!empty($attributes['label']) ? $attributes['label'] : '');
+$type = $attributes['type'] ?? 'button';
+$buttonLabel = !empty($content) ? $content : ($attributes['label'] ?? '');
 
 $iconName = $attributes['iconName'] ?? '';
 $buttonSize = $attributes['size'] ?? 'md';
@@ -18,12 +15,12 @@ echo Blade::render('
     <div>
         <x-ui.button
             :element="$attributes->element ?? \'button\'"
-            :theme-type="$attributes->themeType ?? \'solid\'"
-            :theme-color="$attributes->themeColor ?? null"
+            :variant="$attributes->variant ?? \'solid\'"
+            :color="$attributes->color ?? \'neutral\'"
             :size="$attributes->size ?? \'md\'"
             :arrow="$attributes->arrow ?? false"
             :pill="$attributes->pill ?? false"
-            :type="$buttonType ?? false"
+            :type="$type"
             :link="$link"
             :class="$attributes->className ?? \'\'"
         >
@@ -41,7 +38,7 @@ echo Blade::render('
     ',
     [
         'attributes' => (object) $attributes,
-        'buttonType' => $buttonType,
+        'type' => $type,
         'link' => $attributes['link'] ?? [],
         'buttonLabel' => $buttonLabel,
         'iconName' => $iconName,

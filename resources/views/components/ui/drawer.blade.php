@@ -36,6 +36,7 @@
         @if($dataRef) id="{{ $dataRef }}" @endif
         tabindex="-1"
         role="dialog"
+        aria-modal="true"
         @if($title)
             aria-labelledby="{{ $titleId }}"
         @elseif($attributes->get('aria-label'))
@@ -46,7 +47,7 @@
     >
         @unless($title || isset($header))
             <div class="absolute end-3 top-3 z-10 md:end-4 md:top-4">
-                <x-ui.icon size="sm" type="boxed" element="button" x-on:click="open = false" aria-label="{{ __('Close drawer', 'sleak') }}" pill>
+                <x-ui.icon size="sm" variant="soft" element="button" x-on:click="open = false" aria-label="{{ __('Close drawer', 'sleak') }}" pill>
                     <x-heroicon-o-x-mark />
                 </x-ui.icon>
             </div>
@@ -62,7 +63,7 @@
                     <x-ui.heading :level="3" size="heading-sm" id="{!! $titleId !!}" class="text-drawer-title">{{ $title }}</x-ui.heading>
                 @endif
 
-                <x-ui.icon size="sm" type="boxed" element="button" x-on:click="open = false" aria-label="{{ __('Close drawer', 'sleak') }}" pill>
+                <x-ui.icon size="sm" variant="soft" element="button" x-on:click="open = false" aria-label="{{ __('Close drawer', 'sleak') }}" pill>
                     <x-heroicon-o-x-mark />
                 </x-ui.icon>
             </div>

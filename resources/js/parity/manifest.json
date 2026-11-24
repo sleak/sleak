@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-11-24T13:52:57+00:00",
+    "generatedAt": "2026-11-24T17:23:37+00:00",
     "schemaVersion": "1.0",
     "components": {
         "accordion": {
@@ -115,15 +115,15 @@
                     "required": false
                 },
                 {
-                    "name": "themeType",
+                    "name": "variant",
                     "type": "mixed",
                     "default": "solid",
                     "required": false
                 },
                 {
-                    "name": "themeColor",
+                    "name": "color",
                     "type": "mixed",
-                    "default": "default",
+                    "default": "neutral",
                     "required": false
                 },
                 {
@@ -147,7 +147,7 @@
                 {
                     "name": "type",
                     "type": "mixed",
-                    "default": false,
+                    "default": "button",
                     "required": false
                 },
                 {
@@ -332,13 +332,13 @@
                     "required": false
                 },
                 {
-                    "name": "themeColor",
+                    "name": "color",
                     "type": "mixed",
-                    "default": "default",
+                    "default": "neutral",
                     "required": false
                 },
                 {
-                    "name": "themeType",
+                    "name": "variant",
                     "type": "mixed",
                     "default": "solid",
                     "required": false
@@ -363,6 +363,12 @@
                 },
                 {
                     "name": "class",
+                    "type": "mixed",
+                    "default": false,
+                    "required": false
+                },
+                {
+                    "name": "isInteractive",
                     "type": "mixed",
                     "default": false,
                     "required": false
@@ -776,15 +782,15 @@
                     "required": false
                 },
                 {
-                    "name": "type",
+                    "name": "variant",
                     "type": "mixed",
-                    "default": "default",
+                    "default": "plain",
                     "required": false
                 },
                 {
-                    "name": "theme",
+                    "name": "color",
                     "type": "mixed",
-                    "default": "default",
+                    "default": "neutral",
                     "required": false
                 },
                 {
@@ -904,9 +910,9 @@
                     "required": false
                 },
                 {
-                    "name": "themeColor",
+                    "name": "color",
                     "type": "mixed",
-                    "default": "default",
+                    "default": "neutral",
                     "required": false
                 },
                 {

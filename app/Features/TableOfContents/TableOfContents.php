@@ -92,12 +92,6 @@ class TableOfContents extends Component
             }
         }
 
-        if (function_exists('is_page_template') && is_page_template('template-document.blade.php')) {
-            $attributes->add('data-spy', 'scroll');
-            $attributes->add('data-target', '#on-page-navigation');
-            $attributes->add('data-class', 'document-navigation-active');
-        }
-
         return $attributes;
     }
 
@@ -273,6 +267,9 @@ class TableOfContents extends Component
 
         $attr = new AttributeFactory;
         $attr->add('class', $classes->get());
+        $attr->add('data-scroll-spy', 'true');
+        $attr->add('data-scroll-spy-offset', '96');
+        $attr->add('data-scroll-spy-class', 'font-semibold text-primary');
 
         if ($this->name) {
             $attr->add('data-component', $this->name);
@@ -375,15 +372,15 @@ class TableOfContents extends Component
         $attr->add('class', $item->linkClasses ?? '');
 
         if (! empty($item->href)) {
-            $attr->add('href', esc_url($item->href));
+            $attr->add('href', esc_url_raw($item->href));
         }
 
         if (! empty($item->target)) {
-            $attr->add('target', esc_attr($item->target));
+            $attr->add('target', $item->target);
         }
 
         if (! empty($item->titleAttribute)) {
-            $attr->add('title', esc_attr($item->titleAttribute));
+            $attr->add('title', $item->titleAttribute);
         }
 
         return $attr->get();

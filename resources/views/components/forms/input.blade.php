@@ -1,3 +1,22 @@
+@aware(['fieldId', 'fieldDescribedBy', 'fieldInvalid'])
+@php
+    $controlId = ($id !== '' && $id !== null) ? $id : ($fieldId ?? '');
+
+    if ($controlId !== '') {
+        $attr['id'] = $controlId;
+    }
+
+    if (! empty($fieldDescribedBy)) {
+        $attr['aria-describedby'] = $fieldDescribedBy;
+    }
+
+    if (! empty($fieldInvalid)) {
+        $attr['aria-invalid'] = 'true';
+    }
+
+    $passwordAttr = $attr;
+    unset($passwordAttr['type']);
+@endphp
 <div {!! $wrapperAttrHtml !!}>
     @if($leadingIconComponent)
         <div class="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted contrast-more:text-contrast">
@@ -7,15 +26,15 @@
 
     @if($hasPasswordToggle)
         <div x-data="{ showPassword: false }" class="contents">
-            <input 
+            <input
                 x-bind:type="showPassword ? 'text' : 'password'"
-                {!! $inputAttrHtml !!}
+                {!! $attributes->merge($passwordAttr) !!}
             >
-            <button 
-                type="button" 
-                x-on:click="showPassword = !showPassword" 
-                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-secondary contrast-more:text-contrast" 
-                aria-label="{!!  __('Toggle password visibility', 'sleak') !!}"
+            <button
+                type="button"
+                x-on:click="showPassword = !showPassword"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-secondary contrast-more:text-contrast"
+                aria-label="{{ __('Toggle password visibility', 'sleak') }}"
             >
                 <x-heroicon-o-eye x-show="!showPassword" class="size-5" />
                 <x-heroicon-o-eye-slash x-show="showPassword" class="size-5" />
@@ -23,7 +42,7 @@
         </div>
     @elseif($hasMask)
         <div x-data class="contents">
-            <input {!! $attributes->merge($attr) !!} x-mask="{!! e($mask) !!}">
+            <input {!! $attributes->merge($attr) !!} x-mask="{{ $mask }}">
         </div>
     @else
         <input {!! $attributes->merge($attr) !!}>
@@ -35,9 +54,3 @@
         </div>
     @endif
 </div>
-    
-@if($message && ($state === 'error' || $state === 'success'))
-    <p class="mt-1 text-sm {{ $state === 'error' ? 'text-brand-error-deep' : 'text-brand-success-deep' }}">
-        {!! $message !!}
-    </p>
-@endif

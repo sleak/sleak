@@ -3,7 +3,7 @@
         <x-slot name="image">
             @if($category->icon())
                 <div class="absolute top-4 left-4">
-                    <x-ui.icon type="boxed" size="sm" :theme="$category->color() ?? null">
+                    <x-ui.icon variant="soft" size="sm" :color="$category->color() ?? null">
                         <x-dynamic-component :component="$category->icon()" />
                     </x-ui.icon>
                 </div>

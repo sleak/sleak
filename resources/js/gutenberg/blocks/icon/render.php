@@ -12,8 +12,8 @@ $iconName = $attributes['iconName'] ?? '';
 echo Blade::render('
     <x-ui.icon
         :size="$attributes->size ?? \'md\'"
-        :type="$attributes->type ?? \'default\'"
-        :theme="$attributes->theme ?? \'default\'"
+        :variant="$attributes->variant ?? \'plain\'"
+        :color="$attributes->color ?? \'neutral\'"
         :pill="$attributes->pill ?? false"
         :cursor="$attributes->cursor ?? false"
         :element="$element"

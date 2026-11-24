@@ -9,13 +9,6 @@ use Sleak\Support\AttributeFactory;
 class CheckboxRadio extends Component
 {
     /**
-     * Name.
-     *
-     * @var string
-     */
-    public $name = 'checkbox-radio';
-
-    /**
      * The input computed html attributes.
      *
      * @var array
@@ -55,18 +48,25 @@ class CheckboxRadio extends Component
         public $size = 'md',
 
         /**
-         * The input state.
+         * Whether the control is disabled.
          *
-         * @var string
+         * @var bool
          */
-        public $state = 'default',
+        public $disabled = false,
+
+        /**
+         * Whether the control is invalid.
+         *
+         * @var bool
+         */
+        public $invalid = false,
 
         /**
          * The input name attribute.
          *
          * @var string
          */
-        public $inputName = '',
+        public $name = '',
 
         /**
          * The input id.
@@ -102,13 +102,6 @@ class CheckboxRadio extends Component
          * @var string
          */
         public $class = false,
-
-        /**
-         * The validation message.
-         *
-         * @var string
-         */
-        public $message = '',
     ) {
         $this->attr = $this->buildAttributes();
         $this->wrapperAttr = $this->buildWrapperAttributes();
@@ -149,21 +142,13 @@ class CheckboxRadio extends Component
             $customClasses->apply('rounded-pill');
         }
 
-        // State variants
-        switch ($this->state) {
-            case 'error':
-                $customClasses->apply('border-brand-error peer-focus:ring-brand-error peer-checked:bg-brand-error peer-checked:border-brand-error');
-                break;
-            case 'success':
-                $customClasses->apply('border-brand-success peer-focus:ring-brand-success peer-checked:bg-brand-success peer-checked:border-brand-success');
-                break;
-            case 'disabled':
-                $customClasses->apply('border-border-strong opacity-50 cursor-not-allowed');
-                $classes->apply('cursor-not-allowed');
-                break;
-            default:
-                $customClasses->apply('border-border-strong peer-focus:ring-accent peer-checked:bg-brand-primary peer-checked:border-brand-primary contrast-more:border-contrast');
-                break;
+        if ($this->invalid) {
+            $customClasses->apply('border-brand-error peer-focus:ring-brand-error peer-checked:bg-brand-error peer-checked:border-brand-error');
+        } elseif ($this->disabled) {
+            $customClasses->apply('border-border-strong opacity-50 cursor-not-allowed');
+            $classes->apply('cursor-not-allowed');
+        } else {
+            $customClasses->apply('border-border-strong peer-focus:ring-accent peer-checked:bg-brand-primary peer-checked:border-brand-primary contrast-more:border-contrast');
         }
 
         // Default background
@@ -180,8 +165,8 @@ class CheckboxRadio extends Component
             $attr->add('type', $this->type);
         }
 
-        if ($this->inputName) {
-            $attr->add('name', $this->inputName);
+        if ($this->name) {
+            $attr->add('name', $this->name);
         }
 
         if ($this->id) {
@@ -196,9 +181,15 @@ class CheckboxRadio extends Component
             $attr->add('checked', 'checked');
         }
 
-        if ($this->state === 'disabled') {
+        if ($this->disabled) {
             $attr->add('disabled', 'disabled');
         }
+
+        if ($this->invalid) {
+            $attr->add('aria-invalid', 'true');
+        }
+
+        $attr->add('data-component', 'checkbox-radio');
 
 
         $this->customClasses = $customClasses->get();
@@ -232,9 +223,7 @@ class CheckboxRadio extends Component
         $attr = new AttributeFactory();
         $attr->add('class', $wrapperClasses->get());
 
-        if ($this->name) {
-            $attr->add('data-component', $this->name);
-        }
+        $attr->add('data-component', 'checkbox-radio');
 
         return $attr->get();
     }

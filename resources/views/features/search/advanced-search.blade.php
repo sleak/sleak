@@ -10,7 +10,7 @@
                 <x-forms.input 
                     wire:model.live.debounce.200ms="query"
                     id="search-query"
-                    input-name="q"
+                    name="q"
                     type="search"
                     :value="$query"
                     placeholder="{{ __('Search', 'sleak') }}"
@@ -36,14 +36,14 @@
                                 <div wire:click="toggleCategory('{{ $categorySlug }}')" wire:key="facet-{{ $categorySlug }}" wire:loading.attr="disabled" wire:loading.class="opacity-50 cursor-wait">
                                     <x-forms.check-button 
                                         id="filter-category-{{ $categorySlug }}" 
-                                        input-name="filter_category" 
+                                        name="filter_category" 
                                         :value="$categorySlug" 
-                                        :theme-color="$facet->color"
+                                        :color="$facet->color"
                                         :checked="$this->isCategorySelected($categorySlug)"
                                         size="sm"
                                     >
                                         <span>{!! $categoryName !!}</span>
-                                        <x-ui.chip size="xs" :theme-color="$facet->color" pill>{!! $categoryCount !!}</x-ui.chip>
+                                        <x-ui.chip size="xs" :color="$facet->color" pill>{!! $categoryCount !!}</x-ui.chip>
                                     </x-forms.check-button>
                                 </div>
                             @endif
@@ -141,7 +141,7 @@
 
                         @if($this->hasMore())
                             <div class="text-center mt-12">
-                                <x-ui.button type="button" theme-color="primary" wire:click="loadMore" wire:loading.attr="disabled">
+                                <x-ui.button type="button" color="primary" wire:click="loadMore" wire:loading.attr="disabled">
                                     <span wire:loading.remove wire:target="loadMore">{{ __('Show more', 'sleak') }}</span>
                                     <span wire:loading wire:target="loadMore">{{ __('Loading...', 'sleak') }}</span>
                                 </x-ui.button>

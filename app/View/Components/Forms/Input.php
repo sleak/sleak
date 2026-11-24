@@ -9,13 +9,6 @@ use Sleak\Support\AttributeFactory;
 class Input extends Component
 {
     /**
-     * Name.
-     *
-     * @var string
-     */
-    public $name = 'input';
-
-    /**
      * The wrapper computed html attributes as string.
      *
      * @var string
@@ -83,11 +76,18 @@ class Input extends Component
         public $size = 'md',
 
         /**
-         * The input state.
+         * Whether the input is disabled.
          *
-         * @var string
+         * @var bool
          */
-        public $state = 'default',
+        public $disabled = false,
+
+        /**
+         * Whether the input is invalid.
+         *
+         * @var bool
+         */
+        public $invalid = false,
 
         /**
          * The input placeholder.
@@ -108,7 +108,7 @@ class Input extends Component
          *
          * @var string
          */
-        public $inputName = '',
+        public $name = '',
 
         /**
          * The input id.
@@ -130,13 +130,6 @@ class Input extends Component
          * @var string
          */
         public $class = false,
-
-        /**
-         * The validation message.
-         *
-         * @var string
-         */
-        public $message = '',
 
         /**
          * The leading icon (heroicon name without heroicon-o- prefix).
@@ -199,20 +192,12 @@ class Input extends Component
         // Base wrapper classes - relative positioning for absolute icon placement
         $classes->apply('relative w-full');
 
-        // State variants - border and background on wrapper
-        switch ($this->state) {
-            case 'error':
-                $classes->apply('border border-brand-error focus-within:ring-accent');
-                break;
-            case 'success':
-                $classes->apply('border border-brand-success focus-within:ring-accent');
-                break;
-            case 'disabled':
-                $classes->apply('border bg-subtle opacity-50 cursor-not-allowed');
-                break;
-            default:
-                $classes->apply('border border-border-default contrast-more:border-contrast focus-within:ring-accent');
-                break;
+        if ($this->invalid) {
+            $classes->apply('border border-brand-error focus-within:ring-accent');
+        } elseif ($this->disabled) {
+            $classes->apply('border bg-subtle opacity-50 cursor-not-allowed');
+        } else {
+            $classes->apply('border border-border-default contrast-more:border-contrast focus-within:ring-accent');
         }
 
         // Background and rounded corners on wrapper (matching penguinui)
@@ -223,6 +208,7 @@ class Input extends Component
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
+        $attr->add('data-control', 'true');
 
         return $attr->get();
     }
@@ -266,19 +252,10 @@ class Input extends Component
                 break;
         }
 
-        // State variants - text color and focus ring
-        switch ($this->state) {
-            case 'error':
-                $classes->apply('text-brand-error-deep contrast-more:placeholder-brand-error focus-visible:outline-brand-error');
-                break;
-            case 'success':
-                $classes->apply('text-brand-success-deep contrast-more:placeholder-brand-success focus-visible:outline-brand-success');
-                break;
-            case 'disabled':
-                break;
-            default:
-                $classes->apply('text-primary contrast-more:placeholder:text-secondary focus-visible:outline-accent');
-                break;
+        if ($this->invalid) {
+            $classes->apply('text-brand-error-deep contrast-more:placeholder-brand-error focus-visible:outline-brand-error');
+        } else {
+            $classes->apply('text-primary contrast-more:placeholder:text-secondary focus-visible:outline-accent');
         }
 
         if ($this->class) {
@@ -292,8 +269,8 @@ class Input extends Component
             $attr->add('type', $this->type);
         }
 
-        if ($this->inputName) {
-            $attr->add('name', $this->inputName);
+        if ($this->name) {
+            $attr->add('name', $this->name);
         }
 
         if ($this->id) {
@@ -312,13 +289,15 @@ class Input extends Component
             $attr->add('autocomplete', $this->autocomplete);
         }
 
-        if ($this->state === 'disabled') {
+        if ($this->disabled) {
             $attr->add('disabled', 'disabled');
         }
 
-        if ($this->name) {
-            $attr->add('data-component', $this->name);
+        if ($this->invalid) {
+            $attr->add('aria-invalid', 'true');
         }
+
+        $attr->add('data-component', 'input');
 
         return $attr->toArray();
     }

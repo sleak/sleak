@@ -25,6 +25,11 @@ class Segment extends Component
     public bool $pill;
 
     /**
+     * True when the segments are links. The root is then a <nav>, otherwise a button group.
+     */
+    public bool $isNavigation = false;
+
+    /**
      * Attributes for the root &lt;nav&gt; (merge with $attributes in the view).
      *
      * @var array<string, mixed>
@@ -66,6 +71,7 @@ class Segment extends Component
     ) {
         $this->pill = $pill;
         $this->items = $this->normaliseItems($items);
+        $this->isNavigation = collect($this->items)->contains(fn ($item) => ! empty($item['href']));
         $this->activeIndex = $activeIndex ?? $this->inferActiveIndex($this->items);
 
         $itemCount = count($this->items);
@@ -150,6 +156,10 @@ class Segment extends Component
 
         $attr->add('aria-label', $this->ariaLabel);
 
+        if (! $this->isNavigation) {
+            $attr->add('role', 'group');
+        }
+
         $xData = sprintf(
             'segment({ activeIndex: %d, count: %d, transitionMs: 200 })',
             $this->activeIndex,
@@ -229,8 +239,9 @@ class Segment extends Component
     protected function buildSegmentLinkAttributesHtml(int $index, string $href): string
     {
         $attr = new AttributeFactory();
-        $attr->add('href', htmlspecialchars($href, ENT_QUOTES, 'UTF-8'));
+        $attr->add('href', $href);
         $attr->add('class', $this->buildSegmentControlClasses());
+        $attr->add('data-press', 'true');
         $attr->data('segment-index', (string) $index);
 
         return $attr->get();
@@ -241,6 +252,7 @@ class Segment extends Component
         $attr = new AttributeFactory();
         $attr->add('type', 'button');
         $attr->add('class', $this->buildSegmentControlClasses());
+        $attr->add('data-press', 'true');
         $attr->data('segment-index', (string) $index);
 
         return $attr->get();

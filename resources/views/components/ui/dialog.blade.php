@@ -22,6 +22,7 @@
         @if($dataRef) id="{{ $dataRef }}" @endif
         tabindex="-1"
         role="dialog"
+        aria-modal="true"
         @if($title)
             aria-labelledby="{{ $titleId }}"
         @elseif($attributes->get('aria-label'))
@@ -32,20 +33,19 @@
         <div
             x-cloak
             x-show="open"
-            x-on:click.away="!confirmation && (open = false)"
+            x-on:click.outside="!confirmation && (open = false)"
             x-transition:enter="transition motion-reduce:transition-none ease-out duration-300"
             x-transition:enter-start="opacity-0 scale-90 -translate-y-full"
             x-transition:enter-end="opacity-100 scale-100 translate-y-0"
             x-transition:leave="transition motion-reduce:transition-none ease-in duration-150"
             x-transition:leave-start="opacity-100 scale-100 translate-y-0"
             x-transition:leave-end="opacity-0 scale-125 translate-y-full"
-            role="document"
             class="relative mx-auto flex w-full max-h-[calc(100dvh-2rem)] flex-col overflow-hidden rounded-large bg-dialog-bg text-dialog-body shadow-lg will-change-auto contrast-more:ring-1 contrast-more:ring-contrast lg:max-h-[calc(100dvh-4rem)] {{ ($title || isset($header)) ? '' : 'min-h-16' }}"
             x-bind:class="containerClasses"
         >
             @unless($title || isset($header))
                 <div class="absolute end-3 top-3 z-10 md:end-4 md:top-4">
-                    <x-ui.icon size="sm" type="boxed" element="button" x-on:click="open = false" aria-label="{{ __('Close dialog', 'sleak') }}" pill>
+                    <x-ui.icon size="sm" variant="soft" element="button" x-on:click="open = false" aria-label="{{ __('Close dialog', 'sleak') }}" pill>
                         <x-heroicon-o-x-mark />
                     </x-ui.icon>
                 </div>
@@ -62,7 +62,7 @@
                     @endif
 
                     @if(!$confirmation)
-                        <x-ui.icon size="sm" type="boxed" element="button" x-on:click="open = false" aria-label="{{ __('Close dialog', 'sleak') }}" pill>
+                        <x-ui.icon size="sm" variant="soft" element="button" x-on:click="open = false" aria-label="{{ __('Close dialog', 'sleak') }}" pill>
                             <x-heroicon-o-x-mark />
                         </x-ui.icon>
                     @endif
@@ -74,11 +74,11 @@
 
                 @if($confirmation)
                     <div class="flex items-center justify-center gap-default">
-                        <x-ui.button theme-type="outline" theme-color="secondary" x-on:click="handleReject()" type="button">
+                        <x-ui.button variant="outline" color="secondary" x-on:click="handleReject()" type="button">
                             {{ $rejectLabel }}
                         </x-ui.button>
 
-                        <x-ui.button theme-type="solid" theme-color="primary" x-on:click="handleAccept()" type="button">
+                        <x-ui.button variant="solid" color="primary" x-on:click="handleAccept()" type="button">
                             {{ $acceptLabel }}
                         </x-ui.button>
                     </div>

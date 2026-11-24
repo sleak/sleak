@@ -9,13 +9,6 @@ use Sleak\Support\AttributeFactory;
 class Combobox extends Component
 {
     /**
-     * Name.
-     *
-     * @var string
-     */
-    public $name = 'combobox';
-
-    /**
      * The wrapper computed html attributes as string.
      *
      * @var array
@@ -79,11 +72,18 @@ class Combobox extends Component
     public $optionsJson = '';
 
     /**
-     * Alpine.js data attributes JSON.
+     * Alpine.js config, printed with @js in the view.
+     *
+     * @var array
+     */
+    public $alpineData = [];
+
+    /**
+     * ID of the combobox button, which the label points at.
      *
      * @var string
      */
-    public $alpineDataJson = '';
+    public $buttonId = '';
 
     /**
      * Create the component instance.
@@ -118,18 +118,25 @@ class Combobox extends Component
         public $size = 'md',
 
         /**
-         * The combobox state.
+         * Whether the combobox is disabled.
          *
-         * @var string
+         * @var bool
          */
-        public $state = 'default',
+        public $disabled = false,
+
+        /**
+         * Whether the combobox is invalid.
+         *
+         * @var bool
+         */
+        public $invalid = false,
 
         /**
          * The input name attribute.
          *
          * @var string
          */
-        public $inputName = '',
+        public $name = '',
 
         /**
          * The input id.
@@ -137,13 +144,6 @@ class Combobox extends Component
          * @var string
          */
         public $id = '',
-
-        /**
-         * The label text.
-         *
-         * @var string
-         */
-        public $label = '',
 
         /**
          * The placeholder text when no option is selected.
@@ -158,13 +158,6 @@ class Combobox extends Component
          * @var string|array
          */
         public $value = null,
-
-        /**
-         * The validation message.
-         *
-         * @var string
-         */
-        public $message = '',
 
         /**
          * Additional wrapper classes.
@@ -196,6 +189,7 @@ class Combobox extends Component
         $this->uniqueId = !empty($this->id) ? $this->id : 'combobox-' . uniqid();
         $this->listId = $this->uniqueId . '-list';
         $this->inputId = $this->uniqueId . '-input';
+        $this->buttonId = $this->uniqueId . '-button';
 
         // Get initial selected option(s)
         $this->initialSelected = $this->getInitialSelected();
@@ -203,8 +197,7 @@ class Combobox extends Component
         // Prepare options JSON
         $this->optionsJson = json_encode($this->options);
 
-        // Prepare Alpine.js data as JSON
-        $alpineData = [
+        $this->alpineData = [
             'multiple' => $this->multiple,
             'searchable' => $this->searchable,
             'options' => $this->options,
@@ -213,10 +206,8 @@ class Combobox extends Component
         ];
 
         if (!empty($this->wireModel)) {
-            $alpineData['wireModel'] = $this->wireModel;
+            $this->alpineData['wireModel'] = $this->wireModel;
         }
-
-        $this->alpineDataJson = json_encode($alpineData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
         $this->wrapperAttr = $this->buildWrapperAttributes();
         $this->buttonWrapperAttrHtml = $this->buildButtonWrapperAttributes();
@@ -271,20 +262,12 @@ class Combobox extends Component
         
         $classes->apply($sizeClasses);
 
-        // State variants - border and background on wrapper (matching Input)
-        switch ($this->state) {
-            case 'error':
-                $classes->apply('border border-brand-error focus-within:ring-accent');
-                break;
-            case 'success':
-                $classes->apply('border border-brand-success focus-within:ring-accent');
-                break;
-            case 'disabled':
-                $classes->apply('border opacity-50 bg-subtle cursor-not-allowed');
-                break;
-            default:
-                $classes->apply('border border-border-default contrast-more:border-contrast focus-within:ring-accent');
-                break;
+        if ($this->invalid) {
+            $classes->apply('border border-brand-error focus-within:ring-accent');
+        } elseif ($this->disabled) {
+            $classes->apply('border opacity-50 bg-subtle cursor-not-allowed');
+        } else {
+            $classes->apply('border border-border-default contrast-more:border-contrast focus-within:ring-accent');
         }
 
         // Background and rounded corners on wrapper (matching Input)
@@ -295,6 +278,7 @@ class Combobox extends Component
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
+        $attr->add('data-control', 'true');
 
         return $attr->get();
     }
@@ -330,33 +314,32 @@ class Combobox extends Component
                 break;
         }
 
-        // State variants - text color (matching Input)
-        switch ($this->state) {
-            case 'error':
-                $classes->apply('text-brand-error-deep contrast-more:placeholder-brand-error');
-                break;
-            case 'success':
-                $classes->apply('text-brand-success-deep contrast-more:placeholder-brand-success');
-                break;
-            case 'disabled':
-                $classes->apply('text-muted contrast-more:placeholder:text-muted');
-                break;
-            default:
-                $classes->apply('text-primary contrast-more:placeholder:text-secondary');
-                break;
+        if ($this->invalid) {
+            $classes->apply('text-brand-error-deep contrast-more:placeholder-brand-error');
+        } elseif ($this->disabled) {
+            $classes->apply('text-muted contrast-more:placeholder:text-muted');
+        } else {
+            $classes->apply('text-primary contrast-more:placeholder:text-secondary');
         }
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
+        $attr->add('id', $this->buttonId);
         $attr->add('type', 'button');
         $attr->add('role', 'combobox');
 
         $attr->add('aria-controls', $this->listId);
         $attr->add('aria-haspopup', 'listbox');
 
-        if ($this->state === 'disabled') {
+        if ($this->disabled) {
             $attr->add('disabled', 'disabled');
         }
+
+        if ($this->invalid) {
+            $attr->add('aria-invalid', 'true');
+        }
+
+        $attr->add('data-press', 'true');
 
         return $attr->get();
     }
@@ -368,17 +351,10 @@ class Combobox extends Component
         // Base list classes
         $classes->apply('absolute z-30 left-0 top-full mt-1 w-full flex max-h-80 flex-col overflow-hidden overflow-y-auto border bg-page rounded-default shadow-lg p-2');
 
-        // State variants
-        switch ($this->state) {
-            case 'error':
-                $classes->apply('border-brand-error');
-                break;
-            case 'success':
-                $classes->apply('border-brand-success');
-                break;
-            default:
-                $classes->apply('border-border-default contrast-more:border-contrast');
-                break;
+        if ($this->invalid) {
+            $classes->apply('border-brand-error');
+        } else {
+            $classes->apply('border-border-default contrast-more:border-contrast');
         }
 
         $attr = new AttributeFactory();
@@ -387,7 +363,7 @@ class Combobox extends Component
 
         $attr->add('id', $this->listId);
 
-        $label = $this->label ?: $this->inputName ?: 'combobox';
+        $label = $this->name !== '' ? $this->name : 'combobox';
         $attr->add('aria-label', $label . ' list');
 
         return $attr->get();

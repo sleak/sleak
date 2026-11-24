@@ -190,11 +190,11 @@ class Video extends ParityComponent
         if (is_numeric($this->src)) {
             $url = wp_get_attachment_url((int) $this->src);
 
-            return $url ? esc_url($url) : null;
+            return $url ? esc_url_raw($url) : null;
         }
 
         if (is_string($this->src) && ! empty(trim($this->src))) {
-            return esc_url(trim($this->src));
+            return esc_url_raw(trim($this->src));
         }
 
         return null;
@@ -265,7 +265,7 @@ class Video extends ParityComponent
         }
 
         if (is_string($this->poster) && ! empty($this->poster)) {
-            return esc_url($this->poster);
+            return esc_url_raw($this->poster);
         }
 
         return null;

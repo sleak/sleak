@@ -1,23 +1,32 @@
+@aware(['fieldId', 'fieldDescribedBy', 'fieldInvalid'])
+@php
+    $resolvedButtonAttr = $buttonAttrHtml;
+
+    if (! empty($fieldId)) {
+        $resolvedButtonAttr = preg_replace('/\sid="[^"]*"/', ' id="' . e($fieldId) . '"', $resolvedButtonAttr, 1);
+    }
+
+    if (! empty($fieldDescribedBy)) {
+        $resolvedButtonAttr .= ' aria-describedby="' . e($fieldDescribedBy) . '"';
+    }
+
+    if (! empty($fieldInvalid)) {
+        $resolvedButtonAttr .= ' aria-invalid="true"';
+    }
+@endphp
 <div {!! $attributes->merge($wrapperAttr) !!}
-    x-data='combobox({!! $alpineDataJson !!})'
+    x-data="combobox(@js($alpineData))"
     x-on:keydown="highlightFirstMatchingOption($event.key)" 
     x-on:keydown.esc.window="isOpen = false, openedWithKeyboard = false"
->   
-    @if($label)
-        <x-forms.label for="{{ $inputId }}">
-            {!! $label !!}
-        </x-forms.label>
-    @endif
-
+>
     <div class="relative w-full" x-trap.noautofocus="openedWithKeyboard">
         <div {!! $buttonWrapperAttrHtml !!}>
             <button
-                {!! $buttonAttrHtml !!}
+                {!! $resolvedButtonAttr !!}
                 x-on:click="isOpen = !isOpen; if (!isOpen) openedWithKeyboard = false"
                 x-on:keydown.enter.prevent="toggle()"
                 x-on:keydown.space.prevent="toggle()"
                 x-on:keydown.down.prevent="openWithKeyboard()"
-                x-bind:aria-label="getDisplayText()"
                 x-bind:aria-expanded="isOpen || openedWithKeyboard"
             >
                 <span class="text-sm w-full font-regular text-start overflow-hidden text-ellipsis whitespace-nowrap" x-text="getDisplayText()"></span>
@@ -27,7 +36,7 @@
 
             <input
                 id="{{ $inputId }}"
-                name="{{ $inputName ?: $uniqueId }}"
+                name="{{ $name !== '' ? $name : $uniqueId }}"
                 type="text"
                 x-ref="hiddenTextField"
                 hidden
@@ -58,9 +67,9 @@
                     <x-forms.input type="search" name="searchField" aria-label="Search" placeholder="Search" :size="$size" leading-icon="magnifying-glass" />
                 </div>
 
-                <li class="hidden px-4 py-2 text-sm text-muted rounded-subtle" x-ref="noResultsMessage">
-                    <span>{!! __('No matches found', 'sleak') !!}</span>
-                </li>
+                <p class="hidden px-4 py-2 text-sm text-muted rounded-subtle" x-ref="noResultsMessage" role="status">
+                    {{ __('No matches found', 'sleak') }}
+                </p>
             @endif
 
             <ul class="flex max-h-80 flex-col overflow-y-auto gap-subtle">
@@ -73,7 +82,7 @@
                                 class="combobox-label-wrapper flex items-center gap-compact cursor-pointer px-4 py-3 hover:bg-page rounded-subtle"
                                 x-bind:for="'checkboxOption-' + {{ json_encode($uniqueId) }} + '-' + index">
                                 
-                                <x-forms.checkbox-radio type="checkbox" :size="$size" :state="$state" x-bind:id="'checkboxOption-' + {{ json_encode($uniqueId) }} + '-' + index" />
+                                <x-forms.checkbox-radio type="checkbox" :size="$size" :disabled="$disabled" x-bind:id="'checkboxOption-' + {{ json_encode($uniqueId) }} + '-' + index" />
 
                                 <span class="text-sm font-medium text-primary" x-text="item.label"></span>
                             </label>
@@ -85,7 +94,7 @@
                             role="option" 
                             x-on:click="setSelectedOption(item)" 
                             x-on:keydown.enter="setSelectedOption(item)" 
-                            x-bind:id="'option-' + index" 
+                            x-bind:id="@js($uniqueId . '-option-') + index"
                             tabindex="0"
                         >
                             <span x-bind:class="selectedOption && selectedOption.value === item.value ? 'font-semibold' : null" x-text="item.label"></span>
@@ -100,9 +109,3 @@
         </div>
     </div>
 </div>
-
-@if($message && ($state === 'error' || $state === 'success'))
-    <p class="mt-1 text-sm {{ $state === 'error' ? 'text-brand-error-deep' : 'text-brand-success-deep' }}">
-        {!! $message !!}
-    </p>
-@endif

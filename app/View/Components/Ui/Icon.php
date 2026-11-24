@@ -35,18 +35,18 @@ class Icon extends ParityComponent
         public $element = null,
 
         /**
-         * The icon type.
+         * The icon treatment. Plain, soft, or outline.
          *
          * @var string
          */
-        public $type = 'default',
+        public $variant = 'plain',
 
         /**
-         * The icon theme color.
+         * The icon color. Neutral, a brand color, or page.
          *
          * @var string
          */
-        public $theme = 'default',
+        public $color = 'neutral',
 
         /**
          * The icon pill style.
@@ -111,39 +111,39 @@ class Icon extends ParityComponent
                 ->case('grab')->classes('cursor-grab')->end()
                 ->case('grabbing')->classes('cursor-grabbing')->end()
                 ->end()
-            ->match('type', 'size')
-                ->case('boxed', '2xs')->classes('p-1.5')->end()
-                ->case('boxed', 'xs')->classes('p-2')->end()
-                ->case('boxed', 'sm')->classes('p-2.5')->end()
-                ->case('boxed', 'md')->classes('p-3')->end()
-                ->case('boxed', 'lg')->classes('p-4')->end()
-                ->case('boxed', 'xl')->classes('p-7')->end()
-                ->case('boxed-outline', '2xs')->classes('p-1')->end()
-                ->case('boxed-outline', 'xs')->classes('p-2')->end()
-                ->case('boxed-outline', 'sm')->classes('p-2.5')->end()
-                ->case('boxed-outline', 'md')->classes('p-3')->end()
-                ->case('boxed-outline', 'lg')->classes('p-4')->end()
-                ->case('boxed-outline', 'xl')->classes('p-7')->end()
+            ->match('variant', 'size')
+                ->case('soft', '2xs')->classes('p-1.5')->end()
+                ->case('soft', 'xs')->classes('p-2')->end()
+                ->case('soft', 'sm')->classes('p-2.5')->end()
+                ->case('soft', 'md')->classes('p-3')->end()
+                ->case('soft', 'lg')->classes('p-4')->end()
+                ->case('soft', 'xl')->classes('p-7')->end()
+                ->case('outline', '2xs')->classes('p-1')->end()
+                ->case('outline', 'xs')->classes('p-2')->end()
+                ->case('outline', 'sm')->classes('p-2.5')->end()
+                ->case('outline', 'md')->classes('p-3')->end()
+                ->case('outline', 'lg')->classes('p-4')->end()
+                ->case('outline', 'xl')->classes('p-7')->end()
                 ->end()
             ->match('pill')
                 ->case(true)->classes('rounded-pill')->end()
                 ->case(false)->classes('rounded-default')->end()
                 ->end()
-            ->match('type', 'theme')
-                ->case('boxed', 'primary')->classes('bg-brand-primary-subtle text-brand-primary-darker fill-brand-primary-darker focus-visible:outline-brand-primary-deep')->end()
-                ->case('boxed', 'secondary')->classes('bg-brand-secondary-subtle text-brand-secondary-darker fill-brand-secondary-darker focus-visible:outline-brand-secondary-deep')->end()
-                ->case('boxed', 'success')->classes('bg-brand-success-subtle text-brand-success-darker fill-brand-success-darker focus-visible:outline-brand-success-deep')->end()
-                ->case('boxed', 'warning')->classes('bg-brand-warning-subtle text-brand-warning-darker fill-brand-warning-darker focus-visible:outline-brand-warning-deep')->end()
-                ->case('boxed', 'danger')->classes('bg-brand-error-subtle text-brand-error-darker fill-brand-error-darker focus-visible:outline-brand-error-deep')->end()
-                ->case('boxed', 'default')->classes('bg-subtle text-primary fill-primary focus-visible:outline-border-strong')->end()
-                ->case('boxed', 'white')->classes('bg-page text-primary fill-primary focus-visible:outline-border-strong')->end()
-                ->case('boxed-outline', 'default')->classes('border-2 border-contrast bg-transparent text-contrast fill-contrast focus-visible:ring-contrast ring-offset-page contrast-more:ring-2 contrast-more:ring-contrast')->end()
-                ->case('default', 'primary')->classes('text-brand-primary-deep fill-brand-primary focus-visible:outline-brand-primary-deep')->end()
-                ->case('default', 'secondary')->classes('text-brand-secondary-deep fill-brand-secondary focus-visible:outline-brand-secondary-deep')->end()
-                ->case('default', 'success')->classes('text-brand-success-deep fill-brand-success focus-visible:outline-brand-success-deep')->end()
-                ->case('default', 'warning')->classes('text-brand-warning-deep fill-brand-warning focus-visible:outline-brand-warning-deep')->end()
-                ->case('default', 'danger')->classes('text-brand-error-deep fill-brand-error focus-visible:outline-brand-error-deep')->end()
-                ->case('default', 'default')->classes('text-current fill-current focus-visible:outline-border-strong')->end()
+            ->match('variant', 'color')
+                ->case('soft', 'primary')->classes('bg-brand-primary-subtle text-brand-primary-darker fill-brand-primary-darker focus-visible:outline-brand-primary-deep')->end()
+                ->case('soft', 'secondary')->classes('bg-brand-secondary-subtle text-brand-secondary-darker fill-brand-secondary-darker focus-visible:outline-brand-secondary-deep')->end()
+                ->case('soft', 'success')->classes('bg-brand-success-subtle text-brand-success-darker fill-brand-success-darker focus-visible:outline-brand-success-deep')->end()
+                ->case('soft', 'warning')->classes('bg-brand-warning-subtle text-brand-warning-darker fill-brand-warning-darker focus-visible:outline-brand-warning-deep')->end()
+                ->case('soft', 'danger')->classes('bg-brand-error-subtle text-brand-error-darker fill-brand-error-darker focus-visible:outline-brand-error-deep')->end()
+                ->case('soft', 'neutral')->classes('bg-subtle text-primary fill-primary focus-visible:outline-border-strong')->end()
+                ->case('soft', 'page')->classes('bg-page text-primary fill-primary focus-visible:outline-border-strong')->end()
+                ->case('outline', 'neutral')->classes('border-2 border-contrast bg-transparent text-contrast fill-contrast focus-visible:ring-contrast ring-offset-page contrast-more:ring-2 contrast-more:ring-contrast')->end()
+                ->case('plain', 'primary')->classes('text-brand-primary-deep fill-brand-primary focus-visible:outline-brand-primary-deep')->end()
+                ->case('plain', 'secondary')->classes('text-brand-secondary-deep fill-brand-secondary focus-visible:outline-brand-secondary-deep')->end()
+                ->case('plain', 'success')->classes('text-brand-success-deep fill-brand-success focus-visible:outline-brand-success-deep')->end()
+                ->case('plain', 'warning')->classes('text-brand-warning-deep fill-brand-warning focus-visible:outline-brand-warning-deep')->end()
+                ->case('plain', 'danger')->classes('text-brand-error-deep fill-brand-error focus-visible:outline-brand-error-deep')->end()
+                ->case('plain', 'neutral')->classes('text-current fill-current focus-visible:outline-border-strong')->end()
                 ->end()
             ->attr('href')->from('link.href')->cast('string')->end()
             ->attr('title')->from('link.title')->cast('string')->end()
@@ -152,8 +152,9 @@ class Icon extends ParityComponent
             ->attr('rel')->from('link.rel')->cast('string')->end()
             ->attr('download')->from('link.download')->cast('string')->end()
             ->attr('type', 'button')->when('element', 'button')->end()
-            ->attr('x-on:click')->from('link.panel')->cast('panelOpen')->end()
-            ->classes('transition-colors transition-transform duration-200 hover:scale-105 hover:underline hover:underline-offset-4 cursor-pointer')->when('isInteractive')
+            ->attr('@click')->from('link.panel')->cast('panelOpen')->end()
+            ->classes('cursor-pointer')->when('isInteractive')
+            ->attr('data-press', 'true')->when('isInteractive')->end()
             ->children([
                 Node::make('wrapper', tag: 'span')
                     ->match('size')

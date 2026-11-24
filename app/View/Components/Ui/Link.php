@@ -56,11 +56,11 @@ class Link extends ParityComponent
         public $arrow = false,
 
         /**
-         * The link theme color.
+         * Brand color: neutral, primary, secondary, success, warning, or danger.
          *
          * @var string|null
          */
-        public $themeColor = 'default',
+        public $color = 'neutral',
 
         /**
          * The link URL and metadata
@@ -100,13 +100,13 @@ class Link extends ParityComponent
             ->linkable('link')
             ->classes('inline-flex items-center font-bold focus:outline-none focus-visible:outline-none')
             ->classes('cursor-pointer')->when('element', 'button')
-            ->match('themeColor')
+            ->match('color')
                 ->case('primary')->classes('text-brand-primary-deep hover:text-brand-primary-darker !decoration-brand-primary hover:decoration-brand-primary-deep')->end()
                 ->case('secondary')->classes('text-brand-secondary-deep hover:text-brand-secondary-darker !decoration-brand-secondary hover:decoration-brand-secondary-deep')->end()
                 ->case('success')->classes('text-brand-success-deep hover:text-brand-success-darker !decoration-brand-success hover:decoration-brand-success-deep')->end()
                 ->case('warning')->classes('text-brand-warning-deep hover:text-brand-warning-darker !decoration-brand-warning hover:decoration-brand-warning-deep')->end()
                 ->case('danger')->classes('text-brand-error-deep hover:text-brand-error-darker !decoration-brand-error hover:decoration-brand-error-deep')->end()
-                ->case('default')->classes('text-secondary hover:text-contrast !decoration-brand-primary hover:decoration-brand-primary-deep')->end()
+                ->case('neutral')->classes('text-secondary hover:text-contrast !decoration-brand-primary hover:decoration-brand-primary-deep')->end()
                 ->end()
             ->match('underline')
                 ->case(true)->classes('!underline underline-offset-3 decoration-1 hover:decoration-2 focus-visible:decoration-2 transition-all duration-200 hover:underline-offset-4')->end()
@@ -130,7 +130,7 @@ class Link extends ParityComponent
             ->attr('rel')->from('link.rel')->cast('string')->end()
             ->attr('download')->from('link.download')->cast('string')->end()
             ->attr('type', 'button')->when('element', 'button')->end()
-            ->attr('x-on:click')->from('link.panel')->cast('panelOpen')->end()
+            ->attr('@click')->from('link.panel')->cast('panelOpen')->end()
             ->attr('data-arrow-left')->from('arrowLeft')->cast('bool')->end()
             ->attr('data-arrow-right')->from('arrowRight')->cast('bool')->end()
             ->children([

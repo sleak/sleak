@@ -28,18 +28,18 @@ class Chip extends ParityComponent
         public $size = 'md',
 
         /**
-         * The chip theme color.
+         * Brand color: neutral, primary, secondary, success, warning, or danger.
          *
          * @var string
          */
-        public $themeColor = 'default',
+        public $color = 'neutral',
 
         /**
-         * The chip theme type: 'solid' (default) or 'light'.
+         * Visual weight: solid or soft.
          *
          * @var string
          */
-        public $themeType = 'solid',
+        public $variant = 'solid',
 
         /**
          * The chip pill style.
@@ -68,6 +68,13 @@ class Chip extends ParityComponent
          * @var string|false
          */
         public $class = false,
+
+        /**
+         * Whether the chip renders as a link or button.
+         *
+         * @var bool
+         */
+        public $isInteractive = false,
     ) {
         if ($this->equilateral) {
             $this->dot = false;
@@ -97,22 +104,23 @@ class Chip extends ParityComponent
                 ->case(false, 'lg')->classes('px-3 py-1.5 text-base')->end()
                 ->case(false, 'xl')->classes('px-3.5 py-2 text-lg')->end()
                 ->end()
-            ->match('themeColor', 'themeType')
+            ->match('color', 'variant')
                 ->case('primary', 'solid')->classes('bg-brand-primary text-on-inverse')->end()
-                ->case('primary', 'light')->classes('bg-brand-primary-subtle text-contrast')->end()
+                ->case('primary', 'soft')->classes('bg-brand-primary-subtle text-contrast')->end()
                 ->case('secondary', 'solid')->classes('bg-brand-secondary text-on-inverse')->end()
-                ->case('secondary', 'light')->classes('bg-brand-secondary-subtle text-contrast')->end()
+                ->case('secondary', 'soft')->classes('bg-brand-secondary-subtle text-contrast')->end()
                 ->case('warning', 'solid')->classes('bg-brand-warning text-on-inverse')->end()
-                ->case('warning', 'light')->classes('bg-brand-warning-subtle text-contrast')->end()
+                ->case('warning', 'soft')->classes('bg-brand-warning-subtle text-contrast')->end()
                 ->case('success', 'solid')->classes('bg-brand-success text-on-inverse')->end()
-                ->case('success', 'light')->classes('bg-brand-success-subtle text-contrast')->end()
+                ->case('success', 'soft')->classes('bg-brand-success-subtle text-contrast')->end()
                 ->case('danger', 'solid')->classes('bg-brand-error text-on-inverse')->end()
-                ->case('danger', 'light')->classes('bg-brand-error-subtle text-contrast')->end()
-                ->case('gray', 'solid')->classes('bg-page text-primary')->end()
-                ->case('gray', 'light')->classes('bg-page text-primary')->end()
-                ->case('default', 'solid')->classes('bg-inverse text-on-inverse')->end()
-                ->case('default', 'light')->classes('bg-subtle text-contrast')->end()
+                ->case('danger', 'soft')->classes('bg-brand-error-subtle text-contrast')->end()
+                ->case('neutral', 'solid')->classes('bg-inverse text-on-inverse')->end()
+                ->case('neutral', 'soft')->classes('bg-subtle text-contrast')->end()
                 ->end()
+            ->attr('type', 'button')->when('element', 'button')->end()
+            ->classes('cursor-pointer')->when('isInteractive')
+            ->attr('data-press', 'true')->when('isInteractive')->end()
             ->children([
                 Node::make('dot', tag: 'span')
                     ->visible('dot')
@@ -132,5 +140,10 @@ class Chip extends ParityComponent
         ]);
 
         return $schema;
+    }
+
+    protected function prepare(): void
+    {
+        $this->isInteractive = $this->element === 'button' || $this->element === 'a';
     }
 }

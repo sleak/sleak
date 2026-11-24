@@ -18,11 +18,11 @@
             </div>
 
             <div class="flex items-center justify-center gap-default">
-                <x-ui.button theme-color="primary" :link="['href' => home_url('/')]" chevron>
+                <x-ui.button color="primary" :link="['href' => home_url('/')]" chevron>
                     {!! __('Go to homepage', 'sleak') !!}
                 </x-ui.button>
                 
-                <x-ui.button theme-color="primary" theme-type="outline" onclick="window.history.back()" chevron>
+                <x-ui.button color="primary" variant="outline" onclick="window.history.back()" chevron>
                     {!! __('Go back', 'sleak') !!}
                 </x-ui.button>
             </div>

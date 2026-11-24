@@ -9,13 +9,6 @@ use Sleak\Support\AttributeFactory;
 class Select extends Component
 {
     /**
-     * Name.
-     *
-     * @var string
-     */
-    public $name = 'select';
-
-    /**
      * The wrapper computed html attributes as string.
      *
      * @var string
@@ -55,18 +48,25 @@ class Select extends Component
         public $size = 'md',
 
         /**
-         * The select state.
+         * Whether the select is disabled.
          *
-         * @var string
+         * @var bool
          */
-        public $state = 'default',
+        public $disabled = false,
+
+        /**
+         * Whether the select is invalid.
+         *
+         * @var bool
+         */
+        public $invalid = false,
 
         /**
          * The select name attribute.
          *
          * @var string
          */
-        public $inputName = '',
+        public $name = '',
 
         /**
          * The select id.
@@ -74,13 +74,6 @@ class Select extends Component
          * @var string
          */
         public $id = '',
-
-        /**
-         * The label text.
-         *
-         * @var string
-         */
-        public $label = '',
 
         /**
          * The placeholder text when no option is selected.
@@ -109,13 +102,6 @@ class Select extends Component
          * @var bool
          */
         public $multiple = false,
-
-        /**
-         * The validation message.
-         *
-         * @var string
-         */
-        public $message = '',
 
         /**
          * The select class.
@@ -152,20 +138,12 @@ class Select extends Component
         $classes->apply('relative w-full');
 
 
-        // State variants - border and background on wrapper (matching Input)
-        switch ($this->state) {
-            case 'error':
-                $classes->apply('border border-brand-error focus-within:ring-accent');
-                break;
-            case 'success':
-                $classes->apply('border border-brand-success focus-within:ring-accent');
-                break;
-            case 'disabled':
-                $classes->apply('border opacity-50 bg-subtle cursor-not-allowed');
-                break;
-            default:
-                $classes->apply('border border-border-default contrast-more:border-contrast focus-within:ring-accent');
-                break;
+        if ($this->invalid) {
+            $classes->apply('border border-brand-error focus-within:ring-accent');
+        } elseif ($this->disabled) {
+            $classes->apply('border opacity-50 bg-subtle cursor-not-allowed');
+        } else {
+            $classes->apply('border border-border-default contrast-more:border-contrast focus-within:ring-accent');
         }
 
         // Background and rounded corners on wrapper (matching Input)
@@ -176,6 +154,7 @@ class Select extends Component
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
+        $attr->add('data-control', 'true');
 
         return $attr->get();
     }
@@ -217,20 +196,12 @@ class Select extends Component
                 break;
         }
 
-        // State variants - text color (matching Input)
-        switch ($this->state) {
-            case 'error':
-                $classes->apply('text-brand-error-deep contrast-more:placeholder-brand-error');
-                break;
-            case 'success':
-                $classes->apply('text-brand-success-deep contrast-more:placeholder-brand-success');
-                break;
-            case 'disabled':
-                $classes->apply('text-muted contrast-more:placeholder:text-muted');
-                break;
-            default:
-                $classes->apply('text-primary contrast-more:placeholder:text-secondary');
-                break;
+        if ($this->invalid) {
+            $classes->apply('text-brand-error-deep contrast-more:placeholder-brand-error');
+        } elseif ($this->disabled) {
+            $classes->apply('text-muted contrast-more:placeholder:text-muted');
+        } else {
+            $classes->apply('text-primary contrast-more:placeholder:text-secondary');
         }
 
         if ($this->class) {
@@ -240,8 +211,8 @@ class Select extends Component
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
 
-        if ($this->inputName) {
-            $attr->add('name', $this->inputName);
+        if ($this->name) {
+            $attr->add('name', $this->name);
         }
 
         if ($this->id) {
@@ -254,9 +225,15 @@ class Select extends Component
             $attr->add('multiple', 'multiple');
         }
 
-        if ($this->state === 'disabled') {
+        if ($this->disabled) {
             $attr->add('disabled', 'disabled');
         }
+
+        if ($this->invalid) {
+            $attr->add('aria-invalid', 'true');
+        }
+
+        $attr->add('data-component', 'select');
 
         return $attr->toArray();
     }

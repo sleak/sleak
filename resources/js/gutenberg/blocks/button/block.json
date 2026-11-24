@@ -27,12 +27,13 @@
             "type": "string",
             "default": "button"
         },
-        "themeType": {
+        "variant": {
             "type": "string",
             "default": "solid"
         },
-        "themeColor": {
-            "type": "string"
+        "color": {
+            "type": "string",
+            "default": "neutral"
         },
         "size": {
             "type": "string",
@@ -46,13 +47,9 @@
             "type": "boolean",
             "default": false
         },
-        "buttonType": {
-            "type": "string",
-            "default": ""
-        },
         "type": {
             "type": "string",
-            "default": ""
+            "default": "button"
         },
         "link": {
             "type": "object",

@@ -162,6 +162,24 @@
     }
 }
 
+:root {
+    --duration-instant: 120ms;
+    --duration-fast: 160ms;
+    --duration-standard: 240ms;
+    --duration-spring: 580ms;
+    --press-scale: 0.97;
+}
+
+/*
+ * Springs sampled into linear() stops. Spring has a light overshoot for feedback (presses, glides).
+ * Smooth never overshoots and is for anything that reports state (thumbs, panels, progress).
+ */
+@theme static {
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-spring: linear(0, 0.044, 0.151, 0.288, 0.433, 0.571, 0.693, 0.795, 0.876, 0.937, 0.981, 1.01, 1.027, 1.036, 1.038, 1.037, 1.033, 1.028, 1.022, 1.017, 1.012, 1.008, 1.005, 1.003, 1.001, 1, 0.999, 0.999, 1);
+    --ease-smooth: linear(0, 0.083, 0.246, 0.417, 0.566, 0.686, 0.777, 0.844, 0.893, 0.927, 0.95, 0.967, 0.978, 0.985, 0.99, 0.993, 0.996, 0.997, 0.998, 0.999, 1);
+}
+
 /* Registers steps Tailwind does not ship. The values match :root above. */
 @theme {
     --font-weight-regular: 400;

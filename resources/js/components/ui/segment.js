@@ -73,6 +73,11 @@ export function segment(options = {}) {
 
             event.preventDefault();
             const next = this.$el.querySelector(`[data-segment-index="${nextIndex}"]`);
+
+            if (next && next.tagName === 'BUTTON') {
+                this.activeIndex = nextIndex;
+            }
+
             if (next && typeof next.focus === 'function') {
                 next.focus();
             }

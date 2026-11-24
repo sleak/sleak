@@ -4,7 +4,7 @@
         @if (!$slot->isEmpty())
             {!! $slot !!}
         @else
-            {!! $label !!}
+            {{ $label }}
         @endif
     </label>
 </div>

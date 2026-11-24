@@ -23,8 +23,9 @@
             "type": "string",
             "default": ""
         },
-        "themeColor": {
-            "type": "string"
+        "color": {
+            "type": "string",
+            "default": "neutral"
         },
         "size": {
             "type": "string",

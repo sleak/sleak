@@ -21,8 +21,8 @@ export default function Edit({ attributes, setAttributes }) {
     const {
         iconName,
         size = 'md',
-        type = 'default',
-        theme = 'default',
+        variant = 'plain',
+        color = 'neutral',
         pill = false,
         cursor = '',
         element = 'div',
@@ -39,8 +39,8 @@ export default function Edit({ attributes, setAttributes }) {
 
     const normalizedAttributes = {
         ...attributes,
-        type: type || 'default',
-        theme: theme || 'default',
+        variant: variant || 'plain',
+        color: color || 'neutral',
         pill: Boolean(pill),
         element: actualElement,
     };
@@ -54,7 +54,7 @@ export default function Edit({ attributes, setAttributes }) {
         'brand-success': 'success',
         'brand-warning': 'warning',
         'brand-error': 'danger',
-        'text-primary': null,
+        'text-primary': 'neutral',
     };
     
     // Filter and map WordPress palette to icon colors
@@ -84,7 +84,7 @@ export default function Edit({ attributes, setAttributes }) {
 
     // Helper function to get color hex from icon theme value
     const getColorFromValue = (value) => {
-        if (!value || value === 'default') {
+        if (!value || value === 'neutral') {
             const text = iconColorPalette.find(c => c.wpSlug === 'text-primary');
 
             return text ? text.color : null;
@@ -115,31 +115,32 @@ export default function Edit({ attributes, setAttributes }) {
                     />
 
                     <SelectControl
-                        label={__('Type', 'sleak')}
-                        value={type}
+                        label={__('Variant', 'sleak')}
+                        value={variant}
                         options={[
-                            { label: __('Default', 'sleak'), value: 'default' },
-                            { label: __('Boxed', 'sleak'), value: 'boxed' }
+                            { label: __('Plain', 'sleak'), value: 'plain' },
+                            { label: __('Soft', 'sleak'), value: 'soft' },
+                            { label: __('Outline', 'sleak'), value: 'outline' }
                         ]}
-                        onChange={(value) => setAttributes({ type: value })}
+                        onChange={(value) => setAttributes({ variant: value })}
                     />
 
-                    {type === 'boxed' && (
+                    {variant !== 'plain' && (
                         <>
                             <div style={{ marginBottom: '1rem' }}>
                                 <label className="components-base-control__label" style={{ display: 'block', marginBottom: '0.5rem' }}>
-                                    {__('Theme', 'sleak')}
+                                    {__('Color', 'sleak')}
                                 </label>
                                 
                                 <ColorPalette
                                     colors={iconColorPalette.map(({ name, color }) => ({ name, color }))}
-                                    value={getColorFromValue(theme)}
-                                    onChange={(color) => {
-                                        if (!color) {
-                                            setAttributes({ theme: 'default' });
+                                    value={getColorFromValue(color)}
+                                    onChange={(swatch) => {
+                                        if (!swatch) {
+                                            setAttributes({ color: 'neutral' });
                                         } else {
-                                            const value = getColorValue(color);
-                                            setAttributes({ theme: value || 'default' });
+                                            const value = getColorValue(swatch);
+                                            setAttributes({ color: value || 'neutral' });
                                         }
                                     }}
                                     clearable={true}

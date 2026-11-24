@@ -436,17 +436,17 @@ class VerticalMenu extends Component
 
         // Add href
         if (! empty($item->href)) {
-            $attr->add('href', esc_url($item->href));
+            $attr->add('href', esc_url_raw($item->href));
         }
 
         // Add target if present
         if (! empty($item->target)) {
-            $attr->add('target', esc_attr($item->target));
+            $attr->add('target', $item->target);
         }
 
         // Add title if present
         if (! empty($item->titleAttribute)) {
-            $attr->add('title', esc_attr($item->titleAttribute));
+            $attr->add('title', $item->titleAttribute);
         }
 
         if (! empty($item->isCurrent)) {

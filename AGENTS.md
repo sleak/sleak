@@ -71,6 +71,15 @@ The `app/` folder contains all autoloading classes organized by namespace:
   - `Filters/CoreImage.php` - core/image render_block filter (focal point, Image component)
   - `Filters/Tabs.php` - sleak/tabs render_block_data filter
 
+#### `App\Styleguide`
+- **Location**: `app/Styleguide/`
+- **Purpose**: The component styleguide. Core theme code, registered from `ThemeServiceProvider`
+- **Classes**:
+  - `Catalog.php` - Groups, entries, and the example anchors the sidebar and the page share
+  - `Props.php` - Prop tables from the component constructor and Parity `compose()` matches
+- **Route**: `styleguide`, outside production. Views live in `resources/views/styleguide/`
+- **Docs**: [docs/components.md](docs/components.md)
+
 #### `App\View`
 - **Location**: `app/View/`
 - **Purpose**: Roots Sage default namespace for view-related classes
@@ -248,6 +257,8 @@ Header quick search is `<livewire:search />`. The results page is the `search.sv
 Table of contents is `<x-features.table-of-contents />` on the document page template. Register a feature Blade component from `Init` with a `features.` tag. CSS in `resources/css/features` and Alpine descriptors in `resources/js/features` load with the app bundle.
 
 ## Components
+
+Shared vocabulary, the field contract, press, and the switch live in [docs/components.md](docs/components.md). The switch tag is `<x-forms.switch-control>` (`App\View\Components\Forms\SwitchControl`). The styleguide is core theme code in `App\Styleguide`, registered from `ThemeServiceProvider`.
 
 ### Blade Components
 

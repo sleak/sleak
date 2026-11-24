@@ -34,7 +34,7 @@
                         <li class="mx-1">
                             @if ($page == $pagi->currentPage())
                                 <x-ui.chip
-                                    theme-color="primary"
+                                    color="primary"
                                     aria-current="page"
                                     aria-label="{{ __('Page', 'sleak') }} {{ $page }}"
                                 >{{ $page }}</x-ui.chip>

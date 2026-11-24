@@ -7,7 +7,7 @@
             <x-forms.input 
                 wire:model.live="query"
                 id="s"
-                input-name="s"
+                name="s"
                 type="search"
                 :value="get_search_query()"
                 placeholder="{!! __('Search', 'sleak') !!}"
@@ -65,7 +65,7 @@
                                 @if($result['excerpt'])
                                     <p class="text-secondary line-clamp-2">{!! $result['excerpt'] !!}</p>
                                 @else
-                                    <x-ui.link arrow="right" theme-color="primary">
+                                    <x-ui.link arrow="right" color="primary">
                                         {!! __('Read More', 'sleak') !!}
                                     </x-ui.link>
                                 @endif

@@ -20,7 +20,7 @@
     >
         @if (isset($item->icon) && $item->icon)
             @if ($item->size !== 'sm')
-                <x-ui.icon size="sm" type="boxed" theme="white" class="flex-none" aria-hidden="true">
+                <x-ui.icon size="sm" variant="soft" color="page" class="flex-none" aria-hidden="true">
                     @svg($item->icon)
                 </x-ui.icon>
             @else
@@ -51,7 +51,7 @@
                 x-on:keydown.enter.prevent="open = !open"
                 x-on:keydown.space.prevent="open = !open"
                 x-bind:class="isActive ? '{{ $item->toggleActiveClasses }}' : '{{ $item->toggleInactiveClasses }}'"
-                :type="$item->size === 'sm' ? 'boxed' : 'default'"
+                :variant="$item->size === 'sm' ? 'soft' : 'plain'"
                 :pill="true"
                 :size="$item->size === 'sm' ? '2xs' : 'sm'"
             >

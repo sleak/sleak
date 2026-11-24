@@ -54,6 +54,8 @@ class ImageCard extends ParityComponent
             ->match('hasLink')
                 ->case(true)->classes('group')->end()
                 ->end()
+            ->attr('data-press', 'true')->when('clickable')->end()
+            ->attr('data-press', 'true')->when('hasLink')->end()
             ->classes('rounded-default')->when('boxed')
             ->children([
                 Node::make('aspectOuter', tag: 'div')

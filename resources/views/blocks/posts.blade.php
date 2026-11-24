@@ -14,7 +14,7 @@
     <InnerBlocks template="{{ $block->template }}" templateLock="insert" class="space-y-compact flex-1" />
 
     <div class="hidden md:!inline-flex ml-auto">
-        <x-ui.button :link="['href' => '#']" theme-color="primary" arrow>
+        <x-ui.button :link="['href' => '#']" color="primary" arrow>
             {{ __('Read more', 'sleak') }}
         </x-ui.button>
     </div>

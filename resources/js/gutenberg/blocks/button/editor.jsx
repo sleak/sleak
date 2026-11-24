@@ -14,8 +14,8 @@ import { Icon as SvgIcon } from '@gutenberg/utilities/icons.jsx';
  */
 export default function Edit({ attributes, setAttributes }) {
     const {
-        themeType,
-        themeColor,
+        variant,
+        color,
         size,
         arrow,
         pill,
@@ -38,7 +38,7 @@ export default function Edit({ attributes, setAttributes }) {
         'brand-success': 'success',
         'brand-warning': 'warning',
         'brand-error': 'danger',
-        'text-primary': null,
+        'text-primary': 'neutral',
     };
     
     // Filter and map WordPress palette to button colors
@@ -63,12 +63,12 @@ export default function Edit({ attributes, setAttributes }) {
         // Find color match in our mapped palette
         const colorObj = buttonColorPalette.find(c => c.color === selectedColor);
 
-        return colorObj ? colorObj.slug : null; // Returns button color value or null for default
+        return colorObj ? colorObj.slug : 'neutral';
     };
 
     // Helper function to get color hex from button theme color value
     const getColorFromValue = (value) => {
-        if (!value) {
+        if (!value || value === 'neutral') {
             const text = buttonColorPalette.find(c => c.wpSlug === 'text-primary');
 
             return text ? text.color : null;
@@ -86,31 +86,27 @@ export default function Edit({ attributes, setAttributes }) {
             <InspectorControls>
                 <PanelBody title={__('Button Settings', 'sleak')} initialOpen={true}>
                     <SelectControl
-                        label={__('Theme Type', 'sleak')}
-                        value={themeType}
+                        label={__('Variant', 'sleak')}
+                        value={variant || 'solid'}
                         options={[
                             { label: __('Solid', 'sleak'), value: 'solid' },
-                            { label: __('Outline', 'sleak'), value: 'outline' }
+                            { label: __('Outline', 'sleak'), value: 'outline' },
+                            { label: __('Soft', 'sleak'), value: 'soft' },
+                            { label: __('Ghost', 'sleak'), value: 'ghost' },
                         ]}
-                        onChange={(value) => setAttributes({ themeType: value })}
+                        onChange={(value) => setAttributes({ variant: value })}
                     />
 
                     <div style={{ marginBottom: '1rem' }}>
                         <label className="components-base-control__label" style={{ display: 'block', marginBottom: '0.5rem' }}>
-                            {__('Theme Color', 'sleak')}
+                            {__('Color', 'sleak')}
                         </label>
-                        
+
                         <ColorPalette
-                            colors={buttonColorPalette.map(({ name, color }) => ({ name, color }))}
-                            value={getColorFromValue(themeColor)}
-                            onChange={(color) => {
-                                if (!color) {
-                                    // Explicitly set to null when cleared
-                                    setAttributes({ themeColor: null });
-                                } else {
-                                    const value = getColorValue(color);
-                                    setAttributes({ themeColor: value || null });
-                                }
+                            colors={buttonColorPalette.map(({ name, color: swatch }) => ({ name, color: swatch }))}
+                            value={getColorFromValue(color)}
+                            onChange={(swatch) => {
+                                setAttributes({ color: swatch ? getColorValue(swatch) : 'neutral' });
                             }}
                             clearable={true}
                         />
