@@ -17,8 +17,8 @@
 
     <x-organizers.section size="lg">
         <x-organizers.container size="wide">
-            <div class="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start lg:gap-large">
-                <aside class="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
+            <div class="lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start lg:gap-large">
+                <aside class="hidden rounded-large border border-border-subtle bg-page p-6 lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
                     @include('styleguide.sidebar', ['catalog' => $catalog])
                 </aside>
 
