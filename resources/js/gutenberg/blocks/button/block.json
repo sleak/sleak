@@ -25,7 +25,8 @@
         },
         "element": {
             "type": "string",
-            "default": "button"
+            "default": "button",
+            "enum": ["button", "a"]
         },
         "variant": {
             "type": "string",

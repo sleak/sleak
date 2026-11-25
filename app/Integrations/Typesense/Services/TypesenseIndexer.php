@@ -280,8 +280,14 @@ class TypesenseIndexer
         }
 
         // Check if post is published
-        if ($post->status !== 'publish') {
+        if ($post->post_status !== 'publish') {
             // If not published, delete from index instead
+            return $this->deletePost($postId);
+        }
+
+        $record = get_post($postId);
+
+        if ($record instanceof \WP_Post && $record->post_password !== '') {
             return $this->deletePost($postId);
         }
 

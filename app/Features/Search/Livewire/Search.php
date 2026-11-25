@@ -10,6 +10,7 @@ use Sleak\Query\PostQuery;
 use Sleak\Support\Slug;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 class Search extends Component
@@ -22,11 +23,13 @@ class Search extends Component
     /**
      * The current language code.
      */
+    #[Locked]
     public string $language = '';
 
     /**
      * Search results.
      */
+    #[Locked]
     public $results;
 
     /**

@@ -53,7 +53,13 @@ class PostSyncHooks
             return;
         }
 
-        if (wp_is_post_revision($postId)) {
+        if (wp_is_post_revision($postId) || $post->post_status === 'auto-draft') {
+            return;
+        }
+
+        $types = config('typesense.post_types', []);
+
+        if (! in_array($post->post_type, (array) $types, true)) {
             return;
         }
 
@@ -100,13 +106,19 @@ class PostSyncHooks
     public function onSetObjectTerms(int $objectId, array $terms, array $ttIds, string $taxonomy): void
     {
         // Only handle categories and tags taxonomies
-        if (!in_array($taxonomy, ['categories', 'tags'])) {
+        if (! in_array($taxonomy, ['category', 'post_tag'], true)) {
             return;
         }
 
-        // Check if this is a post
         $post = get_post($objectId);
-        if (!$post) {
+
+        if (! $post) {
+            return;
+        }
+
+        $types = config('typesense.post_types', []);
+
+        if (! in_array($post->post_type, (array) $types, true)) {
             return;
         }
 

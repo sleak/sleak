@@ -135,7 +135,7 @@ class Button extends ParityComponent
                 ->case('neutral', 'ghost')->classes('border border-transparent bg-transparent text-primary hover:bg-subtle focus-visible:outline-border-strong')->end()
                 ->end()
             ->attr('type')->from('type')->cast('string')->unless('link.href')->end()
-            ->attr('href')->from('link.href')->cast('string')->end()
+            ->attr('href')->from('link.href')->cast('url')->end()
             ->attr('title')->from('link.title')->cast('string')->end()
             ->attr('target')->from('link.target')->cast('string')->end()
             ->attr('rel')->from('link.rel')->cast('string')->end()

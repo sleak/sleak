@@ -124,7 +124,7 @@ class Link extends ParityComponent
                 ->case('xl', 'true')->classes('text-xl leading-7 gap-x-compact')->end()
                 ->case('xl', 'false')->classes('text-xl leading-7')->end()
                 ->end()
-            ->attr('href')->from('link.href')->cast('string')->end()
+            ->attr('href')->from('link.href')->cast('url')->end()
             ->attr('title')->from('link.title')->cast('string')->end()
             ->attr('target')->from('link.target')->cast('string')->end()
             ->attr('rel')->from('link.rel')->cast('string')->end()

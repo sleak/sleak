@@ -59,8 +59,6 @@ class FieldSvgPicker extends \acf_field
 
         $this->path_suffix = 'resources/svg';
 
-        $this->loadSvgs();
-
         parent::__construct();
     }
 
@@ -180,6 +178,7 @@ class FieldSvgPicker extends \acf_field
 
     public function input_admin_enqueue_scripts() // phpcs:ignore
     {
+        $this->loadSvgs();
 
         $url = $this->settings['url'] . '/app/Integrations/AdvancedCustomFields/FieldTypes/SvgPicker/';
         $version = $this->settings['version'];

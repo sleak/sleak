@@ -144,7 +144,7 @@ class Icon extends ParityComponent
                 ->case('plain', 'danger')->classes('text-brand-error-deep fill-brand-error focus-visible:outline-brand-error-deep')->end()
                 ->case('plain', 'neutral')->classes('text-current fill-current focus-visible:outline-border-strong')->end()
                 ->end()
-            ->attr('href')->from('link.href')->cast('string')->end()
+            ->attr('href')->from('link.href')->cast('url')->end()
             ->attr('title')->from('link.title')->cast('string')->end()
             ->attr('aria-label')->from('link.ariaLabel')->cast('string')->end()
             ->attr('target')->from('link.target')->cast('string')->end()

@@ -10,6 +10,7 @@ use Sleak\Query\PostQuery;
 use Sleak\Support\Slug;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
+use Livewire\Attributes\Locked;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
@@ -35,43 +36,51 @@ class AdvancedSearch extends Component
     /**
      * The current language code.
      */
+    #[Locked]
     public string $language = '';
 
     /**
      * Search result IDs (serializable).
      * Array of ['id' => int, 'type' => 'post'|'category']
      */
+    #[Locked]
     public array $resultIds = [];
 
     /**
      * Search result highlights keyed by "{type}_{id}".
      * Values: ['title' => string|null, 'excerpt' => string|null]
      */
+    #[Locked]
     public array $highlights = [];
 
     /**
-     * Items per page
+     * Items per page. The visitor cannot raise this.
      */
+    #[Locked]
     public int $perPage = 9;
 
     /**
      * Current page number
      */
+    #[Locked]
     public int $currentPage = 1;
 
     /**
      * Available category facets from Typesense.
      */
+    #[Locked]
     public array $facets = [];
 
     /**
      * Total number of results.
      */
+    #[Locked]
     public int $totalResults = 0;
 
     /**
      * Search time in milliseconds (from Typesense).
      */
+    #[Locked]
     public int $searchTimeMs = 0;
 
     /**
@@ -88,6 +97,10 @@ class AdvancedSearch extends Component
         if ($query !== null) {
             // Decode query slug back to readable text
             $this->query = Slug::denormalize($query);
+        }
+
+        if (! in_array($this->sort, ['relevance', 'newest', 'oldest'], true)) {
+            $this->sort = 'relevance';
         }
 
         // Perform search if query exists on mount
@@ -163,6 +176,10 @@ class AdvancedSearch extends Component
      */
     public function updatedSort()
     {
+        if (! in_array($this->sort, ['relevance', 'newest', 'oldest'], true)) {
+            $this->sort = 'relevance';
+        }
+
         $this->currentPage = 1;
 
         if (! empty($this->query)) {
@@ -421,7 +438,9 @@ class AdvancedSearch extends Component
             return [];
         }
 
-        return array_filter(array_map('trim', explode(',', $slugs)));
+        return array_slice(array_values(array_filter(array_map('trim', explode(',', $slugs)), function ($slug) {
+            return preg_match('/^[a-z0-9_-]+$/', $slug) === 1;
+        })), 0, 20);
     }
 
     /**
@@ -430,6 +449,28 @@ class AdvancedSearch extends Component
     protected function getCurrentLanguage(): string
     {
         return Polylang::language();
+    }
+
+    /**
+     * A result post is public when it is published, viewable, and has no password.
+     */
+    protected function isPublicPost(int $id): bool
+    {
+        $post = get_post($id);
+
+        if (! $post instanceof \WP_Post) {
+            return false;
+        }
+
+        if (get_post_status($post) !== 'publish') {
+            return false;
+        }
+
+        if (! is_post_type_viewable($post->post_type)) {
+            return false;
+        }
+
+        return $post->post_password === '';
     }
 
     /**
@@ -452,7 +493,7 @@ class AdvancedSearch extends Component
                 if ($term && ! is_wp_error($term)) {
                     $results[] = Category::hydrate($term);
                 }
-            } else {
+            } elseif ($this->isPublicPost($id)) {
                 $post = get_post($id);
 
                 if ($post) {

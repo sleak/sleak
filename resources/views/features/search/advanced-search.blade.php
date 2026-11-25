@@ -2,7 +2,7 @@
     <x-organizers.section theme-color="primary" vertical-align="center" size="lg">
         <x-organizers.container size="prose" vertical-spacing="relaxed" text-align="center">
             <x-ui.heading :level="1" size="heading-xl">
-                {!! sprintf(__('Search results for "%s"', 'sleak'), $query) !!}
+                {{ sprintf(__('Search results for "%s"', 'sleak'), $query) }}
             </x-ui.heading>
 
             <div class="max-w-2xl mx-auto">

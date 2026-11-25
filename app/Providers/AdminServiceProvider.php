@@ -25,9 +25,12 @@ class AdminServiceProvider extends SageServiceProvider
      */
     public function boot(): void
     {
-        
+        if (config('admin.disable_comments', false)) {
+            Cleanup::closeComments();
+        }
+
         // Only boot admin services in admin context (including login, password reset, etc.)
-        if (!is_admin() && !$this->isLoginPage()) {
+        if (! is_admin() && ! $this->isLoginPage()) {
             return;
         }
 

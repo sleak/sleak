@@ -33,7 +33,8 @@
         },
         "element": {
             "type": "string",
-            "default": "div"
+            "default": "div",
+            "enum": ["div", "a", "button"]
         },
         "variant": {
             "type": "string",
