@@ -76,6 +76,21 @@
                     </div>
                 </div>
 
+                <div class="space-y-default">
+                    <x-ui.heading :level="4" size="preamble">With icon</x-ui.heading>
+                    <div class="max-w-md">
+                        <x-forms.select
+                            name="select-country"
+                            leading-icon="globe-alt"
+                            placeholder="Choose a country"
+                            :options="[
+                                ['value' => 'se', 'label' => 'Sweden'],
+                                ['value' => 'no', 'label' => 'Norway'],
+                            ]"
+                        />
+                    </div>
+                </div>
+
                 <!-- Select States -->
                 <div class="space-y-default">
                     <x-ui.heading :level="4" size="preamble">Select States</x-ui.heading>

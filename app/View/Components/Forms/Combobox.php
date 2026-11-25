@@ -86,6 +86,13 @@ class Combobox extends Component
     public $buttonId = '';
 
     /**
+     * The leading icon component name.
+     *
+     * @var string|null
+     */
+    public $leadingIconComponent = null;
+
+    /**
      * Create the component instance.
      */
     public function __construct(
@@ -160,6 +167,13 @@ class Combobox extends Component
         public $value = null,
 
         /**
+         * The leading icon (heroicon name without the heroicon-o- prefix).
+         *
+         * @var string|null
+         */
+        public $leadingIcon = null,
+
+        /**
          * Additional wrapper classes.
          *
          * @var string|false
@@ -190,6 +204,7 @@ class Combobox extends Component
         $this->listId = $this->uniqueId . '-list';
         $this->inputId = $this->uniqueId . '-input';
         $this->buttonId = $this->uniqueId . '-button';
+        $this->leadingIconComponent = $this->leadingIcon ? 'heroicon-o-'.$this->leadingIcon : null;
 
         // Get initial selected option(s)
         $this->initialSelected = $this->getInitialSelected();

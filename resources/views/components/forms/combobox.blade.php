@@ -29,9 +29,13 @@
                 x-on:keydown.down.prevent="openWithKeyboard()"
                 x-bind:aria-expanded="isOpen || openedWithKeyboard"
             >
-                <span class="text-sm w-full font-regular text-start overflow-hidden text-ellipsis whitespace-nowrap" x-text="getDisplayText()"></span>
+                @if($leadingIconComponent)
+                    <x-dynamic-component :component="$leadingIconComponent" class="size-5 shrink-0 text-accent contrast-more:text-contrast" aria-hidden="true" />
+                @endif
 
-                <x-heroicon-o-chevron-down class="size-5 text-muted flex-shrink-0" aria-hidden="true" />
+                <span class="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap text-start text-sm font-regular" x-text="getDisplayText()"></span>
+
+                <x-heroicon-o-chevron-down class="size-5 shrink-0 text-accent contrast-more:text-contrast" aria-hidden="true" />
             </button>
 
             <input

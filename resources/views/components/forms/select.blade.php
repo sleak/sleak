@@ -14,6 +14,12 @@
 @endphp
 <div class="w-full">
     <div {!! $wrapperAttrHtml !!}>
+        @if($leadingIconComponent)
+            <div class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-accent contrast-more:text-contrast">
+                <x-dynamic-component :component="$leadingIconComponent" class="size-5" aria-hidden="true" />
+            </div>
+        @endif
+
         <select {{ $attributes->merge($attr) }}>
             @if($placeholder && !$multiple)
                 <option value="" disabled {{ $value === null || $value === '' ? 'selected' : '' }}>
@@ -40,7 +46,7 @@
         </select>
 
         @if(!$multiple)
-            <div class="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-muted contrast-more:text-contrast">
+            <div class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-accent contrast-more:text-contrast">
                 <x-heroicon-o-chevron-down class="size-5" aria-hidden="true" />
             </div>
         @endif

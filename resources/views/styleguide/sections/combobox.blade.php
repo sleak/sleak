@@ -182,6 +182,21 @@
                     </div>
                 </div>
 
+                <div class="space-y-default">
+                    <x-ui.heading :level="4" size="preamble">With icon</x-ui.heading>
+                    <div class="max-w-md">
+                        <x-forms.combobox
+                            name="combobox-office"
+                            leading-icon="building-office"
+                            placeholder="Choose an office"
+                            :options="[
+                                ['value' => 'stockholm', 'label' => 'Stockholm'],
+                                ['value' => 'oslo', 'label' => 'Oslo'],
+                            ]"
+                        />
+                    </div>
+                </div>
+
                 <!-- Combobox States -->
                 <div class="space-y-default">
                     <x-ui.heading :level="4" size="preamble">Combobox States</x-ui.heading>
