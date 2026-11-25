@@ -23,12 +23,12 @@
         tabindex="-1"
         role="dialog"
         aria-modal="true"
-        @if($title)
+        @if($title || isset($header))
             aria-labelledby="{{ $titleId }}"
         @elseif($attributes->get('aria-label'))
             aria-label="{{ $attributes->get('aria-label') }}"
         @endif
-        class="z-90 fixed inset-0 flex items-center justify-center overflow-y-auto overflow-x-hidden bg-dialog-overlay p-4 will-change-auto lg:p-8"
+        class="z-100 fixed inset-0 flex items-center justify-center overflow-y-auto overflow-x-hidden bg-dialog-overlay p-4 will-change-auto lg:p-8"
     >
         <div
             x-cloak

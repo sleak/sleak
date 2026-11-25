@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/container",
     "version": "0.1.0",
-    "title": "Behållare",
+    "title": "Container",
     "category": "sleak",
     "icon": "align-center",
-    "description": "Ett behållarblock.",
+    "description": "A container block.",
     "example": [],
     "supports": {
         "html": false

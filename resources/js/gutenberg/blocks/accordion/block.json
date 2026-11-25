@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/accordion",
     "version": "0.1.0",
-    "title": "Dragspel",
+    "title": "Accordion",
     "category": "sleak",
     "icon": "editor-ul",
-    "description": "Ett block för att visa dragspelsobjekt.",
+    "description": "A block for showing accordion items.",
     "example": [],
     "supports": {
         "html": false

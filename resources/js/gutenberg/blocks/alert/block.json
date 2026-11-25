@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/alert",
     "version": "0.1.0",
-    "title": "Notifikation",
+    "title": "Alert",
     "category": "sleak",
     "icon": "megaphone",
-    "description": "Ett block för att visa en notifikation.",
+    "description": "A block for showing an alert.",
     "example": [],
     "supports": {
         "html": false

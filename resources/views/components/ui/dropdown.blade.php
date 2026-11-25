@@ -75,7 +75,7 @@
                                     </span>
                                 @endif
 
-                                <span>{!! $item['label'] !!}</span>
+                                <span>{{ $item['label'] }}</span>
                             </a>
                         </li>
                     @endforeach

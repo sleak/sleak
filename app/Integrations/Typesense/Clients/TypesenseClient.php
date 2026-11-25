@@ -22,13 +22,15 @@ class TypesenseClient
         }
 
         $this->client = new OfficialClient([
-            'api_key' => $config['api_key'] ?? 'xyz',
+            'api_key' => (string) ($config['api_key'] ?? ''),
             'nodes' => [[
                 'host' => $config['host'] ?? 'localhost',
                 'port' => (string) ($config['port'] ?? '8108'),
                 'protocol' => $config['protocol'] ?? 'http',
             ]],
-            'connection_timeout_seconds' => $config['timeout'] ?? 30,
+            'connection_timeout_seconds' => $config['connection_timeout_seconds']
+                ?? $config['search_timeout']
+                ?? 2,
         ]);
     }
 

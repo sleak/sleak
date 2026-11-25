@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/plain-card",
     "version": "0.1.0",
-    "title": "Enkelt kort",
+    "title": "Plain card",
     "category": "sleak",
     "icon": "index-card",
-    "description": "Ett enkelt kortblock med tema- och utfyllnadsalternativ.",
+    "description": "A plain card with theme and padding options.",
     "supports": {
         "html": false,
         "align": false

@@ -141,6 +141,8 @@ class Button extends ParityComponent
             ->attr('rel')->from('link.rel')->cast('string')->end()
             ->attr('download')->from('link.download')->cast('string')->end()
             ->attr('@click')->from('link.panel')->cast('panelOpen')->end()
+            ->attr('aria-haspopup')->from('link.ariaHaspopup')->cast('string')->end()
+            ->attr('aria-controls')->from('link.ariaControls')->cast('string')->end()
             ->attr('data-arrow')->from('arrow')->cast('bool')->end()
             ->attr('data-press', 'true')->end()
             ->children([

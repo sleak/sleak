@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/button",
     "version": "0.1.0",
-    "title": "Knapp",
+    "title": "Button",
     "category": "sleak",
     "icon": "button",
-    "description": "Ett knappblock.",
+    "description": "A button block.",
     "example": [],
     "supports": {
         "html": false

@@ -31,7 +31,7 @@
         @endif
 
         <a {!! $item->linkAttributesHtml ?? '' !!}>
-            {!! $item->label ?? $item->title ?? '' !!}
+            {{ $item->label ?? $item->title ?? '' }}
         </a>
 
         @if (! $item->hasChildren)

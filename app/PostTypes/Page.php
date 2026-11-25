@@ -53,7 +53,7 @@ class Page extends PostEntity
      */
     public function hasPageHeader(): bool
     {
-        return !$this->fields->hide_page_header ?? false;
+        return ! ($this->fields->hide_page_header ?? false);
     }
 }
 

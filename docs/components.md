@@ -14,6 +14,8 @@ The public controls share one vocabulary. Surfaces keep a separate tint.
 
 There are no aliases for the old names. Gutenberg blocks store `variant` and `color` directly.
 
+Presentational components use `compose()`. Form controls stay on the constructor, because Parity reserves `$name` and a field needs that prop. Textarea is the reference for the Field contract.
+
 ## Field and control
 
 `<x-forms.field>` owns the label, hint, error, `for` / `id`, `aria-describedby`, `aria-invalid`, and the required or optional marker. When `error` is null it reads Laravel `$errors` for `name`.

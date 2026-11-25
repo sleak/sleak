@@ -18,17 +18,19 @@ export function drawer() {
             const ref = this.$el.dataset.ref;
 
             if (ref) {
-                const open = () => {
+                this._openDrawer = () => {
                     this.open = true;
                 };
 
-                window.addEventListener(`open-drawer-${ref}`, open);
-                this.$el.addEventListener(`open-drawer-${ref}`, open);
+                window.addEventListener(`open-drawer-${ref}`, this._openDrawer);
+                this.$el.addEventListener(`open-drawer-${ref}`, this._openDrawer);
             }
 
-            window.addEventListener('close-all-drawers', () => {
+            this._closeAllDrawers = () => {
                 this.open = false;
-            });
+            };
+
+            window.addEventListener('close-all-drawers', this._closeAllDrawers);
 
             this.$watch('open', (isOpen) => {
                 if (ref) {
@@ -64,6 +66,19 @@ export function drawer() {
                     panel?.focus();
                 }, 100);
             });
+        },
+
+        destroy() {
+            const ref = this.$el.dataset.ref;
+
+            if (ref && this._openDrawer) {
+                window.removeEventListener(`open-drawer-${ref}`, this._openDrawer);
+                this.$el.removeEventListener(`open-drawer-${ref}`, this._openDrawer);
+            }
+
+            if (this._closeAllDrawers) {
+                window.removeEventListener('close-all-drawers', this._closeAllDrawers);
+            }
         },
 
         get transitionClasses() {

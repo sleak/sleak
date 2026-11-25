@@ -1,8 +1,10 @@
 /* Semantic roles.
-   Color roles rebind in .dark. Accent, type, radius, and component roles
-   point at those colors or at primitives and follow automatically. */
+   Light colors live on :root and on a .default panel inside .dark.
+   Dark colors live on .dark, and on html.dark .default so that panel stays with the page.
+   Accent, type, radius, and component roles point at those colors or at primitives. */
 
-:root {
+:root,
+.dark .default {
     /* Accent is brand primary, and it is the focus ring. */
     --accent: var(--brand-primary);
     --focus-ring: var(--accent);
@@ -261,7 +263,8 @@
     color-scheme: light;
 }
 
-.dark {
+.dark,
+html.dark .default {
     /* Surface colors for the page, panels, and fills. */
     --page: var(--palette-zinc-950);
     --surface: var(--palette-zinc-900);
@@ -280,9 +283,9 @@
     --contrast: var(--palette-white);
 
     /* Border, disabled state, shadow, and scrim. */
-    --border-subtle: var(--palette-zinc-200);
-    --border-default: var(--palette-zinc-300);
-    --border-strong: var(--palette-zinc-400);
+    --border-subtle: var(--palette-zinc-800);
+    --border-default: var(--palette-zinc-700);
+    --border-strong: var(--palette-zinc-600);
     --disabled-bg: var(--palette-zinc-800);
     --disabled-text: var(--palette-zinc-500);
     --shadow-color: var(--palette-black);
@@ -337,152 +340,6 @@
     --button-default-solid-hover-bg: var(--text-secondary);
     --button-default-outline-text: var(--text-primary);
     --button-default-outline-border: var(--text-primary);
-    --button-default-outline-hover-bg: color-mix(in oklch, var(--text-secondary) 20%, transparent);
-
-    color: var(--text-secondary);
-    color-scheme: dark;
-}
-
-/* A .default panel inside a dark region uses the light palette.
-   html.dark .default is more specific, so the panel stays dark with the page. */
-.dark .default {
-    --page: var(--palette-white);
-    --surface: var(--palette-zinc-50);
-    --subtle: var(--palette-zinc-100);
-    --muted: var(--palette-zinc-200);
-    --inverse: var(--palette-zinc-900);
-
-    --text-primary: var(--palette-zinc-900);
-    --text-secondary: var(--palette-zinc-700);
-    --text-muted: var(--palette-zinc-500);
-    --text-faint: var(--palette-zinc-300);
-    --text-inverse: var(--palette-white);
-    --on-brand: var(--palette-white);
-    --on-inverse: var(--palette-white);
-    --contrast: var(--palette-black);
-
-    --border-subtle: var(--palette-zinc-200);
-    --border-default: var(--palette-zinc-300);
-    --border-strong: var(--palette-zinc-400);
-    --disabled-bg: var(--palette-zinc-100);
-    --disabled-text: var(--palette-zinc-400);
-    --shadow-color: var(--palette-zinc-900);
-    --scrim: color-mix(in oklch, var(--palette-black) 35%, transparent);
-
-    --brand-primary-faint: var(--palette-fuchsia-50);
-    --brand-primary-subtle: var(--palette-fuchsia-100);
-    --brand-primary: var(--palette-fuchsia-500);
-    --brand-primary-deep: var(--palette-fuchsia-800);
-    --brand-primary-darker: var(--palette-fuchsia-900);
-
-    --brand-secondary-faint: var(--palette-sky-50);
-    --brand-secondary-subtle: var(--palette-sky-100);
-    --brand-secondary: var(--palette-sky-500);
-    --brand-secondary-deep: var(--palette-sky-800);
-    --brand-secondary-darker: var(--palette-sky-900);
-
-    --brand-success-faint: var(--palette-green-50);
-    --brand-success-subtle: var(--palette-green-100);
-    --brand-success: var(--palette-green-500);
-    --brand-success-deep: var(--palette-green-800);
-    --brand-success-darker: var(--palette-green-900);
-
-    --brand-warning-faint: var(--palette-orange-50);
-    --brand-warning-subtle: var(--palette-orange-100);
-    --brand-warning: var(--palette-orange-500);
-    --brand-warning-deep: var(--palette-orange-800);
-    --brand-warning-darker: var(--palette-orange-900);
-
-    --brand-info-faint: var(--palette-blue-50);
-    --brand-info-subtle: var(--palette-blue-100);
-    --brand-info: var(--palette-blue-500);
-    --brand-info-deep: var(--palette-blue-800);
-    --brand-info-darker: var(--palette-blue-900);
-
-    --brand-error-faint: var(--palette-red-50);
-    --brand-error-subtle: var(--palette-red-100);
-    --brand-error: var(--palette-red-500);
-    --brand-error-deep: var(--palette-red-800);
-    --brand-error-darker: var(--palette-red-900);
-
-    --button-default-solid-bg: var(--inverse);
-    --button-default-solid-text: var(--on-inverse);
-    --button-default-solid-border: var(--inverse);
-    --button-default-solid-hover-bg: var(--text-secondary);
-    --button-default-outline-text: var(--text-secondary);
-    --button-default-outline-border: var(--text-secondary);
-    --button-default-outline-hover-bg: color-mix(in oklch, var(--text-secondary) 20%, transparent);
-
-    color: var(--text-secondary);
-    color-scheme: light;
-}
-
-html.dark .default {
-    --page: var(--palette-zinc-950);
-    --surface: var(--palette-zinc-900);
-    --subtle: var(--palette-zinc-800);
-    --muted: var(--palette-zinc-700);
-    --inverse: var(--palette-zinc-100);
-
-    --text-primary: var(--palette-zinc-100);
-    --text-secondary: var(--palette-zinc-300);
-    --text-muted: var(--palette-zinc-400);
-    --text-faint: var(--palette-zinc-600);
-    --text-inverse: var(--palette-zinc-950);
-    --on-brand: var(--palette-white);
-    --on-inverse: var(--palette-black);
-    --contrast: var(--palette-white);
-
-    --border-subtle: var(--palette-zinc-200);
-    --border-default: var(--palette-zinc-300);
-    --border-strong: var(--palette-zinc-400);
-    --disabled-bg: var(--palette-zinc-800);
-    --disabled-text: var(--palette-zinc-500);
-    --shadow-color: var(--palette-black);
-    --scrim: color-mix(in oklch, var(--palette-white) 35%, transparent);
-
-    --brand-primary-faint: var(--palette-fuchsia-950);
-    --brand-primary-subtle: var(--palette-fuchsia-900);
-    --brand-primary: var(--palette-fuchsia-300);
-    --brand-primary-deep: var(--palette-fuchsia-100);
-    --brand-primary-darker: var(--palette-fuchsia-50);
-
-    --brand-secondary-faint: var(--palette-sky-950);
-    --brand-secondary-subtle: var(--palette-sky-950);
-    --brand-secondary: var(--palette-sky-300);
-    --brand-secondary-deep: var(--palette-sky-100);
-    --brand-secondary-darker: var(--palette-sky-50);
-
-    --brand-success-faint: var(--palette-green-950);
-    --brand-success-subtle: var(--palette-green-950);
-    --brand-success: var(--palette-green-400);
-    --brand-success-deep: var(--palette-green-100);
-    --brand-success-darker: var(--palette-green-100);
-
-    --brand-warning-faint: var(--palette-orange-950);
-    --brand-warning-subtle: var(--palette-orange-950);
-    --brand-warning: var(--palette-orange-300);
-    --brand-warning-deep: var(--palette-orange-100);
-    --brand-warning-darker: var(--palette-orange-100);
-
-    --brand-info-faint: var(--palette-blue-950);
-    --brand-info-subtle: var(--palette-blue-950);
-    --brand-info: var(--palette-blue-300);
-    --brand-info-deep: var(--palette-blue-100);
-    --brand-info-darker: var(--palette-blue-50);
-
-    --brand-error-faint: var(--palette-red-950);
-    --brand-error-subtle: var(--palette-red-950);
-    --brand-error: var(--palette-red-300);
-    --brand-error-deep: var(--palette-red-100);
-    --brand-error-darker: var(--palette-red-50);
-
-    --button-default-solid-bg: var(--inverse);
-    --button-default-solid-text: var(--on-inverse);
-    --button-default-solid-border: var(--inverse);
-    --button-default-solid-hover-bg: var(--text-secondary);
-    --button-default-outline-text: var(--text-secondary);
-    --button-default-outline-border: var(--text-secondary);
     --button-default-outline-hover-bg: color-mix(in oklch, var(--text-secondary) 20%, transparent);
 
     color: var(--text-secondary);

@@ -179,6 +179,32 @@ class Polylang
     }
 
     /**
+     * Language code for the current request.
+     *
+     * Polylang when it is active. Otherwise the configured Typesense language,
+     * then the site locale. Never a hardcoded language.
+     */
+    public static function language(): string
+    {
+        $current = self::currentLanguage();
+
+        if (is_string($current) && $current !== '') {
+            return $current;
+        }
+
+        $configured = function_exists('config') ? config('typesense.default_language') : null;
+
+        if (is_string($configured) && $configured !== '') {
+            return $configured;
+        }
+
+        $locale = function_exists('determine_locale') ? determine_locale() : 'en_US';
+        $code = strtolower(substr((string) $locale, 0, 2));
+
+        return $code !== '' ? $code : 'en';
+    }
+
+    /**
      * Get the default language code
      *
      * @return string|null Language code or null if not set

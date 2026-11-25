@@ -48,7 +48,7 @@ class CheckButton extends Component
         public $color = 'neutral',
 
         /**
-         * Visual weight: solid, outline, or dark.
+         * Visual weight: solid or outline.
          *
          * @var string
          */
@@ -95,7 +95,18 @@ class CheckButton extends Component
          * @var string
          */
         public $class = false,
+
+        /**
+         * Whether the control is disabled.
+         *
+         * @var bool
+         */
+        public $disabled = false,
     ) {
+        if ($this->variant === 'dark') {
+            $this->variant = 'solid';
+        }
+
         $this->attr = $this->buildAttributes();
         $this->buttonAttr = $this->buildButtonAttributes();
     }
@@ -134,6 +145,10 @@ class CheckButton extends Component
             $attr->add('checked', 'checked');
         }
 
+        if ($this->disabled) {
+            $attr->add('disabled', 'disabled');
+        }
+
         return $attr->toArray();
     }
 
@@ -143,6 +158,10 @@ class CheckButton extends Component
 
         // Base button classes
         $buttonClasses->apply('relative inline-flex items-center gap-compact justify-center rounded-pill font-medium transition-colors duration-150 cursor-pointer peer-focus:outline-2 peer-focus:outline-offset-2 peer-focus-visible:underline peer-focus-visible:underline-offset-4 peer-hover:underline peer-hover:underline-offset-4');
+
+        if ($this->disabled) {
+            $buttonClasses->apply('opacity-50 cursor-not-allowed');
+        }
 
         // Size variants
         switch ($this->size) {
@@ -163,61 +182,40 @@ class CheckButton extends Component
 
             switch ($this->color) {
                 case 'primary':
-                    $buttonClasses->apply('bg-brand-primary-subtle text-contrast peer-checked:bg-brand-primary-deep peer-checked:text-on-inverse peer-focus:outline-brand-primary-deep');
+                    $buttonClasses->apply('bg-brand-primary-subtle text-contrast peer-checked:bg-brand-primary-deep peer-checked:text-on-brand peer-focus:outline-brand-primary-deep');
                     break;
                 case 'secondary':
-                    $buttonClasses->apply('bg-brand-secondary-subtle text-contrast peer-checked:bg-brand-secondary-deep peer-checked:text-on-inverse peer-focus:outline-brand-secondary-deep');
+                    $buttonClasses->apply('bg-brand-secondary-subtle text-contrast peer-checked:bg-brand-secondary-deep peer-checked:text-on-brand peer-focus:outline-brand-secondary-deep');
                     break;
                 case 'success':
-                    $buttonClasses->apply('bg-brand-success-subtle text-contrast peer-checked:bg-brand-success-deep peer-checked:text-on-inverse peer-focus:outline-brand-success-deep');
+                    $buttonClasses->apply('bg-brand-success-subtle text-contrast peer-checked:bg-brand-success-deep peer-checked:text-on-brand peer-focus:outline-brand-success-deep');
                     break;
                 case 'danger':
-                    $buttonClasses->apply('bg-brand-error-subtle text-contrast peer-checked:bg-brand-error-deep peer-checked:text-on-inverse peer-focus:outline-brand-error-deep');
+                    $buttonClasses->apply('bg-brand-error-subtle text-contrast peer-checked:bg-brand-error-deep peer-checked:text-on-brand peer-focus:outline-brand-error-deep');
                     break;
                 case 'warning':
-                    $buttonClasses->apply('bg-brand-warning-subtle text-contrast peer-checked:bg-brand-warning-deep peer-checked:text-on-inverse peer-focus:outline-brand-warning-deep');
+                    $buttonClasses->apply('bg-brand-warning-subtle text-contrast peer-checked:bg-brand-warning-deep peer-checked:text-on-brand peer-focus:outline-brand-warning-deep');
                     break;
                 default:
                     $buttonClasses->apply('bg-muted text-contrast peer-checked:bg-inverse peer-checked:text-on-inverse peer-focus:outline-border-strong');
                     break;
             }
-        } elseif ($this->variant === 'dark') {
-            switch ($this->color) {
-                case 'primary':
-                    $buttonClasses->apply('bg-brand-primary-darker text-brand-primary-subtle peer-checked:bg-brand-primary-darker peer-checked:text-on-inverse peer-focus:outline-brand-primary-deep');
-                    break;
-                case 'secondary':
-                    $buttonClasses->apply('bg-brand-secondary-darker text-brand-secondary-subtle peer-checked:bg-brand-secondary-darker peer-checked:text-on-inverse peer-focus:outline-brand-secondary-deep');
-                    break;
-                case 'success':
-                    $buttonClasses->apply('bg-brand-success-darker text-brand-success-subtle peer-checked:bg-brand-success-darker peer-checked:text-on-inverse peer-focus:outline-brand-success-deep');
-                    break;
-                case 'danger':
-                    $buttonClasses->apply('bg-brand-error-darker text-brand-error-subtle peer-checked:bg-brand-error-darker peer-checked:text-on-inverse peer-focus:outline-brand-error-deep');
-                    break;
-                case 'warning':
-                    $buttonClasses->apply('bg-brand-warning-darker text-brand-warning-subtle peer-checked:bg-brand-warning-darker peer-checked:text-on-inverse peer-focus:outline-brand-warning-deep');
-                    break;
-                default:
-                    $buttonClasses->apply('bg-inverse text-faint peer-checked:bg-inverse peer-checked:text-on-inverse peer-focus:outline-border-strong');
-                    break;
-            }
         } else {
             switch ($this->color) {
                 case 'primary':
-                    $buttonClasses->apply('border-2 border-brand-primary-deep text-brand-primary-deep bg-transparent peer-checked:bg-brand-primary-deep peer-checked:text-on-inverse peer-checked:border-brand-primary-deep peer-focus:outline-brand-primary-deep');
+                    $buttonClasses->apply('border-2 border-brand-primary-deep text-brand-primary-deep bg-transparent peer-checked:bg-brand-primary-deep peer-checked:text-on-brand peer-checked:border-brand-primary-deep peer-focus:outline-brand-primary-deep');
                     break;
                 case 'secondary':
-                    $buttonClasses->apply('border-2 border-brand-secondary-deep text-brand-secondary-deep bg-transparent peer-checked:bg-brand-secondary-deep peer-checked:text-on-inverse peer-checked:border-brand-secondary-deep peer-focus:outline-brand-secondary-deep');
+                    $buttonClasses->apply('border-2 border-brand-secondary-deep text-brand-secondary-deep bg-transparent peer-checked:bg-brand-secondary-deep peer-checked:text-on-brand peer-checked:border-brand-secondary-deep peer-focus:outline-brand-secondary-deep');
                     break;
                 case 'success':
-                    $buttonClasses->apply('border-2 border-brand-success-deep text-brand-success-deep bg-transparent peer-checked:bg-brand-success-deep peer-checked:text-on-inverse peer-checked:border-brand-success-deep peer-focus:outline-brand-success-deep');
+                    $buttonClasses->apply('border-2 border-brand-success-deep text-brand-success-deep bg-transparent peer-checked:bg-brand-success-deep peer-checked:text-on-brand peer-checked:border-brand-success-deep peer-focus:outline-brand-success-deep');
                     break;
                 case 'danger':
-                    $buttonClasses->apply('border-2 border-brand-error-deep text-brand-error-deep bg-transparent peer-checked:bg-brand-error-deep peer-checked:text-on-inverse peer-checked:border-brand-error-deep peer-focus:outline-brand-error-deep');
+                    $buttonClasses->apply('border-2 border-brand-error-deep text-brand-error-deep bg-transparent peer-checked:bg-brand-error-deep peer-checked:text-on-brand peer-checked:border-brand-error-deep peer-focus:outline-brand-error-deep');
                     break;
                 case 'warning':
-                    $buttonClasses->apply('border-2 border-brand-warning-deep text-brand-warning-deep bg-transparent peer-checked:bg-brand-warning-deep peer-checked:text-on-inverse peer-checked:border-brand-warning-deep peer-focus:outline-brand-warning-deep');
+                    $buttonClasses->apply('border-2 border-brand-warning-deep text-brand-warning-deep bg-transparent peer-checked:bg-brand-warning-deep peer-checked:text-on-brand peer-checked:border-brand-warning-deep peer-focus:outline-brand-warning-deep');
                     break;
                 default:
                     $buttonClasses->apply('border-2 border-border-strong text-secondary bg-transparent peer-checked:bg-inverse peer-checked:text-on-inverse peer-checked:border-border-strong peer-focus:outline-border-strong');

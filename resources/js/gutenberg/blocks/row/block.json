@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/row",
     "version": "0.1.0",
-    "title": "Rad",
+    "title": "Row",
     "category": "sleak",
     "icon": "columns",
-    "description": "Horisontell layout för innehållsblock.",
+    "description": "Horizontal layout for content blocks.",
     "example": [],
     "supports": {
         "html": false

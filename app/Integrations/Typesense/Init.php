@@ -19,7 +19,11 @@ class Init extends BaseServiceProvider
      */
     protected function isEnabled(): bool
     {
-        return (bool) config('typesense.enabled', false);
+        if (! config('typesense.enabled', false)) {
+            return false;
+        }
+
+        return trim((string) config('typesense.api_key', '')) !== '';
     }
 
     /**
@@ -37,12 +41,18 @@ class Init extends BaseServiceProvider
         // Register TypesenseClient as singleton with config from config file
         $this->app->singleton(TypesenseClient::class, function ($app) {
             $config = config('typesense', []);
+            $config['connection_timeout_seconds'] = (int) ($config['search_timeout'] ?? 2);
 
             return new TypesenseClient($config);
         });
 
-        // Register TypesenseIndexer as singleton
-        $this->app->singleton(TypesenseIndexer::class);
+        // Indexing keeps the long timeout. Front-end search uses the short one.
+        $this->app->singleton(TypesenseIndexer::class, function ($app) {
+            $config = config('typesense', []);
+            $config['connection_timeout_seconds'] = (int) ($config['timeout'] ?? 30);
+
+            return new TypesenseIndexer(new TypesenseClient($config));
+        });
 
         // Register TypesenseSearchService as singleton
         $this->app->singleton(TypesenseSearchService::class);

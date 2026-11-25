@@ -76,10 +76,6 @@ class Init extends BaseServiceProvider
             return;
         }
 
-        if (! is_admin()) {
-            return;
-        }
-
         add_action('acf/include_field_types', function () {
             $svgPicker = $this->app->make(SvgPicker::class);
             $this->app->make(FieldSvgPicker::class, ['settings' => $svgPicker->settings]);

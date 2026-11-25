@@ -24,8 +24,16 @@ return [
     */
 
     'search' => [
+        'en' => 'search',
         'sv' => 'search.sv',
         'seo' => [
+            'en' => [
+                'title' => 'Search',
+                'description' => 'Search the site',
+                'meta' => [
+                    'robots' => 'noindex follow',
+                ],
+            ],
             'sv' => [
                 'title' => 'Sök',
                 'description' => 'Sök efter innehåll på webbplatsen',
@@ -37,8 +45,13 @@ return [
     ],
 
     'styleguide' => [
+        'en' => 'styleguide',
         'sv' => 'styleguide',
         'seo' => [
+            'en' => [
+                'title' => 'Style guide',
+                'description' => 'Style guide for the site',
+            ],
             'sv' => [
                 'title' => 'Stilguide',
                 'description' => 'Stilguide för webbplatsen',

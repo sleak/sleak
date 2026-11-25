@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-11-25T13:57:34+00:00",
+    "generatedAt": "2026-11-25T15:00:36+00:00",
     "schemaVersion": "1.0",
     "components": {
         "accordion": {
@@ -820,12 +820,6 @@
                     "required": false
                 },
                 {
-                    "name": "style",
-                    "type": "mixed",
-                    "default": null,
-                    "required": false
-                },
-                {
                     "name": "isInteractive",
                     "type": "mixed",
                     "default": false,
@@ -1190,12 +1184,6 @@
                     "name": "align",
                     "type": "mixed",
                     "default": "full",
-                    "required": false
-                },
-                {
-                    "name": "style",
-                    "type": "mixed",
-                    "default": null,
                     "required": false
                 }
             ]

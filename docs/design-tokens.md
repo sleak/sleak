@@ -18,10 +18,10 @@ Type roles set size and line height for content: `caption`, `interface`, `body`,
 
 Buttons, fields, links, badges, menus, and other chrome use the primitive steps `text-xs` through `text-9xl`. A component size does not point at `body` or `interface`. `text-primary` and `text-secondary` are colors, not sizes.
 
-Containers and half containers use `prose`, `content`, `page`, and `wide`. Those roles live in `semantic.css` and point at primitive steps: prose is 3xl, content is 5xl, page is 7xl, and wide is 8xl. Half widths are half of the same roles. Padding, margin, and sizing stay on steps 0–12. Vertical spacing, gap, and stack spacing use `none`, `subtle`, `compact`, `default`, `relaxed`, and `large`.
+Containers and half containers use `prose`, `content`, `page`, and `wide`. Those roles live in `semantic.css` and point at primitive steps: prose is 3xl (46rem), content is 6xl (75rem), page is 8xl (85rem), and wide is 9xl (90rem). `theme.json` uses the content width as `contentSize` and the wide width as `wideSize`. Half widths are half of the same roles. Padding, margin, and sizing stay on steps 0–12. Vertical spacing, gap, and stack spacing use `none`, `subtle`, `compact`, `default`, `relaxed`, and `large`.
 
 ## Where they live
 
 - `resources/css/theme/_primitives.css` — palette, the container step scale, the `--text-xs` to `--text-9xl` scale, and the radius scale. `:root` is at the top. These values do not change between light and dark.
-- `resources/css/theme/_semantic.css` — role bindings. `:root` is at the top. `.dark` rebinds the color roles. `@theme inline` points each utility at the role (`--color-page: var(--page)`), so there is no `--token-` prefix.
+- `resources/css/theme/_semantic.css` — role bindings. Light color roles are on `:root` and `.dark .default`. Dark color roles are on `.dark` and `html.dark .default`. `@theme inline` points each utility at the role (`--color-page: var(--page)`), so there is no `--token-` prefix. The editor palette in `theme.json` repeats the light role colors as concrete values, because the color picker cannot read `var(--…)`.
 - `theme.json` — the editor palette and the semantic font sizes. Block color pickers read it with `useSettings('color.palette')`. A block that stores a variant name (`primary`, `gray`) maps that name to a palette slug in its editor.

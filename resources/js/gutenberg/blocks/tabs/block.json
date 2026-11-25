@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/tabs",
     "version": "0.1.0",
-    "title": "Flikar",
+    "title": "Tabs",
     "category": "sleak",
     "icon": "table-row-before",
-    "description": "Ett block för att visa flikar med innehåll.",
+    "description": "A block for showing tabs of content.",
     "example": [],
     "supports": {
         "html": false,

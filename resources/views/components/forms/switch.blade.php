@@ -31,7 +31,7 @@
         @if ($isInvalid) aria-invalid="true" @endif
     />
     
-    <span data-switch-track class="{{ $trackClasses }}">
+    <span data-switch-track class="{{ $trackClasses }} peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
         <span data-switch-thumb class="absolute top-0.5 left-0.5 h-6 w-8 rounded-pill bg-page shadow-sm"></span>
     </span>
 

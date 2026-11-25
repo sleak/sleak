@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/accordion-item",
     "version": "0.1.0",
-    "title": "Dragspelsobjekt",
+    "title": "Accordion item",
     "category": "sleak",
     "icon": "editor-ul",
-    "description": "Ett enda dragspelsobjekt.",
+    "description": "A single accordion item.",
     "example": [],
     "supports": {
         "html": false

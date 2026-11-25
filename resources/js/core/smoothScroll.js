@@ -157,10 +157,9 @@ export function initSmoothScroll(root = document) {
         // Add shake class
         element.classList.add('animate-shake');
         
-        // Remove shake class after animation completes (0.5s)
         setTimeout(() => {
             element.classList.remove('animate-shake');
-        }, 500);
+        }, 1500);
     }
 
     /**
@@ -189,7 +188,8 @@ export function initSmoothScroll(root = document) {
 
         // Find target element
         const targetId = decodeURIComponent(hashValue);
-        const target = document.getElementById(targetId) || document.querySelector(`[name="${targetId}"]`);
+        const escapedName = window.CSS && typeof CSS.escape === 'function' ? CSS.escape(targetId) : targetId.replace(/["\\]/g, '');
+        const target = document.getElementById(targetId) || document.querySelector(`[name="${escapedName}"]`);
 
         if (!target) {
             return false;
@@ -204,8 +204,12 @@ export function initSmoothScroll(root = document) {
             }
         }
 
-        // Smooth scroll to target
-        smoothScrollTo(target, offset);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo(0, Math.max(0, top));
+        } else {
+            smoothScrollTo(target, offset);
+        }
 
         // Focus management for accessibility
         target.setAttribute('tabindex', '-1');

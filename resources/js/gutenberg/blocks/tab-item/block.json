@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/tab-item",
     "version": "0.1.0",
-    "title": "Flikobjekt",
+    "title": "Tab item",
     "category": "sleak",
     "icon": "table-row-before",
-    "description": "Ett enda flikobjekt med innehåll.",
+    "description": "A single tab item with content.",
     "example": [],
     "supports": {
         "html": false

@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/half-container",
     "version": "0.1.0",
-    "title": "Halvt behållarblock",
+    "title": "Half container",
     "category": "sleak",
     "icon": "align-center",
-    "description": "Ett halvt behållarblock.",
+    "description": "A half-width container block.",
     "parent": ["sleak/grid-column"],
     "example": [],
     "supports": {

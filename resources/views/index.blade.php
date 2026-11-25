@@ -8,7 +8,7 @@
             @noposts
                 <x-ui.alert type="warning">
                     {!! __('Sorry, no results were found.', 'sleak') !!}
-                </x-alert>
+                </x-ui.alert>
             @endnoposts
 
             @posts

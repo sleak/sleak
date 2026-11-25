@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/icon",
     "version": "0.1.0",
-    "title": "Ikon",
+    "title": "Icon",
     "category": "sleak",
     "icon": "star-filled",
-    "description": "Ett ikonblock.",
+    "description": "An icon block.",
     "example": [],
     "supports": {
         "html": false

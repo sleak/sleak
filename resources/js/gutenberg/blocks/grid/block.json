@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/grid",
     "version": "0.1.0",
-    "title": "Rutnät",
+    "title": "Grid",
     "category": "sleak",
     "icon": "layout",
-    "description": "Ett rutnätsblock.",
+    "description": "A grid block.",
     "example": [],
     "supports": {
         "html": false

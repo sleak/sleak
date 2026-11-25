@@ -174,13 +174,6 @@ class Section extends ParityComponent
          * @var string
          */
         public $align = 'full',
-
-        /**
-         * The segment style
-         *
-         * @var string
-         */
-        public $style = null,
     ) {
         if ($backgroundFocalPoint !== null && $backgroundFocalPoint !== '') {
             if (is_array($backgroundFocalPoint)) {

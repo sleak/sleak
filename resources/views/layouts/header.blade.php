@@ -6,7 +6,7 @@
    <header class="{{ $headerElementClasses }}" :class="headerElementDynamicClasses">
         @if ($hasHeaderTop)
             <div id="header-top" x-show="showHeaderTop" x-collapse>
-                <div id="header-top-admin-bar-target" aria-hidden="true"></div>
+                <div id="header-top-admin-bar-target"></div>
 
                 @if ($headerTopContent)
                     <div class="header-top-content">
@@ -41,24 +41,28 @@
                                 <x-heroicon-o-magnifying-glass />
                             </x-ui.icon>
 
-                            <x-ui.icon element="button" x-bind:aria-expanded="favoritesOpen ? 'true' : 'false'" aria-haspopup="dialog" aria-controls="drawer-favorites" @click="openDrawer('drawer-favorites')" cursor="pointer">
-                                <x-heroicon-o-heart />
+                            @if (wp_get_environment_type() !== 'production')
+                                <x-ui.icon element="button" x-bind:aria-expanded="favoritesOpen ? 'true' : 'false'" aria-haspopup="dialog" aria-controls="drawer-favorites" @click="openDrawer('drawer-favorites')" cursor="pointer">
+                                    <x-heroicon-o-heart />
 
-                                <x-slot name="badge">
-                                    <x-ui.chip size="sm" color="primary" variant="soft" pill equilateral>3</x-ui.chip>
-                                </x-slot>
-                            </x-ui.icon>
-                        </div>
-
-                        <div class="hidden lg:block">
-                            <x-ui.button color="primary" :link="['href' => route('styleguide')]">
-                                <x-ui.icon size="xs" class="mr-2">
-                                    <x-heroicon-o-paint-brush />
+                                    <x-slot name="badge">
+                                        <x-ui.chip size="sm" color="primary" variant="soft" pill equilateral>3</x-ui.chip>
+                                    </x-slot>
                                 </x-ui.icon>
-
-                                <span>{!! __('Style guide', 'sleak') !!}</span>
-                            </x-ui.button>
+                            @endif
                         </div>
+
+                        @if (wp_get_environment_type() !== 'production' && app('router')->has('styleguide'))
+                            <div class="hidden lg:block">
+                                <x-ui.button color="primary" :link="['href' => route('styleguide')]">
+                                    <x-ui.icon size="xs" class="mr-2">
+                                        <x-heroicon-o-paint-brush />
+                                    </x-ui.icon>
+
+                                    <span>{{ __('Style guide', 'sleak') }}</span>
+                                </x-ui.button>
+                            </div>
+                        @endif
 
                         <div class="h-4 w-px bg-border-default hidden sm:block"></div>
 
@@ -78,21 +82,24 @@
     <x-ui.drawer position="end" size="sm" :title="__('Menu', 'sleak')" class="lg:hidden" data-ref="drawer-menu">
         <x-modules.mobile-navigation class="-mx-2 !w-auto" />
 
-        <x-slot name="footer">
-            <x-ui.button variant="outline" class="w-full" :link="['href' => route('styleguide')]">
-                <x-ui.icon size="xs" class="mr-2">
-                    <x-heroicon-o-paint-brush class="size-4" />
-                </x-ui.icon>
+        @if (wp_get_environment_type() !== 'production' && app('router')->has('styleguide'))
+            <x-slot name="footer">
+                <x-ui.button variant="outline" class="w-full" :link="['href' => route('styleguide')]">
+                    <x-ui.icon size="xs" class="mr-2">
+                        <x-heroicon-o-paint-brush class="size-4" />
+                    </x-ui.icon>
 
-                <span>{!! __('Style guide', 'sleak') !!}</span>
-            </x-ui.button>
-        </x-slot>
+                    <span>{{ __('Style guide', 'sleak') }}</span>
+                </x-ui.button>
+            </x-slot>
+        @endif
     </x-ui.drawer>
 
     <x-ui.drawer position="end" size="md" :title="__('Search', 'sleak')" data-ref="drawer-search">
         <livewire:search />
     </x-ui.drawer>
 
+    @if (wp_get_environment_type() !== 'production')
     <x-ui.drawer position="end" data-ref="drawer-favorites">
         <x-slot name="header">
             @set($titleId, $component->titleId())
@@ -106,12 +113,13 @@
                     </x-slot>
                 </x-ui.icon>
 
-                {!! __('Favorites', 'sleak') !!}
+                {{ __('Favorites', 'sleak') }}
             </x-ui.heading>
         </x-slot>
 
         <x-ui.alert type="info">
-            <p>{!! __('No favorites yet', 'sleak') !!}</p>
+            <p>{{ __('No favorites yet', 'sleak') }}</p>
         </x-ui.alert>
     </x-ui.drawer>
+    @endif
 </div>

@@ -167,17 +167,7 @@ class SearchCommand extends Command
      */
     protected function getCurrentLanguage(): string
     {
-        if (!Polylang::isActive()) {
-            return 'sv';
-        }
-
-        $language = Polylang::currentLanguage();
-
-        if ($language === 'en' || $language === 'en_US') {
-            return 'en';
-        }
-
-        return 'sv';
+        return Polylang::language();
     }
 
     /**

@@ -2,7 +2,6 @@
 
 namespace App\PostTypes\Panels;
 
-use Illuminate\Support\Facades\Cache;
 use Sleak\Query\PostEntity;
 
 class Panel extends PostEntity
@@ -61,7 +60,7 @@ class Panel extends PostEntity
     }
 
     /**
-     * Block-rendered panel body HTML, cached for one week.
+     * Block-rendered panel body HTML for this request.
      */
     public function renderedContent(): string
     {
@@ -77,13 +76,7 @@ class Panel extends PostEntity
             return static::$renderedContentCache[$id] = '';
         }
 
-        $html = Cache::remember(
-            static::contentCacheKey($id),
-            now()->addWeek(),
-            static function () use ($post): string {
-                return (string) apply_filters('the_content', $post->post_content);
-            }
-        );
+        $html = (string) apply_filters('the_content', $post->post_content);
 
         return static::$renderedContentCache[$id] = $html;
     }
@@ -120,13 +113,11 @@ class Panel extends PostEntity
     }
 
     /**
-     * Drop the request and Laravel cache after a panel save.
+     * Drop the request cache after a panel save.
      */
     public static function flushContentCache(int $id): void
     {
         unset(static::$renderedContentCache[$id]);
-
-        Cache::forget(static::contentCacheKey($id));
     }
 
     /**
@@ -145,10 +136,5 @@ class Panel extends PostEntity
         }
 
         return $panel;
-    }
-
-    protected static function contentCacheKey(int $id): string
-    {
-        return "panels.html.{$id}";
     }
 }

@@ -19,7 +19,7 @@
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         x-on:click="open = false"
-        class="z-90 fixed inset-0 bg-drawer-overlay"
+        class="z-80 fixed inset-0 bg-drawer-overlay"
         aria-hidden="true"
     ></div>
 
@@ -37,12 +37,12 @@
         tabindex="-1"
         role="dialog"
         aria-modal="true"
-        @if($title)
+        @if($title || isset($header))
             aria-labelledby="{{ $titleId }}"
         @elseif($attributes->get('aria-label'))
             aria-label="{{ $attributes->get('aria-label') }}"
         @endif
-        class="fixed z-100 flex flex-col overflow-hidden rounded-large bg-drawer-bg text-drawer-body shadow-lg will-change-transform contrast-more:ring-1 contrast-more:ring-contrast {{ ($title || isset($header)) ? '' : 'min-h-16' }}"
+        class="fixed z-90 flex flex-col overflow-hidden rounded-large bg-drawer-bg text-drawer-body shadow-lg will-change-transform contrast-more:ring-1 contrast-more:ring-contrast {{ ($title || isset($header)) ? '' : 'min-h-16' }}"
         x-bind:class="containerClasses"
     >
         @unless($title || isset($header))

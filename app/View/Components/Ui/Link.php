@@ -98,7 +98,7 @@ class Link extends ParityComponent
     {
         return Component::make('link', tag: 'a')
             ->linkable('link')
-            ->classes('inline-flex items-center font-bold focus:outline-none focus-visible:outline-none')
+            ->classes('inline-flex items-center font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent')
             ->classes('cursor-pointer')->when('element', 'button')
             ->match('color')
                 ->case('primary')->classes('text-brand-primary-deep hover:text-brand-primary-darker !decoration-brand-primary hover:decoration-brand-primary-deep')->end()
@@ -131,6 +131,8 @@ class Link extends ParityComponent
             ->attr('download')->from('link.download')->cast('string')->end()
             ->attr('type', 'button')->when('element', 'button')->end()
             ->attr('@click')->from('link.panel')->cast('panelOpen')->end()
+            ->attr('aria-haspopup')->from('link.ariaHaspopup')->cast('string')->end()
+            ->attr('aria-controls')->from('link.ariaControls')->cast('string')->end()
             ->attr('data-arrow-left')->from('arrowLeft')->cast('bool')->end()
             ->attr('data-arrow-right')->from('arrowRight')->cast('bool')->end()
             ->children([

@@ -40,25 +40,11 @@ add_filter('body_class', function ($classes) {
         return $classes;
     }
 
-    $allowed = [
-        'home',
-        'page',
-        'single',
-        'archive',
-        'blog',
-        'device-supports-hover',
-        'dark',
-    ];
+    $classes = array_values(array_filter(array_unique($classes), function ($class) {
+        return $class !== 'admin-bar';
+    }));
 
-    $classes = array_map('trim', array_map(function ($class) use ($allowed) {
-        if (in_array($class, $allowed)) {
-            return $class;
-        }
-
-        return false;
-    }, $classes));
-
-    return array_filter(array_unique($classes));
+    return $classes;
 }, PHP_INT_MAX, 1);
 
 /**

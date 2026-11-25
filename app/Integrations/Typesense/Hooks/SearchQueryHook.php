@@ -30,6 +30,7 @@ class SearchQueryHook
 
         // Filter found_posts to set correct count from Typesense
         add_filter('found_posts', [$this, 'setFoundPosts'], 10, 2);
+        add_filter('posts_clauses', [$this, 'limitToProvidedIds'], 10, 2);
     }
 
     /**
@@ -56,9 +57,7 @@ class SearchQueryHook
             $page = get_query_var('paged') ?: 1;
             $perPage = get_option('posts_per_page', 10);
 
-            // Get current language for Typesense search (fallback when Polylang inactive)
-            $language = Polylang::currentLanguage()
-                ?? config('typesense.default_language', 'sv');
+            $language = Polylang::language();
 
             // Perform Typesense search
             $results = $this->searchService->search($searchQuery, [
@@ -82,6 +81,7 @@ class SearchQueryHook
                     $query->set('orderby', 'post__in');
                     $query->set('posts_per_page', $perPage);
                     $query->set('post_status', 'publish');
+                    $query->set('typesense_paged_ids', true);
                 }
 
                 // Get total count from Typesense metadata
@@ -113,6 +113,24 @@ class SearchQueryHook
         }
 
         return $foundPosts;
+    }
+
+    /**
+     * post__in is already one Typesense page. WordPress must not offset inside it.
+     *
+     * @param  array<string, string>  $clauses
+     * @return array<string, string>
+     */
+    public function limitToProvidedIds(array $clauses, \WP_Query $query): array
+    {
+        if (! $query->get('typesense_paged_ids')) {
+            return $clauses;
+        }
+
+        $count = count((array) $query->get('post__in'));
+        $clauses['limits'] = 'LIMIT 0, '.max($count, 1);
+
+        return $clauses;
     }
 }
 

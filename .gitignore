@@ -3,6 +3,7 @@
 /public/*
 !/public/.gitkeep
 .env
+.DS_Store
 npm-debug.log
 /resources/js/parity/components.js
 /resources/js/parity/components.d.ts

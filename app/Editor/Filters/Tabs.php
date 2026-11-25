@@ -30,14 +30,16 @@ class Tabs
 
         $tabs = [];
         $index = 0;
-        foreach ($parsed_block['innerBlocks'] ?? [] as $inner) {
+        foreach ($parsed_block['innerBlocks'] ?? [] as $innerKey => $inner) {
             if (($inner['blockName'] ?? '') === 'sleak/tab-item') {
                 $attrs = $inner['attrs'] ?? [];
                 $id = $attrs['id'] ?? '';
                 $label = $attrs['label'] ?? '';
                 $index++;
                 $resolvedId = $id ?: ($label ? sanitize_title($label) : 'tab-' . $index);
-                $resolvedLabel = $label ?: ($id ?: sprintf(__('Flik %d', 'sleak'), $index));
+                $resolvedLabel = $label ?: ($id ?: sprintf(__('Tab %d', 'sleak'), $index));
+                $parsed_block['innerBlocks'][$innerKey]['attrs']['id'] = $resolvedId;
+                $parsed_block['innerBlocks'][$innerKey]['attrs']['label'] = $resolvedLabel;
                 $tabs[] = [
                     'id' => $resolvedId,
                     'label' => $resolvedLabel,

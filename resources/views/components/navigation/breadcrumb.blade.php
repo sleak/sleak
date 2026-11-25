@@ -22,7 +22,7 @@
                                 <x-dynamic-component :component="$breadcrumb['icon']" class="w-4 h-4" />
                             @endif
 
-                            <span class="truncate max-w-[200px]">{!! $breadcrumb['label'] !!}</span>
+                            <span class="truncate max-w-[200px]">{{ $breadcrumb['label'] }}</span>
                         </x-ui.link>
                     @else
                         <span class="flex items-center space-x-compact text-primary" @if($breadcrumb['current']) aria-current="page" @endif>
@@ -30,7 +30,7 @@
                                 <x-dynamic-component :component="$breadcrumb['icon']" class="w-4 h-4" />
                             @endif
                             
-                            <span class="truncate max-w-[300px]">{!! $breadcrumb['label'] !!}</span>
+                            <span class="truncate max-w-[300px]">{{ $breadcrumb['label'] }}</span>
                         </span>
                     @endif
                 </li>

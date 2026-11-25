@@ -118,13 +118,13 @@ class Options extends Field
 
         $options
             ->addTab('header', [
-                'label' => 'Sidhuvud',
+                'label' => __('Header', 'sleak'),
                 'placement' => 'left',
             ])
                 ->addFields($this->get(Header::class))
 
             ->addTab('footer', [
-                'label' => 'Sidfot',
+                'label' => __('Footer', 'sleak'),
                 'placement' => 'left',
             ])
                 ->addFields($this->get(Footer::class));

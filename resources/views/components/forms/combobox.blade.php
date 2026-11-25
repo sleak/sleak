@@ -64,7 +64,7 @@
 
             @if($searchable)
                 <div class="mb-2" x-ref="searchField" x-on:input="const input = $el.querySelector('input'); if (input) getFilteredOptions(input.value)">
-                    <x-forms.input type="search" name="searchField" aria-label="Search" placeholder="Search" :size="$size" leading-icon="magnifying-glass" />
+                    <x-forms.input type="search" :id="$uniqueId.'-search'" aria-label="{{ __('Search', 'sleak') }}" placeholder="{{ __('Search', 'sleak') }}" :size="$size" leading-icon="magnifying-glass" />
                 </div>
 
                 <p class="hidden px-4 py-2 text-sm text-muted rounded-subtle" x-ref="noResultsMessage" role="status">

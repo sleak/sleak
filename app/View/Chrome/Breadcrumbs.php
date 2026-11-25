@@ -6,7 +6,6 @@ use Sleak\Query\PostEntity;
 use App\PostTypes\Page;
 use App\PostTypes\Post;
 use App\Taxonomies\Category;
-use App\Taxonomies\Tag;
 use Sleak\Query\PostFactory;
 use Illuminate\Support\Facades\View;
 
@@ -51,7 +50,7 @@ class Breadcrumbs
 
         $breadcrumbs = [
             [
-                'label' => __('Start', 'sleak'),
+                'label' => __('Home', 'sleak'),
                 'url' => home_url('/'),
                 'icon' => null,
                 'current' => false,
@@ -120,13 +119,7 @@ class Breadcrumbs
      */
     private function getTaxonomyBreadcrumbs(): array
     {
-        $term = get_queried_object(); // @phpstan-ignore-line
-
-        if (! $term instanceof \WP_Term) {
-            return [];
-        }
-
-        return [];
+        return $this->termTrail(get_queried_object());
     }
 
     /**
@@ -134,91 +127,48 @@ class Breadcrumbs
      */
     private function getCategoryBreadcrumbs(): array
     {
-        $term = get_queried_object(); // @phpstan-ignore-line
-
-        if (! $term instanceof \WP_Term) {
-            return [];
-        }
-
-        $category = Category::hydrate($term);
-        $breadcrumbs = [
-            [
-                'label' => __('Category', 'sleak'),
-                'url' => get_post_type_archive_link('category'),
-                'icon' => null,
-                'current' => false,
-            ],
-        ];
-
-        // If category has a parent, build parent chain
-        if (! $category->isParent()) {
-            $ancestors = get_ancestors($category->id, 'category', 'taxonomy');
-            $ancestors = array_reverse($ancestors);
-
-            foreach ($ancestors as $ancestorId) {
-                $ancestorCategory = Category::find($ancestorId);
-                if ($ancestorCategory) {
-                    $breadcrumbs[] = [
-                        'label' => $ancestorCategory->name,
-                        'url' => $ancestorCategory->permalink(),
-                        'icon' => null,
-                        'current' => false,
-                    ];
-                }
-            }
-        }
-
-        // Add current term
-        $breadcrumbs[] = [
-            'label' => $category->name,
-            'url' => $category->permalink(),
-            'icon' => null,
-            'current' => true,
-        ];
-
-        return $breadcrumbs;
+        return $this->termTrail(get_queried_object());
     }
 
     private function getTagBreadcrumbs(): array
     {
-        $term = get_queried_object(); // @phpstan-ignore-line
+        return $this->termTrail(get_queried_object());
+    }
 
+    /**
+     * Ancestor terms, then the current term. No fake archive crumb.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function termTrail(mixed $term): array
+    {
         if (! $term instanceof \WP_Term) {
             return [];
         }
 
-        $tag = Tag::hydrate($term);
-        $breadcrumbs = [
-            [
-                'label' => __('Tag', 'sleak'),
-                'url' => get_post_type_archive_link('post_tag'),
+        $breadcrumbs = [];
+        $ancestors = array_reverse(get_ancestors($term->term_id, $term->taxonomy, 'taxonomy'));
+
+        foreach ($ancestors as $ancestorId) {
+            $ancestor = get_term((int) $ancestorId, $term->taxonomy);
+
+            if (! $ancestor instanceof \WP_Term) {
+                continue;
+            }
+
+            $link = get_term_link($ancestor);
+            $breadcrumbs[] = [
+                'label' => $ancestor->name,
+                'url' => is_wp_error($link) ? '' : $link,
                 'icon' => null,
                 'current' => false,
-            ],
-        ];
-
-        // If tag has a parent, build parent chain (only include parents with permalinks)
-        if ($tag->parent > 0) {
-            $ancestors = get_ancestors($tag->id, 'post_tag', 'taxonomy');
-            $ancestors = array_reverse($ancestors);
-
-            foreach ($ancestors as $ancestorId) {
-                $ancestorTag = Tag::find($ancestorId);
-                if ($ancestorTag) {
-                    $breadcrumbs[] = [
-                        'label' => $ancestorTag->name,
-                        'url' => $ancestorTag->permalink(),
-                        'icon' => null,
-                        'current' => false,
-                    ];
-                }
-            }
+            ];
         }
 
-        // Add current term
+        $link = get_term_link($term);
         $breadcrumbs[] = [
-            'label' => $tag->name,
-            'url' => $tag->permalink(),
+            'label' => $term->name,
+            'url' => is_wp_error($link) ? '' : $link,
             'icon' => null,
             'current' => true,
         ];
@@ -227,11 +177,31 @@ class Breadcrumbs
     }
 
     /**
-     * Get breadcrumbs for archive pages.
+     * Get breadcrumbs for post type archive pages.
      */
     private function getArchiveBreadcrumbs(): array
     {
-        return [];
+        $postType = get_query_var('post_type');
+
+        if (is_array($postType)) {
+            $postType = $postType[0] ?? 'post';
+        }
+
+        if (! is_string($postType) || $postType === '') {
+            $postType = 'post';
+        }
+
+        $object = get_post_type_object($postType);
+        $url = get_post_type_archive_link($postType);
+
+        return [
+            [
+                'label' => $object->labels->name ?? $postType,
+                'url' => $url ?: '',
+                'icon' => null,
+                'current' => true,
+            ],
+        ];
     }
 
     /**

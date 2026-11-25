@@ -5,7 +5,6 @@ namespace App\View\Components\Ui;
 use Sleak\Support\AttributeFactory;
 use Sleak\Support\ClassFactory;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Blade;
 use Roots\Acorn\View\Component;
 
 class Dropdown extends Component
@@ -237,19 +236,15 @@ class Dropdown extends Component
             return null;
         }
 
-        if (str_starts_with($trimmed, '<svg')) {
-            return $trimmed;
+        if (! preg_match('/^[A-Za-z0-9_.:-]+$/', $trimmed)) {
+            return null;
         }
 
-        if (str_starts_with($trimmed, '<span') || str_starts_with($trimmed, '<i')) {
-            return $trimmed;
+        try {
+            return svg($trimmed, 'size-4 shrink-0')->toHtml();
+        } catch (\Throwable) {
+            return null;
         }
-
-        if (str_starts_with($trimmed, 'far-')) {
-            return Blade::render(sprintf('<x-%s class="w-full h-full" />', $trimmed));
-        }
-
-        return Blade::render(sprintf('@svg("%s")', $trimmed));
     }
 }
 

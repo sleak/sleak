@@ -22,7 +22,7 @@ class Search extends Component
     /**
      * The current language code.
      */
-    public string $language = 'sv';
+    public string $language = '';
 
     /**
      * Search results.
@@ -138,10 +138,13 @@ class Search extends Component
         $posts = PostQuery::create()
             ->types('any')
             ->set('s', $this->query)
-            ->set('orderby', 'relevance')
-            ->whereTax('language', [$this->language], 'slug', 'IN')
-            ->limit(5)
-            ->get();
+            ->set('orderby', 'relevance');
+
+        if (Polylang::currentLanguage()) {
+            $posts->whereTax('language', [$this->language], 'slug', 'IN');
+        }
+
+        $posts = $posts->limit(5)->get();
 
         $results = [];
 
@@ -187,7 +190,7 @@ class Search extends Component
      */
     protected function getCurrentLanguage(): string
     {
-        return Polylang::currentLanguage() ?? 'sv';
+        return Polylang::language();
     }
 
     /**

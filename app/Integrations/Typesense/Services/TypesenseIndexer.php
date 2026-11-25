@@ -25,7 +25,7 @@ class TypesenseIndexer
      */
     protected function getDefaultLanguage(): string
     {
-        return config('typesense.default_language', 'sv');
+        return Polylang::language();
     }
 
     /**

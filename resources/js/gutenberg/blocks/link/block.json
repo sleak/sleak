@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/link",
     "version": "0.1.0",
-    "title": "Länk",
+    "title": "Link",
     "category": "sleak",
     "icon": "admin-links",
-    "description": "Ett textlänkblock.",
+    "description": "A text link block.",
     "example": [],
     "supports": {
         "html": false

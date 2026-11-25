@@ -20,7 +20,8 @@ export function header(isTransparent = false, isDark = false, hasHeaderTop = fal
         init() {
             this.updateScrollState();
             this.lastScrollY = window.scrollY;
-            window.addEventListener('scroll', () => this.updateScrollState(), { passive: true });
+            this._onScroll = () => this.updateScrollState();
+            window.addEventListener('scroll', this._onScroll, { passive: true });
 
             if (this.hasHeaderTop) {
                 this.$nextTick(() => this.relocateAdminBar());
@@ -47,6 +48,16 @@ export function header(isTransparent = false, isDark = false, hasHeaderTop = fal
 
         destroy() {
             window.removeEventListener('drawer-state-changed', this._onDrawerState);
+
+            if (this._onScroll) {
+                window.removeEventListener('scroll', this._onScroll);
+            }
+
+            this._headerResize?.disconnect();
+
+            if (this._onHeaderResize) {
+                window.removeEventListener('resize', this._onHeaderResize);
+            }
         },
 
         setupHeaderHeightObserver() {
@@ -60,17 +71,10 @@ export function header(isTransparent = false, isDark = false, hasHeaderTop = fal
 
             updateHeaderHeight();
 
-            const resizeObserver = new ResizeObserver(updateHeaderHeight);
-            resizeObserver.observe(headerEl);
-
-            window.addEventListener('resize', updateHeaderHeight);
-
-            if (typeof this.$cleanup === 'function') {
-                this.$cleanup(() => {
-                    resizeObserver.disconnect();
-                    window.removeEventListener('resize', updateHeaderHeight);
-                });
-            }
+            this._headerResize = new ResizeObserver(updateHeaderHeight);
+            this._headerResize.observe(headerEl);
+            this._onHeaderResize = updateHeaderHeight;
+            window.addEventListener('resize', this._onHeaderResize);
         },
 
         relocateAdminBar() {

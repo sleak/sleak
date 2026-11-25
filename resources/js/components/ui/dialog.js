@@ -19,7 +19,7 @@ export function dialog() {
             const ref = this.$el.dataset.ref;
 
             if (ref) {
-                const open = (event) => {
+                this._openDialog = (event) => {
                     if (this.confirmation && event.detail && event.detail.resolve) {
                         this.resolveCallback = event.detail.resolve;
                     }
@@ -27,8 +27,8 @@ export function dialog() {
                     this.open = true;
                 };
 
-                window.addEventListener(`open-dialog-${ref}`, open);
-                this.$el.addEventListener(`open-dialog-${ref}`, open);
+                window.addEventListener(`open-dialog-${ref}`, this._openDialog);
+                this.$el.addEventListener(`open-dialog-${ref}`, this._openDialog);
             }
 
             this.$watch('open', (isOpen) => {
@@ -44,6 +44,15 @@ export function dialog() {
                     }
                 }, 100);
             });
+        },
+
+        destroy() {
+            const ref = this.$el.dataset.ref;
+
+            if (ref && this._openDialog) {
+                window.removeEventListener(`open-dialog-${ref}`, this._openDialog);
+                this.$el.removeEventListener(`open-dialog-${ref}`, this._openDialog);
+            }
         },
 
         handleAccept() {

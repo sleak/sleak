@@ -9,14 +9,8 @@
  * provide the `wp` global that Vite's WordPress plugin expects.
  */
 import Alpine from 'alpinejs';
-import { video } from '@components/content/video.js';
-import { segment } from '@components/ui/segment.js';
-import focus from '@alpinejs/focus';
-import mask from '@alpinejs/mask';
-import collapse from '@alpinejs/collapse';
-import { parityInteractions } from '@parity/alpine';
-import { runInits } from '@core/alpine/boot.js';
-import '@components/index.js';
+import { boot, runInits } from '@core/alpine/boot.js';
+import { registry } from '@components/index.js';
 import { initializeIcons } from '@gutenberg/utilities/iconsInit.js';
 import { bridgeCanvasConfig, bootAlpine } from '@parity/canvas';
 
@@ -56,13 +50,9 @@ export function initBlockPreview() {
     bridgeCanvasConfig();
     initializeIcons(document);
 
-    bootAlpine(Alpine, {
-        data: {
-            video,
-            segment,
-        },
-        plugins: [focus, mask, collapse, parityInteractions],
-    });
+    boot(Alpine, registry);
+
+    bootAlpine(Alpine);
 
     runInits(document);
 }

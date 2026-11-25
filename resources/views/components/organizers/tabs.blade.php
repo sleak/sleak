@@ -22,7 +22,7 @@
                         </span>
                     @endif
 
-                    <span>{!! $tab['label'] !!}</span>
+                    <span>{{ $tab['label'] }}</span>
                 </button>
             @endforeach
         </div>

@@ -18,6 +18,7 @@ final class Link
         }
 
         static::clearUrl($component);
+        static::markTrigger($component, $panel);
         $component->element = 'button';
 
         if (property_exists($component, 'type') && ($component->type === false || $component->type === null || $component->type === '')) {
@@ -49,7 +50,7 @@ final class Link
      */
     public static function triggerAttribute(Panel $panel): string
     {
-        return '@click="' . static::expression($panel) . '"';
+        return '@click="' . static::expression($panel) . '" aria-haspopup="dialog" aria-controls="' . esc_attr($panel->dataRef()) . '"';
     }
 
     /**
@@ -88,6 +89,24 @@ final class Link
         }
 
         return 0;
+    }
+
+    private static function markTrigger(object $component, Panel $panel): void
+    {
+        $link = $component->link ?? null;
+
+        if (is_object($link)) {
+            $link->ariaHaspopup = 'dialog';
+            $link->ariaControls = $panel->dataRef();
+
+            return;
+        }
+
+        if (is_array($link)) {
+            $link['ariaHaspopup'] = 'dialog';
+            $link['ariaControls'] = $panel->dataRef();
+            $component->link = $link;
+        }
     }
 
     private static function clearUrl(object $component): void

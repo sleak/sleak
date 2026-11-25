@@ -34,9 +34,15 @@ class Init extends BaseServiceProvider
             return;
         }
 
-        Route::get('sok/{query?}', function ($query = null) {
+        $search = function ($query = null) {
             return view('features.search.page', ['query' => $query]);
-        })
+        };
+
+        Route::get('search/{query?}', $search)
+            ->where('query', '[^/]+')
+            ->name('search');
+
+        Route::get('sok/{query?}', $search)
             ->where('query', '[^/]+')
             ->name('search.sv');
     }

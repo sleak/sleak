@@ -107,6 +107,75 @@ class CheckboxRadio extends Component
         $this->wrapperAttr = $this->buildWrapperAttributes();
     }
 
+    /**
+     * Counts radios that have no value, so each one still gets its own id.
+     */
+    private static int $radioIndex = 0;
+
+    /**
+     * Resolved id for this control. Empty until the field context is applied.
+     */
+    private ?string $resolvedId = null;
+
+    /**
+     * Id for this control.
+     *
+     * An explicit id wins. A radio uses the field id plus its value, so a group
+     * does not share one id. A checkbox uses the field id.
+     */
+    public function controlId(?string $fieldId = null): string
+    {
+        if ($this->resolvedId !== null) {
+            return $this->resolvedId;
+        }
+
+        $explicitId = trim((string) $this->id);
+
+        if ($explicitId !== '') {
+            return $this->resolvedId = $explicitId;
+        }
+
+        $fieldId = trim((string) $fieldId);
+
+        if ($this->type !== 'radio') {
+            return $this->resolvedId = $fieldId;
+        }
+
+        $suffix = trim((string) preg_replace('/[^A-Za-z0-9_-]+/', '-', (string) $this->value), '-');
+
+        if ($suffix === '') {
+            self::$radioIndex++;
+            $suffix = 'option-'.self::$radioIndex;
+        }
+
+        return $this->resolvedId = ($fieldId !== '' ? $fieldId : 'radio').'-'.$suffix;
+    }
+
+    /**
+     * Input attributes, including the id and description from the parent field.
+     *
+     * @return array<string, mixed>
+     */
+    public function fieldAttributes(?string $fieldId = null, ?string $describedBy = null, mixed $invalid = false): array
+    {
+        $attr = $this->attr;
+        $controlId = $this->controlId($fieldId);
+
+        if ($controlId !== '') {
+            $attr['id'] = $controlId;
+        }
+
+        if (is_string($describedBy) && $describedBy !== '') {
+            $attr['aria-describedby'] = $describedBy;
+        }
+
+        if (! empty($invalid)) {
+            $attr['aria-invalid'] = 'true';
+        }
+
+        return $attr;
+    }
+
     public function buildAttributes()
     {
         $classes = new ClassFactory();

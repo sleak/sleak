@@ -22,6 +22,11 @@ class Field extends Component
     public bool $fieldInvalid = false;
 
     /**
+     * Counts generated ids so two fields with the same name stay distinct.
+     */
+    private static int $instance = 0;
+
+    /**
      * Create the component instance.
      */
     public function __construct(
@@ -75,7 +80,13 @@ class Field extends Component
         public $optional = false,
     ) {
         $slug = trim((string) preg_replace('/[^A-Za-z0-9_-]+/', '-', (string) $this->name), '-');
-        $this->fieldId = $this->id !== '' ? (string) $this->id : 'field-' . ($slug !== '' ? $slug : uniqid());
+
+        if ($this->id !== '') {
+            $this->fieldId = (string) $this->id;
+        } else {
+            self::$instance++;
+            $this->fieldId = 'field-'.($slug !== '' ? $slug : 'control').'-'.self::$instance;
+        }
 
         if ($this->error === null && $this->name !== '') {
             $shared = function_exists('view') ? view()->getShared() : [];

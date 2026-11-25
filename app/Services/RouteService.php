@@ -2,8 +2,8 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Facades\Route;
 use App\Integrations\PolylangPro\Polylang;
+use Illuminate\Support\Facades\Route;
 
 class RouteService
 {
@@ -104,15 +104,15 @@ class RouteService
 
         // If language not provided, use current language
         if ($language === null) {
-            $language = Polylang::isActive() ? Polylang::currentLanguage() : 'sv';
+            $language = Polylang::language();
         }
 
-        // Fallback to Swedish if language not found
-        if (!isset($mappings[$language])) {
-            $language = 'sv';
+        if (! isset($mappings[$language])) {
+            $fallback = isset($mappings['en']) ? 'en' : array_key_first(array_diff_key($mappings, ['seo' => true]));
+            $language = is_string($fallback) ? $fallback : null;
         }
 
-        return $mappings[$language] ?? null;
+        return is_string($language) ? ($mappings[$language] ?? null) : null;
     }
 
     /**
@@ -176,12 +176,16 @@ class RouteService
 
         // If language not provided, use current language
         if ($language === null) {
-            $language = Polylang::isActive() ? Polylang::currentLanguage() : 'sv';
+            $language = Polylang::language();
         }
 
-        // Fallback to Swedish if language not found
-        if (!isset($seoData[$language])) {
-            $language = 'sv';
+        if (! isset($seoData[$language])) {
+            $fallback = isset($seoData['en']) ? 'en' : array_key_first($seoData);
+            $language = is_string($fallback) ? $fallback : null;
+        }
+
+        if (! is_string($language)) {
+            return null;
         }
 
         return $seoData[$language] ?? null;

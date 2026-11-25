@@ -78,13 +78,6 @@ class Icon extends ParityComponent
         public $class = false,
 
         /**
-         * The icon style.
-         *
-         * @var string|null
-         */
-        public $style = null,
-
-        /**
          * Whether the icon is interactive (button or link).
          *
          * @var bool
@@ -137,7 +130,13 @@ class Icon extends ParityComponent
                 ->case('soft', 'danger')->classes('bg-brand-error-subtle text-brand-error-darker fill-brand-error-darker focus-visible:outline-brand-error-deep')->end()
                 ->case('soft', 'neutral')->classes('bg-subtle text-primary fill-primary focus-visible:outline-border-strong')->end()
                 ->case('soft', 'page')->classes('bg-page text-primary fill-primary focus-visible:outline-border-strong')->end()
+                ->case('outline', 'primary')->classes('border-2 border-brand-primary-deep bg-transparent text-brand-primary-deep fill-brand-primary-deep focus-visible:outline-brand-primary-deep')->end()
+                ->case('outline', 'secondary')->classes('border-2 border-brand-secondary-deep bg-transparent text-brand-secondary-deep fill-brand-secondary-deep focus-visible:outline-brand-secondary-deep')->end()
+                ->case('outline', 'success')->classes('border-2 border-brand-success-deep bg-transparent text-brand-success-deep fill-brand-success-deep focus-visible:outline-brand-success-deep')->end()
+                ->case('outline', 'warning')->classes('border-2 border-brand-warning-deep bg-transparent text-brand-warning-deep fill-brand-warning-deep focus-visible:outline-brand-warning-deep')->end()
+                ->case('outline', 'danger')->classes('border-2 border-brand-error-deep bg-transparent text-brand-error-deep fill-brand-error-deep focus-visible:outline-brand-error-deep')->end()
                 ->case('outline', 'neutral')->classes('border-2 border-contrast bg-transparent text-contrast fill-contrast focus-visible:ring-contrast ring-offset-page contrast-more:ring-2 contrast-more:ring-contrast')->end()
+                ->case('outline', 'page')->classes('border-2 border-border-strong bg-transparent text-primary fill-primary focus-visible:outline-border-strong')->end()
                 ->case('plain', 'primary')->classes('text-brand-primary-deep fill-brand-primary focus-visible:outline-brand-primary-deep')->end()
                 ->case('plain', 'secondary')->classes('text-brand-secondary-deep fill-brand-secondary focus-visible:outline-brand-secondary-deep')->end()
                 ->case('plain', 'success')->classes('text-brand-success-deep fill-brand-success focus-visible:outline-brand-success-deep')->end()
@@ -153,6 +152,8 @@ class Icon extends ParityComponent
             ->attr('download')->from('link.download')->cast('string')->end()
             ->attr('type', 'button')->when('element', 'button')->end()
             ->attr('@click')->from('link.panel')->cast('panelOpen')->end()
+            ->attr('aria-haspopup')->from('link.ariaHaspopup')->cast('string')->end()
+            ->attr('aria-controls')->from('link.ariaControls')->cast('string')->end()
             ->classes('cursor-pointer')->when('isInteractive')
             ->attr('data-press', 'true')->when('isInteractive')->end()
             ->children([

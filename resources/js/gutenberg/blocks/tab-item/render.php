@@ -9,7 +9,9 @@ if ($id === '' && $label !== '') {
     $id = sanitize_title($label);
 }
 if ($id === '') {
-    $id = 'tab-item';
+    static $fallbackIndex = 0;
+    $fallbackIndex++;
+    $id = 'tab-'.$fallbackIndex;
 }
 
 $activeId = '';

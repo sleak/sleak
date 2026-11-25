@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/section",
     "version": "0.1.0",
-    "title": "Sektion",
+    "title": "Section",
     "category": "sleak",
     "icon": "align-wide",
-    "description": "Ett sektionsblock.",
+    "description": "A section block.",
     "example": [],
     "supports": {
         "html": false,

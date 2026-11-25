@@ -123,8 +123,8 @@
             `<div class="acf-icon-picker__popup-holder">
             <div class="acf-icon-picker__popup" role="dialog" aria-modal="true">
                 <div class="acf-icon-picker__header">
-                    <h4 class="acf-icon-picker__popup__title">Välj ikon</h4>
-                    <button type="button" class="acf-icon-picker__popup__close" aria-label="Stäng">✕</button>
+                    <h4 class="acf-icon-picker__popup__title">${window.wp && wp.i18n ? wp.i18n.__('Choose icon', 'sleak') : 'Choose icon'}</h4>
+                    <button type="button" class="acf-icon-picker__popup__close" aria-label="${window.wp && wp.i18n ? wp.i18n.__('Close', 'sleak') : 'Close'}">✕</button>
                 </div>
                 ${tabsMarkup ? `<div class="acf-icon-picker__tabs-wrapper">${tabsMarkup}</div>` : ''}
                 <div class="acf-icon-picker__filter-wrapper">

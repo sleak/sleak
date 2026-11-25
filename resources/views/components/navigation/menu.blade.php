@@ -24,7 +24,7 @@
                             </x-ui.icon>
                         @endif
 
-                        <span>{!! $item->label !!}</span>
+                        <span>{{ $item->label }}</span>
                         
                         <span
                             class="{{ $item->toggleIconClasses }}"
@@ -90,7 +90,7 @@
                             </x-ui.icon>
                         @endif
 
-                        <span>{!! $item->label !!}</span>
+                        <span>{{ $item->label }}</span>
                     </a>
                 </li>
             @endif

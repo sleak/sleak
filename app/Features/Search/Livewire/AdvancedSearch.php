@@ -35,7 +35,7 @@ class AdvancedSearch extends Component
     /**
      * The current language code.
      */
-    public string $language = 'sv';
+    public string $language = '';
 
     /**
      * Search result IDs (serializable).
@@ -113,13 +113,14 @@ class AdvancedSearch extends Component
      */
     protected function updateRouteUrl(): void
     {
-        $currentLanguage = Polylang::currentLanguage();
-        $searchSlug = $currentLanguage === 'en' ? 'search' : 'sok';
-        $basePath = '/'.$searchSlug;
+        $routeName = route_name('search', $this->language) ?? 'search';
+        $parameters = [];
 
         if (! empty($this->query)) {
-            $basePath .= '/'.Slug::normalize($this->query);
+            $parameters['query'] = Slug::normalize($this->query);
         }
+
+        $basePath = route($routeName, $parameters);
 
         // Build query string for filters
         $queryParams = [];
@@ -299,14 +300,17 @@ class AdvancedSearch extends Component
             ->types('any')
             ->set('s', $this->query)
             ->set('orderby', $orderby)
-            ->set('order', $order)
-            ->whereTax('language', [$this->language], 'slug', 'IN');
+            ->set('order', $order);
+
+        if (Polylang::currentLanguage()) {
+            $query->whereTax('language', [$this->language], 'slug', 'IN');
+        }
 
         // Add category filters if any
         $categorySlugs = $this->parseSlugs($this->filter_categories);
         if (! empty($categorySlugs)) {
             foreach ($categorySlugs as $slug) {
-                $query->whereTax('categories', [$slug], 'slug', 'IN');
+                $query->whereTax('category', [$slug], 'slug', 'IN');
             }
         }
 
@@ -425,7 +429,7 @@ class AdvancedSearch extends Component
      */
     protected function getCurrentLanguage(): string
     {
-        return Polylang::currentLanguage() ?: 'sv';
+        return Polylang::language();
     }
 
     /**
@@ -486,10 +490,14 @@ class AdvancedSearch extends Component
 
             // Try to get category name from slug
             /** @var Category|null $category */
-            $category = Category::query()
-                ->whereTax('language', [$this->language], 'slug', 'IN')
-                ->where('slug', $categorySlug)
-                ->first();
+            $categoryQuery = Category::query()
+                ->where('slug', $categorySlug);
+
+            if (Polylang::currentLanguage()) {
+                $categoryQuery->whereTax('language', [$this->language], 'slug', 'IN');
+            }
+
+            $category = $categoryQuery->first();
 
             $categoryName = $category ? $category->name : $categorySlug;
 

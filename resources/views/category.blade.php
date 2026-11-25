@@ -12,7 +12,7 @@
             <x-navigation.breadcrumb :breadcrumbs="$breadcrumbs" />
 
             @noposts
-                <x-ui.alert theme-color="warning">
+                <x-ui.alert type="warning">
                     {{ __('Sorry, no results were found.', 'sleak') }}
                 </x-ui.alert>
             @endnoposts

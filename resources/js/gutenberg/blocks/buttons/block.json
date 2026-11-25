@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/buttons",
     "version": "0.1.0",
-    "title": "Knappar",
+    "title": "Buttons",
     "category": "layout",
     "icon": "button",
-    "description": "Ett block för att visa flera knappar.",
+    "description": "A block for showing several buttons.",
     "example": [],
     "supports": {
         "html": false

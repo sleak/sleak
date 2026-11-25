@@ -4,8 +4,8 @@
     "version": 3,
     "settings": {
         "layout": {
-            "contentSize": "72rem",
-            "wideSize": "85rem"
+            "contentSize": "75rem",
+            "wideSize": "90rem"
         },
         "background": {
             "backgroundImage": true
@@ -112,22 +112,22 @@
                 {
                     "slug": "bg-subtle",
                     "name": "Subtle",
-                    "color": "oklch(96.8% 0.007 247.896)"
+                    "color": "oklch(96.7% 0.001 286.375)"
                 },
                 {
                     "slug": "bg-inverse",
                     "name": "Inverse",
-                    "color": "oklch(20.8% 0.042 265.755)"
+                    "color": "oklch(21% 0.006 285.885)"
                 },
                 {
                     "slug": "text-primary",
                     "name": "Text",
-                    "color": "oklch(20.8% 0.042 265.755)"
+                    "color": "oklch(21% 0.006 285.885)"
                 },
                 {
                     "slug": "bg-muted",
                     "name": "Muted",
-                    "color": "oklch(92.9% 0.013 255.508)"
+                    "color": "oklch(92% 0.004 286.32)"
                 }
             ]
         },

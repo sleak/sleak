@@ -84,6 +84,7 @@ class Drawer extends Component
          */
         public $atts = false,
     ) {
+        $this->ensureRef();
         $this->attr = $this->buildAttributes();
         $this->titleId = $this->titleId();
     }
@@ -115,7 +116,16 @@ class Drawer extends Component
      */
     public function titleId(): string
     {
-        return $this->dataRef . '-title';
+        $this->ensureRef();
+
+        return $this->dataRef.'-title';
+    }
+
+    protected function ensureRef(): void
+    {
+        if ($this->dataRef === '' || $this->dataRef === null) {
+            $this->dataRef = 'drawer-'.substr(uniqid(), -8);
+        }
     }
 
     /**

@@ -132,7 +132,10 @@ class TableOfContents extends Component
 
         $subpages = Page::query()
             ->where('post_parent', $parentId)
-            ->orderBy('title', 'DESC')
+            ->set('orderby', [
+                'menu_order' => 'ASC',
+                'title' => 'ASC',
+            ])
             ->published()
             ->withFields(false)
             ->withMeta(false)
@@ -141,30 +144,17 @@ class TableOfContents extends Component
         foreach ($subpages as $page) {
             $id = $page->id;
             $firstLevel = $depth === 1;
+            $subPages = $this->getSubPages($id, $currentId, $depth + 1);
+            $childrenIds = array_map(static fn ($item) => $item->id, $subPages);
 
-            $childrenIds = Page::query()
-                ->where('post_parent', $id)
-                ->published()
-                ->withFields(false)
-                ->withMeta(false)
-                ->all()
-                ->pluck('id')
-                ->all();
-
-            if ($childrenIds) {
-                $subPages = $this->getSubPages($id, $currentId, $depth + 1);
-
-                if ($currentId === $id) {
-                    $scrollSpy = $this->scrollSpy($id);
-                    $children = array_merge($scrollSpy, $subPages);
-                } else {
-                    $children = $subPages;
-                }
+            if ($currentId === $id) {
+                $children = array_merge($this->scrollSpy($id), $subPages);
             } else {
-                $children = $currentId === $id ? $this->scrollSpy($id) : [];
+                $children = $subPages;
             }
 
             $items[] = (object) [
+                'id' => $id,
                 'label' => $page->title,
                 'url' => $page->permalink(),
                 'target' => false,
@@ -191,7 +181,7 @@ class TableOfContents extends Component
     public function scrollSpy($pageId, $parent = false, $element = 'h3')
     {
         $titles = [];
-        $content = get_the_content($pageId);
+        $content = get_the_content(null, false, $pageId);
         $content = apply_filters('the_content', $content);
 
         $pattern = '/<'.$element."[^>]*>(.*?)<\/".$element.'>/';

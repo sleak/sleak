@@ -17,7 +17,7 @@
                         @foreach ($items as $item)
                             <li class="{{ $item->wrapperClasses }}">
                                 <a {!! $item->linkAttributesHtml ?? '' !!}>
-                                    <span>{!! $item->label ?? $item->title ?? '' !!}</span>
+                                    <span>{{ $item->label ?? $item->title ?? '' }}</span>
                                 </a>
                             </li>
                         @endforeach
@@ -43,7 +43,7 @@
                 @foreach ($items as $item)
                     <li class="{{ $item->wrapperClasses }}">
                         <a {!! $item->linkAttributesHtml ?? '' !!}>
-                            <span>{!! $item->label ?? $item->title ?? '' !!}</span>
+                            <span>{{ $item->label ?? $item->title ?? '' }}</span>
                         </a>
                     </li>
                 @endforeach

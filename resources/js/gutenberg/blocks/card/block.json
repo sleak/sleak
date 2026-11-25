@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/card",
     "version": "0.1.0",
-    "title": "Kort",
+    "title": "Card",
     "category": "sleak",
     "icon": "grid-view",
-    "description": "Kort med bild, text och valfri länk över hela ytan.",
+    "description": "Card with an image, text, and an optional link across the surface.",
     "supports": {
         "html": false,
         "align": false

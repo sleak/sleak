@@ -68,7 +68,7 @@ class Card extends ParityComponent
                     ->match('imageAspectRatio')
                         ->case('square')->classes('aspect-square')->end()
                         ->case('landscape')->classes('aspect-video')->end()
-                        ->case('portrait')->classes('aspect-[4/3]')->end()
+                        ->case('portrait')->classes('aspect-[3/4]')->end()
                         ->case('wide')->classes('aspect-[21/9]')->end()
                         ->default()->classes('')->end()
                         ->end()

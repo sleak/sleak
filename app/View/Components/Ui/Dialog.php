@@ -97,6 +97,7 @@ class Dialog extends Component
          */
         public $atts = false,
     ) {
+        $this->ensureRef();
         $this->attr = $this->buildAttributes();
         $this->acceptLabel = $this->acceptLabel ?? __('Accept', 'sleak');
         $this->rejectLabel = $this->rejectLabel ?? __('Cancel', 'sleak');
@@ -130,7 +131,16 @@ class Dialog extends Component
      */
     public function titleId(): string
     {
-        return $this->dataRef . '-title';
+        $this->ensureRef();
+
+        return $this->dataRef.'-title';
+    }
+
+    protected function ensureRef(): void
+    {
+        if ($this->dataRef === '' || $this->dataRef === null) {
+            $this->dataRef = 'dialog-'.substr(uniqid(), -8);
+        }
     }
 
     /**

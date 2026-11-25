@@ -3,10 +3,10 @@
     "apiVersion": 3,
     "name": "sleak/image-card",
     "version": "0.1.0",
-    "title": "Bildkort",
+    "title": "Image card",
     "category": "sleak",
     "icon": "format-image",
-    "description": "Bildkort med text ovanpå bilden och valfri länk.",
+    "description": "Image card with text over the image and an optional link.",
     "supports": {
         "html": false,
         "align": false
