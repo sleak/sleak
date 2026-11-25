@@ -7,7 +7,8 @@ import { AccordionItem } from '@parity/components';
 import { useDisclosure } from '@parity/runtime';
 
 export default function Edit({ attributes, setAttributes, context, clientId }) {
-    const { title, boxed } = attributes;
+    const { title } = attributes;
+    const boxed = context?.['sleak/accordionBoxed'] ?? true;
     const single = context?.['sleak/accordionSingle'] ?? false;
     const instanceId = useInstanceId(Edit, 'accordion-item');
 
@@ -69,12 +70,6 @@ export default function Edit({ attributes, setAttributes, context, clientId }) {
                         checked={open}
                         onChange={(value) => setOpen(value)}
                         help={__('Whether this item should be expanded when the page loads.', 'sleak')}
-                    />
-                    <ToggleControl
-                        label={__('Boxed style', 'sleak')}
-                        checked={boxed}
-                        onChange={(value) => setAttributes({ boxed: value })}
-                        help={__('Render item with boxed styling (borders, background).', 'sleak')}
                     />
                 </PanelBody>
             </InspectorControls>

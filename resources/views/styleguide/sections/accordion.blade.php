@@ -38,13 +38,13 @@
 
                 <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm" id="accordion-clean-layout">Clean Layout</x-ui.heading>
-                    <p class="text-sm text-muted">Set <code class="bg-subtle px-1 py-0.5 rounded-subtle">boxed="false"</code> for a minimal accordion without borders or background.</p>
+                    <p class="text-sm text-muted">Set <code class="bg-subtle px-1 py-0.5 rounded-subtle">boxed</code> to false on the accordion. Every item follows it.</p>
 
-                    <x-organizers.accordion>
-                        <x-organizers.accordion-item title="Can I customise the icons?" :boxed="false" open>
+                    <x-organizers.accordion :boxed="false">
+                        <x-organizers.accordion-item title="Can I customise the icons?" open>
                             <p>Yes, use the <code class="bg-subtle px-1 py-0.5 rounded-subtle">trigger</code> slot inside each item to provide a fully custom header layout.</p>
                         </x-organizers.accordion-item>
-                        <x-organizers.accordion-item title="Does it support rich content?" :boxed="false">
+                        <x-organizers.accordion-item title="Does it support rich content?">
                             <p>Add any markup inside the item slot&mdash;lists, images, forms, and more are supported.</p>
                         </x-organizers.accordion-item>
                     </x-organizers.accordion>

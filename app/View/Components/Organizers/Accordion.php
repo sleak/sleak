@@ -11,6 +11,7 @@ class Accordion extends ParityComponent
     public function __construct(
         public bool $single = false,
         public bool $faq = false,
+        public bool $boxed = true,
         public ?string $instanceId = null,
         public string|false|null $class = false,
     ) {}

@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-11-25T15:16:43+00:00",
+    "generatedAt": "2026-11-25T15:31:23+00:00",
     "schemaVersion": "1.0",
     "components": {
         "accordion": {
@@ -16,6 +16,12 @@
                     "name": "faq",
                     "type": "bool",
                     "default": false,
+                    "required": false
+                },
+                {
+                    "name": "boxed",
+                    "type": "bool",
+                    "default": true,
                     "required": false
                 },
                 {

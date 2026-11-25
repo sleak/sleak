@@ -12,7 +12,7 @@
         "html": false
     },
     "parent": ["sleak/accordion"],
-    "usesContext": ["sleak/accordionFaq", "sleak/accordionSingle"],
+    "usesContext": ["sleak/accordionFaq", "sleak/accordionSingle", "sleak/accordionBoxed"],
     "textdomain": "sleak",
     "editorStyle": "file:./editor.css",
     "render": "file:./render.php",
@@ -28,10 +28,6 @@
         "open": {
             "type": "boolean",
             "default": false
-        },
-        "boxed": {
-            "type": "boolean",
-            "default": true
         }
     }
 }

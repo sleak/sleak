@@ -15,7 +15,7 @@ const template = [
 ];
 
 export default function Edit({ attributes, setAttributes }) {
-    const { single, className, faq } = attributes;
+    const { single, className, faq, boxed } = attributes;
     const instanceId = useInstanceId(Edit, 'accordion');
     const blockProps = useBlockProps();
 
@@ -28,6 +28,12 @@ export default function Edit({ attributes, setAttributes }) {
                         checked={single}
                         onChange={(value) => setAttributes({ single: value })}
                         help={__('When enabled, only one accordion item can be open at a time.', 'sleak')}
+                    />
+                    <ToggleControl
+                        label={__('Boxed', 'sleak')}
+                        checked={boxed !== false}
+                        onChange={(value) => setAttributes({ boxed: value })}
+                        help={__('Borders and background on every item. Turn off for a plain list.', 'sleak')}
                     />
                     <ToggleControl
                         label={__('Render as FAQ', 'sleak')}

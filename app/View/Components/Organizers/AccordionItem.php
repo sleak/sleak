@@ -23,6 +23,14 @@ class AccordionItem extends ParityComponent
         if ($this->instanceId === null || $this->instanceId === '') {
             $this->instanceId = $this->id ?: null;
         }
+
+        foreach (['boxed', 'faq'] as $prop) {
+            $inherited = app('view')->getConsumableComponentData($prop);
+
+            if (is_bool($inherited)) {
+                $this->{$prop} = $inherited;
+            }
+        }
     }
 
     /** @return array<string, mixed> */

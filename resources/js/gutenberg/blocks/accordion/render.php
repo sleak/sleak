@@ -9,6 +9,7 @@ echo Blade::render('
     <x-organizers.accordion
         :single="$single"
         :faq="$faq"
+        :boxed="$boxed"
         :instance-id="$instanceId"
         :class="$className"
     >
@@ -18,6 +19,7 @@ echo Blade::render('
     [
         'single' => $attributes['single'] ?? false,
         'faq' => $attributes['faq'] ?? false,
+        'boxed' => $attributes['boxed'] ?? true,
         'instanceId' => $attributes['instanceId'] ?? (string) Str::uuid(),
         'className' => $attributes['className'] ?? '',
         'content' => $content,

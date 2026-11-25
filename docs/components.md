@@ -16,6 +16,14 @@ There are no aliases for the old names. Gutenberg blocks store `variant` and `co
 
 Presentational components use `compose()`. Form controls stay on the constructor, because Parity reserves `$name` and a field needs that prop. Textarea is the reference for the Field contract.
 
+## Parent and child
+
+`boxed` and `faq` belong to `<x-organizers.accordion>`. An item reads them from the parent while it renders, through the same component stack as `@aware`. Set them on the accordion, not on each item.
+
+The accordion block cannot use that stack. WordPress renders an item before its parent, so the block publishes `sleak/accordionBoxed` and `sleak/accordionFaq` as context, and the item render passes those values in.
+
+`<x-forms.field>` is the other parent. Input, Textarea, Select, Combobox, Checkbox, and Switch read `fieldId`, `fieldDescribedBy`, and `fieldInvalid` with `@aware` in their views.
+
 ## Field and control
 
 `<x-forms.field>` owns the label, hint, error, `for` / `id`, `aria-describedby`, `aria-invalid`, and the required or optional marker. When `error` is null it reads Laravel `$errors` for `name`.

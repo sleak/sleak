@@ -26,11 +26,16 @@
         "faq": {
             "type": "boolean",
             "default": false
+        },
+        "boxed": {
+            "type": "boolean",
+            "default": true
         }
     },
     "providesContext": {
         "sleak/accordionFaq": "faq",
-        "sleak/accordionSingle": "single"
+        "sleak/accordionSingle": "single",
+        "sleak/accordionBoxed": "boxed"
     },
     "allowedBlocks": ["sleak/accordion-item"]
 }

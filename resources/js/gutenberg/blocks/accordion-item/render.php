@@ -4,7 +4,9 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Str;
 
 $attributes = is_array($attributes) ? $attributes : [];
-$faq = isset($block) && isset($block->context['sleak/accordionFaq']) && $block->context['sleak/accordionFaq'];
+$context = isset($block) ? $block->context : [];
+$faq = ! empty($context['sleak/accordionFaq']);
+$boxed = array_key_exists('sleak/accordionBoxed', $context) ? (bool) $context['sleak/accordionBoxed'] : true;
 
 echo Blade::render('
     <x-organizers.accordion-item
@@ -21,7 +23,7 @@ echo Blade::render('
     [
         'title' => $attributes['title'] ?? '',
         'open' => $attributes['open'] ?? false,
-        'boxed' => $attributes['boxed'] ?? true,
+        'boxed' => $boxed,
         'faq' => $faq,
         'instanceId' => $attributes['instanceId'] ?? (string) Str::uuid(),
         'className' => $attributes['className'] ?? '',
