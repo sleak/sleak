@@ -96,7 +96,7 @@
     </x-ui.drawer>
 
     <x-ui.drawer position="end" size="md" :title="__('Search', 'sleak')" data-ref="drawer-search">
-        <livewire:search />
+        <livewire:search lazy />
     </x-ui.drawer>
 
     @if (wp_get_environment_type() !== 'production')

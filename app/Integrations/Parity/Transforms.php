@@ -12,7 +12,7 @@ class Transforms
     {
         Parity::transforms()->register('imageUrl', function ($value) {
             if (is_numeric($value) && function_exists('App\getImageSrcFromId')) {
-                return \App\getImageSrcFromId((int) $value, 'full');
+                return \App\getImageSrcFromId((int) $value, '2048x2048');
             }
 
             if (is_string($value) && $value !== '') {

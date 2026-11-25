@@ -1,4 +1,3 @@
-import { animate } from 'motion';
 import { defineComponent } from '@core/alpine/registry.js';
 
 const REST = 32;
@@ -84,10 +83,19 @@ function switchControl() {
                 return;
             }
 
-            this.animation = animate(thumb, { width: next.width, x: next.x }, {
-                type: 'spring',
-                bounce: stretched ? 0 : 0.18,
-                duration: stretched ? 0.28 : 0.45,
+            import('motion').then(({ animate }) => {
+                const current = this.thumb();
+
+                if (!current) {
+                    return;
+                }
+
+                this.animation?.stop();
+                this.animation = animate(current, { width: next.width, x: next.x }, {
+                    type: 'spring',
+                    bounce: stretched ? 0 : 0.18,
+                    duration: stretched ? 0.28 : 0.45,
+                });
             });
         },
 

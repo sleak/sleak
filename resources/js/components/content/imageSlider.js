@@ -1,13 +1,57 @@
-import EmblaCarousel from 'embla-carousel';
-import emblaCarouselFade from 'embla-carousel-fade';
-import emblaCarouselAutoHeight from 'embla-carousel-auto-height';
 import lightGallery from 'lightgallery';
 import lgZoom from 'lightgallery/plugins/zoom';
 import lgThumbnail from 'lightgallery/plugins/thumbnail';
 import { queryWithin } from '@core/alpine/query.js';
 import { defineInit } from '@core/alpine/registry.js';
 
+let EmblaCarousel;
+let emblaCarouselFade;
+let emblaCarouselAutoHeight;
+let libraries;
+
+function loadEmbla() {
+    if (!libraries) {
+        libraries = Promise.all([
+            import('embla-carousel'),
+            import('embla-carousel-fade'),
+            import('embla-carousel-auto-height'),
+        ]).then(([embla, fade, autoHeight]) => {
+            EmblaCarousel = embla.default;
+            emblaCarouselFade = fade.default;
+            emblaCarouselAutoHeight = autoHeight.default;
+        });
+    }
+
+    return libraries;
+}
+
 export function initImageSliders(root = document) {
+    if (queryWithin(root, '[data-component="image-slider"]').length === 0) {
+        return;
+    }
+
+    let cleanup = () => {};
+    let cancelled = false;
+
+    loadEmbla().then(() => {
+        if (cancelled) {
+            return;
+        }
+
+        const result = mountImageSliders(root);
+
+        if (typeof result === 'function') {
+            cleanup = result;
+        }
+    });
+
+    return () => {
+        cancelled = true;
+        cleanup();
+    };
+}
+
+function mountImageSliders(root = document) {
     const instances = [];
     const sliderElements = queryWithin(root, '[data-component="image-slider"]');
 

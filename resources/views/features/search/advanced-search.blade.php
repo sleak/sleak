@@ -8,7 +8,7 @@
             <div class="max-w-2xl mx-auto">
                 <x-forms.label for="search-query" class="sr-only">{{ __('Search', 'sleak') }}</x-forms.label>
                 <x-forms.input 
-                    wire:model.live.debounce.200ms="query"
+                    wire:model.live.debounce.300ms="query"
                     id="search-query"
                     name="q"
                     type="search"

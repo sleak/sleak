@@ -405,9 +405,8 @@ class Image extends Component
             $attr = array_merge($serializedAttrs, [
                 'class' => $classes,
                 'alt' => $this->alt ?? $attachment->alt(),
-                'loading' => $this->loading,
                 'style' => $this->buildImageStyle($objectPosition),
-            ]);
+            ], $this->loadingAttributes());
 
             return $attachment->imageElement($this->size, $attr);
         }
@@ -423,19 +422,38 @@ class Image extends Component
                 ? sprintf(' height="%s"', esc_attr($serializedAttrs['height']))
                 : '';
 
+            $priority = $this->loading === 'eager' ? ' fetchpriority="high"' : '';
+
             return sprintf(
-                '<img src="%s" alt="%s" loading="%s" class="%s" style="%s"%s%s decoding="async" />',
+                '<img src="%s" alt="%s" loading="%s" class="%s" style="%s"%s%s decoding="async"%s />',
                 esc_url($this->url),
                 esc_attr($resolvedAlt),
                 esc_attr($this->loading),
                 esc_attr($classes),
                 esc_attr($style),
                 $widthAttr,
-                $heightAttr
+                $heightAttr,
+                $priority
             );
         }
 
         return '';
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function loadingAttributes(): array
+    {
+        $attributes = [
+            'loading' => $this->loading,
+        ];
+
+        if ($this->loading === 'eager') {
+            $attributes['fetchpriority'] = 'high';
+        }
+
+        return $attributes;
     }
 
     /**

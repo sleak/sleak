@@ -1,8 +1,46 @@
-import EmblaCarousel from 'embla-carousel';
 import { queryWithin } from '@core/alpine/query.js';
 import { defineInit } from '@core/alpine/registry.js';
 
+let EmblaCarousel;
+let libraries;
+
+function loadEmbla() {
+    if (!libraries) {
+        libraries = import('embla-carousel').then((module) => {
+            EmblaCarousel = module.default;
+        });
+    }
+
+    return libraries;
+}
+
 export function initCarousels(root = document) {
+    if (queryWithin(root, '[data-component="carousel"]').length === 0) {
+        return;
+    }
+
+    let cleanup = () => {};
+    let cancelled = false;
+
+    loadEmbla().then(() => {
+        if (cancelled) {
+            return;
+        }
+
+        const result = mountCarousels(root);
+
+        if (typeof result === 'function') {
+            cleanup = result;
+        }
+    });
+
+    return () => {
+        cancelled = true;
+        cleanup();
+    };
+}
+
+function mountCarousels(root = document) {
     const instances = [];
     const carouselElements = queryWithin(root, '[data-component="carousel"]');
 

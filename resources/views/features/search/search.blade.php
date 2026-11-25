@@ -5,7 +5,7 @@
         <div class="flex-auto static md:relative">
             <x-forms.label class="sr-only" for="s">{!! __('Search', 'sleak') !!}: </x-forms.label>
             <x-forms.input 
-                wire:model.live="query"
+                wire:model.live.debounce.300ms="query"
                 id="s"
                 name="s"
                 type="search"
