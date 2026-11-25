@@ -13,8 +13,12 @@
     if (! empty($fieldInvalid)) {
         $resolvedButtonAttr .= ' aria-invalid="true"';
     }
+
+    $modelAttributes = $attributes->filter(
+        fn ($value, $key) => is_string($key) && str_starts_with($key, 'wire:model')
+    );
 @endphp
-<div {!! $attributes->merge($wrapperAttr) !!}
+<div {!! $attributes->except(array_keys($modelAttributes->getAttributes()))->merge($wrapperAttr) !!}
     x-data="combobox(@js($alpineData))"
     x-on:keydown="highlightFirstMatchingOption($event.key)" 
     x-on:keydown.esc.window="isOpen = false, openedWithKeyboard = false"
@@ -45,7 +49,8 @@
                 x-ref="hiddenTextField"
                 hidden
                 @if($value && !$multiple) value="{{ $value }}" @endif
-                @if($wireModel) wire:model.live="{{ $wireModel }}" @endif
+                {{ $modelAttributes }}
+                @if($wireModel !== '' && $modelAttributes->isEmpty()) wire:model.live="{{ $wireModel }}" @endif
             />
         </div>
 

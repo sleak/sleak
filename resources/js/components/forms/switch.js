@@ -14,20 +14,20 @@ function switchControl() {
         animation: null,
 
         init() {
-            const thumb = this.thumb();
-
-            if (thumb) {
-                thumb.style.left = '0px';
-                thumb.style.right = 'auto';
-            }
-
             this.place(false, true);
 
-            this.input()?.addEventListener('change', () => {
-                if (!this.holding) {
-                    this.place(false, false);
+            this.$root.addEventListener('change', (event) => {
+                if (event.target !== this.input() || this.holding) {
+                    return;
                 }
+
+                this.place(false, false);
             });
+        },
+
+        destroy() {
+            this.animation?.stop();
+            this.animation = null;
         },
 
         input() {
@@ -64,6 +64,11 @@ function switchControl() {
             };
         },
 
+        pin(thumb) {
+            thumb.style.left = '0px';
+            thumb.style.right = 'auto';
+        },
+
         place(stretched, immediate) {
             const thumb = this.thumb();
 
@@ -75,6 +80,7 @@ function switchControl() {
 
             this.animation?.stop();
             this.animation = null;
+            this.pin(thumb);
 
             if (immediate || reducedMotion()) {
                 thumb.style.width = `${next.width}px`;
@@ -90,6 +96,7 @@ function switchControl() {
                     return;
                 }
 
+                this.pin(current);
                 this.animation?.stop();
                 this.animation = animate(current, { width: next.width, x: next.x }, {
                     type: 'spring',
