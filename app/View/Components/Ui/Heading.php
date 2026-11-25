@@ -46,7 +46,7 @@ class Heading extends ParityComponent
     public static function compose(): array
     {
         return Component::make('heading', tag: 'div')
-            ->classes('font-semibold tracking-tight text-balance')
+            ->classes('font-semibold tracking-tight text-balance text-primary')
             ->match('level')
                 ->unless('size')
                 ->case(1)->classes('text-display-md')->end()

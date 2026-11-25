@@ -256,7 +256,7 @@
     --brand-error-deep: var(--palette-red-600);
     --brand-error-darker: var(--palette-red-900);
 
-    color: var(--text-primary);
+    color: var(--text-secondary);
     background-color: var(--page);
     color-scheme: light;
 }
@@ -270,8 +270,8 @@
     --inverse: var(--palette-zinc-100);
 
     /* Text colors, including ink on brand and inverse fills. */
-    --text-primary: var(--palette-zinc-100);
-    --text-secondary: var(--palette-zinc-300);
+    --text-primary: var(--palette-zinc-50);
+    --text-secondary: var(--palette-zinc-100);
     --text-muted: var(--palette-zinc-400);
     --text-faint: var(--palette-zinc-600);
     --text-inverse: var(--palette-zinc-950);
@@ -339,7 +339,7 @@
     --button-default-outline-border: var(--text-primary);
     --button-default-outline-hover-bg: color-mix(in oklch, var(--text-secondary) 20%, transparent);
 
-    color: var(--text-primary);
+    color: var(--text-secondary);
     color-scheme: dark;
 }
 
@@ -413,7 +413,7 @@
     --button-default-outline-border: var(--text-secondary);
     --button-default-outline-hover-bg: color-mix(in oklch, var(--text-secondary) 20%, transparent);
 
-    color: var(--text-primary);
+    color: var(--text-secondary);
     color-scheme: light;
 }
 
@@ -485,7 +485,7 @@ html.dark .default {
     --button-default-outline-border: var(--text-secondary);
     --button-default-outline-hover-bg: color-mix(in oklch, var(--text-secondary) 20%, transparent);
 
-    color: var(--text-primary);
+    color: var(--text-secondary);
     color-scheme: dark;
 }
 

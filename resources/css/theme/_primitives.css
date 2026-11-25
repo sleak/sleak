@@ -184,6 +184,7 @@
 @theme {
     --font-weight-regular: 400;
     --container-8xl: 85rem;
-    --container-9xl: 120rem;
+    --container-9xl: 90rem;
+    --container-10xl: 120rem;
 }
 

@@ -1,7 +1,7 @@
 <section id="{{ $entry['id'] }}" class="flex scroll-mt-28 flex-col gap-relaxed">
     <div class="flex flex-col gap-subtle">
-        <h2 class="text-heading-lg text-primary">{{ $entry['title'] }}</h2>
-        <p class="text-secondary">{{ $entry['description'] }}</p>
+        <x-ui.heading :level="2">{!! $entry['title'] !!}</x-ui.heading>
+        <p class="text-secondary">{!! $entry['description'] !!}</p>
     </div>
 
     <x-styleguide.example>

@@ -1,5 +1,7 @@
 @extends('templates.app')
 
 @section('content')
-    @includeFirst(single_views(get_post_type()))
+    @posts                
+        @includeFirst(single_views(get_post_type()))
+    @endposts
 @endsection

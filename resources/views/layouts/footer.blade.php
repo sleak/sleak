@@ -10,7 +10,7 @@
                     @endif
 
                     @if ($siteDescription)
-                        <p class="mt-4 text-interface leading-6 text-muted">
+                        <p class="text-interface leading-6 text-secondary">
                             {!! $siteDescription !!}
                         </p>
                     @endif

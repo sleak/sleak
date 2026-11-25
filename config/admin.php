@@ -6,7 +6,7 @@ return [
     | Admin cleanup
     |--------------------------------------------------------------------------
     |
-    | Both flags default off so a new site keeps the WordPress dashboard
+    | Both flags default on so a new site doesn't keep the WordPress dashboard
     | and the comments system.
     |
     */
