@@ -128,11 +128,13 @@
                             <p class="text-secondary">Are you sure you want to proceed with this action?</p>
                         </x-ui.dialog>
 
-                        <x-ui.button 
-                            onclick="confirmDialog('dialog-confirm-basic').then(accepted => { if(accepted) { console.log('Action confirmed!'); } else { console.log('Action cancelled.'); } })"
-                        >
-                            Open Confirmation Dialog
-                        </x-ui.button>
+                        <div>
+                            <x-ui.button 
+                                onclick="confirmDialog('dialog-confirm-basic').then(accepted => { if(accepted) { console.log('Action confirmed!'); } else { console.log('Action cancelled.'); } })"
+                            >
+                                Open Confirmation Dialog
+                            </x-ui.button>
+                        </div>
                     </div>
 
                     <!-- Custom Labels -->
@@ -151,11 +153,13 @@
                             <p class="text-secondary">Are you sure you want to delete this item? This action cannot be undone.</p>
                         </x-ui.dialog>
 
-                        <x-ui.button 
-                            onclick="confirmDialog('dialog-confirm-custom').then(accepted => { if(accepted) { console.log('Item deleted!'); } else { console.log('Item kept.'); } })"
-                        >
-                            Delete Item
-                        </x-ui.button>
+                        <div>
+                            <x-ui.button 
+                                onclick="confirmDialog('dialog-confirm-custom').then(accepted => { if(accepted) { console.log('Item deleted!'); } else { console.log('Item kept.'); } })"
+                            >
+                                Delete Item
+                            </x-ui.button>
+                        </div>
                     </div>
                 </div>
             </div>
