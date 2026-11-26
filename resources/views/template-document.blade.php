@@ -6,7 +6,7 @@
 
 @section('content')
     @if(! $pageSettings->hidePageHeader)
-        <x-organizers.section size="2xl" content-width="wide" theme-color="primary" :background-image="get_post_thumbnail_id()">
+        <x-organizers.section size="2xl" content-width="wide" theme-color="primary" class="dark" :background-image="get_post_thumbnail_id()">
             <x-organizers.container text-align="center">
                 @include('partials.page-header')
 

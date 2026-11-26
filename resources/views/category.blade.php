@@ -1,7 +1,7 @@
 @extends('templates.app')
 
 @section('content')
-    <x-organizers.section size="2xl" content-width="wide" :background-image="$category->imageId()" overlay="bottom">
+    <x-organizers.section size="2xl" content-width="wide" :background-image="$category->imageId()" class="dark" overlay="bottom">
         <x-organizers.container size="prose" text-align="center" vertical-spacing="compact" class="relative z-10">            
            @include('partials.page-header')
         </x-organizers.container>
