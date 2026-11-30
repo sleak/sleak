@@ -232,7 +232,7 @@ class VerticalMenu extends Component
     protected function buildLinkClasses($item): string
     {
         $classes = new ClassFactory;
-        $classes->apply('flex-1 min-w-0 after:absolute after:inset-0 after:z-10 after:rounded-large after:bg-transparent underline-offset-3 hover:underline focus-visible:outline-none focus-visible:underline focus-visible:after:ring-2 focus-visible:after:ring-offset-2');
+        $classes->apply('flex-1 min-w-0 after:absolute after:inset-0 after:z-10 after:rounded-large after:bg-transparent underline-offset-3 hover:underline focus-visible:outline-none focus-visible:underline focus-visible:after:ring-2 focus-visible:after:ring-offset-2 focus-visible:after:ring-offset-page');
 
         // Get color classes for focus outline
         $colorClasses = $this->getColorClasses($item->color ?? null);

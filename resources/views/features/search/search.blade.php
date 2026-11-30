@@ -57,7 +57,7 @@
 
                             <div class="space-y-subtle">
                                 <x-ui.heading :level="5" size="body">
-                                    <a href="{{ $result['url'] }}" class="after:absolute after:inset-0 after:z-30 outline-none focus-visible:after:outline-none focus-visible:after:ring-2 focus-visible:after:ring-accent focus-visible:after:ring-offset-2 focus-visible:after:rounded-default focus-visible:after:ring-offset-page">
+                                    <a href="{{ $result['url'] }}" class="after:absolute after:inset-0 after:z-30 outline-none focus-visible:after:outline-none focus-visible:after:ring-2 focus-visible:after:ring-accent focus-visible:after:ring-offset-2 focus-visible:after:ring-offset-page focus-visible:after:rounded-default focus-visible:after:ring-offset-page">
                                         {!! $result['title'] !!}
                                     </a>
                                 </x-ui.heading>

@@ -141,8 +141,8 @@ function mountCarousels(root = document) {
             if (dotsContainer) {
                 let dots = [];
                 const baseDotClass = prefersReducedMotion
-                    ? 'w-3 h-3 rounded-pill border-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-border-subtle'
-                    : 'w-3 h-3 rounded-pill border-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-border-subtle';
+                    ? 'w-3 h-3 rounded-pill border-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-page focus:ring-border-subtle'
+                    : 'w-3 h-3 rounded-pill border-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-page focus:ring-border-subtle';
                 const inactiveDotClass = 'border-border-subtle bg-page hover:border-border-strong';
                 const activeDotClass = 'border-accent bg-accent';
 

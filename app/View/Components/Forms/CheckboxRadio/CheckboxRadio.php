@@ -188,7 +188,7 @@ class CheckboxRadio extends Component
 
         // Custom checkbox/radio container classes
         $customClasses = new ClassFactory();
-        $customClasses->apply('relative flex-shrink-0 border-2 rounded-subtle transition-colors duration-200 peer-focus:ring-1 peer-focus:ring-offset-1');
+        $customClasses->apply('relative flex-shrink-0 border-2 rounded-subtle transition-colors duration-200 peer-focus:ring-1 peer-focus:ring-offset-1 peer-focus:ring-offset-page');
 
         // Size variants for custom checkbox/radio
         switch ($this->size) {
