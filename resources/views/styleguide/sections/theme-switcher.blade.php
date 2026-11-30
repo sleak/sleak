@@ -1,7 +1,7 @@
 <div class="space-y-relaxed">
     <div class="space-y-default">
         <x-ui.heading :level="3" size="heading-sm" id="theme-switcher-default">Default</x-ui.heading>
-        <p class="text-sm text-muted">Light, dark, and system. The brand pill slides to the active theme, then the page cross-fades to it. Every switcher on the page follows the same theme.</p>
+        <p class="text-sm text-muted">Light, system, and dark. The brand pill slides to the active theme, then the page cross-fades to it. Every switcher on the page follows the same theme.</p>
         <x-ui.theme-switcher />
     </div>
 

@@ -60,7 +60,7 @@ class Catalog
                 self::entry('check-button', __('Check button', 'sleak'), __('A checkbox presented as a button.', 'sleak'), CheckButton::class, 'check-button'),
                 self::entry('switch', __('Switch', 'sleak'), __('An immediate on or off control. The thumb stretches while held.', 'sleak'), SwitchControl::class, 'switch'),
                 self::entry('segment', __('Segment', 'sleak'), __('A small set of options with a sliding thumb.', 'sleak'), Segment::class, 'segment'),
-                self::entry('theme-switcher', __('Theme switcher', 'sleak'), __('Light, dark, and system theme with a sliding brand pill.', 'sleak'), ThemeSwitcher::class, 'theme-switcher'),
+                self::entry('theme-switcher', __('Theme switcher', 'sleak'), __('Light, system, and dark theme with a sliding brand pill.', 'sleak'), ThemeSwitcher::class, 'theme-switcher'),
                 self::entry('form', __('Form', 'sleak'), __('Fields composed the way the contact form does it.', 'sleak'), null, 'form'),
             ]),
             self::group('overlays', __('Overlays', 'sleak'), [

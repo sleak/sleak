@@ -7,7 +7,7 @@ use Sleak\Parity\Node;
 use Sleak\Parity\View\Component as ParityComponent;
 
 /**
- * Light, dark, and system theme as a segmented control. A brand pill slides
+ * Light, system, and dark theme as a segmented control. A brand pill slides
  * under the active theme. State lives in the `themeSwitcher` Alpine component
  * (theme-switcher.js) and window.themeManager.
  */
@@ -29,7 +29,7 @@ class ThemeSwitcher extends ParityComponent
         public ?string $label = null,
 
         /**
-         * Labels for the light, dark, and system buttons. Default to translated strings.
+         * Labels for the light, system, and dark buttons. Default to translated strings.
          *
          * @var string|null
          */
@@ -73,8 +73,8 @@ class ThemeSwitcher extends ParityComponent
                         'x-bind:style' => "{ transform: 'translateX(' + index * 100 + '%)' }",
                     ]),
                 self::option('light', 'heroicon-o-sun', 'lightLabel'),
-                self::option('dark', 'heroicon-o-moon', 'darkLabel'),
                 self::option('system', 'heroicon-o-computer-desktop', 'systemLabel'),
+                self::option('dark', 'heroicon-o-moon', 'darkLabel'),
             ])
             ->toSchema();
     }

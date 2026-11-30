@@ -1,12 +1,13 @@
 import { defineComponent } from '@core/components/registry.js';
 
-const THEMES = ['light', 'dark', 'auto'];
+// Button order: light, system, dark. The pill slides to the index.
+const THEMES = ['light', 'auto', 'dark'];
 
 // Matches the pill's duration-300 transition.
 const GLIDE_MS = 300;
 
 /**
- * Theme switcher: light, dark, and system (auto). The pill slides to `index`.
+ * Theme switcher: light, system (auto), and dark. The pill slides to `index`.
  * The theme itself lives in window.themeManager.
  */
 export function themeSwitcher() {
