@@ -131,7 +131,7 @@ The `app/` folder contains all autoloading classes organized by namespace:
 #### `App\Utilities`
 - **Location**: `app/Utilities/`
 - **Purpose**: Theme utilities that need WordPress. The folder is added with the first utility.
-- **Shared helpers**: `AttributeFactory`, `ClassFactory`, `InlineStyleFactory`, `Color`, `Slug`, and `General` live in `sleak/support` (`Sleak\Support`). See [docs/migrating-to-3.3.md](docs/migrating-to-3.3.md).
+- **Shared helpers**: `AttributeFactory`, `ClassFactory`, `InlineStyleFactory`, `Color`, `Slug`, and `General` live in `sleak/support` (`Sleak\Support`).
 
 #### `App\Integrations`
 - **Location**: `app/Integrations/`
@@ -535,10 +535,9 @@ wp acorn make:block {name}
 wp acorn parity:make Ui/Badge --view
 wp acorn make:view-component Ui/Panel --script
 
-# Parity / DSL migration
+# Parity
 wp acorn parity:doctor
 wp acorn parity:manifest
-wp acorn sleak:legacy
 
 # Testing
 wp acorn tinker
@@ -600,14 +599,8 @@ Recipe for future interactive organizers:
 wp acorn parity:doctor
 wp acorn parity:cache
 wp acorn parity:manifest
-wp acorn sleak:legacy          # scan for remaining BaseComponent / app/Dsl markers
 ```
 
-Upgrading a Sleak 2.x site off the old DSL: [docs/migrating-from-dsl.md](docs/migrating-from-dsl.md).
-
-Moving a 3.4 site to component folders: [docs/migrating-to-3.5.md](docs/migrating-to-3.5.md).
-
-Product direction for 3.2+: [docs/roadmap.md](docs/roadmap.md).
 ## Design tokens
 
 Markup uses semantic roles (`bg-page`, `text-primary`, `bg-brand-primary`, `ring-accent`, `rounded-default`), not raw palette utilities. Do not add `dark:` color utilities. Dark mode rebinds color roles in `resources/css/theme/_semantic.css`. The theme has no `dark:` utilities. `dark` in the Section and Plain Card editors is a block attribute.

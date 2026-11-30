@@ -12,7 +12,7 @@ class LegacyScanCommand extends Command
     protected $description = 'Scan the theme for remaining BaseComponent / app/Dsl markers';
 
     /**
-     * Marker string => recommended replacement (from docs/migrating-from-dsl.md).
+     * Marker string => recommended replacement.
      *
      * @var array<string, string>
      */
@@ -76,7 +76,6 @@ class LegacyScanCommand extends Command
             $this->line(json_encode([
                 'findings' => $findings,
                 'count' => count($findings),
-                'guide' => 'docs/migrating-from-dsl.md',
             ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 
             return count($findings) === 0 ? self::SUCCESS : self::FAILURE;
@@ -109,7 +108,7 @@ class LegacyScanCommand extends Command
 
         $this->newLine();
         $this->components->error(sprintf(
-            'Found %d marker(s) in %d file(s). See docs/migrating-from-dsl.md',
+            'Found %d marker(s) in %d file(s).',
             count($findings),
             count($byFile)
         ));

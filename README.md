@@ -19,9 +19,9 @@ Make sure all dependencies have been installed before moving on:
 
 - [Acorn](https://docs.roots.io/acorn/docs/installation/) v6
 - [WordPress](https://wordpress.org/) >= 5.9
-- [PHP](https://secure.php.net/manual/en/install.php) >= 8.2 (with [`php-mbstring`](https://secure.php.net/manual/en/book.mbstring.php) enabled)
+- [PHP](https://secure.php.net/manual/en/install.php) >= 8.4 (with [`php-mbstring`](https://secure.php.net/manual/en/book.mbstring.php) enabled)
 - [Composer](https://getcomposer.org/download/)
-- [Node.js](http://nodejs.org/) >= 20.0.0
+- [Node.js](http://nodejs.org/) ^20.19 or >= 22.12
 - [NPM](https://www.npmjs.com/)
 - [Alpine.js](https://alpinejs.dev/) (included)
 
@@ -231,7 +231,7 @@ Feature Livewire classes live inside the feature. Search is `app/Features/Search
 <livewire:search />
 ```
 
-`AttributeFactory`, `ClassFactory`, `InlineStyleFactory`, `Color`, `Slug`, and `General` are `Sleak\Support` in the `sleak/support` package. See [docs/migrating-to-3.3.md](docs/migrating-to-3.3.md).
+`AttributeFactory`, `ClassFactory`, `InlineStyleFactory`, `Color`, `Slug`, and `General` are `Sleak\Support` in the `sleak/support` package.
 
 #### `App\Integrations`
 **Location**: `app/Integrations/`  
@@ -302,10 +302,6 @@ wp acorn make:feature Search
 
 # Create a one-off Livewire component
 wp acorn make:livewire ExampleComponent
-
-# Scan for remaining BaseComponent / app/Dsl markers (Sleak 2.x → 3.0)
-wp acorn sleak:legacy
-wp acorn sleak:legacy --emit-json
 ```
 
 ### ACF Composer Commands
@@ -423,7 +419,7 @@ Livewire components provide reactive functionality without writing custom JavaSc
 3. Keep third-party clients in `app/Integrations`. Search talks to Typesense only when `TYPESENSE_ENABLED=true`, and uses `PostQuery` otherwise.
 4. Keep shared components and blocks outside the feature.
 
-See `app/Features/Search` and [docs/migrating-to-3.2.md](docs/migrating-to-3.2.md).
+See `app/Features/Search`.
 
 ## ACF Composer
 
@@ -714,10 +710,10 @@ npm run build
 
 ## Documentation
 
-- [Migrating to 3.4](docs/migrating-to-3.4.md) — entities, `sleak/query`, `sleak/gutenberg`, and `sleak/parity`
-- [Migrating from the Sleak DSL to Parity 1.0](docs/migrating-from-dsl.md) — Sleak 2.x → 3.0 upgrade (`BaseComponent` / `app/Dsl` → Parity)
-- [Roadmap](docs/roadmap.md) — 3.1 semantic tokens; 3.2+ packaging, Features, Alpine, and public starter direction
+- [Components](docs/components.md) — shared props, component folders, and press
 - [Design tokens](docs/design-tokens.md) — semantic color, type, and container roles
+- [Component runtime](docs/alpine.md) — Alpine boot and script discovery
+- [Entry templates](docs/entries.md) — loop and single view resolution
 - [AGENTS.md](AGENTS.md) — AI agent / contributor guide
 - [Sage documentation](https://roots.io/sage/docs/)
 - [Acorn](https://roots.io/acorn/docs/installation/)

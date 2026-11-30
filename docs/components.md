@@ -57,16 +57,6 @@ wp acorn make:view-component Ui/Panel --script   # plus panel.js (Alpine 'panel'
 
 Do not use Acorn's `make:component`. It writes the old split layout. The stubs live in `stubs/component/`.
 
-### Moving a component into its folder
-
-The full rename table for a 3.4 site is in [migrating-to-3.5.md](migrating-to-3.5.md).
-
-1. `git mv` the class, its view and its script into `{Category}/{Name}/`, and update the namespace.
-2. Blade component: replace `render()` with `use RendersSiblingView;`.
-3. Script: move it to `{tag}.js` in the folder. Move any `window.*` globals it needs out of `app.js` and into the script. Move CSS that only this component uses out of `resources/css/partials` into `{tag}.css`.
-4. Update `use` statements (`App\Styleguide\Catalog`).
-5. Run `composer dump-autoload -o`, `wp acorn parity:clear`, `wp acorn view:clear`, and `wp acorn parity:manifest`. Commit the manifest. The optimized classmap and the Parity schema cache both hold the old class names.
-
 ## Vocabulary
 
 | Prop | Where | Values |

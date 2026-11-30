@@ -11,7 +11,7 @@ For a post type and variant, the first view that exists wins:
 3. `entries.{type}.default`
 4. `entries.{variant}` when the variant is not `default`.
 5. `entries.default`
-6. `partials.post-types.content-{type}` and `partials.post-types.content`, kept for one release so a child theme override still resolves.
+6. `partials.post-types.content-{type}` and `partials.post-types.content`.
 
 This theme ships `entries.default`. `post` + `default` falls through to that view. A variant you add is resolved before the default.
 
