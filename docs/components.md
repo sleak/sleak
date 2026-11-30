@@ -2,6 +2,71 @@
 
 The public controls share one vocabulary. Surfaces keep a separate tint.
 
+## Component folders
+
+A component owns a folder in `app/View/Components/{Category}/{Name}/`. The folder holds only the files the component needs:
+
+```text
+app/View/Components/
+├── Ui/Button/Button.php                 # Parity, schema only
+├── Ui/Dialog/
+│   ├── Dialog.php                       # Blade component
+│   ├── dialog.blade.php
+│   └── dialog.js                        # Alpine, registered automatically
+├── Forms/Field/
+│   ├── Field.php
+│   └── field.blade.php
+├── Organizers/Accordion/Accordion.php   # Parity interaction, no script
+└── Organizers/AccordionItem/AccordionItem.php
+```
+
+- The class is `{Name}.php` in namespace `App\View\Components\{Category}\{Name}`. Blade resolves `<x-ui.dialog>` to `Ui\Dialog`, then `Ui\Dialog\Dialog`, so tags do not change.
+- Every other file is named after the tag in kebab case: `{tag}.blade.php`, `{tag}.js`, `{tag}.css`.
+- A Blade component renders its sibling view with `use App\View\Concerns\RendersSiblingView;` and has no `render()` method. A Parity component finds `{name}.blade.php` next to its class without a trait.
+- A `{tag}.js` file that exports `descriptor` or `descriptors` is registered with Alpine. `focus`, `mask`, and `collapse` are always available. See [alpine.md](alpine.md).
+- A `{tag}.css` file is imported into `app.css` and `editor.css` by Vite, so the component looks the same on the page and in the editor. Most components need none, because Tailwind utilities live in the markup. Use one for what utilities cannot express: state selectors on data attributes (`accordion-item.css`), styling a third-party widget (`image-slider.css`). Tailwind `@apply` and theme tokens work in it.
+- A child component (AccordionItem) has its own folder. Blade cannot find `Organizers\Accordion\AccordionItem` from `<x-organizers.accordion-item>`.
+
+### Styles outside component folders
+
+`resources/css/partials` holds styles that are not one component: WordPress content and default links and buttons (`_content.css`, `_link.css`, `_button.css`, which also give every button its arrow and external-link icon), the shared press treatment, shadows, the Parity selection rule, and the styleguide. Feature styles live in `resources/css/features`.
+
+Every component has a folder, and `resources/views/components/` no longer exists. Do not add anonymous components there; give the component a class with `make:view-component` or `parity:make`.
+
+Styleguide-only helpers are anonymous components in `resources/views/styleguide/`, registered with the `styleguide` prefix: `<x-styleguide::example>`.
+
+Markup a component repeats or recurses into is a component of its own, not a partial. VerticalMenu renders `<x-navigation.vertical-menu-item>`, which renders itself for children.
+
+A Parity component that overrides `render()` to pass extra data (Video) uses the trait's `siblingViewPath()`: `view()->file($this->siblingViewPath(), [...])`.
+
+### Creating a component
+
+A Parity component:
+
+```bash
+wp acorn parity:make Ui/Badge          # Ui/Badge/Badge.php
+wp acorn parity:make Ui/Badge --view   # plus badge.blade.php
+```
+
+A Blade component:
+
+```bash
+wp acorn make:view-component Ui/Badge            # Badge.php + badge.blade.php
+wp acorn make:view-component Ui/Panel --script   # plus panel.js (Alpine 'panel')
+```
+
+Do not use Acorn's `make:component`. It writes the old split layout. The stubs live in `stubs/component/`.
+
+### Moving a component into its folder
+
+The full rename table for a 3.4 site is in [migrating-to-3.5.md](migrating-to-3.5.md).
+
+1. `git mv` the class, its view and its script into `{Category}/{Name}/`, and update the namespace.
+2. Blade component: replace `render()` with `use RendersSiblingView;`.
+3. Script: move it to `{tag}.js` in the folder. Move any `window.*` globals it needs out of `app.js` and into the script. Move CSS that only this component uses out of `resources/css/partials` into `{tag}.css`.
+4. Update `use` statements (`App\Styleguide\Catalog`).
+5. Run `composer dump-autoload -o`, `wp acorn parity:clear`, `wp acorn view:clear`, and `wp acorn parity:manifest`. Commit the manifest. The optimized classmap and the Parity schema cache both hold the old class names.
+
 ## Vocabulary
 
 | Prop | Where | Values |
@@ -40,7 +105,7 @@ It is on buttons, chips, clickable cards, image cards, linked media, the check b
 
 ## Switch
 
-The switch is a real checkbox with `role="switch"`. The thumb is a pill (`h-6 w-8 rounded-pill`) on a `h-7 w-14` track. While the pointer or Space is held, `resources/js/components/forms/switch.js` stretches the thumb. On release, `animate()` from `motion` springs it across. The spring has to be interruptible, which is why this one interaction is JavaScript. The track classes are built with `Sleak\Support\ClassFactory`.
+The switch is a real checkbox with `role="switch"`. The thumb is a pill (`h-6 w-8 rounded-pill`) on a `h-7 w-14` track. While the pointer or Space is held, `app/View/Components/Forms/SwitchControl/switch-control.js` stretches the thumb. On release, `animate()` from `motion` springs it across. The spring has to be interruptible, which is why this one interaction is JavaScript. The track classes are built with `Sleak\Support\ClassFactory`.
 
 ## Adding a component to the styleguide
 

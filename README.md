@@ -86,7 +86,7 @@ themes/sleak/   # → Root of your Sleak based theme
 │       ├── Chrome/                 # → Header, breadcrumbs
 │       ├── Navigation/             # → Menu preparation (not Blade components)
 │       ├── Components/             # → Blade component controllers
-│       │   ├── UI/                 # → UI components (Button, Dialog, Drawer, Chip, etc.)
+│       │   ├── Ui/                 # → UI components (Button, Dialog, Drawer, Chip, etc.)
 │       │   ├── Forms/              # → Form components (Input, Select, etc.)
 │       │   ├── Navigation/         # → Navigation components
 │       │   ├── Content/            # → Content components
@@ -114,7 +114,7 @@ themes/sleak/   # → Root of your Sleak based theme
 │   │   ├── admin.scss              # → Admin area styles
 │   │   ├── admin/                  # → Admin SCSS partials
 │   │   ├── editor/                 # → Editor CSS partials
-│   │   ├── partials/               # → Component styles
+│   │   ├── partials/               # → Site-wide styles (content, links, buttons)
 │   │   └── theme/                  # → Design tokens
 │   ├── fonts/                      # → Theme fonts
 │   ├── images/                     # → Theme images
@@ -200,13 +200,13 @@ The `app/` folder contains all autoloading classes organized by namespace. Each 
 **Location**: `app/View/Components/`  
 **Purpose**: Laravel Blade component controllers  
 **Organization**: Organized into sub-namespaces for better structure:
-- `UI/` - User interface components (Button, Dialog, Drawer, Alert, Chip, etc.)
+- `Ui/` - User interface components (Button, Dialog, Drawer, Alert, Chip, etc.)
 - `Forms/` - Form elements (Input, Select, Textarea, CheckboxRadio, etc.)
 - `Navigation/` - Navigation components (Menu, VerticalMenu)
 - `Content/` - Content display components (Card, Media)
 - `Organizers/` - Layout and organization components (Grid, Section, Accordion, Carousel)
 
-**Connection**: Blade components connect to Alpine.js components in `resources/js/components/`
+**Connection**: Each component owns a folder in `app/View/Components/{Category}/{Name}/` with its class, Blade view and Alpine script. See `docs/components.md`.
 
 **Usage Example**:
 ```blade
@@ -368,7 +368,7 @@ wp acorn tinker
 
 ### Blade Components
 
-Blade components are Laravel components located in `app/View/Components/` with corresponding views in `resources/views/components/`.
+Blade components are Laravel components in `app/View/Components/{Category}/{Name}/`. The view (`{tag}.blade.php`) and Alpine script (`{tag}.js`) sit next to the class.
 
 **Organization**: Components are organized by namespace/category for better structure.
 
@@ -394,7 +394,7 @@ Blade components are Laravel components located in `app/View/Components/` with c
 </x-organizers.grid>
 ```
 
-**Connection**: Blade components connect to Alpine.js components in `resources/js/components/` for interactive functionality.
+**Connection**: A `{tag}.js` file in the component folder is registered with Alpine automatically. See `docs/alpine.md`.
 
 ### Livewire Components
 
@@ -611,7 +611,7 @@ wp acorn acf:field ProductFields
 - Theme setup → `app/theme.php`
 - View chrome → `App\View\Chrome` (`Header`, `Breadcrumbs`, `RouteMeta`)
 - Menu preparation → `App\View\Navigation` (`MenuItemEntityEnrichment`)
-- View components → `App\View\Components\{Category}`
+- View components → `App\View\Components\{Category}\{Name}` (one folder per component)
 - Features → `App\Features\{Name}`
 - Integrations → `App\Integrations\{Name}`
 
@@ -623,8 +623,8 @@ wp acorn acf:field ProductFields
 
 ### 4. Component Organization
 
-- Organize Blade components by category/namespace
-- Connect Blade components to Alpine.js components
+- One folder per component, grouped by category: class, view, script, and styles together
+- Create components with `make:view-component` or `parity:make`
 - Keep component logic in component classes, not views
 
 ### 5. Indentation

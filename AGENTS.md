@@ -88,12 +88,13 @@ The `app/` folder contains all autoloading classes organized by namespace:
 - **Location**: `app/View/Components/`
 - **Purpose**: Laravel Blade component controllers
 - **Organization**: Organized into sub-namespaces:
-  - `UI/` - UI components (Button, Dialog, Drawer, Alert, Chip, etc.)
+  - `Ui/` - UI components (Button, Dialog, Drawer, Alert, Chip, etc.)
   - `Forms/` - Form components (Input, Select, Textarea, etc.)
   - `Navigation/` - Navigation components (Menu, VerticalMenu)
   - `Content/` - Content components (Card, Media)
   - `Organizers/` - Layout components (Grid, Section, Accordion, Carousel)
-- **Connection**: Blade components connect to Alpine.js components in `resources/js/components/`
+- **Layout**: One folder per component: `{Category}/{Name}/{Name}.php`, plus `{tag}.blade.php` and `{tag}.js` when the component needs them. See [docs/components.md](docs/components.md#component-folders)
+- **Connection**: Alpine scripts sit next to the class and are registered automatically
 
 ##### `App\View\Chrome`
 - **Location**: `app/View/Chrome/`
@@ -164,24 +165,22 @@ The `app/` folder contains all autoloading classes organized by namespace:
   - `admin.scss` - Admin area styles
   - `admin/` - Admin SCSS partials
   - `editor/` - Editor CSS partials
-  - `partials/` - Component styles (content, links, buttons, shadows)
+  - `partials/` - Site-wide styles: WordPress content, default links and buttons, press, shadows. Component-only CSS lives in the component folder (`{tag}.css`)
   - `theme/` - Design tokens (`_primitives.css`, `_semantic.css`)
 
 #### `resources/js/`
 - **Structure**:
   - `app.js` - Main frontend JavaScript (Alpine.js components)
-  - `features/` - Feature scripts. A module that exports `descriptor` is registered when `app.js` boots
   - `admin.js` - Admin area JavaScript
   - `editor.js` - Gutenberg editor JavaScript (loads blocks)
   - `blocks/` - Native Gutenberg blocks
-  - `components/` - Alpine.js components (connected to Blade components)
-  - `core/` - General core implementations
+  - `features/` - Feature scripts, next to `resources/css/features`. A module that exports `descriptor` is registered automatically. Import from other modules with `@features`. The folder is created with the first script
+  - `core/` - General core implementations. `core/components/` is the component runtime: `registry.js` (descriptors), `modules.js` (core modules plus discovery of component and feature scripts), and `boot.js` / `index.js` (Alpine and Livewire lifecycle). Component scripts live in their component folder in `app/View/Components`
   - `utilities/` - General utilities across all JS files
 
 #### `resources/views/`
 - **Purpose**: Blade templates
 - **Structure**:
-  - `components/` - Blade component views
   - `layouts/` - Layout templates
   - `blocks/` - Block templates
   - `partials/` - Reusable partials
@@ -254,18 +253,20 @@ resources/views/features/search/
 
 Header quick search is `<livewire:search />`. The results page is the `search.sv` route, which renders `features.search.page`.
 
-Table of contents is `<x-features.table-of-contents />` on the document page template. Register a feature Blade component from `Init` with a `features.` tag. CSS in `resources/css/features` and Alpine descriptors in `resources/js/features` load with the app bundle.
+Table of contents is `<x-features.table-of-contents />` on the document page template. Register a feature Blade component from `Init` with a `features.` tag. CSS in `resources/css/features` loads with the app bundle. Feature scripts go in `resources/js/features/{name}/`. A module there that exports `descriptor` is registered automatically ([docs/alpine.md](docs/alpine.md)).
 
 ## Components
 
-Shared vocabulary, the field contract, press, and the switch live in [docs/components.md](docs/components.md). The switch tag is `<x-forms.switch-control>` (`App\View\Components\Forms\SwitchControl`). The styleguide is core theme code in `App\Styleguide`, registered from `ThemeServiceProvider`.
+Shared vocabulary, the field contract, press, and the switch live in [docs/components.md](docs/components.md). The switch tag is `<x-forms.switch-control>` (`App\View\Components\Forms\SwitchControl\SwitchControl`). The styleguide is core theme code in `App\Styleguide`, registered from `ThemeServiceProvider`.
 
 ### Blade Components
 
-Blade components are Laravel components located in `app/View/Components/` with corresponding views in `resources/views/components/`.
+Blade components are Laravel components in `app/View/Components/`. Each one owns a folder with its class, its view and its Alpine script (`Ui/Dialog/Dialog.php`, `dialog.blade.php`, `dialog.js`). Blade components render the sibling view with `App\View\Concerns\RendersSiblingView`. There is no `resources/views/components/`. Styleguide helpers are anonymous components in `resources/views/styleguide/` (`<x-styleguide::example>`). See [docs/components.md](docs/components.md#component-folders).
+
+**Creation**: `wp acorn make:view-component Ui/Panel [--script]` for a Blade component, `wp acorn parity:make Ui/Badge [--view]` for a Parity component. Never `make:component`, which writes the old split layout.
 
 **Organization**: Components are organized by namespace/category:
-- `UI/` - User interface components
+- `Ui/` - User interface components
 - `Forms/` - Form elements
 - `Navigation/` - Navigation components
 - `Content/` - Content display components
@@ -450,7 +451,7 @@ wp acorn acf:field ExampleField
 - Theme setup → `app/theme.php`
 - View chrome → `App\View\Chrome` (`Header`, `Breadcrumbs`, `RouteMeta`)
 - Menu preparation → `App\View\Navigation` (`MenuItemEntityEnrichment`)
-- View components → `App\View\Components\{Category}`
+- View components → `App\View\Components\{Category}\{Name}` (one folder per component)
 - Features → `App\Features\{Name}`
 - Shared helpers → `sleak/support` (`Sleak\Support`)
 - Theme utilities that need WordPress → `App\Utilities`
@@ -464,8 +465,8 @@ wp acorn acf:field ExampleField
 
 ### 4. Component Organization
 
-- Organize Blade components by category/namespace
-- Connect Blade components to Alpine.js components
+- One folder per component, grouped by category: class, view, script, and styles together
+- Create components with `make:view-component` or `parity:make`
 - Keep component logic in component classes, not views
 
 ### 5. Indentation
@@ -530,6 +531,10 @@ wp acorn acf:options {Name}
 # Native Blocks
 wp acorn make:block {name}
 
+# Components (one folder each, see docs/components.md)
+wp acorn parity:make Ui/Badge --view
+wp acorn make:view-component Ui/Panel --script
+
 # Parity / DSL migration
 wp acorn parity:doctor
 wp acorn parity:manifest
@@ -553,7 +558,7 @@ npm run build
 - **Shared helpers**: `sleak/support` (`Sleak\Support`)
 - **Blade Views**: `resources/views/`
 - **Entry templates**: `resources/views/entries/` ([docs/entries.md](docs/entries.md))
-- **Alpine registry**: `resources/js/core/alpine` ([docs/alpine.md](docs/alpine.md))
+- **Component runtime** (registry, discovery, Alpine boot): `resources/js/core/components` ([docs/alpine.md](docs/alpine.md))
 - **JavaScript**: `resources/js/`
 - **Styles**: `resources/css/`
 - **Translations**: `resources/lang/`
@@ -599,6 +604,8 @@ wp acorn sleak:legacy          # scan for remaining BaseComponent / app/Dsl mark
 ```
 
 Upgrading a Sleak 2.x site off the old DSL: [docs/migrating-from-dsl.md](docs/migrating-from-dsl.md).
+
+Moving a 3.4 site to component folders: [docs/migrating-to-3.5.md](docs/migrating-to-3.5.md).
 
 Product direction for 3.2+: [docs/roadmap.md](docs/roadmap.md).
 ## Design tokens
