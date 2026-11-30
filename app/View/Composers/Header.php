@@ -131,7 +131,7 @@ class Header extends Composer
         $isDark = $this->headerSettings['theme'] === 'dark';
 
         $innerClasses = new ClassFactory;
-        $innerClasses->add('transition-all motion-reduce:transition-none duration-300 py-4 lg:py-3 border-border-default');
+        $innerClasses->add('transition-all motion-reduce:transition-none duration-300 py-4 lg:py-3 border-header-border');
 
         if ($isDark) {
             $innerClasses->add('dark');

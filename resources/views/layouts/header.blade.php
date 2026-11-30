@@ -34,7 +34,7 @@
                             <x-modules.primary-navigation />
                         </div>
 
-                        <div class="h-4 w-px bg-border-default hidden lg:block"></div>
+                        <div class="h-4 w-px bg-header-border hidden lg:block"></div>
 
                         <div class="items-center gap-compact hidden sm:flex">
                             <x-ui.icon element="button" :aria-label="__('Search', 'sleak')" x-bind:aria-expanded="searchOpen ? 'true' : 'false'" aria-haspopup="dialog" aria-controls="drawer-search" @click="openDrawer('drawer-search')" cursor="pointer">
@@ -64,7 +64,7 @@
                             </div>
                         @endif
 
-                        <div class="h-4 w-px bg-border-default hidden sm:block"></div>
+                        <div class="h-4 w-px bg-header-border hidden sm:block"></div>
 
                         <x-ui.theme-switcher />
 

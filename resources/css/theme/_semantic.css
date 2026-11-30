@@ -211,6 +211,7 @@
     --border-subtle: var(--palette-zinc-200);
     --border-default: var(--palette-zinc-300);
     --border-strong: var(--palette-zinc-400);
+    --header-border: var(--border-default);
     --disabled-bg: var(--palette-zinc-100);
     --disabled-text: var(--palette-zinc-400);
     --shadow-color: var(--palette-zinc-900);
@@ -286,6 +287,7 @@ html.dark .default {
     --border-subtle: var(--palette-zinc-800);
     --border-default: var(--palette-zinc-700);
     --border-strong: var(--palette-zinc-600);
+    --header-border: var(--palette-zinc-200);
     --disabled-bg: var(--palette-zinc-800);
     --disabled-text: var(--palette-zinc-500);
     --shadow-color: var(--palette-black);
@@ -407,6 +409,7 @@ html.dark .default {
     --color-border-subtle: var(--border-subtle);
     --color-border-default: var(--border-default);
     --color-border-strong: var(--border-strong);
+    --color-header-border: var(--header-border);
     --color-disabled-bg: var(--disabled-bg);
     --color-disabled-text: var(--disabled-text);
     --color-shadow-color: var(--shadow-color);
