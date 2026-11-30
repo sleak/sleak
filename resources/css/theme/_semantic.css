@@ -190,6 +190,22 @@
     --drawer-body: var(--text-primary);
     --drawer-overlay: var(--scrim);
 
+    /* Segmented controls. Segment, tabs, and theme switcher each have their own
+       roles, so one can change without the others. The thumb is the sliding
+       active pill. A "page" track is the white variant. */
+    --segment-track: var(--subtle);
+    --segment-thumb: var(--page);
+    --segment-track-page: var(--page);
+    --segment-thumb-page: var(--muted);
+    --tabs-track: var(--surface);
+    --tabs-indicator: var(--page);
+    --tabs-track-page: var(--page);
+    --tabs-indicator-page: var(--muted);
+    --theme-switcher-track: var(--subtle);
+    --theme-switcher-track-page: var(--page);
+    --theme-switcher-thumb: var(--brand-primary);
+    --theme-switcher-thumb-text: var(--on-brand);
+
     /* Surface colors for the page, panels, and fills. */
     --page: var(--palette-white);
     --surface: var(--palette-zinc-50);
@@ -343,6 +359,21 @@ html.dark .default {
     --button-default-outline-text: var(--text-primary);
     --button-default-outline-border: var(--text-primary);
     --button-default-outline-hover-bg: color-mix(in oklch, var(--text-secondary) 20%, transparent);
+
+    /* Segmented controls. Declared again so a nested .dark section resolves them
+       against its own surfaces. The thumb stays lighter than its track. */
+    --segment-track: var(--subtle);
+    --segment-thumb: var(--muted);
+    --segment-track-page: var(--page);
+    --segment-thumb-page: var(--subtle);
+    --tabs-track: var(--subtle);
+    --tabs-indicator: var(--muted);
+    --tabs-track-page: var(--page);
+    --tabs-indicator-page: var(--subtle);
+    --theme-switcher-track: var(--subtle);
+    --theme-switcher-track-page: var(--page);
+    --theme-switcher-thumb: var(--brand-primary);
+    --theme-switcher-thumb-text: var(--on-brand);
 
     color: var(--text-secondary);
     color-scheme: dark;
@@ -589,6 +620,20 @@ html.dark .default {
     --color-drawer-title: var(--drawer-title);
     --color-drawer-body: var(--drawer-body);
     --color-drawer-overlay: var(--drawer-overlay);
+
+    /* Segment, tabs, and theme switcher. */
+    --color-segment-track: var(--segment-track);
+    --color-segment-thumb: var(--segment-thumb);
+    --color-segment-track-page: var(--segment-track-page);
+    --color-segment-thumb-page: var(--segment-thumb-page);
+    --color-tabs-track: var(--tabs-track);
+    --color-tabs-indicator: var(--tabs-indicator);
+    --color-tabs-track-page: var(--tabs-track-page);
+    --color-tabs-indicator-page: var(--tabs-indicator-page);
+    --color-theme-switcher-track: var(--theme-switcher-track);
+    --color-theme-switcher-track-page: var(--theme-switcher-track-page);
+    --color-theme-switcher-thumb: var(--theme-switcher-thumb);
+    --color-theme-switcher-thumb-text: var(--theme-switcher-thumb-text);
 
     /* Type. */
     --text-caption: var(--text-xs);

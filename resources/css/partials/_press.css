@@ -30,9 +30,19 @@
         --press-scale: 0.92;
     }
 
+    /* A segmented control's sliding pill presses with its active option, so the
+       whole option shrinks, not only the label. Transitions are in _pill.css. */
+    :has(> [data-pill]):has(:is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"])[data-press]:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"])) > [data-pill] {
+        --press-duration: var(--duration-instant);
+        --press-ease: var(--ease-standard);
+
+        scale: var(--press-scale);
+    }
+
     @media (prefers-reduced-motion: reduce) {
         [data-press],
-        [data-component="icon"][data-press] {
+        [data-component="icon"][data-press],
+        [data-pill] {
             --press-scale: 1;
         }
     }

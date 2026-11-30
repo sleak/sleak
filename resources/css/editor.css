@@ -14,6 +14,8 @@
 /* Theme */
 @import "./theme/_primitives.css";
 @import "./theme/_semantic.css";
+@import "./partials/_animations.css";
+@import "./partials/_pill.css";
 @import "./partials/_content.css";
 @import "./partials/_linked-cards.css";
 @import "./partials/_link.css";

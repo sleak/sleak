@@ -10,6 +10,7 @@ import { register, registerModules, registry } from './registry.js';
 import { descriptor as header } from '@core/header.js';
 import { descriptor as smoothScroll } from '@core/smoothScroll.js';
 import { descriptor as press } from '@core/press.js';
+import { descriptor as pill } from '@core/pill.js';
 import { descriptor as scrollSpy } from '@core/scrollSpy.js';
 
 // Plugins any markup may use: components, layouts, partials, and block views.
@@ -24,6 +25,7 @@ registry.plugin(parityInteractions);
     header,
     smoothScroll,
     press,
+    pill,
     scrollSpy,
 ].forEach((descriptor) => register(registry, descriptor));
 

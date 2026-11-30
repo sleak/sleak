@@ -1,0 +1,54 @@
+/*
+ * The sliding pill of a segmented control: segment, tabs, and theme switcher.
+ * Each marks its pill with [data-pill]. The pill glides to the active option,
+ * and its scale follows a press on the active option (see _press.css, which
+ * sets --press-duration and --press-ease while it is held).
+ *
+ * Segment and tabs measure their options (resources/js/core/pill.js): the
+ * pill sits in a [data-pill-list], reads --pill-x and --pill-w, and gets
+ * data-ready after its first placement. A list that does not fit scrolls
+ * sideways without a scrollbar and fades the edges with hidden options. The
+ * fade is on the list, inside the track, so the track itself stays solid.
+ *
+ * Loaded by app.css and editor.css, so the pill also glides in the editor.
+ */
+@layer components {
+    [data-pill] {
+        transition:
+            transform 300ms var(--ease-glide),
+            translate 300ms var(--ease-glide),
+            width 300ms var(--ease-glide),
+            scale var(--press-duration, var(--duration-spring)) var(--press-ease, var(--ease-spring));
+    }
+
+    /* The first placement jumps into place instead of gliding in from the left. */
+    [data-pill-list] > [data-pill]:not([data-ready]) {
+        transition: none;
+    }
+
+    [data-pill-list] {
+        scrollbar-width: none;
+    }
+
+    [data-pill-list]::-webkit-scrollbar {
+        display: none;
+    }
+
+    [data-pill-fade="end"] {
+        mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    }
+
+    [data-pill-fade="start"] {
+        mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+    }
+
+    [data-pill-fade="both"] {
+        mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-pill] {
+            transition: none;
+        }
+    }
+}
