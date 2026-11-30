@@ -10,7 +10,7 @@ jobs:
     name: composer.lock
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Reject local path packages
         run: scripts/check-composer-lock.sh
@@ -34,7 +34,7 @@ jobs:
           --health-retries=10
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
