@@ -21,7 +21,7 @@
       "options": {
         "symlink": true,
         "versions": {
-          "sleak/support": "1.1.0"
+          "sleak/support": "1.0.0"
         }
       }
     },
@@ -31,7 +31,7 @@
       "options": {
         "symlink": true,
         "versions": {
-          "sleak/query": "1.0.0"
+          "sleak/query": "1.0.1"
         }
       }
     },
@@ -51,7 +51,7 @@
       "options": {
         "symlink": true,
         "versions": {
-          "sleak/parity": "2.0.0"
+          "sleak/parity": "1.2.0"
         }
       }
     }
@@ -70,9 +70,9 @@
   },
   "require": {
     "php": ">=8.4",
-    "sleak/support": "^1.1",
+    "sleak/support": "^1.0",
     "sleak/gutenberg": "^1.0",
-    "sleak/parity": "^2.0",
+    "sleak/parity": "^1.2",
     "sleak/query": "^1.0",
     "blade-ui-kit/blade-heroicons": "^2.6",
     "blade-ui-kit/blade-icons": "^1.8",
