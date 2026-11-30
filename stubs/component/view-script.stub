@@ -1,0 +1,12 @@
+<div
+    x-data="{{ alpine }}"
+    {{ $attributes->merge(['data-component' => '{{ tag }}']) }}
+>
+    <button type="button" x-on:click="toggle()" x-bind:aria-expanded="open">
+        {{ $trigger ?? __('Toggle', 'sleak') }}
+    </button>
+
+    <div x-show="open" x-cloak>
+        {{ $slot }}
+    </div>
+</div>

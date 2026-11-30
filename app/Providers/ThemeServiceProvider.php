@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Editor\Config;
 use App\Console\Commands\LegacyScanCommand;
+use App\Console\Commands\ViewComponentMakeCommand;
 use App\Exceptions\Handler;
 use App\Styleguide\Catalog;
 use App\View\Chrome\RouteMeta;
@@ -106,6 +107,7 @@ class ThemeServiceProvider extends SageServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([
                 LegacyScanCommand::class,
+                ViewComponentMakeCommand::class,
             ]);
         }
 

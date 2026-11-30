@@ -1,0 +1,17 @@
+import { defineComponent } from '@core/components/registry.js';
+
+/**
+ * Registered automatically. Declare any Alpine plugin the view needs with
+ * definePlugin() and export both as `descriptors`.
+ */
+export function {{ alpine }}() {
+    return {
+        open: false,
+
+        toggle() {
+            this.open = !this.open;
+        },
+    };
+}
+
+export const descriptor = defineComponent('{{ alpine }}', {{ alpine }});

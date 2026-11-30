@@ -1,0 +1,23 @@
+<?php
+
+namespace {{ namespace }};
+
+use App\View\Concerns\RendersSiblingView;
+use Roots\Acorn\View\Component;
+
+class {{ class }} extends Component
+{
+    use RendersSiblingView;
+
+    /**
+     * Create the component instance.
+     */
+    public function __construct(
+        /**
+         * Visual size: sm, md, or lg.
+         *
+         * @var string
+         */
+        public $size = 'md',
+    ) {}
+}
