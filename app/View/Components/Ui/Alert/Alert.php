@@ -70,13 +70,15 @@ class Alert extends ParityComponent
                                 ])
                                 ->class('size-7')
                                 ->end(),
+                        // Headings set their own text color (text-primary), so the alert color
+                        // targets them directly as well as the body text.
                         Node::make('content', tag: 'div')
                             ->classes('flex-1 space-nested-y-subtle space-y-subtle')
                             ->match('type')
-                                ->case('info')->classes('text-brand-info-deep')->end()
-                                ->case('success')->classes('text-brand-success-deep')->end()
-                                ->case('warning')->classes('text-brand-warning-deep')->end()
-                                ->case('error')->classes('text-brand-error-deep')->end()
+                                ->case('info')->classes('text-brand-info-deep [&_:is(h1,h2,h3,h4,h5,h6)]:text-brand-info-deep')->end()
+                                ->case('success')->classes('text-brand-success-deep [&_:is(h1,h2,h3,h4,h5,h6)]:text-brand-success-deep')->end()
+                                ->case('warning')->classes('text-brand-warning-deep [&_:is(h1,h2,h3,h4,h5,h6)]:text-brand-warning-deep')->end()
+                                ->case('error')->classes('text-brand-error-deep [&_:is(h1,h2,h3,h4,h5,h6)]:text-brand-error-deep')->end()
                                 ->end()
                             ->slot(),
                     ]),
