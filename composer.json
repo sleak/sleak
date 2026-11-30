@@ -1,9 +1,9 @@
 {
-  "name": "considbrs-webdev/sleak",
+  "name": "sleak/sleak",
   "type": "wordpress-theme",
   "license": "MIT",
   "description": "WordPress starter theme with a modern development workflow",
-  "homepage": "https://roots.io/sage/",
+  "homepage": "https://github.com/sleak/sleak",
   "authors": [
     {
       "name": "Adam Alexandersson",
@@ -14,51 +14,9 @@
   "keywords": [
     "wordpress"
   ],
-  "repositories": [
-    {
-      "type": "path",
-      "url": "../../../../../../Packages/support",
-      "options": {
-        "symlink": true,
-        "versions": {
-          "sleak/support": "1.0.0"
-        }
-      }
-    },
-    {
-      "type": "path",
-      "url": "../../../../../../Packages/query",
-      "options": {
-        "symlink": true,
-        "versions": {
-          "sleak/query": "1.0.1"
-        }
-      }
-    },
-    {
-      "type": "path",
-      "url": "../../../../../../Packages/gutenberg",
-      "options": {
-        "symlink": true,
-        "versions": {
-          "sleak/gutenberg": "1.0.0"
-        }
-      }
-    },
-    {
-      "type": "path",
-      "url": "../../../../../../Packages/parity",
-      "options": {
-        "symlink": true,
-        "versions": {
-          "sleak/parity": "1.2.0"
-        }
-      }
-    }
-  ],
   "support": {
-    "issues": "https://github.com/roots/sage/issues",
-    "forum": "https://discourse.roots.io/"
+    "issues": "https://github.com/sleak/sleak/issues",
+    "source": "https://github.com/sleak/sleak"
   },
   "autoload": {
     "psr-4": {
