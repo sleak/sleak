@@ -76,6 +76,7 @@ The full rename table for a 3.4 site is in [migrating-to-3.5.md](migrating-to-3.
 | `size` | Controls and icons | Component-specific. Padding and type stay on the numeric and type scales. |
 | `themeColor` | Section, Card, Media, Plain card, Tabs | A surface tint (`primary`, `primary-dark`, `dark-gray`, `green`). It is not a control color. |
 | `type` | Alert | `info`, `success`, `warning`, `error`. Alert is status, not a control variant. |
+| `track` | Segment, Tabs, Theme switcher | `subtle` (default, light grey) or `page` (white). It sets the track background. A colored pill keeps its color. |
 
 There are no aliases for the old names. Gutenberg blocks store `variant` and `color` directly.
 
@@ -96,6 +97,20 @@ The accordion block cannot use that stack. WordPress renders an item before its 
 Input, Textarea, Select, and Combobox do not render their own label or message. They read the field through `@aware(['fieldId', 'fieldDescribedBy', 'fieldInvalid'])`. Checkbox and radio keep an inline label. The switch tag is `<x-forms.switch-control>`.
 
 Every control takes `name` and `disabled`. `disabled` is a real attribute. There is no `state` prop. Values are escaped with `{{ }}`. The contact form is the reference: `resources/views/forms/contactform.blade.php`.
+
+## Segmented controls
+
+Segment, tabs, and the theme switcher share one look: a track with no border and no focus outline, and a pill that glides to the active option with `ease-glide` (instant under reduced motion). Each option keeps its own focus indicator.
+
+The pill is marked `[data-pill]`. `partials/_pill.css` owns its slide and scale transitions, in both `app.css` and `editor.css`. Options carry `data-press`, and `_press.css` scales the pill together with the active option while it is held, so the whole option presses, not only the label. Press stays off in the editor, where tab labels are edited in place.
+
+Segment and tabs have options of different widths. Both put the pill and the options in a `[data-pill-list]` inside the track. `resources/js/core/pill.js` measures the active option (`aria-selected`, `aria-pressed`, or `aria-current="page"`) and sets `--pill-x` and `--pill-w` on the list. It works on the page and in the editor. The track is only as wide as its options. When they do not fit, the list scrolls sideways without a scrollbar, fades the edge with hidden options (`data-pill-fade`), and scrolls a newly active option into view. The fade is on the list, so it stays inside the track.
+
+- Segment: a white pill.
+- Tabs: the pill and the focus ring take `themeColor`. `gray` is the neutral white pill with the accent ring.
+- Theme switcher: a brand pill with a white icon. Its options are equal, so the pill moves by `translateX(index * 100%)` without `pill.js`. It slides first, then the page cross-fades to the new theme.
+
+`track="page"` swaps the grey track for a white one, for use on a grey surface. The neutral pills (segment, gray tabs) turn grey so they stay visible. Each component has its own color roles; see [design-tokens.md](design-tokens.md).
 
 ## Press
 

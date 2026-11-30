@@ -37,6 +37,54 @@
                 </div>
 
                 <div class="space-y-default">
+                    <x-ui.heading :level="4" size="preamble">Variable widths</x-ui.heading>
+                    <p class="text-sm text-muted">Each option is as wide as its label. The pill measures the active option.</p>
+                    <div class="flex flex-wrap items-center gap-default">
+                        <x-ui.segment
+                            :items="[
+                                ['label' => 'Day'],
+                                ['label' => 'Week'],
+                                ['label' => 'Quarter'],
+                                ['label' => 'Financial year'],
+                            ]"
+                            :active-index="0"
+                            size="md"
+                            :pill="true"
+                            aria-label="Example period"
+                        />
+                    </div>
+                </div>
+
+                <div class="space-y-default">
+                    <x-ui.heading :level="4" size="preamble">White track</x-ui.heading>
+                    <p class="text-sm text-muted"><code class="bg-subtle px-1 py-0.5 rounded-subtle">track="page"</code> gives a white track with a grey pill, for use on a grey surface.</p>
+                    <div class="flex flex-wrap items-center gap-default rounded-large bg-subtle p-default">
+                        <x-ui.segment
+                            :items="[
+                                ['label' => 'sv', 'href' => ''],
+                                ['label' => 'en', 'href' => ''],
+                            ]"
+                            :active-index="0"
+                            size="sm"
+                            track="page"
+                            aria-label="Example white track segment"
+                        />
+                        <x-ui.segment
+                            :items="[
+                                ['label' => 'One', 'href' => ''],
+                                ['label' => 'Two', 'href' => ''],
+                                ['label' => 'Three', 'href' => ''],
+                            ]"
+                            :active-index="1"
+                            size="sm"
+                            :pill="true"
+                            track="page"
+                            aria-label="Example white track pill segment"
+                        />
+                    </div>
+                </div>
+
+                <div class="space-y-default">
                     <x-ui.heading :level="4" size="preamble">Segment sizes</x-ui.heading>
                     <p class="text-sm text-muted">Size follows the same scale as buttons.</p>
                     <div class="space-y-default max-w-xl">

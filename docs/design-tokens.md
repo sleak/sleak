@@ -14,6 +14,14 @@ Colors in markup are semantic roles. Dark mode rebinds the roles. It does not ad
 
 Component roles alias the colors: `button-*`, `icon-*`, `alert-*`, `input-*`, `dialog-*`, `drawer-*`. Input focus uses `accent`.
 
+The segmented controls each have their own roles, so one can be retuned without the others:
+
+- Segment: `segment-track`, `segment-thumb`, and the white-track pair `segment-track-page`, `segment-thumb-page`.
+- Tabs: `tabs-track` (`surface` in light mode, a shade lighter than the segment track), `tabs-indicator`, `tabs-track-page`, `tabs-indicator-page`. A colored tab pill uses the `brand-*-subtle` steps instead.
+- Theme switcher: `theme-switcher-track`, `theme-switcher-track-page`, `theme-switcher-thumb` (brand primary), `theme-switcher-thumb-text`.
+
+They are declared for light and again for dark, so a nested `.dark` section resolves them against its own surfaces. The thumb stays lighter than its track in both. `ease-glide` is the shared easing for the sliding pills.
+
 Type roles set size and line height for content: `caption`, `interface`, `body`, `preamble`, `heading-sm` through `heading-xl`, and `display-sm` through `display-2xl`. Use them on text that is that role: a heading, a preamble, body copy, or a caption. `Heading` `size` uses those names. Weights are `font-regular`, `font-medium`, `font-semibold`, `font-bold`.
 
 Buttons, fields, links, badges, menus, and other chrome use the primitive steps `text-xs` through `text-9xl`. A component size does not point at `body` or `interface`. `text-primary` and `text-secondary` are colors, not sizes.

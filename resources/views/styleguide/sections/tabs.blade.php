@@ -107,6 +107,98 @@
                 </div>
 
                 <div class="space-y-default">
+                    <x-ui.heading :level="3" size="heading-sm" id="tabs-many">Many tabs</x-ui.heading>
+                    <p class="text-sm text-muted">The tab list is as wide as its tabs. When they do not fit, it scrolls sideways and fades the edge with hidden tabs. A selected tab scrolls into view.</p>
+
+                    @set($styleguideManyTabs, [
+                        ['id' => 'overview', 'label' => 'Overview'],
+                        ['id' => 'activity', 'label' => 'Activity'],
+                        ['id' => 'settings', 'label' => 'Settings'],
+                        ['id' => 'members', 'label' => 'Members'],
+                        ['id' => 'billing', 'label' => 'Billing'],
+                        ['id' => 'integrations', 'label' => 'Integrations'],
+                        ['id' => 'notifications', 'label' => 'Notifications'],
+                        ['id' => 'security', 'label' => 'Security'],
+                    ])
+
+                    <x-organizers.tabs :tabs="$styleguideManyTabs" theme-color="gray">
+                        <x-organizers.tab-item id="overview">
+                            <p class="text-sm text-secondary">Overview content.</p>
+                        </x-organizers.tab-item>
+                        <x-organizers.tab-item id="activity">
+                            <p class="text-sm text-secondary">Activity content.</p>
+                        </x-organizers.tab-item>
+                        <x-organizers.tab-item id="settings">
+                            <p class="text-sm text-secondary">Settings content.</p>
+                        </x-organizers.tab-item>
+                        <x-organizers.tab-item id="members">
+                            <p class="text-sm text-secondary">Members content.</p>
+                        </x-organizers.tab-item>
+                        <x-organizers.tab-item id="billing">
+                            <p class="text-sm text-secondary">Billing content.</p>
+                        </x-organizers.tab-item>
+                        <x-organizers.tab-item id="integrations">
+                            <p class="text-sm text-secondary">Integrations content.</p>
+                        </x-organizers.tab-item>
+                        <x-organizers.tab-item id="notifications">
+                            <p class="text-sm text-secondary">Notifications content.</p>
+                        </x-organizers.tab-item>
+                        <x-organizers.tab-item id="security">
+                            <p class="text-sm text-secondary">Security content.</p>
+                        </x-organizers.tab-item>
+                    </x-organizers.tabs>
+                </div>
+
+                <div class="space-y-default">
+                    <x-ui.heading :level="3" size="heading-sm" id="tabs-track">Track</x-ui.heading>
+                    <p class="text-sm text-muted"><code class="bg-subtle px-1 py-0.5 rounded-subtle">track="page"</code> gives a white track, for use on a grey surface. Only the track changes: a colored pill keeps its color, and the gray pill turns grey so it stays visible.</p>
+
+                    <div class="grid gap-relaxed sm:grid-cols-2 lg:grid-cols-3">
+                        <div>
+                            <x-organizers.tabs :tabs="$styleguideTabs" theme-color="gray">
+                                <x-organizers.tab-item id="home">
+                                    <p class="text-sm text-secondary">Home content.</p>
+                                </x-organizers.tab-item>
+                                <x-organizers.tab-item id="profile">
+                                    <p class="text-sm text-secondary">Profile content.</p>
+                                </x-organizers.tab-item>
+                                <x-organizers.tab-item id="settings">
+                                    <p class="text-sm text-secondary">Settings content.</p>
+                                </x-organizers.tab-item>
+                            </x-organizers.tabs>
+                        </div>
+
+                        <div class="rounded-large bg-subtle p-default">
+                            <x-organizers.tabs :tabs="$styleguideTabs" theme-color="gray" track="page">
+                                <x-organizers.tab-item id="home">
+                                    <p class="text-sm text-secondary">Home content.</p>
+                                </x-organizers.tab-item>
+                                <x-organizers.tab-item id="profile">
+                                    <p class="text-sm text-secondary">Profile content.</p>
+                                </x-organizers.tab-item>
+                                <x-organizers.tab-item id="settings">
+                                    <p class="text-sm text-secondary">Settings content.</p>
+                                </x-organizers.tab-item>
+                            </x-organizers.tabs>
+                        </div>
+
+                        <div class="rounded-large bg-subtle p-default">
+                            <x-organizers.tabs :tabs="$styleguideTabs" theme-color="primary" track="page">
+                                <x-organizers.tab-item id="home">
+                                    <p class="text-sm text-secondary">Home content.</p>
+                                </x-organizers.tab-item>
+                                <x-organizers.tab-item id="profile">
+                                    <p class="text-sm text-secondary">Profile content.</p>
+                                </x-organizers.tab-item>
+                                <x-organizers.tab-item id="settings">
+                                    <p class="text-sm text-secondary">Settings content.</p>
+                                </x-organizers.tab-item>
+                            </x-organizers.tabs>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-default">
                     <x-ui.heading :level="3" size="heading-sm" id="tabs-initial-tab">Initial Tab</x-ui.heading>
                     <p class="text-sm text-muted">Use the <code class="bg-subtle px-1 py-0.5 rounded-subtle">default-tab</code> prop to open a specific tab on load.</p>
 
