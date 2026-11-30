@@ -3,8 +3,13 @@ import { defineInit } from '@core/components/registry.js';
 const PRESSABLE = '[data-press]';
 const INERT = ':disabled, [aria-disabled="true"]';
 
+// A native select opens its picker on pointerdown, and the picker can swallow
+// the pointerup, so its press is released on a timer instead.
+const SELECT_PRESS_MS = 180;
+
 let bound = false;
 let pressed = null;
+let releaseTimer = null;
 
 function pressableFrom(target) {
     const element = target instanceof Element ? target.closest(PRESSABLE) : null;
@@ -20,9 +25,16 @@ function press(element) {
     release();
     pressed = element;
     element.dataset.pressed = '';
+
+    if (element.tagName === 'SELECT') {
+        releaseTimer = window.setTimeout(release, SELECT_PRESS_MS);
+    }
 }
 
 function release() {
+    window.clearTimeout(releaseTimer);
+    releaseTimer = null;
+
     if (!pressed) {
         return;
     }

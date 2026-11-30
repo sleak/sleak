@@ -408,7 +408,7 @@ html.dark .default {
     --alert-error-icon: var(--brand-error-deep);
     --alert-error-text: var(--brand-error-deep);
 
-    /* Input: field, focus ring, and states. */
+    /* Input: field, focus ring, states, and the icons and chevrons in input, select, and combobox. */
     --input-bg: transparent;
     --input-text: var(--text-primary);
     --input-placeholder: var(--text-faint);
@@ -425,6 +425,12 @@ html.dark .default {
     --input-success-placeholder: var(--brand-success);
     --input-disabled-bg: var(--disabled-bg);
     --input-disabled-border: var(--border-subtle);
+    --input-icon: var(--brand-primary-deep);
+    --input-chevron: var(--text-muted);
+
+    /* Dropdown: item icons and the trigger chevron. */
+    --dropdown-icon: var(--brand-primary-deep);
+    --dropdown-chevron: var(--text-muted);
 
     /* Dialog: panel, type, and overlay. */
     --dialog-bg: var(--page);
@@ -761,6 +767,12 @@ html.dark .default {
     --color-input-success-placeholder: var(--input-success-placeholder);
     --color-input-disabled-bg: var(--input-disabled-bg);
     --color-input-disabled-border: var(--input-disabled-border);
+    --color-input-icon: var(--input-icon);
+    --color-input-chevron: var(--input-chevron);
+
+    /* Dropdown. */
+    --color-dropdown-icon: var(--dropdown-icon);
+    --color-dropdown-chevron: var(--dropdown-chevron);
 
     /* Dialog. */
     --color-dialog-bg: var(--dialog-bg);

@@ -15,7 +15,7 @@
 <div class="w-full">
     <div {!! $wrapperAttrHtml !!}>
         @if($leadingIconComponent)
-            <div class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-accent contrast-more:text-contrast">
+            <div class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-input-icon contrast-more:text-contrast">
                 <x-dynamic-component :component="$leadingIconComponent" class="size-5" aria-hidden="true" />
             </div>
         @endif
@@ -46,7 +46,7 @@
         </select>
 
         @if(!$multiple)
-            <div class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-accent contrast-more:text-contrast">
+            <div class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-input-chevron contrast-more:text-contrast">
                 <x-heroicon-o-chevron-down class="size-5" aria-hidden="true" />
             </div>
         @endif

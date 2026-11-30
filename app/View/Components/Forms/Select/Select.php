@@ -230,6 +230,8 @@ class Select extends Component
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
+        // The bordered wrapper presses while the select is held (see _press.css).
+        $attr->add('data-press', 'true');
 
         if ($this->name) {
             $attr->add('name', $this->name);

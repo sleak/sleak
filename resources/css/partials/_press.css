@@ -1,7 +1,8 @@
 /*
  * Press feedback for [data-press] controls. data-pressed comes from resources/js/core/press.js,
  * which also covers keyboard presses and iOS Safari, where :active needs a touch listener.
- * Menu and listbox triggers answer with color only, because their popup is positioned against the trigger.
+ * Popup triggers (dropdown, combobox) press too: their popup is a separate element positioned
+ * in the wrapper, so scaling the trigger does not move it.
  */
 @layer components {
     [data-press] {
@@ -19,7 +20,7 @@
         user-select: none;
     }
 
-    [data-press]:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"], [aria-haspopup="menu"], [aria-haspopup="true"]) {
+    [data-press]:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) {
         --press-duration: var(--duration-instant);
         --press-ease: var(--ease-standard);
 
@@ -28,6 +29,24 @@
 
     [data-component="icon"][data-press] {
         --press-scale: 0.92;
+    }
+
+    /* A field control (combobox, select) presses as a whole. The bordered
+       [data-control] wrapper scales while the control inside is held, and the
+       control itself does not, so the scale is not applied twice. */
+    [data-control]:has(> [data-press]) {
+        transition: scale var(--press-duration, var(--duration-spring)) var(--press-ease, var(--ease-spring));
+    }
+
+    [data-control]:has(> [data-press]:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"])) {
+        --press-duration: var(--duration-instant);
+        --press-ease: var(--ease-standard);
+
+        scale: var(--press-scale);
+    }
+
+    [data-control] > [data-press] {
+        --press-scale: 1;
     }
 
     /* A segmented control's sliding pill presses with its active option, so the
@@ -42,6 +61,7 @@
     @media (prefers-reduced-motion: reduce) {
         [data-press],
         [data-component="icon"][data-press],
+        [data-control],
         [data-pill] {
             --press-scale: 1;
         }

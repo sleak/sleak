@@ -34,12 +34,12 @@
                 x-bind:aria-expanded="isOpen || openedWithKeyboard"
             >
                 @if($leadingIconComponent)
-                    <x-dynamic-component :component="$leadingIconComponent" class="size-5 shrink-0 text-accent contrast-more:text-contrast" aria-hidden="true" />
+                    <x-dynamic-component :component="$leadingIconComponent" class="size-5 shrink-0 text-input-icon contrast-more:text-contrast" aria-hidden="true" />
                 @endif
 
                 <span class="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap text-start text-sm font-regular" x-text="getDisplayText()"></span>
 
-                <x-heroicon-o-chevron-down class="size-5 shrink-0 text-accent contrast-more:text-contrast" aria-hidden="true" />
+                <x-heroicon-o-chevron-down class="size-5 shrink-0 text-input-chevron contrast-more:text-contrast" aria-hidden="true" />
             </button>
 
             <input

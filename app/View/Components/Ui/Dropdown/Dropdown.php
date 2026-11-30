@@ -172,7 +172,7 @@ class Dropdown extends Component
     protected function buildTriggerAttributes(): string
     {
         $classes = new ClassFactory();
-        $classes->apply('inline-flex items-center whitespace-nowrap transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2');
+        $classes->apply('inline-flex items-center whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2');
 
         if ($this->showBorderPadding) {
             $classes->apply('border border-border-default gap-compact contrast-more:border-contrast rounded-default bg-page px-4 py-2.5 text-sm text-primary hover:bg-page focus-visible:ring-accent focus-visible:ring-2 focus-visible:ring-offset-1 ring-offset-page');
@@ -185,6 +185,8 @@ class Dropdown extends Component
         $attr->add('class', $classes->get());
         $attr->add('aria-haspopup', 'true');
         $attr->add('aria-controls', $this->menuId);
+        // Press and its color transitions come from [data-press] in _press.css.
+        $attr->add('data-press', 'true');
         $attr->add('aria-expanded', 'false');
 
         return $attr->get();

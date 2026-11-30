@@ -17,7 +17,7 @@
             >
                 <span>{!! $triggerLabel !!}</span>
 
-                <x-heroicon-o-chevron-down class="size-4" aria-hidden="true" />
+                <x-heroicon-o-chevron-down class="size-4 text-dropdown-chevron contrast-more:text-contrast" aria-hidden="true" />
             </button>
         @endisset
 
@@ -70,7 +70,7 @@
                                 tabindex="0"
                             >
                                 @if(!empty($item['icon']))
-                                    <span class="flex size-4 items-center justify-center text-current flex-shrink-0">
+                                    <span class="flex size-4 items-center justify-center text-dropdown-icon flex-shrink-0">
                                         {!! $item['icon'] !!}
                                     </span>
                                 @endif

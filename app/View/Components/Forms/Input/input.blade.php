@@ -19,7 +19,7 @@
 @endphp
 <div {!! $wrapperAttrHtml !!}>
     @if($leadingIconComponent)
-        <div class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-accent contrast-more:text-contrast">
+        <div class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-input-icon contrast-more:text-contrast">
             <x-dynamic-component :component="$leadingIconComponent" class="size-5" aria-hidden="true" />
         </div>
     @endif
@@ -33,7 +33,7 @@
             <button
                 type="button"
                 x-on:click="showPassword = !showPassword"
-                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted contrast-more:text-contrast"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-input-icon contrast-more:text-contrast"
                 aria-label="{{ __('Toggle password visibility', 'sleak') }}"
             >
                 <x-heroicon-o-eye x-show="!showPassword" class="size-5" />
@@ -49,7 +49,7 @@
     @endif
 
     @if($trailingIconComponent && !$hasPasswordToggle)
-        <div class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-accent contrast-more:text-contrast">
+        <div class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-input-icon contrast-more:text-contrast">
             <x-dynamic-component :component="$trailingIconComponent" class="size-5" aria-hidden="true" />
         </div>
     @endif
