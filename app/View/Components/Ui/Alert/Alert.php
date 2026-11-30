@@ -42,11 +42,13 @@ class Alert extends ParityComponent
     {
         return Component::make('alert')
             ->classes('rounded-default border p-4 contrast-more:ring-1 contrast-more:ring-contrast')
+            // Colors come from the alert-* roles: a tint in light mode, a solid fill
+            // with near-black text in dark mode.
             ->match('type')
-                ->case('info')->classes('bg-brand-info-faint border-brand-info-subtle')->end()
-                ->case('success')->classes('bg-brand-success-faint border-brand-success-subtle')->end()
-                ->case('warning')->classes('bg-brand-warning-faint border-brand-warning-subtle')->end()
-                ->case('error')->classes('bg-brand-error-faint border-brand-error-subtle')->end()
+                ->case('info')->classes('bg-alert-info-bg border-alert-info-border')->end()
+                ->case('success')->classes('bg-alert-success-bg border-alert-success-border')->end()
+                ->case('warning')->classes('bg-alert-warning-bg border-alert-warning-border')->end()
+                ->case('error')->classes('bg-alert-error-bg border-alert-error-border')->end()
                 ->end()
             ->children([
                 Node::make('wrapper', tag: 'div')
@@ -55,10 +57,10 @@ class Alert extends ParityComponent
                         Node::make('icon', tag: 'div')
                             ->classes('leading-none')
                             ->match('type')
-                                ->case('info')->classes('text-brand-info-deep')->end()
-                                ->case('success')->classes('text-brand-success-deep')->end()
-                                ->case('warning')->classes('text-brand-warning-deep')->end()
-                                ->case('error')->classes('text-brand-error-deep')->end()
+                                ->case('info')->classes('text-alert-info-icon')->end()
+                                ->case('success')->classes('text-alert-success-icon')->end()
+                                ->case('warning')->classes('text-alert-warning-icon')->end()
+                                ->case('error')->classes('text-alert-error-icon')->end()
                                 ->end()
                             ->component('ui.icon')
                                 ->from('type')
@@ -75,10 +77,10 @@ class Alert extends ParityComponent
                         Node::make('content', tag: 'div')
                             ->classes('flex-1 space-nested-y-subtle space-y-subtle')
                             ->match('type')
-                                ->case('info')->classes('text-brand-info-deep [&_:is(h1,h2,h3,h4,h5,h6)]:text-brand-info-deep')->end()
-                                ->case('success')->classes('text-brand-success-deep [&_:is(h1,h2,h3,h4,h5,h6)]:text-brand-success-deep')->end()
-                                ->case('warning')->classes('text-brand-warning-deep [&_:is(h1,h2,h3,h4,h5,h6)]:text-brand-warning-deep')->end()
-                                ->case('error')->classes('text-brand-error-deep [&_:is(h1,h2,h3,h4,h5,h6)]:text-brand-error-deep')->end()
+                                ->case('info')->classes('text-alert-info-text [&_:is(h1,h2,h3,h4,h5,h6)]:text-alert-info-text')->end()
+                                ->case('success')->classes('text-alert-success-text [&_:is(h1,h2,h3,h4,h5,h6)]:text-alert-success-text')->end()
+                                ->case('warning')->classes('text-alert-warning-text [&_:is(h1,h2,h3,h4,h5,h6)]:text-alert-warning-text')->end()
+                                ->case('error')->classes('text-alert-error-text [&_:is(h1,h2,h3,h4,h5,h6)]:text-alert-error-text')->end()
                                 ->end()
                             ->slot(),
                     ]),
