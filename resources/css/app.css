@@ -19,16 +19,9 @@
 @import "./partials/_link.css";
 @import "./partials/_button.css";
 @import "./partials/_press.css";
-@import "./partials/_field.css";
 @import "./partials/_styleguide.css";
 @import "./partials/_rounded.css";
 @import "./partials/_animations.css";
 @import "./partials/_interactions.css";
 @import "./partials/_shadows.css";
 @import "./partials/_html-forms.css";
-@import "./partials/_lightgallery.css";
-
-/* Image slider (lightgallery) */
-@import "lightgallery/css/lightgallery.css";
-@import "lightgallery/css/lg-zoom.css";
-@import "lightgallery/css/lg-thumbnail.css";

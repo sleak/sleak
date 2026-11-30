@@ -1,0 +1,4 @@
+[data-component='switch'] input:checked ~ [data-switch-track] [data-switch-thumb] {
+    left: auto;
+    right: 0.125rem;
+}

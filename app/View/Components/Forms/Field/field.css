@@ -1,0 +1,7 @@
+/*
+ * An invalid field marks its bordered control. The control's border utility is
+ * in the utilities layer, so this unlayered rule overrides it.
+ */
+[data-invalid] [data-control] {
+    border-color: var(--brand-error);
+}

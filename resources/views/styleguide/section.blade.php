@@ -4,9 +4,9 @@
         <p class="text-secondary">{!! $entry['description'] !!}</p>
     </div>
 
-    <x-styleguide.example>
+    <x-styleguide::example>
         @include($entry['partial'])
-    </x-styleguide.example>
+    </x-styleguide::example>
 
     @if ($entry['props'])
         <details class="rounded-large border border-border-subtle bg-page p-default">

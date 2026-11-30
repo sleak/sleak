@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, statSync, utimesSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite'
@@ -34,32 +34,71 @@ function collectCssFiles(directory) {
     return files.sort();
 }
 
-function featureStyles() {
+/**
+ * Import co-located CSS into the CSS entries, so a style file never has to be
+ * listed by hand.
+ *
+ * - `app/View/Components/{Category}/{Name}/{tag}.css` goes into app.css and
+ *   editor.css, so a component looks the same on the page and in the editor.
+ * - `resources/css/features/**.css` goes into app.css.
+ *
+ * Files are imported in path order, components before features. Adding or
+ * removing a file while `npm run dev` runs rebuilds the entries.
+ */
+function colocatedStyles() {
+    const componentsDir = join(themeRoot, 'app/View/Components');
     const featuresDir = join(themeRoot, 'resources/css/features');
-    const appCss = join(themeRoot, 'resources/css/app.css');
+    const marker = 'sleak-colocated-styles';
+
+    const entries = {
+        [join(themeRoot, 'resources/css/app.css')]: [componentsDir, featuresDir],
+        [join(themeRoot, 'resources/css/editor.css')]: [componentsDir],
+    };
+
+    const isWatched = (file) => file.endsWith('.css')
+        && [componentsDir, featuresDir].some((directory) => file.startsWith(directory + '/'));
 
     return {
-        name: 'sleak-feature-styles',
+        name: 'sleak-colocated-styles',
         enforce: 'pre',
         transform(code, id) {
-            if (id.split('?')[0] !== appCss || code.includes('sleak-feature-styles')) {
+            const entry = id.split('?')[0];
+            const directories = entries[entry];
+
+            if (! directories || code.includes(marker)) {
                 return null;
             }
 
-            const imports = collectCssFiles(featuresDir).map((featureFile) => {
-                const fromCss = relative(dirname(appCss), featureFile).split('\\').join('/');
-
-                return `@import "./${fromCss}";`;
-            });
+            const imports = directories
+                .flatMap((directory) => collectCssFiles(directory))
+                .map((file) => `@import "./${relative(dirname(entry), file).split('\\').join('/')}";`);
 
             if (imports.length === 0) {
                 return null;
             }
 
             return {
-                code: `/* sleak-feature-styles */\n${imports.join('\n')}\n${code}`,
+                code: `/* ${marker} */\n${imports.join('\n')}\n${code}`,
                 map: null,
             };
+        },
+        configureServer(server) {
+            // Tailwind rebuilds an entry only when a file it already tracks
+            // changes. A new or deleted file is not tracked yet, so bump the
+            // entries' mtime (content stays the same) to make Vite and Tailwind
+            // pick up the new import list.
+            const reloadEntries = (file) => {
+                if (! isWatched(file)) {
+                    return;
+                }
+
+                const now = new Date();
+
+                Object.keys(entries).forEach((entry) => utimesSync(entry, now, now));
+            };
+
+            server.watcher.on('add', reloadEntries);
+            server.watcher.on('unlink', reloadEntries);
         },
     };
 }
@@ -72,7 +111,7 @@ if (! process.env.APP_URL) {
 export default defineConfig({
     base: '/app/themes/sleak/public/build/',
     plugins: [
-        featureStyles(),
+        colocatedStyles(),
         parity(),
         gutenberg(),
         tailwindcss(),
@@ -111,9 +150,8 @@ export default defineConfig({
             '@images': '/resources/images',
             '@svg': '/resources/svg',
             '@gutenberg': '/resources/js/gutenberg',
-            '@components': '/resources/js/components',
-            '@layouts': '/resources/js/layouts',
             '@features': '/resources/js/features',
+            '@layouts': '/resources/js/layouts',
             '@core': '/resources/js/core',
         },
     },

@@ -1,0 +1,11 @@
+[data-component="accordion-item"][data-parity-open="true"] [data-parity-role="trigger"] {
+    @apply font-bold text-primary;
+}
+
+[data-component="accordion-item"][data-parity-open="true"].border [data-parity-role="trigger"] {
+    @apply bg-subtle;
+}
+
+[data-component="accordion-item"][data-parity-open="true"] [data-parity-role="trigger"] [aria-hidden="true"] {
+    @apply rotate-180;
+}

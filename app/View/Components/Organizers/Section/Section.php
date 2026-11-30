@@ -1,0 +1,253 @@
+<?php
+
+namespace App\View\Components\Organizers\Section;
+
+use Sleak\Parity\View\Component as ParityComponent;
+use App\Integrations\FocalPointPicker\FocalPoint;
+use Sleak\Parity\Builders\ConditionBuilder;
+use Sleak\Parity\Component;
+use Sleak\Parity\Node;
+
+class Section extends ParityComponent
+{
+    /**
+     * Create the component instance.
+     */
+    public function __construct(
+        /**
+         * The segment element.
+         *
+         * @var string
+         */
+        public $element = null,
+
+        /**
+         * The segment theme color
+         *
+         * @var string
+         */
+        public $themeColor = null,
+
+        /**
+         * The segment size
+         *
+         * @var string
+         */
+        public $size = 'md',
+
+        /**
+         * The segment full height
+         *
+         * @var bool
+         */
+        public $fullHeight = false,
+
+        /**
+         * The segment full height respect header
+         *
+         * @var bool
+         */
+        public $fullHeightRespectHeader = false,
+
+        /**
+         * The segment min height
+         *
+         * @var string
+         */
+        public $minHeight = null,
+
+        /**
+         * The segment min height small
+         *
+         * @var string
+         */
+        public $minHeightSm = null,
+
+        /**
+         * The segment min height medium
+         *
+         * @var string
+         */
+        public $minHeightMd = null,
+
+        /**
+         * The segment min height large
+         *
+         * @var string
+         */
+        public $minHeightLg = null,
+
+        /**
+         * The segment min height extra large
+         *
+         * @var string
+         */
+        public $minHeightXl = null,
+
+        /**
+         * The segment justify
+         *
+         * @var string
+         */
+        public $justify = null,
+
+        /**
+         * The segment align
+         *
+         * @var string
+         */
+        public $verticalAlign = null,
+
+        /**
+         * The segment background image
+         *
+         * @var string|int
+         */
+        public $backgroundImage = null,
+
+        /**
+         * The segment background position
+         *
+         * @var string|null
+         */
+        public $backgroundPosition = null,
+
+        /**
+         * Override focal point for background image.
+         *
+         * @var array|string|null
+         */
+        public $backgroundFocalPoint = null,
+
+        /**
+         * The segment background size
+         *
+         * @var string
+         */
+        public $backgroundSize = 'cover',
+
+        /**
+         * The segment background repeat
+         *
+         * @var string
+         */
+        public $backgroundRepeat = 'no-repeat',
+
+        /**
+         * The segment overlay
+         *
+         * @var string
+         */
+        public $overlay = null,
+
+        /**
+         * The segment vertical spacing
+         *
+         * @var int
+         */
+        public $verticalSpacing = 'default',
+
+        /**
+         * The segment no vertical spacing
+         *
+         * @var bool
+         */
+        public $noVerticalSpacing = false,
+
+        /**
+         * The segment class
+         *
+         * @var string
+         */
+        public $class = null,
+
+        /**
+         * The segment id
+         *
+         * @var string
+         */
+        public $id = null,
+
+        /**
+         * The segment content width
+         *
+         * @var string
+         */
+        public $align = 'full',
+    ) {
+        if ($backgroundFocalPoint !== null && $backgroundFocalPoint !== '') {
+            if (is_array($backgroundFocalPoint)) {
+                $this->backgroundPosition = FocalPoint::toCssPosition($backgroundFocalPoint);
+            } else {
+                $this->backgroundPosition = (string) $backgroundFocalPoint;
+            }
+        } elseif (is_numeric($backgroundImage) && ($backgroundPosition === null || $backgroundPosition === '')) {
+            $this->backgroundPosition = FocalPoint::getCssPosition((int) $backgroundImage) ?? 'center';
+        }
+
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function compose(): array
+    {
+        return Component::make('section', tag: 'section')
+                ->classes('relative overflow-x-clip')
+                ->match('themeColor')
+                    ->case('primary')->classes('bg-brand-primary-subtle')->end()
+                    ->case('primary-dark')->classes('bg-brand-primary-darker')->end()
+                    ->case('secondary')->classes('bg-brand-secondary-subtle')->end()
+                    ->case('secondary-dark')->classes('bg-brand-secondary-darker')->end()
+                    ->case('success')->classes('bg-brand-success-subtle')->end()
+                    ->case('success-dark')->classes('bg-brand-success-darker')->end()
+                    ->case('warning')->classes('bg-brand-warning-subtle')->end()
+                    ->case('warning-dark')->classes('bg-brand-warning-darker')->end()
+                    ->case('danger')->classes('bg-brand-error-subtle')->end()
+                    ->case('danger-dark')->classes('bg-brand-error-darker')->end()
+                    ->case('dark-gray')->classes('dark bg-page')->end()
+                    ->case('gray')->classes('bg-subtle')->end()
+                    ->end()
+                ->match('size')
+                    ->case('none')->classes('')->end()
+                    ->case('xs')->classes('py-4')->end()
+                    ->case('sm')->classes('py-6')->end()
+                    ->case('md')->classes('py-10')->end()
+                    ->case('lg')->classes('py-14')->end()
+                    ->case('xl')->classes('py-16')->end()
+                    ->case('2xl')->classes('py-20')->end()
+                    ->end()
+                ->match('fullHeight', 'fullHeightRespectHeader')
+                    ->case(true, true)->classes('min-h-[calc(100vh-70px)]')->end()
+                    ->case(true, false)->classes('min-h-screen')->end()
+                    ->end()
+                ->match('overlay')
+                    ->case('default')->classes('before:bg-overlay')->end()
+                    ->case(true)->classes('before:bg-overlay')->end()
+                    ->case('bottom')->classes('before:bg-gradient-to-t before:from-overlay before:to-transparent')->end()
+                    ->case('top')->classes('before:bg-gradient-to-b before:from-overlay before:to-transparent')->end()
+                    ->end()
+                ->classes('relative before:absolute before:inset-0 before:z-10 overflow-hidden')->when('overlay')
+                ->match('align')
+                    ->case('wide')->classes('max-w-page mx-auto')->end()
+                    ->case('boxed')->classes('max-w-6xl mx-auto')->end()
+                    ->case('full')->classes('')->end()
+                    ->end()
+                ->preset('justify', 'justify')
+                ->preset('verticalAlign')
+                ->classes('flex')->when('justify')
+                ->classes('flex')->when('verticalAlign')
+                ->preset('minHeight', condition: ConditionBuilder::notEquals('fullHeight', true)->toArray())
+                ->preset('verticalSpacing', condition: ConditionBuilder::notEquals('noVerticalSpacing', true)->toArray())
+                ->attr('id')->from('id')->cast('string')->end()
+                ->style('background-image')->from('backgroundImage')->cast('imageUrl')->asCssUrl()->when('backgroundImage')->end()
+                ->style('background-position')->from('backgroundPosition')->cast('focalPoint')->default('center')->when('backgroundImage')->end()
+                ->style('background-size')->from('backgroundSize')->cast('string')->default('cover')->when('backgroundImage')->end()
+                ->style('background-repeat')->from('backgroundRepeat')->cast('string')->default('no-repeat')->when('backgroundImage')->end()
+                ->classes('bg-cover bg-center bg-no-repeat')->when('backgroundImage')
+                ->children([
+                    Node::make('content')->fragment()->slot(),
+                ])
+                ->toSchema();
+    }
+}

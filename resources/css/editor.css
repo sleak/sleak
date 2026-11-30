@@ -21,9 +21,3 @@
 @import "./partials/_rounded.css";
 @import "./partials/_shadows.css";
 @import "./partials/_base.css";
-@import "./partials/_lightgallery.css";
-
-/* Image slider (lightgallery) */
-@import "lightgallery/css/lightgallery.css";
-@import "lightgallery/css/lg-zoom.css";
-@import "lightgallery/css/lg-thumbnail.css";

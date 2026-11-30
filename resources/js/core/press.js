@@ -1,4 +1,4 @@
-import { defineInit } from '@core/alpine/registry.js';
+import { defineInit } from '@core/components/registry.js';
 
 const PRESSABLE = '[data-press]';
 const INERT = ':disabled, [aria-disabled="true"]';

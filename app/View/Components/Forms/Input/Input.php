@@ -1,0 +1,349 @@
+<?php
+
+namespace App\View\Components\Forms\Input;
+
+use App\View\Concerns\RendersSiblingView;
+use Roots\Acorn\View\Component;
+use Sleak\Support\ClassFactory;
+use Sleak\Support\AttributeFactory;
+
+class Input extends Component
+{
+    use RendersSiblingView;
+
+    /**
+     * The wrapper computed html attributes as string.
+     *
+     * @var string
+     */
+    public $wrapperAttrHtml = '';
+
+    /**
+     * The input computed html attributes.
+     *
+     * @var array
+     */
+    public $attr = [];
+
+    /**
+     * The input computed html attributes as string.
+     *
+     * @var string
+     */
+    public $attrHtml = '';
+
+    /**
+     * The input attributes for password toggle (without type).
+     *
+     * @var string
+     */
+    public $inputAttrHtml = '';
+
+    /**
+     * The leading icon component name.
+     *
+     * @var string|null
+     */
+    public $leadingIconComponent = null;
+
+    /**
+     * The trailing icon component name.
+     *
+     * @var string|null
+     */
+    public $trailingIconComponent = null;
+
+    /**
+     * Whether password toggle is enabled.
+     *
+     * @var bool
+     */
+    public $hasPasswordToggle = false;
+
+    /**
+     * Whether mask is enabled.
+     *
+     * @var bool
+     */
+    public $hasMask = false;
+
+    /**
+     * Create the component instance.
+     */
+    public function __construct(
+        /**
+         * The input size.
+         *
+         * @var string
+         */
+        public $size = 'md',
+
+        /**
+         * Whether the input is disabled.
+         *
+         * @var bool
+         */
+        public $disabled = false,
+
+        /**
+         * Whether the input is invalid.
+         *
+         * @var bool
+         */
+        public $invalid = false,
+
+        /**
+         * The input placeholder.
+         *
+         * @var string
+         */
+        public $placeholder = '',
+
+        /**
+         * The input type.
+         *
+         * @var string
+         */
+        public $type = 'text',
+
+        /**
+         * The input name attribute.
+         *
+         * @var string
+         */
+        public $name = '',
+
+        /**
+         * The input id.
+         *
+         * @var string
+         */
+        public $id = '',
+
+        /**
+         * The input value.
+         *
+         * @var string
+         */
+        public $value = '',
+
+        /**
+         * The input class.
+         *
+         * @var string
+         */
+        public $class = false,
+
+        /**
+         * The leading icon (heroicon name without heroicon-o- prefix).
+         *
+         * @var string|null
+         */
+        public $leadingIcon = null,
+
+        /**
+         * The trailing icon (heroicon name without heroicon-o- prefix).
+         *
+         * @var string|null
+         */
+        public $trailingIcon = null,
+
+        /**
+         * Enable password visibility toggle (auto-enabled for password type).
+         *
+         * @var bool|null
+         */
+        public $showPasswordToggle = null,
+
+        /**
+         * Alpine.js mask pattern (e.g., "(999) 999-9999").
+         *
+         * @var string|null
+         */
+        public $mask = null,
+
+        /**
+         * The autocomplete attribute.
+         *
+         * @var string
+         */
+        public $autocomplete = '',
+    ) {
+        // Auto-enable password toggle for password type
+        if ($this->type === 'password' && $this->showPasswordToggle === null) {
+            $this->showPasswordToggle = true;
+        }
+
+        // Set flags
+        $this->hasPasswordToggle = $this->showPasswordToggle && $this->type === 'password';
+        $this->hasMask = !empty($this->mask);
+
+        // Build icon component names
+        $this->leadingIconComponent = $this->leadingIcon ? "heroicon-o-{$this->leadingIcon}" : null;
+        $this->trailingIconComponent = ($this->trailingIcon && !$this->hasPasswordToggle) ? "heroicon-o-{$this->trailingIcon}" : null;
+
+        $this->wrapperAttrHtml = $this->buildWrapperAttributes();
+        $this->attr = $this->buildAttributes();
+        $this->attrHtml = $this->buildAttributesHtml();
+        $this->inputAttrHtml = $this->buildInputAttributesHtml();
+    }
+
+    public function buildWrapperAttributes()
+    {
+        $classes = new ClassFactory();
+
+        // Base wrapper classes - relative positioning for absolute icon placement
+        $classes->apply('relative w-full');
+
+        if ($this->invalid) {
+            $classes->apply('border border-brand-error focus-within:ring-accent');
+        } elseif ($this->disabled) {
+            $classes->apply('border bg-subtle opacity-50 cursor-not-allowed');
+        } else {
+            $classes->apply('border border-border-default contrast-more:border-contrast focus-within:ring-accent');
+        }
+
+        // Background and rounded corners on wrapper (matching penguinui)
+        $classes->apply('rounded-default bg-page');
+
+        // Focus ring on wrapper when input is focused
+        $classes->apply('focus-within:ring-2 focus-within:ring-offset-1 ring-offset-page');
+
+        $attr = new AttributeFactory();
+        $attr->add('class', $classes->get());
+        $attr->add('data-control', 'true');
+
+        return $attr->get();
+    }
+
+    public function buildAttributes()
+    {
+        $classes = new ClassFactory();
+
+        // Base input classes - minimal styling, padding adjusted for icons
+        $classes->apply('w-full bg-transparent border-0 text-[16px] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-75');
+
+        // Size variants - padding based on size and icon presence
+        $hasLeadingIcon = $this->leadingIcon !== null;
+        $hasTrailing = $this->showPasswordToggle || $this->trailingIcon !== null;
+
+        switch ($this->size) {
+            case 'xs':
+                $classes->apply('py-1.5 sm:text-xs');
+                $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-2');
+                $classes->apply($hasTrailing ? 'pr-10' : 'pr-2');
+                break;
+            case 'sm':
+                $classes->apply('py-2 sm:text-sm');
+                $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-3');
+                $classes->apply($hasTrailing ? 'pr-10' : 'pr-3');
+                break;
+            case 'md':
+                $classes->apply('py-2.5 sm:text-sm');
+                $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-4');
+                $classes->apply($hasTrailing ? 'pr-10' : 'pr-4');
+                break;
+            case 'lg':
+                $classes->apply('py-3 sm:text-base');
+                $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-5');
+                $classes->apply($hasTrailing ? 'pr-10' : 'pr-5');
+                break;
+            case 'xl':
+                $classes->apply('py-3.5 sm:text-lg');
+                $classes->apply($hasLeadingIcon ? 'pl-10' : 'pl-7');
+                $classes->apply($hasTrailing ? 'pr-10' : 'pr-7');
+                break;
+        }
+
+        if ($this->invalid) {
+            $classes->apply('text-brand-error-deep contrast-more:placeholder-brand-error focus-visible:outline-brand-error');
+        } else {
+            $classes->apply('text-primary contrast-more:placeholder:text-secondary focus-visible:outline-accent');
+        }
+
+        if ($this->class) {
+            $classes->add($this->class);
+        }
+
+        $attr = new AttributeFactory();
+        $attr->add('class', $classes->get());
+
+        if ($this->type) {
+            $attr->add('type', $this->type);
+        }
+
+        if ($this->name) {
+            $attr->add('name', $this->name);
+        }
+
+        if ($this->id) {
+            $attr->add('id', $this->id);
+        }
+
+        if ($this->value !== '') {
+            $attr->add('value', $this->value);
+        }
+
+        if ($this->placeholder) {
+            $attr->add('placeholder', $this->placeholder);
+        }
+
+        if ($this->autocomplete) {
+            $attr->add('autocomplete', $this->autocomplete);
+        }
+
+        if ($this->disabled) {
+            $attr->add('disabled', 'disabled');
+        }
+
+        if ($this->invalid) {
+            $attr->add('aria-invalid', 'true');
+        }
+
+        $attr->add('data-component', 'input');
+
+        return $attr->toArray();
+    }
+
+    public function buildAttributesHtml()
+    {
+        $attr = new AttributeFactory();
+        
+        // Add all attributes from buildAttributes()
+        $attrArray = $this->buildAttributes();
+        foreach ($attrArray as $key => $value) {
+            if (is_bool($value)) {
+                if ($value) {
+                    $attr->add($key, true);
+                }
+            } else {
+                $attr->add($key, $value);
+            }
+        }
+
+        return $attr->get();
+    }
+
+    public function buildInputAttributesHtml()
+    {
+        // Build input attributes excluding type for password toggle
+        $inputAttr = $this->buildAttributes();
+        if ($this->hasPasswordToggle) {
+            unset($inputAttr['type']);
+        }
+
+        $attr = new AttributeFactory();
+        foreach ($inputAttr as $key => $value) {
+            if (is_bool($value)) {
+                if ($value) {
+                    $attr->add($key, true);
+                }
+            } else {
+                $attr->add($key, $value);
+            }
+        }
+
+        return $attr->get();
+    }
+}
+

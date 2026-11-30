@@ -1,10 +1,10 @@
 {
-    "generatedAt": "2026-11-25T15:31:23+00:00",
+    "generatedAt": "2026-11-27T08:13:11+00:00",
     "schemaVersion": "1.0",
     "components": {
         "accordion": {
             "exportName": "Accordion",
-            "class": "App\\View\\Components\\Organizers\\Accordion",
+            "class": "App\\View\\Components\\Organizers\\Accordion\\Accordion",
             "props": [
                 {
                     "name": "single",
@@ -40,7 +40,7 @@
         },
         "accordion-item": {
             "exportName": "AccordionItem",
-            "class": "App\\View\\Components\\Organizers\\AccordionItem",
+            "class": "App\\View\\Components\\Organizers\\AccordionItem\\AccordionItem",
             "props": [
                 {
                     "name": "title",
@@ -88,7 +88,7 @@
         },
         "alert": {
             "exportName": "Alert",
-            "class": "App\\View\\Components\\Ui\\Alert",
+            "class": "App\\View\\Components\\Ui\\Alert\\Alert",
             "props": [
                 {
                     "name": "element",
@@ -112,7 +112,7 @@
         },
         "button": {
             "exportName": "Button",
-            "class": "App\\View\\Components\\Ui\\Button",
+            "class": "App\\View\\Components\\Ui\\Button\\Button",
             "props": [
                 {
                     "name": "element",
@@ -179,7 +179,7 @@
         },
         "buttons": {
             "exportName": "Buttons",
-            "class": "App\\View\\Components\\Organizers\\Buttons",
+            "class": "App\\View\\Components\\Organizers\\Buttons\\Buttons",
             "props": [
                 {
                     "name": "wrap",
@@ -215,7 +215,7 @@
         },
         "card": {
             "exportName": "Card",
-            "class": "App\\View\\Components\\Content\\Card",
+            "class": "App\\View\\Components\\Content\\Card\\Card",
             "props": [
                 {
                     "name": "element",
@@ -275,7 +275,7 @@
         },
         "carousel-slide": {
             "exportName": "CarouselSlide",
-            "class": "App\\View\\Components\\Organizers\\CarouselSlide",
+            "class": "App\\View\\Components\\Organizers\\CarouselSlide\\CarouselSlide",
             "props": [
                 {
                     "name": "element",
@@ -323,7 +323,7 @@
         },
         "chip": {
             "exportName": "Chip",
-            "class": "App\\View\\Components\\Ui\\Chip",
+            "class": "App\\View\\Components\\Ui\\Chip\\Chip",
             "props": [
                 {
                     "name": "element",
@@ -383,7 +383,7 @@
         },
         "container": {
             "exportName": "Container",
-            "class": "App\\View\\Components\\Organizers\\Container",
+            "class": "App\\View\\Components\\Organizers\\Container\\Container",
             "props": [
                 {
                     "name": "element",
@@ -449,7 +449,7 @@
         },
         "grid": {
             "exportName": "Grid",
-            "class": "App\\View\\Components\\Organizers\\Grid",
+            "class": "App\\View\\Components\\Organizers\\Grid\\Grid",
             "props": [
                 {
                     "name": "element",
@@ -545,7 +545,7 @@
         },
         "grid-column": {
             "exportName": "GridColumn",
-            "class": "App\\View\\Components\\Organizers\\GridColumn",
+            "class": "App\\View\\Components\\Organizers\\GridColumn\\GridColumn",
             "props": [
                 {
                     "name": "element",
@@ -689,7 +689,7 @@
         },
         "half-container": {
             "exportName": "HalfContainer",
-            "class": "App\\View\\Components\\Organizers\\HalfContainer",
+            "class": "App\\View\\Components\\Organizers\\HalfContainer\\HalfContainer",
             "props": [
                 {
                     "name": "element",
@@ -737,7 +737,7 @@
         },
         "heading": {
             "exportName": "Heading",
-            "class": "App\\View\\Components\\Ui\\Heading",
+            "class": "App\\View\\Components\\Ui\\Heading\\Heading",
             "props": [
                 {
                     "name": "element",
@@ -767,7 +767,7 @@
         },
         "icon": {
             "exportName": "Icon",
-            "class": "App\\View\\Components\\Ui\\Icon",
+            "class": "App\\View\\Components\\Ui\\Icon\\Icon",
             "props": [
                 {
                     "name": "size",
@@ -835,7 +835,7 @@
         },
         "image-card": {
             "exportName": "ImageCard",
-            "class": "App\\View\\Components\\Content\\ImageCard",
+            "class": "App\\View\\Components\\Content\\ImageCard\\ImageCard",
             "props": [
                 {
                     "name": "element",
@@ -889,7 +889,7 @@
         },
         "link": {
             "exportName": "Link",
-            "class": "App\\View\\Components\\Ui\\Link",
+            "class": "App\\View\\Components\\Ui\\Link\\Link",
             "props": [
                 {
                     "name": "element",
@@ -944,7 +944,7 @@
         },
         "media": {
             "exportName": "Media",
-            "class": "App\\View\\Components\\Content\\Media",
+            "class": "App\\View\\Components\\Content\\Media\\Media",
             "props": [
                 {
                     "name": "element",
@@ -1010,7 +1010,7 @@
         },
         "plain-card": {
             "exportName": "PlainCard",
-            "class": "App\\View\\Components\\Ui\\PlainCard",
+            "class": "App\\View\\Components\\Ui\\PlainCard\\PlainCard",
             "props": [
                 {
                     "name": "element",
@@ -1052,7 +1052,7 @@
         },
         "section": {
             "exportName": "Section",
-            "class": "App\\View\\Components\\Organizers\\Section",
+            "class": "App\\View\\Components\\Organizers\\Section\\Section",
             "props": [
                 {
                     "name": "element",
@@ -1196,7 +1196,7 @@
         },
         "separator": {
             "exportName": "Separator",
-            "class": "App\\View\\Components\\Organizers\\Separator",
+            "class": "App\\View\\Components\\Organizers\\Separator\\Separator",
             "props": [
                 {
                     "name": "align",
@@ -1220,7 +1220,7 @@
         },
         "tab-item": {
             "exportName": "TabItem",
-            "class": "App\\View\\Components\\Organizers\\TabItem",
+            "class": "App\\View\\Components\\Organizers\\TabItem\\TabItem",
             "props": [
                 {
                     "name": "id",
@@ -1244,7 +1244,7 @@
         },
         "tabs": {
             "exportName": "Tabs",
-            "class": "App\\View\\Components\\Organizers\\Tabs",
+            "class": "App\\View\\Components\\Organizers\\Tabs\\Tabs",
             "props": [
                 {
                     "name": "tabs",
@@ -1272,9 +1272,14 @@
                 }
             ]
         },
+        "theme-switcher": {
+            "exportName": "ThemeSwitcher",
+            "class": "App\\View\\Components\\Ui\\ThemeSwitcher\\ThemeSwitcher",
+            "props": []
+        },
         "video": {
             "exportName": "Video",
-            "class": "App\\View\\Components\\Content\\Video",
+            "class": "App\\View\\Components\\Content\\Video\\Video",
             "props": [
                 {
                     "name": "src",

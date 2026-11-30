@@ -3,8 +3,8 @@
  * Handles smooth scrolling for all hash links with offset support and shake animation
  * Works on both click events and page load (for URLs with hash anchors)
  */
-import { closeAllDrawers } from '@components/ui/drawer.js';
-import { defineInit } from '@core/alpine/registry.js';
+import { closeAllDrawers } from '/app/View/Components/Ui/Drawer/drawer.js';
+import { defineInit } from '@core/components/registry.js';
 
 export function initSmoothScroll(root = document) {
     if (root !== document && root !== document.documentElement && root !== document.body) {

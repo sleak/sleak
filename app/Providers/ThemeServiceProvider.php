@@ -13,6 +13,7 @@ use App\View\Chrome\Breadcrumbs;
 use App\View\Chrome\Header;
 use App\View\EntryResolver;
 use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
 use Sleak\Query\Events\PostTypeRegistered;
@@ -129,6 +130,9 @@ class ThemeServiceProvider extends SageServiceProvider
      */
     protected function registerStyleguide(): void
     {
+        // <x-styleguide::example> and other styleguide-only anonymous components.
+        Blade::anonymousComponentPath(resource_path('views/styleguide'), 'styleguide');
+
         if ($this->app->routesAreCached()) {
             return;
         }

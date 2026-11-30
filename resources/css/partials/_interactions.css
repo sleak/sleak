@@ -1,15 +1,9 @@
-[data-component="accordion-item"][data-parity-open="true"] [data-parity-role="trigger"] {
-    @apply font-bold text-primary;
-}
-
-[data-component="accordion-item"][data-parity-open="true"].border [data-parity-role="trigger"] {
-    @apply bg-subtle;
-}
-
-[data-component="accordion-item"][data-parity-open="true"] [data-parity-role="trigger"] [aria-hidden="true"] {
-    @apply rotate-180;
-}
-
+/*
+ * Parity selection interactions (tabs, segment) show only the active panel.
+ * Until the Alpine plugin marks the group ready, hide every panel so the page
+ * does not flash all of them. Component-specific interaction styles live in
+ * the component folder (accordion-item.css).
+ */
 [data-parity-interaction="selection"]:not([data-parity-ready]) [data-parity-role="panel"] {
     display: none;
 }

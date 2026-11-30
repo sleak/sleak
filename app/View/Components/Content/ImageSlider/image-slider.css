@@ -1,0 +1,22 @@
+/* lightGallery, which the image slider opens. */
+@import "lightgallery/css/lightgallery.css";
+@import "lightgallery/css/lg-zoom.css";
+@import "lightgallery/css/lg-thumbnail.css";
+
+.lg-container {
+    .lg-backdrop {
+        @apply bg-scrim;
+    }
+
+    .lg-outer .lg-thumb-outer {
+        background-color: transparent;
+    }
+
+    .lg-object.lg-image {
+        @apply rounded-large;
+    }
+
+    .lg-outer .lg-thumb-item.active, .lg-outer .lg-thumb-item:hover {
+        @apply border-brand-primary;
+    }
+}

@@ -9,8 +9,8 @@
  * provide the `wp` global that Vite's WordPress plugin expects.
  */
 import Alpine from 'alpinejs';
-import { boot, runInits } from '@core/alpine/boot.js';
-import { registry } from '@components/index.js';
+import { boot, runInits } from '@core/components/boot.js';
+import { registry } from '@core/components/modules.js';
 import { initializeIcons } from '@gutenberg/utilities/iconsInit.js';
 import { bridgeCanvasConfig, bootAlpine } from '@parity/canvas';
 

@@ -1,4 +1,4 @@
-import { defineComponent } from '@core/alpine/registry.js';
+import { defineComponent } from '@core/components/registry.js';
 /**
  * Header component for Alpine.js
  * Handles scroll detection, header top visibility, and mobile menu state
@@ -109,7 +109,7 @@ export function header(isTransparent = false, isDark = false, hasHeaderTop = fal
                 'backdrop-blur-xl backdrop-saturate-200 contrast-more:backdrop-transparent': this.scrolled,
                 'bg-page/80 contrast-more:bg-page': this.scrolled,
                 'bg-page': !this.scrolled && !this.isTransparent,
-                'bg-transparent contrast-more:bg-page border-border-default': !this.scrolled && this.isTransparent,
+                'bg-transparent contrast-more:bg-page border-header-border': !this.scrolled && this.isTransparent,
                 'dark': (!this.scrolled && this.isDark && this.isTransparent) || (this.isDark && !this.isTransparent)
             };
         },

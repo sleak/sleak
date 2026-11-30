@@ -1,4 +1,4 @@
-import { defineInit } from '@core/alpine/registry.js';
+import { defineInit } from '@core/components/registry.js';
 
 function navsIn(root) {
     const scope = root instanceof Document || root instanceof Element ? root : document;
