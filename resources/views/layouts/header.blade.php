@@ -64,10 +64,6 @@
                             </div>
                         @endif
 
-                        <div class="h-4 w-px bg-header-border hidden sm:block"></div>
-
-                        <x-ui.theme-switcher />
-
                         <div class="flex lg:hidden">
                             <x-ui.button variant="outline" size="xs" element="button" :aria-label="__('Open main menu', 'sleak')" x-bind:aria-expanded="mainMenuOpen ? 'true' : 'false'" aria-haspopup="dialog" aria-controls="drawer-menu" @click="openDrawer('drawer-menu')">
                                 <x-heroicon-o-bars-3 class="size-6" />

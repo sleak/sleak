@@ -14,6 +14,8 @@
                             {!! $siteDescription !!}
                         </p>
                     @endif
+
+                    <x-ui.theme-switcher track="page" />
                 </x-organizers.grid-column>
 
                 @foreach ([
