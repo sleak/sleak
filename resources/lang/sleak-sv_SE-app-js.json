@@ -577,6 +577,18 @@
       "Tab label...": [
         "Fliketikett..."
       ],
+      "Track": [
+        "Spår"
+      ],
+      "Grey": [
+        "Grå"
+      ],
+      "White": [
+        "Vit"
+      ],
+      "Background behind the tabs. A colored pill keeps its color.": [
+        "Bakgrunden bakom flikarna. En färgad markering behåller sin färg."
+      ],
       "General Settings": [
         "Allmänna inställningar"
       ],

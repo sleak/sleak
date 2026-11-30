@@ -2354,3 +2354,23 @@ msgstr ""
 msgctxt "Font size name"
 msgid "display-2xl"
 msgstr ""
+
+#: app/View/Components/Ui/ThemeSwitcher/ThemeSwitcher.php:49
+msgid "System theme"
+msgstr "Systemtema"
+
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:227
+msgid "Track"
+msgstr "Spår"
+
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:230
+msgid "Grey"
+msgstr "Grå"
+
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:231
+msgid "White"
+msgstr "Vit"
+
+#: resources/js/gutenberg/blocks/tabs/editor.jsx:234
+msgid "Background behind the tabs. A colored pill keeps its color."
+msgstr "Bakgrunden bakom flikarna. En färgad markering behåller sin färg."
