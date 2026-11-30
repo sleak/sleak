@@ -21,8 +21,8 @@ There is no release workflow. `.github/workflows/ci.yml` runs `parity:doctor` on
 2. Set `Version` in `style.css` to the new version.
 3. In `CHANGELOG.md`, add `## x.y.z - YYYY-MM-DD` and keep Added and Changed. There is no Unreleased heading today; do not invent a second style.
 4. When a package constraint no longer covers the tags being installed, raise `sleak/support`, `sleak/query`, `sleak/gutenberg`, or `sleak/parity` in `composer.json`.
-5. Refresh `composer.lock` only for those packages: `composer update sleak/support sleak/query sleak/gutenberg sleak/parity` without `--with-dependencies`.
-6. The lock must record GitHub source and dist URLs (`github.com/sleak/...` and `api.github.com` zipballs). If Composer config has path repositories for these packages, that update rewrites the lock to local paths. Run it with a `COMPOSER_HOME` that has no path repositories, after the package tags are on GitHub. Do not commit a path lock.
+5. Refresh `composer.lock` only for those packages, with a Composer home that has no path repositories: `COMPOSER_HOME="$HOME/.composer" composer update sleak/support sleak/query sleak/gutenberg sleak/parity` without `--with-dependencies`. A plain `composer update` inside the Valet site rewrites the lock to local paths.
+6. The lock must record GitHub source and dist URLs (`github.com/sleak/...` and `api.github.com` zipballs). `scripts/check-composer-lock.sh` rejects a path lock, and CI runs it. Do not commit a path lock.
 7. Do not run `npm run build`. Its `prebuild` hook rewrites the parity manifest. When theme assets changed, run `npx vite build`.
 
 Use the version the user named. Otherwise pick the next semantic version: patch for fixes, minor for compatible additions, major for breaks.

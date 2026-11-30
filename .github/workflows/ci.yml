@@ -6,6 +6,15 @@ on:
   pull_request:
 
 jobs:
+  composer-lock:
+    name: composer.lock
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Reject local path packages
+        run: scripts/check-composer-lock.sh
+
   parity-doctor:
     name: parity:doctor
     runs-on: ubuntu-latest

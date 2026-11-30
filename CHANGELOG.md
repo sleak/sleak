@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.5.2 - 2026-11-30
+
+### Added
+
+- Continuous integration rejects a `composer.lock` that records a local path package.
+
 ## 3.5.1 - 2026-11-30
 
 ### Changed
