@@ -6018,28 +6018,28 @@
         },
         {
             "name": "sleak/gutenberg",
-            "version": "v1.0.0",
+            "version": "v1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sleak/gutenberg.git",
-                "reference": "e4eadf11925de0c3009e446f4e555924ee52aabd"
+                "reference": "7a8cef0482a52a92b1446a60b7703dfba5b0f4f4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sleak/gutenberg/zipball/e4eadf11925de0c3009e446f4e555924ee52aabd",
-                "reference": "e4eadf11925de0c3009e446f4e555924ee52aabd",
+                "url": "https://api.github.com/repos/sleak/gutenberg/zipball/7a8cef0482a52a92b1446a60b7703dfba5b0f4f4",
+                "reference": "7a8cef0482a52a92b1446a60b7703dfba5b0f4f4",
                 "shasum": ""
             },
             "require": {
-                "illuminate/support": "^11.0|^12.0|^13.0",
-                "php": "^8.2",
+                "illuminate/support": "^13.0",
+                "php": "^8.3",
                 "roots/acorn": "^6.0"
             },
             "require-dev": {
                 "larastan/larastan": "^3.0",
                 "laravel/pint": "^1.29",
-                "orchestra/testbench": "^9.0|^10.0|^11.0",
-                "pestphp/pest": "^3.8"
+                "orchestra/testbench": "^11.0",
+                "pestphp/pest": "^4.4"
             },
             "type": "package",
             "extra": {
@@ -6054,7 +6054,22 @@
                     "Sleak\\Gutenberg\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "Sleak\\Gutenberg\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "pest"
+                ],
+                "analyse": [
+                    "phpstan analyse"
+                ],
+                "format": [
+                    "pint"
+                ]
+            },
             "license": [
                 "MIT"
             ],
@@ -6066,24 +6081,23 @@
             ],
             "description": "Block discovery, the editor host, and make:block for the Sleak theme.",
             "support": {
-                "issues": "https://github.com/sleak/gutenberg/issues",
-                "source": "https://github.com/sleak/gutenberg/tree/v1.0.0"
+                "source": "https://github.com/sleak/gutenberg/tree/v1.0.1",
+                "issues": "https://github.com/sleak/gutenberg/issues"
             },
-            "time": "2026-11-30T14:09:00+00:00",
-            "published-time": "2026-11-30T14:18:57+00:00"
+            "time": "2026-11-30T15:51:50+00:00"
         },
         {
             "name": "sleak/parity",
-            "version": "v1.2.0",
+            "version": "v1.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sleak/parity.git",
-                "reference": "40fc3469f99404c380fa82a66b7fe1b5e12ebc9b"
+                "reference": "10be8a6ea1a54ade843f9ae4c1169c38bb5e1b0d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sleak/parity/zipball/40fc3469f99404c380fa82a66b7fe1b5e12ebc9b",
-                "reference": "40fc3469f99404c380fa82a66b7fe1b5e12ebc9b",
+                "url": "https://api.github.com/repos/sleak/parity/zipball/10be8a6ea1a54ade843f9ae4c1169c38bb5e1b0d",
+                "reference": "10be8a6ea1a54ade843f9ae4c1169c38bb5e1b0d",
                 "shasum": ""
             },
             "require": {
@@ -6146,37 +6160,38 @@
             "description": "Schema-driven cross-runtime components for Laravel Blade and WordPress Gutenberg",
             "support": {
                 "issues": "https://github.com/sleak/parity/issues",
-                "source": "https://github.com/sleak/parity/tree/v1.2.0"
+                "source": "https://github.com/sleak/parity/tree/v1.2.1"
             },
-            "time": "2026-11-30T14:08:59+00:00",
-            "published-time": "2026-11-30T14:19:39+00:00"
+            "time": "2026-11-30T15:51:50+00:00",
+            "published-time": "2026-11-30T15:54:38+00:00"
         },
         {
             "name": "sleak/query",
-            "version": "v1.0.1",
+            "version": "v1.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sleak/query.git",
-                "reference": "732cca6c5270069e9d9db87d5f8cd123787d42bc"
+                "reference": "25124c53113629bdd0035cce1ff3a3ab735ed778"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sleak/query/zipball/732cca6c5270069e9d9db87d5f8cd123787d42bc",
-                "reference": "732cca6c5270069e9d9db87d5f8cd123787d42bc",
+                "url": "https://api.github.com/repos/sleak/query/zipball/25124c53113629bdd0035cce1ff3a3ab735ed778",
+                "reference": "25124c53113629bdd0035cce1ff3a3ab735ed778",
                 "shasum": ""
             },
             "require": {
-                "illuminate/pagination": "^11.0|^12.0|^13.0",
-                "illuminate/support": "^11.0|^12.0|^13.0",
-                "php": "^8.2",
+                "illuminate/pagination": "^13.0",
+                "illuminate/support": "^13.0",
+                "php": "^8.3",
                 "roots/acorn": "^6.0",
                 "sleak/support": "^1.0"
             },
             "require-dev": {
                 "larastan/larastan": "^3.0",
                 "laravel/pint": "^1.29",
-                "orchestra/testbench": "^9.0|^10.0|^11.0",
-                "pestphp/pest": "^3.8"
+                "orchestra/testbench": "^11.0",
+                "pestphp/pest": "^4.4",
+                "yoast/phpunit-polyfills": "^4.0"
             },
             "type": "package",
             "extra": {
@@ -6191,7 +6206,24 @@
                     "Sleak\\Query\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "Sleak\\Query\\Tests\\": "tests/",
+                    "App\\PostTypes\\": "tests/Fixtures/PostTypes/",
+                    "App\\Taxonomies\\": "tests/Fixtures/Taxonomies/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "pest"
+                ],
+                "analyse": [
+                    "phpstan analyse"
+                ],
+                "format": [
+                    "pint"
+                ]
+            },
             "license": [
                 "MIT"
             ],
@@ -6203,24 +6235,23 @@
             ],
             "description": "WordPress post and term entities, query builders, and flat registration discovery for the Sleak theme.",
             "support": {
-                "issues": "https://github.com/sleak/query/issues",
-                "source": "https://github.com/sleak/query/tree/v1.0.1"
+                "source": "https://github.com/sleak/query/tree/v1.0.2",
+                "issues": "https://github.com/sleak/query/issues"
             },
-            "time": "2026-11-30T14:09:06+00:00",
-            "published-time": "2026-11-30T14:18:27+00:00"
+            "time": "2026-11-30T15:51:50+00:00"
         },
         {
             "name": "sleak/support",
-            "version": "v1.0.0",
+            "version": "v1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sleak/support.git",
-                "reference": "57e76e8ceaa9f749e98225ea0560a89e44c710f6"
+                "reference": "bff7d0bbd1f19896b4edd2a8ba441a3b2c2bc372"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sleak/support/zipball/57e76e8ceaa9f749e98225ea0560a89e44c710f6",
-                "reference": "57e76e8ceaa9f749e98225ea0560a89e44c710f6",
+                "url": "https://api.github.com/repos/sleak/support/zipball/bff7d0bbd1f19896b4edd2a8ba441a3b2c2bc372",
+                "reference": "bff7d0bbd1f19896b4edd2a8ba441a3b2c2bc372",
                 "shasum": ""
             },
             "require": {
@@ -6239,7 +6270,17 @@
                     "Sleak\\Support\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "scripts": {
+                "test": [
+                    "pest"
+                ],
+                "analyse": [
+                    "phpstan analyse"
+                ],
+                "format": [
+                    "pint"
+                ]
+            },
             "license": [
                 "MIT"
             ],
@@ -6251,11 +6292,10 @@
             ],
             "description": "Shared utilities for the Sleak theme: attribute, class, and inline-style factories, color, slugs, and general helpers.",
             "support": {
-                "issues": "https://github.com/sleak/support/issues",
-                "source": "https://github.com/sleak/support/tree/v1.0.0"
+                "source": "https://github.com/sleak/support/tree/v1.0.1",
+                "issues": "https://github.com/sleak/support/issues"
             },
-            "time": "2026-11-30T14:08:59+00:00",
-            "published-time": "2026-11-30T14:17:23+00:00"
+            "time": "2026-11-30T15:51:50+00:00"
         },
         {
             "name": "stoutlogic/acf-builder",

@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.5.1 - 2026-11-30
+
+### Changed
+
+- The theme installs as `sleak/sleak`, and its packages come from GitHub instead of local path repositories.
+- Continuous integration installs WP-CLI from its phar and runs Dependabot for Composer, npm, and GitHub Actions.
+
+### Added
+
+- A release skill for Cursor and Claude.
+
 ## 3.5.0 - 2026-11-30
 
 ### Added
