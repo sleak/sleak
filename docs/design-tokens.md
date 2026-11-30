@@ -16,7 +16,7 @@ Component roles alias the colors: `button-*`, `icon-*`, `alert-*`, `input-*`, `d
 
 ## Component roles
 
-Component roles are grouped by component: button, icon, chip, alert, input, dropdown, dialog, drawer, segment, tabs, and theme switcher. Each role is declared once and points at base roles, never at a dark override. Light and dark come from the base roles underneath, so a component also follows a nested `.dark` section and a `.default` panel.
+Component roles are grouped by component: heading, button, icon, chip, alert, input, dropdown, dialog, drawer, segment, tabs, and theme switcher. Each role is declared once and points at base roles, never at a dark override. Light and dark come from the base roles underneath, so a component also follows a nested `.dark` section and a `.default` panel.
 
 When a component needs a value that differs by mode, the difference belongs in a base role, not in the component:
 
@@ -32,6 +32,7 @@ Soft buttons, soft chips, soft icons, and colored tab pills use the tint family.
 
 Per component:
 
+- Heading: `heading-text`, the color of Heading components and Gutenberg heading blocks. `Ui/Heading/heading.css` applies it to `[data-component="heading"]` and `.wp-block-heading`, so the color is never saved as a class in block content and changing it never needs a block repair. A color utility on a heading (a drawer title, an alert heading, an editor color) still wins.
 - Button: `button-{color}-{solid|outline|soft}-*`.
 - Icon: `icon-{color}-fill`, `-text`, `-ring`, and `icon-{color}-soft-bg`, `-soft-text`.
 - Chip: `chip-{color}-soft-bg`, `-soft-text`.

@@ -271,6 +271,9 @@ html.dark .default {
     --link-hover: var(--brand-primary-darker);
     --link-decoration: var(--brand-primary);
 
+    /* Heading: text color for Heading components and Gutenberg heading blocks. */
+    --heading-text: var(--text-primary);
+
     /* Button: fill, text, border, hover, and ring for solid, outline, and soft. */
     --button-primary-solid-bg: var(--brand-primary);
     --button-primary-solid-text: var(--on-brand);
@@ -612,6 +615,9 @@ html.dark .default {
     --color-brand-error-tint-hover: var(--brand-error-tint-hover);
     --color-brand-error-tint-text: var(--brand-error-tint-text);
     --color-brand-error-tint-ring: var(--brand-error-tint-ring);
+
+    /* Heading. */
+    --color-heading-text: var(--heading-text);
 
     /* Button. */
     --color-button-primary-solid-bg: var(--button-primary-solid-bg);

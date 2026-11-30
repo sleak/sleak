@@ -1,0 +1,14 @@
+/*
+ * Heading color comes from the heading-text role, not from a class saved in
+ * block content. Gutenberg heading blocks keep their classes from the day they
+ * were saved, so a color class would need every block repaired when it
+ * changes. A role and a stable selector do not.
+ *
+ * The rule is in the components layer, so a color utility on a heading still
+ * wins: a drawer title, an alert heading, or a color picked in the editor.
+ */
+@layer components {
+    :where([data-component="heading"], .wp-block-heading) {
+        color: var(--heading-text);
+    }
+}

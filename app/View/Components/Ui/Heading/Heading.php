@@ -46,7 +46,9 @@ class Heading extends ParityComponent
     public static function compose(): array
     {
         return Component::make('heading', tag: 'div')
-            ->classes('font-semibold tracking-tight text-balance text-primary')
+            // No color class: heading.css colors headings from the heading-text role,
+            // so a color change never needs saved heading blocks to be repaired.
+            ->classes('font-semibold tracking-tight text-balance')
             ->match('level')
                 ->unless('size')
                 ->case(1)->classes('text-display-md')->end()
