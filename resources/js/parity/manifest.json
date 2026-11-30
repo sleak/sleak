@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-11-27T08:13:11+00:00",
+    "generatedAt": "2026-11-30T12:14:24+00:00",
     "schemaVersion": "1.0",
     "components": {
         "accordion": {
@@ -1269,13 +1269,50 @@
                     "type": "string|false|null",
                     "default": false,
                     "required": false
+                },
+                {
+                    "name": "track",
+                    "type": "string",
+                    "default": "subtle",
+                    "required": false
                 }
             ]
         },
         "theme-switcher": {
             "exportName": "ThemeSwitcher",
             "class": "App\\View\\Components\\Ui\\ThemeSwitcher\\ThemeSwitcher",
-            "props": []
+            "props": [
+                {
+                    "name": "track",
+                    "type": "string",
+                    "default": "subtle",
+                    "required": false
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "lightLabel",
+                    "type": "string",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "darkLabel",
+                    "type": "string",
+                    "default": null,
+                    "required": false
+                },
+                {
+                    "name": "systemLabel",
+                    "type": "string",
+                    "default": null,
+                    "required": false
+                }
+            ]
         },
         "video": {
             "exportName": "Video",

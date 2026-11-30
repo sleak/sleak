@@ -1,6 +1,8 @@
 import { defineComponent } from '@core/components/registry.js';
 /**
- * Segmented control: sliding thumb, optional delayed navigation for links.
+ * Segmented control: active option, keyboard, and delayed navigation for links.
+ * The sliding pill is positioned by resources/js/core/pill.js from aria-pressed
+ * or aria-current, so options can have different widths.
  */
 export function segment(options = {}) {
     return {

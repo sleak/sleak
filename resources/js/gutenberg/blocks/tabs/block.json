@@ -24,6 +24,10 @@
             "type": "string",
             "default": "primary"
         },
+        "track": {
+            "type": "string",
+            "default": "subtle"
+        },
         "defaultTab": {
             "type": "string",
             "default": ""

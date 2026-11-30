@@ -18,7 +18,16 @@ class Tabs extends ParityComponent
 
     public string $inactiveClasses = '';
 
+    public string $trackClasses = '';
+
+    public string $panelsClasses = '';
+
     public string $tablistClasses = '';
+
+    public string $indicatorClasses = '';
+
+    /** Colors that tint the sliding pill. Anything else falls back to primary. */
+    protected const THEME_COLORS = ['primary', 'secondary', 'success', 'warning', 'danger', 'gray'];
 
     /**
      * @param  list<array{id: string, label: string, icon?: string|null}>  $tabs
@@ -28,10 +37,23 @@ class Tabs extends ParityComponent
         public ?string $defaultTab = null,
         public ?string $themeColor = 'primary',
         public string|false|null $class = false,
+
+        /**
+         * Track background: subtle (light grey, default) or page (white). A colored pill keeps its color.
+         *
+         * @var string
+         */
+        public string $track = 'subtle',
     ) {}
 
     protected function prepare(): void
     {
+        $this->track = $this->track === 'page' ? 'page' : 'subtle';
+
+        if (! in_array($this->themeColor, self::THEME_COLORS, true)) {
+            $this->themeColor = 'primary';
+        }
+
         $this->tabs = $this->normaliseTabs($this->tabs);
         $this->tabIds = array_column($this->tabs, 'id');
 
@@ -43,7 +65,10 @@ class Tabs extends ParityComponent
         $classes = $this->classesFromSchema();
         $this->activeClasses = $classes['active'];
         $this->inactiveClasses = $classes['idle'];
+        $this->trackClasses = $classes['track'];
+        $this->panelsClasses = $classes['panels'];
         $this->tablistClasses = $classes['tablist'];
+        $this->indicatorClasses = $classes['indicator'];
 
         foreach ($this->tabs as &$tab) {
             $tab['activeClasses'] = $this->activeClasses;
@@ -98,14 +123,17 @@ class Tabs extends ParityComponent
     }
 
     /**
-     * @return array{active: string, idle: string, tablist: string}
+     * @return array{active: string, idle: string, track: string, tablist: string, indicator: string, panels: string}
      */
     protected function classesFromSchema(): array
     {
         $renderer = app(SchemaRenderer::class);
         $children = $this->schema['children'] ?? [];
         $option = is_array($children['option'] ?? null) ? $children['option'] : [];
-        $tablist = is_array($children['tablist'] ?? null) ? $children['tablist'] : [];
+        $track = is_array($children['track'] ?? null) ? $children['track'] : [];
+        $tablist = is_array($track['children']['tablist'] ?? null) ? $track['children']['tablist'] : [];
+        $indicator = is_array($children['indicator'] ?? null) ? $children['indicator'] : [];
+        $panels = is_array($children['panels'] ?? null) ? $children['panels'] : [];
 
         return [
             'active' => (string) ($renderer->renderComponentAttributes($option, [
@@ -114,8 +142,17 @@ class Tabs extends ParityComponent
             ])['class'] ?? ''),
             'idle' => (string) ($renderer->renderComponentAttributes($option, [
                 'selected' => false,
+                'themeColor' => $this->themeColor,
+            ])['class'] ?? ''),
+            'track' => (string) ($renderer->renderComponentAttributes($track, [
+                'track' => $this->track,
             ])['class'] ?? ''),
             'tablist' => (string) ($renderer->renderComponentAttributes($tablist, [])['class'] ?? ''),
+            'indicator' => (string) ($renderer->renderComponentAttributes($indicator, [
+                'themeColor' => $this->themeColor,
+                'track' => $this->track,
+            ])['class'] ?? ''),
+            'panels' => (string) ($renderer->renderComponentAttributes($panels, [])['class'] ?? ''),
         ];
     }
 
@@ -128,25 +165,53 @@ class Tabs extends ParityComponent
                 ->state('defaultTab')
                 ->end()
             ->children([
-                Node::make('tablist', tag: 'div')
-                    ->participates('tablist', 'tabs')
-                    ->classes('flex items-center gap-relaxed py-3 overflow-x-auto')
-                    ->attr('aria-label', __('Tabs', 'sleak'))->end()
-                    ->slot('tablist'),
+                // The track holds the background. The tablist inside it scrolls when the
+                // tabs do not fit, and its edge fade stays inside the track.
+                Node::make('track', tag: 'div')
+                    ->classes('inline-flex max-w-full rounded-default p-1')
+                    ->match('track')
+                        ->case('page')->classes('bg-tabs-track-page')->end()
+                        ->default()->classes('bg-tabs-track')->end()
+                        ->end()
+                    ->children([
+                        Node::make('tablist', tag: 'div')
+                            ->participates('tablist', 'tabs')
+                            ->classes('relative flex min-w-0 items-center gap-1 overflow-x-auto rounded-subtle')
+                            ->attr('data-pill-list', 'true')->end()
+                            ->attr('aria-label', __('Tabs', 'sleak'))->end()
+                            ->slot('tablist'),
+                    ]),
+                // The sliding pill. resources/js/core/pill.js sets --pill-x and --pill-w from
+                // the selected tab and adds data-ready, so the first placement does not
+                // animate. Its slide and press transitions come from partials/_pill.css.
+                Node::make('indicator', tag: 'span')
+                    ->visible('classSource')
+                    ->classes('pointer-events-none absolute inset-y-0 left-0 w-(--pill-w) translate-x-(--pill-x) rounded-subtle shadow-sm opacity-0 data-ready:opacity-100')
+                    ->match('themeColor')
+                        ->case('primary')->classes('bg-brand-primary-subtle')->end()
+                        ->case('secondary')->classes('bg-brand-secondary-subtle')->end()
+                        ->case('success')->classes('bg-brand-success-subtle')->end()
+                        ->case('warning')->classes('bg-brand-warning-subtle')->end()
+                        ->case('danger')->classes('bg-brand-error-subtle')->end()
+                        ->end()
+                    ->match('track')->when('themeColor', 'gray')
+                        ->case('page')->classes('bg-tabs-indicator-page')->end()
+                        ->default()->classes('bg-tabs-indicator')->end()
+                        ->end(),
+                // The focus ring follows themeColor, like the pill. Gray uses the accent.
                 Node::make('option', tag: 'button')
                     ->visible('classSource')
+                    ->classes('relative z-10 inline-flex min-w-22 shrink-0 items-center justify-center gap-compact rounded-subtle px-4 py-2 font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset')
                     ->match('selected')
-                        ->case(false)->classes('inline-flex shrink-0 items-center gap-compact font-medium text-primary cursor-pointer underline underline-offset-3 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-subtle focus-visible:ring-offset-0 py-3 rounded-subtle transition-colors duration-150')->end()
-                        ->case(true)->classes('inline-flex shrink-0 items-center gap-compact px-5 py-3 rounded-subtle font-medium transition-colors duration-150 text-contrast cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0')->end()
+                        ->case(true)->classes('text-contrast')->end()
+                        ->case(false)->classes('text-secondary hover:text-primary')->end()
                         ->end()
-                    ->match('themeColor')->when('selected', true)
-                        ->case('primary')->classes('bg-brand-primary-subtle focus-visible:ring-accent')->end()
-                        ->case('secondary')->classes('bg-brand-secondary-subtle focus-visible:ring-brand-secondary')->end()
-                        ->case('success')->classes('bg-brand-success-subtle focus-visible:ring-brand-success')->end()
-                        ->case('warning')->classes('bg-brand-warning-subtle focus-visible:ring-brand-warning')->end()
-                        ->case('danger')->classes('bg-brand-error-subtle focus-visible:ring-brand-error')->end()
-                        ->case('gray')->classes('bg-subtle focus-visible:ring-border-subtle')->end()
-                        ->default()->classes('bg-subtle')->end()
+                    ->match('themeColor')
+                        ->case('secondary')->classes('focus-visible:ring-brand-secondary')->end()
+                        ->case('success')->classes('focus-visible:ring-brand-success')->end()
+                        ->case('warning')->classes('focus-visible:ring-brand-warning')->end()
+                        ->case('danger')->classes('focus-visible:ring-brand-error')->end()
+                        ->default()->classes('focus-visible:ring-accent')->end()
                         ->end(),
                 Node::make('panels', tag: 'div')
                     ->classes('mt-4')

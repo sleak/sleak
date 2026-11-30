@@ -28,6 +28,7 @@ echo Blade::render('
         :tabs="$tabs"
         :default-tab="$defaultTab"
         :theme-color="$themeColor"
+        :track="$track"
         :class="$className"
     >
         {!! $content !!}
@@ -36,6 +37,7 @@ echo Blade::render('
     'tabs' => $tabs,
     'defaultTab' => $attributes['defaultTab'] ?? null,
     'themeColor' => $attributes['themeColor'] ?? 'primary',
+    'track' => $attributes['track'] ?? 'subtle',
     'className' => $attributes['className'] ?? '',
     'content' => $content,
 ]);

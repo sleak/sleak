@@ -1,89 +1,78 @@
 import { defineComponent } from '@core/components/registry.js';
+
+const THEMES = ['light', 'dark', 'auto'];
+
+// Matches the pill's duration-300 transition.
+const GLIDE_MS = 300;
+
 /**
- * Theme Switcher component for Alpine.js
- * Handles theme switching and view transitions
+ * Theme switcher: light, dark, and system (auto). The pill slides to `index`.
+ * The theme itself lives in window.themeManager.
  */
 export function themeSwitcher() {
     return {
         currentTheme: 'auto',
-        
+
         init() {
-            // Initialize from existing ThemeManager
             this.currentTheme = window.themeManager?.getCurrentTheme() || 'auto';
-            
-            // Listen for theme changes from ThemeManager
-            document.addEventListener('themeChanged', (e) => {
-                this.currentTheme = e.detail.theme;
-            });
-        },
-        
-        cycleTheme() {
-            // Cycle through themes: light → dark → auto → light
-            let nextTheme;
-            switch (this.currentTheme) {
-                case 'light':
-                    nextTheme = 'dark';
-                    break;
-                case 'dark':
-                    nextTheme = 'auto';
-                    break;
-                default: // auto
-                    nextTheme = 'light';
-                    break;
-            }
-            
-            this.setTheme(nextTheme);
-        },
-        
-        setTheme(theme) {
-            this.currentTheme = theme;
-            
-            const updateTheme = () => {
-                // Use the existing ThemeManager
-                if (window.themeManager) {
-                    window.themeManager.setTheme(theme);
-                }
-                
-                // Dispatch event for other components
-                document.dispatchEvent(new CustomEvent('themeChanged', {
-                    detail: { theme }
-                }));
+
+            this._onThemeChanged = (event) => {
+                this.currentTheme = event.detail.theme;
             };
-            
-            // Check if View Transitions API is supported
-            if (!document.startViewTransition) {
-                updateTheme();
+
+            document.addEventListener('themeChanged', this._onThemeChanged);
+        },
+
+        destroy() {
+            document.removeEventListener('themeChanged', this._onThemeChanged);
+            window.clearTimeout(this._pendingTheme);
+        },
+
+        /**
+         * Position of the active theme, for the sliding pill.
+         */
+        get index() {
+            return Math.max(0, THEMES.indexOf(this.currentTheme));
+        },
+
+        /**
+         * Slide the pill first, then swap the theme. A View Transition shows
+         * snapshots while it cross-fades, which would freeze a pill that is
+         * still moving, so the cross-fade starts once the pill has landed.
+         */
+        setTheme(theme) {
+            if (theme === this.currentTheme) {
                 return;
             }
 
-            // Use View Transitions API for smooth theme change
-            document.startViewTransition(updateTheme);
-        },
-        
-        getButtonTitle() {
-            const { __ } = wp.i18n;
-            
-            const titles = {
-                'light': __('Light theme', 'sleak'),
-                'dark': __('Dark theme', 'sleak'),
-                'auto': __('Auto theme', 'sleak')
+            this.currentTheme = theme;
+
+            const updateTheme = () => {
+                window.themeManager?.setTheme(theme);
+
+                document.dispatchEvent(new CustomEvent('themeChanged', {
+                    detail: { theme },
+                }));
             };
 
-            return titles[this.currentTheme];
-        },
-        
-        getButtonAriaLabel() {
-            const { __ } = wp.i18n;
-            
-            const labels = {
-                'light': __('Switch to dark theme', 'sleak'),
-                'dark': __('Switch to auto theme', 'sleak'),
-                'auto': __('Switch to light theme', 'sleak')
-            };
+            const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-            return labels[this.currentTheme];
-        }
-    }
+            if (reducedMotion || !document.startViewTransition) {
+                updateTheme();
+
+                return;
+            }
+
+            window.clearTimeout(this._pendingTheme);
+            this._pendingTheme = window.setTimeout(() => {
+                const transition = document.startViewTransition(updateTheme);
+
+                // A newer transition skips this one, which rejects `ready`. The
+                // theme is still applied by updateTheme, so there is nothing to handle.
+                transition.ready.catch(() => {});
+            }, GLIDE_MS);
+        },
+    };
 }
 
 export const descriptor = defineComponent('themeSwitcher', themeSwitcher);

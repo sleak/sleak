@@ -50,9 +50,9 @@ class Segment extends Component
     public string $thumbAttrHtml = '';
 
     /**
-     * HTML attribute string for the segments row (grid).
+     * HTML attribute string for the list that holds the pill and the options.
      */
-    public string $segmentsRowAttrHtml = '';
+    public string $listAttrHtml = '';
 
     /**
      * Per-item data for rendering controls (label, href flags, pre-built attribute strings).
@@ -71,7 +71,16 @@ class Segment extends Component
         string $ariaLabel = '',
         bool $pill = false,
         public string $class = '',
+
+        /**
+         * Track background: subtle (light grey, default) or page (white).
+         *
+         * @var string
+         */
+        public string $track = 'subtle',
     ) {
+        $this->track = $track === 'page' ? 'page' : 'subtle';
+
         $this->pill = $pill;
         $this->items = $this->normaliseItems($items);
         $this->isNavigation = collect($this->items)->contains(fn ($item) => ! empty($item['href']));
@@ -90,7 +99,7 @@ class Segment extends Component
         $this->navAttr = $this->buildNavAttributes();
         $this->trackAttrHtml = $this->buildTrackAttributesHtml();
         $this->thumbAttrHtml = $this->buildThumbAttributesHtml();
-        $this->segmentsRowAttrHtml = $this->buildSegmentsRowAttributesHtml();
+        $this->listAttrHtml = $this->buildListAttributesHtml();
         $this->preparedItems = $this->buildPreparedItems();
     }
 
@@ -173,18 +182,36 @@ class Segment extends Component
         return $attr->toArray();
     }
 
+    /**
+     * The track holds the background. The list inside it scrolls when the
+     * options do not fit, so its edge fade stays inside the track.
+     */
     protected function buildTrackAttributesHtml(): string
     {
         $classes = new ClassFactory();
-        $classes->apply('relative inline-flex max-w-full border-2 border-border-strong bg-page p-0.5');
+        $classes->apply('inline-flex max-w-full p-1');
+        $classes->apply($this->track === 'page' ? 'bg-segment-track-page' : 'bg-segment-track');
         $classes->apply($this->pill ? 'rounded-pill' : 'rounded-default');
-        $classes->apply(
-            'focus-within:outline-none focus-within:ring-2 focus-within:ring-brand-primary ' .
-            'focus-within:ring-offset-2 ring-offset-page'
-        );
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
+
+        return $attr->get();
+    }
+
+    /**
+     * Options keep their own width. resources/js/core/pill.js measures the
+     * active one and sets --pill-x and --pill-w on this list.
+     */
+    protected function buildListAttributesHtml(): string
+    {
+        $classes = new ClassFactory();
+        $classes->apply('relative flex min-w-0 overflow-x-auto');
+        $classes->apply($this->pill ? 'rounded-pill' : 'rounded-subtle');
+
+        $attr = new AttributeFactory();
+        $attr->add('class', $classes->get());
+        $attr->add('data-pill-list', 'true');
 
         return $attr->get();
     }
@@ -192,26 +219,17 @@ class Segment extends Component
     protected function buildThumbAttributesHtml(): string
     {
         $classes = new ClassFactory();
-        $classes->apply('pointer-events-none absolute inset-y-0.5 left-0.5 bg-inverse');
+        $classes->apply(
+            'pointer-events-none absolute inset-y-0 left-0 w-(--pill-w) translate-x-(--pill-x) ' .
+            'opacity-0 data-ready:opacity-100 shadow-sm'
+        );
+        $classes->apply($this->track === 'page' ? 'bg-segment-thumb-page' : 'bg-segment-thumb');
         $classes->apply($this->pill ? 'rounded-pill' : 'rounded-subtle');
-        $classes->apply('transition-transform duration-200 ease-out motion-reduce:transition-none');
 
         $attr = new AttributeFactory();
         $attr->add('class', $classes->get());
-
-        return $attr->get();
-    }
-
-    protected function buildSegmentsRowAttributesHtml(): string
-    {
-        $count = count($this->items);
-
-        $classes = new ClassFactory();
-        $classes->apply('relative z-10 inline-grid min-w-0');
-
-        $attr = new AttributeFactory();
-        $attr->add('class', $classes->get());
-        $attr->add('style', sprintf('grid-template-columns: repeat(%d, minmax(2.5rem, 1fr));', $count));
+        // Slide and press transitions: [data-pill] in partials/_pill.css.
+        $attr->add('data-pill', 'true');
 
         return $attr->get();
     }
@@ -265,8 +283,8 @@ class Segment extends Component
     {
         $classes = new ClassFactory();
         $classes->apply(
-            'relative z-10 flex min-h-0 min-w-0 cursor-pointer items-center justify-center text-[14px] ' .
-            'font-bold leading-normal no-underline transition-colors duration-200 ' .
+            'relative z-10 flex min-h-0 min-w-10 shrink-0 cursor-pointer items-center justify-center text-[14px] ' .
+            'font-bold leading-normal no-underline ' .
             'focus:outline-none focus-visible:underline focus-visible:underline-offset-4'
         );
 

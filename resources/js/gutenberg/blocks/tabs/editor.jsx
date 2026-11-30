@@ -8,7 +8,7 @@ import {
 import { useSelect, useDispatch } from '@wordpress/data';
 import { useEffect, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { PanelBody, TextControl } from '@wordpress/components';
+import { PanelBody, SelectControl, TextControl } from '@wordpress/components';
 import CircleSwatchPicker from '@gutenberg/shared/CircleSwatchPicker';
 import { Tabs } from '@parity/components';
 import { SchemaRenderer, useSelection } from '@parity/runtime';
@@ -26,6 +26,18 @@ const colorSlugMapping = {
     'brand-error-subtle': 'danger',
     'bg-subtle': 'gray',
 };
+
+function indicatorClassName(themeColor, track) {
+    const schema = window.parity?.config?.tabs?.children?.indicator;
+
+    if (! schema) {
+        return '';
+    }
+
+    return new SchemaRenderer('tabs', { themeColor, track }, schema)
+        .renderComponentAttributes()
+        .className ?? '';
+}
 
 function optionClassName(themeColor, selected) {
     const schema = window.parity?.config?.tabs?.children?.option;
@@ -57,7 +69,7 @@ function stableTabId(clientId) {
 }
 
 export default function Edit({ attributes, setAttributes, clientId }) {
-    const { themeColor, className, defaultTab } = attributes;
+    const { themeColor, className, defaultTab, track } = attributes;
 
     const { updateBlock, updateBlockAttributes } = useDispatch('core/block-editor');
 
@@ -162,6 +174,12 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
     const tablist = (
         <>
+            {/* The sliding pill. resources/js/core/pill.js positions it under the selected tab. */}
+            <span
+                data-pill=""
+                aria-hidden="true"
+                className={indicatorClassName(themeColor, track)}
+            />
             {tabList.map((tab) => {
                 const isActive = tab.id === activeTabId;
                 return (
@@ -205,6 +223,17 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             {__('Color for the active tab.', 'sleak')}
                         </p>
                     </div>
+                    <SelectControl
+                        label={__('Track', 'sleak')}
+                        value={track || 'subtle'}
+                        options={[
+                            { label: __('Grey', 'sleak'), value: 'subtle' },
+                            { label: __('White', 'sleak'), value: 'page' },
+                        ]}
+                        onChange={(value) => setAttributes({ track: value })}
+                        help={__('Background behind the tabs. A colored pill keeps its color.', 'sleak')}
+                        __nextHasNoMarginBottom
+                    />
                     <TextControl
                         label={__('Additional CSS class', 'sleak')}
                         value={className || ''}
@@ -216,6 +245,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
             <Tabs
                 themeColor={themeColor}
+                track={track || 'subtle'}
                 className={className}
                 defaultTab={activeTabId}
                 blockProps={blockProps}
