@@ -28,12 +28,12 @@ Make sure all dependencies have been installed before moving on:
 
 ## Project Architecture
 
-Sleak is built on **Roots Sage**, a modern WordPress starter theme, enhanced with **Laravel Acorn** to bring Laravel's powerful features to WordPress.
+Sleak is its own theme. It is built with [Roots Acorn](https://roots.io/acorn/) and started from [Roots Sage](https://roots.io/sage/). Sage and Acorn are MIT licensed, copyright Roots Software LLC.
 
 ### Framework Stack
 
-- **WordPress Theme**: Roots Sage
-- **Laravel Integration**: Acorn (Laravel for WordPress)
+- **Started from**: [Roots Sage](https://roots.io/sage/)
+- **Laravel integration**: [Acorn](https://roots.io/acorn/) (Laravel for WordPress)
 - **PHP Standard**: PSR12
 - **Autoloading**: PSR4
 - **Namespace Root**: `App\`
@@ -735,6 +735,10 @@ npm run build
 - [Sage HTML Forms](https://github.com/Log1x/sage-html-forms)
 - [Pagi](https://github.com/Log1x/pagi)
 - [Navi](https://github.com/Log1x/navi)
+
+## License
+
+Sleak is MIT licensed. See [LICENSE](LICENSE).
 
 ## Summary
 

@@ -1,6 +1,6 @@
 # AI Agent Documentation - Sleak WordPress Theme
 
-This document provides comprehensive guidance for AI agents working with the Sleak WordPress theme, a Roots Sage theme powered by Laravel Acorn.
+This document provides comprehensive guidance for AI agents working with the Sleak WordPress theme. It is built with Roots Acorn and started from Roots Sage. Sage and Acorn are MIT licensed, copyright Roots Software LLC. Sleak is MIT licensed. See `LICENSE`.
 
 ## Table of Contents
 
@@ -22,8 +22,8 @@ This document provides comprehensive guidance for AI agents working with the Sle
 
 ### Framework Stack
 
-- **WordPress Theme**: Roots Sage
-- **Laravel Integration**: Acorn (Laravel for WordPress)
+- **Started from**: Roots Sage (MIT, copyright Roots Software LLC)
+- **Laravel integration**: Acorn (MIT, copyright Roots Software LLC)
 - **PHP Standard**: PSR12
 - **Autoloading**: PSR4
 - **Namespace Root**: `App\`
