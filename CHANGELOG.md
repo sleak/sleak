@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.6.2 - 2026-12-02
+
+### Added
+
+- A tag with no `v` prefix opens the GitHub release from that version's changelog section. The release waits for the same checks as CI.
+
+### Changed
+
+- The release skill lives in `.agents/skills`. Claude Code reads it through `.claude/skills`.
+
 ## 3.6.1 - 2026-12-02
 
 ### Added

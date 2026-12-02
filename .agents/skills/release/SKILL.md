@@ -13,7 +13,7 @@ The theme version is `Version` in `style.css` and the git tag. `composer.json` h
 
 Tags have no `v` prefix. `3.5.0` matches `style.css` and the existing tags. A `v3.5.0` tag would not match them.
 
-There is no release workflow. `.github/workflows/ci.yml` runs `parity:doctor` on a push to `main`, not on the tag.
+`.github/workflows/release.yml` runs on a tag with no `v` prefix. It repeats the CI checks, then opens the GitHub release. Do not create that release with `gh release create`.
 
 ## Before the commit
 
@@ -39,14 +39,10 @@ git push origin HEAD
 git push origin X.Y.Z
 ```
 
-Push the commit, then the tag. Do not move, delete, or force-push a tag that is already on origin. Wait until `parity:doctor` is green on that commit.
+Push the commit, then the tag. Do not move, delete, or force-push a tag that is already on origin.
 
-## GitHub release
+## After the tag
 
-Create it after the tag is on origin. The body is the changelog section for that version.
+`.github/workflows/release.yml` runs on the tag. It repeats the CI checks, then opens the GitHub release. The body is the changelog section for that version. Do not create that release with `gh release create`. Do not attach a zip. Packagist, when the theme is submitted, reads the tag.
 
-```bash
-gh release create X.Y.Z --title "X.Y.Z" --notes-file /tmp/sleak-X.Y.Z.md
-```
-
-Do not attach a zip. Packagist, when the theme is submitted, reads the tag.
+Watch the Release workflow. Fix a failed run with a new commit and a new tag.
