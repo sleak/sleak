@@ -94,7 +94,9 @@ class Card extends ParityComponent
                                 ->end()
                             ->children([
                                 Node::make('header', tag: 'div')->slot('header'),
-                                Node::make('content', tag: 'div')->slot(),
+                                Node::make('content', tag: 'div')
+                                    ->classes('space-y-compact space-nested-y-compact')
+                                    ->slot(),
                                 Node::make('footer', tag: 'div')->slot('footer'),
                             ]),
                     ]),
