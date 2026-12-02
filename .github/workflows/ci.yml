@@ -63,5 +63,17 @@ jobs:
           ln -s "$GITHUB_WORKSPACE" wordpress/wp-content/themes/sleak
           wp theme activate sleak --path=wordpress
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build frontend
+        run: |
+          printf 'path: wordpress\n' > wp-cli.yml
+          npm ci
+          npm run build
+
       - name: Parity doctor
         run: php vendor/bin/acorn parity:doctor

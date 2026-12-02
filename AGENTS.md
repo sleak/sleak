@@ -77,7 +77,7 @@ The `app/` folder contains all autoloading classes organized by namespace:
 - **Classes**:
   - `Catalog.php` - Groups, entries, and the example anchors the sidebar and the page share
   - `Props.php` - Prop tables from the component constructor and Parity `compose()` matches
-- **Route**: `styleguide`, outside production. Views live in `resources/views/styleguide/`
+- **Route**: `/styleguide`, outside production. `wp_get_environment_type()` must not be `production`. Views live in `resources/views/styleguide/`
 - **Docs**: [docs/components.md](docs/components.md)
 
 #### `App\View`
@@ -566,9 +566,9 @@ npm run build
 
 ### Parity components
 
-Install via Packagist: `composer require sleak/parity:^2.0`. Optional: publish root config with `wp acorn vendor:publish --tag=parity`, and additive presets with `--tag=parity-presets`.
+Install from Packagist. The theme requires `sleak/parity:^1.2`, and `sleak/support`, `sleak/query`, and `sleak/gutenberg` at `^1.0`. Optional: publish root config with `wp acorn vendor:publish --tag=parity`, and additive presets with `--tag=parity-presets`.
 
-For local package development, path repositories in `composer.json` pin `sleak/parity`, `sleak/query`, `sleak/gutenberg`, and `sleak/support`.
+`composer.json` has no path repositories. The lock records GitHub zipballs. On the Valet site, `~/.zshenv` points `COMPOSER_HOME` at the site `.composer` home while the shell is inside that site, and that home maps the four packages to `~/Packages`. A `composer update` there rewrites `composer.lock` to those paths. Refresh the published lock with `COMPOSER_HOME="$HOME/.composer" composer update sleak/support sleak/query sleak/gutenberg sleak/parity`. `scripts/check-composer-lock.sh` rejects a path lock.
 
 Wire the editor with the Vite plugins:
 

@@ -24,6 +24,7 @@ Make sure all dependencies have been installed before moving on:
 - [Node.js](http://nodejs.org/) ^20.19 or >= 22.12
 - [NPM](https://www.npmjs.com/)
 - [Alpine.js](https://alpinejs.dev/) (included)
+- [Advanced Custom Fields PRO](https://www.advancedcustomfields.com/pro/) for theme options, page and menu fields, and the ACF blocks. The theme runs without it. Those fields stay empty until ACF Pro is active.
 
 ## Project Architecture
 
@@ -501,6 +502,10 @@ npm run dev
 npm run build
 ```
 
+On a Bedrock site the public asset path is `/app/themes/<theme directory>/public/build/`. Vite reads the theme directory name, so renaming the folder updates the path. Set `APP_URL` to the local site. When it is unset, the dev server uses `https://sleak.test`.
+
+The Parity editor source imports `tailwind-merge`. It is a theme dev dependency, so `npm install` provides it for a Packagist install as well as a local checkout.
+
 ### Output
 
 Built assets are output to `public/build/` directory.
@@ -550,9 +555,15 @@ wp.i18n.__('Text to translate', 'sleak')
 
 ### Initial Setup
 
-1. Run `npm install` from the theme directory to install dependencies
-2. Update `vite.config.js` with your local dev URL if needed
-3. Run `composer install` to install PHP dependencies
+Place the theme in a Bedrock themes directory, `web/app/themes/<name>`. The directory name is the theme slug and the Vite asset path.
+
+1. Run `composer install` from the theme directory
+2. Run `npm install`
+3. Set `APP_URL` to the local site, for example `https://example.test`
+4. Run `npm run dev` or `npm run build`
+5. Open `/styleguide` when the WordPress environment is not `production`. `wp_get_environment_type()` must be `local`, `development`, or `staging`. The page lists the components that ship with the theme.
+
+Without ACF Pro you can use the Blade components, templates, native Gutenberg blocks, Livewire, search, and the styleguide. Theme options, the header and footer fields, page settings, menu icons and colors, and the Posts, Video, and Image gallery blocks register when ACF Pro is active.
 
 ### Development Workflow
 

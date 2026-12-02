@@ -457,7 +457,7 @@ html.dark .default {
 
     /* Tabs: track, sliding pill, the pill's label, and focus ring. The pill is
        raised on the gray track, tinted for a theme color. */
-    --tabs-track: var(--surface);
+    --tabs-track: var(--subtle);
     --tabs-indicator: var(--raised);
     --tabs-track-page: var(--page);
     --tabs-indicator-page: var(--muted);

@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, statSync, utimesSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite';
@@ -9,6 +9,7 @@ import parity from './vendor/sleak/parity/vite.js';
 import gutenberg from './vendor/sleak/gutenberg/vite.js';
 
 const themeRoot = dirname(fileURLToPath(import.meta.url));
+const themeDirectory = basename(themeRoot);
 
 function collectCssFiles(directory) {
     if (! existsSync(directory)) {
@@ -103,13 +104,14 @@ function colocatedStyles() {
     };
 }
 
-// Set APP_URL if it doesn't exist for Laravel Vite plugin
+// Bedrock serves the theme at /app/themes/<directory>/. Renaming the folder
+// updates the public asset path. APP_URL is the dev server origin.
 if (! process.env.APP_URL) {
     process.env.APP_URL = 'https://sleak.test';
 }
 
 export default defineConfig({
-    base: '/app/themes/sleak/public/build/',
+    base: `/app/themes/${themeDirectory}/public/build/`,
     plugins: [
         colocatedStyles(),
         parity(),
