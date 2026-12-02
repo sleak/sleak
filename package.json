@@ -20,23 +20,28 @@
     },
     "devDependencies": {
         "@roots/vite-plugin": "^2.2.0",
-        "@tailwindcss/vite": "^4.3.3",
-        "laravel-vite-plugin": "^3.2.0",
-        "sass": "^1.85.1",
-        "sass-embedded": "^1.77.8",
+        "@tailwindcss/vite": "^4.3.5",
+        "laravel-vite-plugin": "^3.2.1",
+        "sass": "^1.108.2",
+        "sass-embedded": "^1.108.2",
         "tailwind-merge": "^3.7.3",
-        "tailwindcss": "^4.3.3",
-        "vite": "^8.2.2"
+        "tailwindcss": "^4.3.5",
+        "vite": "^8.4.0"
     },
     "dependencies": {
-        "@alpinejs/collapse": "^3.15.1",
-        "@alpinejs/focus": "^3.15.1",
-        "@alpinejs/mask": "^3.15.1",
-        "alpinejs": "^3.15.1",
+        "@alpinejs/collapse": "^3.17.5",
+        "@alpinejs/focus": "^3.17.5",
+        "@alpinejs/mask": "^3.17.5",
+        "alpinejs": "^3.17.5",
         "embla-carousel": "^8.6.0",
         "embla-carousel-auto-height": "^8.6.0",
         "embla-carousel-fade": "^8.6.0",
-        "lightgallery": "^2.9.0",
+        "lightgallery": "^3.0.0",
         "motion": "^14.14.0"
+    },
+    "overrides": {
+        "fast-uri": "3.1.9",
+        "picomatch@2.3.1": "2.3.2",
+        "terser": "5.51.3"
     }
 }

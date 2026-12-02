@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.6.0 - 2026-12-02
+
+### Changed
+
+- The theme installs Support 1.1.0, Query 1.1.0, Gutenberg 1.1.0, and Parity 1.3.0. Those packages require PHP 8.4 and Laravel 13.
+- Frontend dependencies move to the current Vite, Tailwind, Alpine, Sass, and lightgallery releases. `fast-uri`, `picomatch`, and `terser` are pinned past the published advisories.
+
 ## 3.5.3 - 2026-12-02
 
 ### Changed
