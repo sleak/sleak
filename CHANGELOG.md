@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.6.1 - 2026-12-02
+
+### Added
+
+- The theme ships its own MIT license, and credits Roots Sage and Acorn as MIT, copyright Roots Software LLC.
+
+### Changed
+
+- The card's default slot uses the same compact spacing as its inner wrapper.
+
 ## 3.6.0 - 2026-12-02
 
 ### Changed
