@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.5.3 - 2026-12-02
+
+### Changed
+
+- Continuous integration builds the frontend, and the theme installs `tailwind-merge` so a Packagist checkout can compile the Parity editor.
+- Vite publishes assets at `/app/themes/<directory>/public/build/`.
+- The tabs track uses the subtle surface.
+
+### Added
+
+- The setup guide covers ACF Pro, `/styleguide`, and the current package constraints.
+
 ## 3.5.2 - 2026-11-30
 
 ### Added
