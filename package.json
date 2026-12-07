@@ -19,7 +19,7 @@
         "translate:mo": "wp i18n make-mo ./resources/lang ./resources/lang"
     },
     "devDependencies": {
-        "@roots/vite-plugin": "^2.2.0",
+        "@roots/vite-plugin": "^2.3.0",
         "@tailwindcss/vite": "^4.3.5",
         "laravel-vite-plugin": "^3.2.1",
         "sass": "^1.108.2",
