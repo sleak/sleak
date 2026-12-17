@@ -6018,16 +6018,16 @@
         },
         {
             "name": "sleak/gutenberg",
-            "version": "v1.1.0",
+            "version": "v1.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sleak/gutenberg.git",
-                "reference": "b01384510476daa76d0f96a50729c5130e2703d5"
+                "reference": "c2b5fc65115547793f910faca7c242d7fd99f57a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sleak/gutenberg/zipball/b01384510476daa76d0f96a50729c5130e2703d5",
-                "reference": "b01384510476daa76d0f96a50729c5130e2703d5",
+                "url": "https://api.github.com/repos/sleak/gutenberg/zipball/c2b5fc65115547793f910faca7c242d7fd99f57a",
+                "reference": "c2b5fc65115547793f910faca7c242d7fd99f57a",
                 "shasum": ""
             },
             "require": {
@@ -6067,23 +6067,23 @@
             "description": "Block discovery, the editor host, and make:block for the Sleak theme.",
             "support": {
                 "issues": "https://github.com/sleak/gutenberg/issues",
-                "source": "https://github.com/sleak/gutenberg/tree/v1.1.0"
+                "source": "https://github.com/sleak/gutenberg/tree/v1.1.1"
             },
-            "time": "2026-12-02T11:30:31+00:00",
-            "published-time": "2026-12-02T11:33:46+00:00"
+            "time": "2026-12-02T13:35:43+00:00",
+            "published-time": "2026-12-02T13:36:22+00:00"
         },
         {
             "name": "sleak/parity",
-            "version": "v1.3.0",
+            "version": "v1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sleak/parity.git",
-                "reference": "0f77dca477a2c280eb1657fbbbf34ae3c41f6583"
+                "reference": "363b97377cdc59182a1ed595a44ee057a38c8b22"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sleak/parity/zipball/0f77dca477a2c280eb1657fbbbf34ae3c41f6583",
-                "reference": "0f77dca477a2c280eb1657fbbbf34ae3c41f6583",
+                "url": "https://api.github.com/repos/sleak/parity/zipball/363b97377cdc59182a1ed595a44ee057a38c8b22",
+                "reference": "363b97377cdc59182a1ed595a44ee057a38c8b22",
                 "shasum": ""
             },
             "require": {
@@ -6146,23 +6146,23 @@
             "description": "Schema-driven cross-runtime components for Laravel Blade and WordPress Gutenberg",
             "support": {
                 "issues": "https://github.com/sleak/parity/issues",
-                "source": "https://github.com/sleak/parity/tree/v1.3.0"
+                "source": "https://github.com/sleak/parity/tree/v1.4.0"
             },
-            "time": "2026-12-02T11:33:01+00:00",
-            "published-time": "2026-12-02T11:35:14+00:00"
+            "time": "2026-12-17T11:21:23+00:00",
+            "published-time": "2026-12-17T11:21:46+00:00"
         },
         {
             "name": "sleak/query",
-            "version": "v1.1.0",
+            "version": "v1.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sleak/query.git",
-                "reference": "283000fc2ab6981bff4db77c96fd1670c2b7a0ad"
+                "reference": "9325bb7f52516fddef7826040fa821882681bcb0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sleak/query/zipball/283000fc2ab6981bff4db77c96fd1670c2b7a0ad",
-                "reference": "283000fc2ab6981bff4db77c96fd1670c2b7a0ad",
+                "url": "https://api.github.com/repos/sleak/query/zipball/9325bb7f52516fddef7826040fa821882681bcb0",
+                "reference": "9325bb7f52516fddef7826040fa821882681bcb0",
                 "shasum": ""
             },
             "require": {
@@ -6204,23 +6204,23 @@
             "description": "WordPress post and term entities, query builders, and flat registration discovery for the Sleak theme.",
             "support": {
                 "issues": "https://github.com/sleak/query/issues",
-                "source": "https://github.com/sleak/query/tree/v1.1.0"
+                "source": "https://github.com/sleak/query/tree/v1.2.0"
             },
-            "time": "2026-12-02T11:30:51+00:00",
-            "published-time": "2026-12-02T11:32:04+00:00"
+            "time": "2026-12-17T11:21:45+00:00",
+            "published-time": "2026-12-17T11:22:28+00:00"
         },
         {
             "name": "sleak/support",
-            "version": "v1.1.0",
+            "version": "v1.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sleak/support.git",
-                "reference": "e1fec40db557f20d63ea6fb61eb6d20b149bee31"
+                "reference": "0d04ab154b450b9c78573dff9892ee5287fe8b08"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sleak/support/zipball/e1fec40db557f20d63ea6fb61eb6d20b149bee31",
-                "reference": "e1fec40db557f20d63ea6fb61eb6d20b149bee31",
+                "url": "https://api.github.com/repos/sleak/support/zipball/0d04ab154b450b9c78573dff9892ee5287fe8b08",
+                "reference": "0d04ab154b450b9c78573dff9892ee5287fe8b08",
                 "shasum": ""
             },
             "require": {
@@ -6252,10 +6252,10 @@
             "description": "Shared utilities for the Sleak theme: attribute, class, and inline-style factories, color, slugs, and general helpers.",
             "support": {
                 "issues": "https://github.com/sleak/support/issues",
-                "source": "https://github.com/sleak/support/tree/v1.1.0"
+                "source": "https://github.com/sleak/support/tree/v1.1.1"
             },
-            "time": "2026-12-02T11:26:48+00:00",
-            "published-time": "2026-12-02T11:28:44+00:00"
+            "time": "2026-12-02T13:35:42+00:00",
+            "published-time": "2026-12-02T13:35:58+00:00"
         },
         {
             "name": "stoutlogic/acf-builder",
