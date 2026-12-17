@@ -104,13 +104,6 @@ class Grid extends ParityComponent
         public $fluid = false,
 
         /**
-         * The grid list
-         *
-         * @var string|false
-         */
-        public $list = false,
-
-        /**
          * The grid class
          *
          * @var string|false
@@ -128,15 +121,10 @@ class Grid extends ParityComponent
             ->preset('cols')
             ->preset('gap')
             ->preset('align')
-            ->classes('list-none')->when('list')
+            ->classes('list-none')->when('element', 'ul')
             ->children([
                 Node::make('content')->fragment()->slot(),
             ])
             ->toSchema();
-    }
-
-    protected function prepare(): void
-    {
-        $this->list = $this->element === 'ul';
     }
 }

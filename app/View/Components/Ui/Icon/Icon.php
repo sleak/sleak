@@ -3,6 +3,7 @@
 namespace App\View\Components\Ui\Icon;
 
 use App\PostTypes\Panels\Support\Link;
+use Sleak\Parity\Builders\ConditionBuilder;
 use Sleak\Parity\View\Component as ParityComponent;
 use Sleak\Parity\Component;
 use Sleak\Parity\Node;
@@ -76,13 +77,6 @@ class Icon extends ParityComponent
          * @var string|false
          */
         public $class = false,
-
-        /**
-         * Whether the icon is interactive (button or link).
-         *
-         * @var bool
-         */
-        public $isInteractive = false,
     ) {}
 
     /**
@@ -91,6 +85,7 @@ class Icon extends ParityComponent
     public static function compose(): array
     {
         return Component::make('icon', tag: 'div')
+            ->derive('isInteractive', ConditionBuilder::in('element', ['a', 'button']))
             ->linkable('link')
             ->classes(
                 'inline-flex items-center justify-center relative ' .
@@ -181,6 +176,5 @@ class Icon extends ParityComponent
     protected function prepare(): void
     {
         Link::apply($this);
-        $this->isInteractive = $this->element === 'button' || $this->element === 'a';
     }
 }

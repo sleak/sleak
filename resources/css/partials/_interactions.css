@@ -7,3 +7,12 @@
 [data-parity-interaction="selection"]:not([data-parity-ready]) [data-parity-role="panel"] {
     display: none;
 }
+
+/*
+ * Disclosure panels with data-parity-collapse animate their height with the
+ * theme's motion tokens. Smooth never overshoots, which suits a panel.
+ */
+[data-parity-collapse] {
+    --parity-collapse-duration: var(--duration-standard);
+    --parity-collapse-easing: var(--ease-smooth);
+}

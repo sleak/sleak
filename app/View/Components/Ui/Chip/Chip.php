@@ -68,13 +68,6 @@ class Chip extends ParityComponent
          * @var string|false
          */
         public $class = false,
-
-        /**
-         * Whether the chip renders as a link or button.
-         *
-         * @var bool
-         */
-        public $isInteractive = false,
     ) {
         if ($this->equilateral) {
             $this->dot = false;
@@ -86,7 +79,8 @@ class Chip extends ParityComponent
      */
     public static function compose(): array
     {
-        $schema = Component::make('chip', tag: 'span')
+        return Component::make('chip', tag: 'span')
+            ->derive('isInteractive', ConditionBuilder::in('element', ['a', 'button']))
             ->classes('inline-flex items-center justify-center gap-compact font-medium')
             ->match('pill')
                 ->case(true)->classes('rounded-pill')->end()
@@ -136,26 +130,18 @@ class Chip extends ParityComponent
             ->children([
                 Node::make('dot', tag: 'span')
                     ->visible('dot')
+                    ->hidden('equilateral')
                     ->classes('size-1.5 shrink-0 rounded-full bg-current')
                     ->attr('aria-hidden', 'true')->end(),
                 Node::make('icon', tag: 'span')
+                    ->hidden(ConditionBuilder::any([
+                        ConditionBuilder::truthy('dot'),
+                        ConditionBuilder::truthy('equilateral'),
+                    ]))
                     ->classes('inline-flex shrink-0 text-current [&_svg]:size-[1em]')
                     ->slot('icon'),
                 Node::make('content')->fragment()->slot(),
             ])
             ->toSchema();
-
-        $schema['children']['dot']['hidden'] = ConditionBuilder::truthy('equilateral')->toArray();
-        $schema['children']['icon']['hidden'] = ConditionBuilder::any([
-            ConditionBuilder::truthy('dot'),
-            ConditionBuilder::truthy('equilateral'),
-        ]);
-
-        return $schema;
-    }
-
-    protected function prepare(): void
-    {
-        $this->isInteractive = $this->element === 'button' || $this->element === 'a';
     }
 }
