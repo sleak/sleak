@@ -568,7 +568,50 @@ npm run build
 
 Install from Packagist. The theme requires `sleak/parity:^1.2`, and `sleak/support`, `sleak/query`, and `sleak/gutenberg` at `^1.0`. Optional: publish root config with `wp acorn vendor:publish --tag=parity`, and additive presets with `--tag=parity-presets`.
 
-`composer.json` has no path repositories. The lock records GitHub zipballs. On the Valet site, `~/.zshenv` points `COMPOSER_HOME` at the site `.composer` home while the shell is inside that site, and that home maps the four packages to `~/Packages`. A `composer update` there rewrites `composer.lock` to those paths. Refresh the published lock with `COMPOSER_HOME="$HOME/.composer" composer update sleak/support sleak/query sleak/gutenberg sleak/parity`. `scripts/check-composer-lock.sh` rejects a path lock.
+`composer.json` has no path repositories. The committed lock records GitHub zipballs, and releases install the package tags from Packagist.
+
+#### Local package development
+
+On the Valet site, `~/.zshenv` points `COMPOSER_HOME` at the site `.composer` home while the shell is inside that site. That home maps the four packages to `~/Packages` as path repositories. Nothing in the theme repository changes, so a release never sees it.
+
+Each path repository needs a `versions` alias. A path repository otherwise reports `dev-main` or `dev-<branch>`, which does not satisfy `^1.x`, and Composer refuses to install. With `1.x-dev` it works for whatever branch is checked out:
+
+```json
+{
+    "name": "sleak-parity",
+    "type": "path",
+    "url": "/Users/<you>/Packages/parity",
+    "options": {
+        "symlink": true,
+        "versions": { "sleak/parity": "1.x-dev" }
+    }
+}
+```
+
+Repeat it for `support`, `query` and `gutenberg`. Raise the alias to `2.x-dev` when the theme moves to a new major.
+
+Link the local checkouts:
+
+```bash
+composer update sleak/support sleak/query sleak/gutenberg sleak/parity
+```
+
+`vendor/sleak/*` becomes symlinks to `~/Packages`, and the theme runs the branch checked out in each package. This rewrites `composer.lock` to path packages. Do not commit or deploy that lock: `scripts/check-composer-lock.sh` rejects it, and CI runs it.
+
+Go back to the committed lock before a commit that touches `composer.lock`, or before a deploy:
+
+```bash
+git checkout composer.lock
+composer install
+```
+
+`composer install` follows the lock, so it reinstalls the GitHub zipballs even with the site home. To move the published lock to new package tags, refresh it with a Composer home that has no path repositories:
+
+```bash
+COMPOSER_HOME="$HOME/.composer" composer update sleak/support sleak/query sleak/gutenberg sleak/parity
+```
+
+Run the `composer update` above again to link the local packages afterwards.
 
 Wire the editor with the Vite plugins:
 
