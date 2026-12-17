@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.7.0 - 2026-12-17
+
+### Changed
+
+- The theme installs Parity 1.4.0 and Query 1.2.0, and requires at least those versions.
+- Icon, Chip, Link, Media and ImageCard derive their computed props in the schema, so the block editor gets the same values as the frontend. ImageCard's no-ratio min height now applies in the editor too.
+- Grid and Separator read their conditions straight from the schema, and Chip sets its hidden parts through the builder.
+- The accordion's collapse uses the theme's standard duration and smooth easing.
+- The Parity manifest no longer carries a timestamp, so it only changes when a component changes.
+
+### Added
+
+- `AGENTS.md` and the release skill cover how to run the packages from `~/Packages` without committing a linked `composer.lock`.
+
 ## 3.6.2 - 2026-12-02
 
 ### Added
