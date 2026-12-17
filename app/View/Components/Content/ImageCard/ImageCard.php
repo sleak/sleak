@@ -2,19 +2,13 @@
 
 namespace App\View\Components\Content\ImageCard;
 
+use Sleak\Parity\Builders\ConditionBuilder;
 use Sleak\Parity\View\Component as ParityComponent;
 use Sleak\Parity\Component;
 use Sleak\Parity\Node;
 
 class ImageCard extends ParityComponent
 {
-    /**
-     * When true, apply fixed min height for "no aspect ratio" layouts (matches legacy behavior).
-     *
-     * @var bool
-     */
-    public $fillHeight = false;
-
     /**
      * Create the component instance.
      */
@@ -30,20 +24,16 @@ class ImageCard extends ParityComponent
     ) {}
 
     /**
-     * {@inheritdoc}
-     */
-    protected function prepare(): void
-    {
-        $ratio = is_string($this->aspectRatio) ? trim($this->aspectRatio) : '';
-        $this->fillHeight = !$this->stretch && $ratio === '';
-    }
-
-    /**
      * @return array<string, mixed>
      */
     public static function compose(): array
     {
         return Component::make('image-card', tag: 'div')
+            // Fixed min height for "no aspect ratio" layouts (matches legacy behavior).
+            ->derive('fillHeight', ConditionBuilder::all([
+                ConditionBuilder::empty('stretch'),
+                ConditionBuilder::empty('aspectRatio'),
+            ]))
             ->classes('overflow-hidden relative contrast-more:ring-1 contrast-more:ring-contrast @container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent')
             ->match('stretch')
                 ->case(true)->classes('h-full flex flex-col')->end()

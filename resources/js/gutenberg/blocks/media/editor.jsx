@@ -107,7 +107,6 @@ export default function Edit({ attributes, setAttributes }) {
             : undefined;
 
     const effectiveMediaType = mediaType || 'image';
-    const boxed = Boolean(themeColor);
     const showBodyTrail = !!arrow && imageDirection === 'left';
 
     const iconColorPalette = Object.keys(colorSlugMappingIcon)
@@ -538,7 +537,6 @@ export default function Edit({ attributes, setAttributes }) {
             <Media
                 {...attributes}
                 themeColor={themeColor || null}
-                boxed={boxed}
                 align={attributes.verticalAlign || 'center'}
                 hasLink={hasLink}
                 blockProps={blockProps}

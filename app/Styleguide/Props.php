@@ -21,10 +21,6 @@ class Props
         $props = [];
 
         foreach (ComponentReflector::constructorProps($class) as $prop) {
-            if ($prop['name'] === 'isInteractive') {
-                continue;
-            }
-
             $prop['description'] = self::description($class, $prop['name']);
             $prop['values'] = array_keys($values[$prop['name']] ?? []);
             $props[] = $prop;

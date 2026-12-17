@@ -89,10 +89,6 @@ export default function Edit({ attributes, setAttributes }) {
         return colorObj ? colorObj.color : null;
     };
 
-    const hasArrow = arrow === 'left' || arrow === 'right';
-    const arrowLeft = arrow === 'left';
-    const arrowRight = arrow === 'right';
-
     const { textAlign: _textAlignOmit, className: _classNameOmit, ...linkProps } = attributes;
 
     return (
@@ -151,9 +147,6 @@ export default function Edit({ attributes, setAttributes }) {
             <div {...blockProps}>
                 <Link
                     {...linkProps}
-                    hasArrow={hasArrow}
-                    arrowLeft={arrowLeft}
-                    arrowRight={arrowRight}
                     editable
                     setAttributes={setAttributes}
                 />

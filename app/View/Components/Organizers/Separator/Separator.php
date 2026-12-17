@@ -2,26 +2,13 @@
 
 namespace App\View\Components\Organizers\Separator;
 
+use Sleak\Parity\Builders\ConditionBuilder;
 use Sleak\Parity\View\Component as ParityComponent;
 use Sleak\Parity\Component;
 use Sleak\Parity\Node;
 
 class Separator extends ParityComponent
 {
-    /**
-     * Whether the left line should render.
-     *
-     * @var bool
-     */
-    public bool $showLeftLine = true;
-
-    /**
-     * Whether the right line should render.
-     *
-     * @var bool
-     */
-    public bool $showRightLine = true;
-
     /**
      * Create the component instance.
      */
@@ -73,7 +60,7 @@ class Separator extends ParityComponent
                 $lineShadeMatch(
                     Node::make('leftLine', tag: 'div')
                         ->classes('h-px flex-1')
-                        ->visible('showLeftLine')
+                        ->hidden(ConditionBuilder::equals('align', 'start'))
                         ->attrs(['aria-hidden' => 'true'])
                 ),
                 Node::make('content', tag: 'div')
@@ -82,16 +69,10 @@ class Separator extends ParityComponent
                 $lineShadeMatch(
                     Node::make('rightLine', tag: 'div')
                         ->classes('h-px flex-1')
-                        ->visible('showRightLine')
+                        ->hidden(ConditionBuilder::equals('align', 'end'))
                         ->attrs(['aria-hidden' => 'true'])
                 ),
             ])
             ->toSchema();
-    }
-
-    protected function prepare(): void
-    {
-        $this->showLeftLine = ($this->align ?? 'center') !== 'start';
-        $this->showRightLine = ($this->align ?? 'center') !== 'end';
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\View\Components\Content\Media;
 
+use Sleak\Parity\Builders\ConditionBuilder;
 use Sleak\Parity\View\Component as ParityComponent;
 use Sleak\Parity\Component;
 use Sleak\Parity\Node;
@@ -76,13 +77,6 @@ class Media extends ParityComponent
         public $hasLink = false,
 
         /**
-         * Boxed layout: rounded container, padding, and background from theme color when set.
-         *
-         * @var bool
-         */
-        public bool $boxed = true,
-
-        /**
          * The media class
          *
          * @var string|null
@@ -95,7 +89,6 @@ class Media extends ParityComponent
      */
     protected function prepare(): void
     {
-        $this->boxed = $this->themeColor !== null && $this->themeColor !== '';
         $this->align = $this->align ?: 'center';
     }
 
@@ -105,6 +98,8 @@ class Media extends ParityComponent
     public static function compose(): array
     {
         return Component::make('media', tag: 'div')
+            // Boxed layout: rounded container, padding, and background when a theme color is set.
+            ->derive('boxed', ConditionBuilder::notEmpty('themeColor'))
             ->classes('flex flex-row relative')
             ->match('themeColor')
                 ->when('boxed', true)

@@ -145,7 +145,7 @@ class Category extends TermEntity
             'term_id' => $category->id,
             'slug'    => $category->slug,
             'name'    => $category->name,
-        ])->values()->all();
+        ])->all();
     }
 
     /**

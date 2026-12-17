@@ -3,33 +3,13 @@
 namespace App\View\Components\Ui\Link;
 
 use App\PostTypes\Panels\Support;
+use Sleak\Parity\Builders\ConditionBuilder;
 use Sleak\Parity\View\Component as ParityComponent;
 use Sleak\Parity\Component;
 use Sleak\Parity\Node;
 
 class Link extends ParityComponent
 {
-    /**
-     * Display arrow on the left side.
-     *
-     * @var bool
-     */
-    public bool $arrowLeft = false;
-
-    /**
-     * Display arrow on the right side.
-     *
-     * @var bool
-     */
-    public bool $arrowRight = false;
-
-    /**
-     * Whether gap/spacing for decorative arrows applies.
-     *
-     * @var bool
-     */
-    public bool $hasArrow = false;
-
     /**
      * Create the component instance.
      */
@@ -97,6 +77,12 @@ class Link extends ParityComponent
     public static function compose(): array
     {
         return Component::make('link', tag: 'a')
+            ->derive('arrowLeft', ConditionBuilder::equals('arrow', 'left'))
+            ->derive('arrowRight', ConditionBuilder::in('arrow', ['right', true]))
+            ->derive('hasArrow', ConditionBuilder::any([
+                ConditionBuilder::truthy('arrowLeft'),
+                ConditionBuilder::truthy('arrowRight'),
+            ]))
             ->linkable('link')
             ->classes('inline-flex items-center font-bold focus-visible:outline-2 focus-visible:outline-offset-2')
             ->classes('cursor-pointer')->when('element', 'button')
@@ -146,19 +132,5 @@ class Link extends ParityComponent
     protected function prepare(): void
     {
         Support\Link::apply($this);
-        $this->normalizeArrow();
-        $this->hasArrow = $this->arrowLeft || $this->arrowRight;
-    }
-
-    protected function normalizeArrow(): void
-    {
-        $value = $this->arrow;
-
-        if (is_string($value)) {
-            $value = strtolower($value);
-        }
-
-        $this->arrowLeft = in_array($value, ['left'], true);
-        $this->arrowRight = in_array($value, ['right', true], true);
     }
 }

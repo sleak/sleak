@@ -1,5 +1,4 @@
 {
-    "generatedAt": "2026-11-30T12:14:24+00:00",
     "schemaVersion": "1.0",
     "components": {
         "accordion": {
@@ -372,12 +371,6 @@
                     "type": "mixed",
                     "default": false,
                     "required": false
-                },
-                {
-                    "name": "isInteractive",
-                    "type": "mixed",
-                    "default": false,
-                    "required": false
                 }
             ]
         },
@@ -525,12 +518,6 @@
                 },
                 {
                     "name": "fluid",
-                    "type": "mixed",
-                    "default": false,
-                    "required": false
-                },
-                {
-                    "name": "list",
                     "type": "mixed",
                     "default": false,
                     "required": false
@@ -824,12 +811,6 @@
                     "type": "mixed",
                     "default": false,
                     "required": false
-                },
-                {
-                    "name": "isInteractive",
-                    "type": "mixed",
-                    "default": false,
-                    "required": false
                 }
             ]
         },
@@ -992,12 +973,6 @@
                     "name": "hasLink",
                     "type": "mixed",
                     "default": false,
-                    "required": false
-                },
-                {
-                    "name": "boxed",
-                    "type": "bool",
-                    "default": true,
                     "required": false
                 },
                 {
